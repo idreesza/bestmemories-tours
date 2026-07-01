@@ -1,0 +1,214 @@
+import { useTranslation } from '@/hooks/useTranslation';
+import { tours, getWhatsAppLink } from '@/data/tours';
+import { MessageCircle, Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
+
+export default function Contact() {
+  const { t } = useTranslation();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const msg = `Hi! I would like to inquire about a tour.\n\nName: ${data.get('name')}\nContact: ${data.get('contact')}\nTour: ${data.get('tour')}\nDate: ${data.get('date')}\nGroup: ${data.get('group')}\nMessage: ${data.get('message')}`;
+    window.open(getWhatsAppLink(msg), '_blank');
+  };
+
+  return (
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="relative py-20 bg-[#2d5016] overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'url(/images/destinations/amman.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            {t('page_contact_title')}
+          </h1>
+          <p className="text-white/80 mt-4 max-w-2xl mx-auto">
+            {t('page_contact_sub')}
+          </p>
+        </div>
+      </section>
+
+      {/* Contact Content */}
+      <section className="py-16 bg-[#faf7f0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Left: Contact Info */}
+            <div>
+              <h2
+                className="text-2xl font-bold text-[#1a1a0f] mb-6"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Get in Touch
+              </h2>
+              <p className="text-[#7a7060] mb-8">
+                We are always here to help you plan your perfect Jordan adventure. Reach out to us
+                through any of the channels below — we typically respond within minutes on WhatsApp.
+              </p>
+
+              <div className="space-y-5">
+                <a
+                  href="https://wa.me/962791231234"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="w-12 h-12 rounded-full bg-[#25d366] flex items-center justify-center shrink-0">
+                    <MessageCircle size={22} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#1a1a0f]">{t('contact_whatsapp_label')}</p>
+                    <p className="text-[#c0622a] font-medium">+962 79 123 1234</p>
+                    <p className="text-[#7a7060] text-sm">{t('contact_whatsapp_note')}</p>
+                  </div>
+                </a>
+
+                <a
+                  href="tel:+962791231234"
+                  className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
+                    <Phone size={22} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#1a1a0f]">{t('contact_phone_label')}</p>
+                    <p className="text-[#c0622a] font-medium">+962 79 123 1234</p>
+                    <p className="text-[#7a7060] text-sm">{t('contact_phone_note')}</p>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:info@bestmemories.jo"
+                  className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
+                    <Mail size={22} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#1a1a0f]">{t('contact_email_label')}</p>
+                    <p className="text-[#c0622a] font-medium">info@bestmemories.jo</p>
+                    <p className="text-[#7a7060] text-sm">{t('contact_email_note')}</p>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm">
+                  <div className="w-12 h-12 rounded-full bg-[#2d5016] flex items-center justify-center shrink-0">
+                    <MapPin size={22} className="text-[#e8d5a3]" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#1a1a0f]">{t('contact_location_label')}</p>
+                    <p className="text-[#4a4535]">Amman, Jordan</p>
+                    <p className="text-[#7a7060] text-sm">{t('contact_location_note')}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm">
+                  <div className="w-12 h-12 rounded-full bg-[#2d5016] flex items-center justify-center shrink-0">
+                    <Clock size={22} className="text-[#e8d5a3]" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-[#1a1a0f]">Office Hours</p>
+                    <p className="text-[#4a4535]">Sunday — Saturday</p>
+                    <p className="text-[#7a7060] text-sm">8:00 AM — 10:00 PM (Jordan Time)</p>
+                    <p className="text-[#25d366] text-sm font-medium mt-1">WhatsApp available 24/7</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Form */}
+            <div>
+              <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h3 className="text-xl font-bold text-[#1a1a0f] mb-6">{t('form_title')}</h3>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_name')}</label>
+                    <input
+                      name="name"
+                      type="text"
+                      placeholder={t('form_name_placeholder')}
+                      required
+                      className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_contact')}</label>
+                    <input
+                      name="contact"
+                      type="text"
+                      placeholder={t('form_contact_placeholder')}
+                      required
+                      className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_tour')}</label>
+                      <select
+                        name="tour"
+                        className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
+                      >
+                        <option>{t('form_tour_select')}</option>
+                        {tours.map((tour) => (
+                          <option key={tour.id} value={tour.title}>{tour.title}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_date')}</label>
+                      <input
+                        name="date"
+                        type="date"
+                        className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_group_size')}</label>
+                    <select
+                      name="group"
+                      className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
+                    >
+                      <option>{t('form_group_1_2')}</option>
+                      <option>{t('form_group_3_5')}</option>
+                      <option>{t('form_group_6_10')}</option>
+                      <option>{t('form_group_10plus')}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_message')}</label>
+                    <textarea
+                      name="message"
+                      rows={4}
+                      placeholder={t('form_message_placeholder')}
+                      className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0] resize-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full py-3 bg-[#c0622a] text-white font-semibold rounded-full hover:bg-[#9e4e20] transition-colors flex items-center justify-center gap-2"
+                  >
+                    <Send size={18} />
+                    {t('form_submit')}
+                  </button>
+                  <p className="text-center text-[#7a7060] text-xs">
+                    {t('form_or_whatsapp')}
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

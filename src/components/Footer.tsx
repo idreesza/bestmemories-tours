@@ -1,0 +1,138 @@
+import { Link } from 'react-router';
+import { useTranslation } from '@/hooks/useTranslation';
+import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+
+export default function Footer() {
+  const { t } = useTranslation();
+
+  const tourLinks = [
+    { label: 'Petra Full Day', path: '/tours' },
+    { label: 'Wadi Rum Desert', path: '/tours' },
+    { label: 'Dead Sea & Baptism', path: '/tours' },
+    { label: 'Classical Jordan 3-Day', path: '/tours' },
+    { label: t('view_all_tours'), path: '/tours' },
+  ];
+
+  const destLinks = [
+    { label: 'Petra', path: '/destinations' },
+    { label: 'Wadi Rum', path: '/destinations' },
+    { label: 'Dead Sea', path: '/destinations' },
+    { label: 'Jerash', path: '/destinations' },
+    { label: 'Amman', path: '/destinations' },
+    { label: t('view_all_destinations'), path: '/destinations' },
+  ];
+
+  return (
+    <footer className="bg-[#1a1a0f] text-[#e8d5a3]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Brand */}
+          <div>
+            <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <span className="text-[#c0622a]">Best</span> Memories
+            </h3>
+            <p className="text-[#c9b47a] text-sm leading-relaxed mb-6">
+              {t('footer_tagline')}
+            </p>
+            <div className="flex gap-3">
+              <a href="#" className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors">
+                <MessageCircle size={16} className="text-white" />
+              </a>
+              <a href="#" className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors">
+                <Mail size={16} className="text-white" />
+              </a>
+            </div>
+          </div>
+
+          {/* Tours */}
+          <div>
+            <h4 className="text-white font-semibold mb-4 text-sm tracking-wider uppercase">
+              {t('footer_tours')}
+            </h4>
+            <ul className="space-y-2">
+              {tourLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.path}
+                    className="text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Destinations */}
+          <div>
+            <h4 className="text-white font-semibold mb-4 text-sm tracking-wider uppercase">
+              {t('footer_destinations')}
+            </h4>
+            <ul className="space-y-2">
+              {destLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.path}
+                    className="text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-white font-semibold mb-4 text-sm tracking-wider uppercase">
+              {t('footer_contact')}
+            </h4>
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href="https://wa.me/962791231234"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#25d366] transition-colors"
+                >
+                  <MessageCircle size={16} />
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+962791231234"
+                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                >
+                  <Phone size={16} />
+                  +962 79 123 1234
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:info@bestmemories.jo"
+                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                >
+                  <Mail size={16} />
+                  info@bestmemories.jo
+                </a>
+              </li>
+              <li className="flex items-start gap-2 text-[#c9b47a] text-sm">
+                <MapPin size={16} className="mt-0.5 shrink-0" />
+                Amman, Jordan
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="mt-12 pt-6 border-t border-[#2d5016]/30 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-[#7a7060] text-xs">
+            &copy; {new Date().getFullYear()} {t('footer_copyright')}
+          </p>
+          <p className="text-[#7a7060] text-xs">{t('footer_licensed')}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

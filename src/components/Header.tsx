@@ -1,0 +1,148 @@
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router';
+import { useTranslation } from '@/hooks/useTranslation';
+import { Menu, X } from 'lucide-react';
+
+export default function Header() {
+  const { t, lang, setLang, isRTL } = useTranslation();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
+  const isHome = location.pathname === '/';
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  const langs: { code: typeof lang; label: string }[] = [
+    { code: 'en', label: 'EN' },
+    { code: 'ar', label: 'AR' },
+    { code: 'fr', label: 'FR' },
+    { code: 'es', label: 'ES' },
+  ];
+
+  const navItems = [
+    { label: t('nav_home'), path: '/' },
+    { label: t('nav_tours'), path: '/tours' },
+    { label: t('nav_destinations'), path: '/destinations' },
+    { label: t('nav_guides'), path: '/guides' },
+    { label: t('nav_gallery'), path: '/gallery' },
+    { label: t('nav_contact'), path: '/contact' },
+  ];
+
+  const bg = scrolled || !isHome ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-transparent';
+  const textColor = scrolled || !isHome ? 'text-[#1a1a0f]' : 'text-white';
+  const borderColor = scrolled || !isHome ? 'border-[#e8d5a3]' : 'border-white/20';
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${bg} ${borderColor} border-b`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-20">
+          {/* Logo */}
+          <Link
+            to="/"
+            className={`font-serif text-lg lg:text-xl font-bold tracking-wide ${textColor} transition-colors duration-300`}
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            <span className="text-[#c0622a]">Best</span> Memories
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`px-3 py-2 text-sm font-medium ${textColor} hover:text-[#c0622a] transition-colors rounded-md`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right side: Lang + Book */}
+          <div className="hidden lg:flex items-center gap-2">
+            {langs.map((l) => (
+              <button
+                key={l.code}
+                onClick={() => setLang(l.code)}
+                className={`px-2 py-1 text-xs font-semibold rounded-full transition-all ${
+                  lang === l.code
+                    ? 'bg-[#c0622a] text-white'
+                    : `${textColor} hover:bg-[#e8d5a3]/30`
+                }`}
+              >
+                {l.label}
+              </button>
+            ))}
+            <a
+              href="https://wa.me/962791231234?text=Hi! I am interested in booking a tour in Jordan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-3 px-4 py-2 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+            >
+              {t('nav_book_now')}
+            </a>
+          </div>
+
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className={`lg:hidden p-2 ${textColor}`}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-[#e8d5a3] shadow-lg">
+          <div className="px-4 py-4 space-y-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="block px-3 py-2 text-[#1a1a0f] hover:bg-[#f5edd8] rounded-md font-medium"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="flex gap-2 pt-3 border-t border-[#e8d5a3] mt-3">
+              {langs.map((l) => (
+                <button
+                  key={l.code}
+                  onClick={() => setLang(l.code)}
+                  className={`px-3 py-1 text-xs font-semibold rounded-full ${
+                    lang === l.code
+                      ? 'bg-[#c0622a] text-white'
+                      : 'bg-[#f5edd8] text-[#1a1a0f]'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <a
+              href="https://wa.me/962791231234?text=Hi! I am interested in booking a tour in Jordan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mt-3 px-4 py-3 bg-[#25d366] text-white text-center font-semibold rounded-full"
+            >
+              {t('nav_book_now')} via WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
