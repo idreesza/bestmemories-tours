@@ -23,20 +23,23 @@ export const inquiryRouter = createRouter({
     )
     .mutation(async ({ input }) => {
       const db = getDb();
-      const result = await db.insert(tourInquiries).values({
-        fullName: input.fullName,
-        email: input.email ?? null,
-        whatsapp: input.whatsapp,
-        numTravelers: input.numTravelers,
-        startDate: input.startDate ?? null,
-        endDate: input.endDate ?? null,
-        duration: input.duration ?? null,
-        destinations: input.destinations ?? null,
-        tourStyle: input.tourStyle ?? null,
-        budgetRange: input.budgetRange ?? null,
-        accommodation: input.accommodation ?? null,
-        notes: input.notes ?? null,
-      });
-      return { id: Number(result[0].insertId), success: true };
+      const result = await db
+        .insert(tourInquiries)
+        .values({
+          fullName: input.fullName,
+          email: input.email ?? null,
+          whatsapp: input.whatsapp,
+          numTravelers: input.numTravelers,
+          startDate: input.startDate ?? null,
+          endDate: input.endDate ?? null,
+          duration: input.duration ?? null,
+          destinations: input.destinations ?? null,
+          tourStyle: input.tourStyle ?? null,
+          budgetRange: input.budgetRange ?? null,
+          accommodation: input.accommodation ?? null,
+          notes: input.notes ?? null,
+        })
+        .returning({ id: tourInquiries.id });
+      return { id: result[0].id, success: true };
     }),
 });

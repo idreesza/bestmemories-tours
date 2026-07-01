@@ -17,14 +17,17 @@ export const contactRouter = createRouter({
     )
     .mutation(async ({ input }) => {
       const db = getDb();
-      const result = await db.insert(contactMessages).values({
-        fullName: input.fullName,
-        contact: input.contact,
-        tourInterest: input.tourInterest ?? null,
-        travelDate: input.travelDate ?? null,
-        groupSize: input.groupSize ?? null,
-        message: input.message ?? null,
-      });
-      return { id: Number(result[0].insertId), success: true };
+      const result = await db
+        .insert(contactMessages)
+        .values({
+          fullName: input.fullName,
+          contact: input.contact,
+          tourInterest: input.tourInterest ?? null,
+          travelDate: input.travelDate ?? null,
+          groupSize: input.groupSize ?? null,
+          message: input.message ?? null,
+        })
+        .returning({ id: contactMessages.id });
+      return { id: result[0].id, success: true };
     }),
 });

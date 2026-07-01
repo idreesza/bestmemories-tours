@@ -9,11 +9,10 @@ function required(name: string): string {
 }
 
 export const env = {
-  appId: required("APP_ID"),
-  appSecret: required("APP_SECRET"),
   isProduction: process.env.NODE_ENV === "production",
-  databaseUrl: process.env.MYSQL_DATABASE_URL || required("DATABASE_URL"),
-  kimiAuthUrl: required("KIMI_AUTH_URL"),
-  kimiOpenUrl: required("KIMI_OPEN_URL"),
+  databaseUrl: required("DATABASE_URL"),
+  sessionSecret: required("SESSION_SECRET"),
+  replId: required("REPL_ID"),
+  issuerUrl: process.env.ISSUER_URL ?? "https://replit.com/oidc",
   ownerUnionId: process.env.OWNER_UNION_ID ?? "",
 };

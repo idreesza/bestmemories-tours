@@ -5,7 +5,10 @@ export function useTranslation() {
   const [, setTick] = useState(0);
 
   useEffect(() => {
-    return subscribe(() => setTick(v => v + 1));
+    const unsubscribe = subscribe(() => setTick(v => v + 1));
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   const translate = useCallback((key: TranslationKey) => t(key), []);

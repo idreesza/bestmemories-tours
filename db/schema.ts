@@ -1,20 +1,37 @@
 import {
-  mysqlTable,
-  mysqlEnum,
+  pgTable,
+  pgEnum,
   serial,
   varchar,
   text,
   timestamp,
   bigint,
-} from "drizzle-orm/mysql-core";
+} from "drizzle-orm/pg-core";
 
-export const users = mysqlTable("users", {
+export const roleEnum = pgEnum("role", ["user", "admin"]);
+export const reservationStatusEnum = pgEnum("reservation_status", [
+  "pending",
+  "confirmed",
+  "cancelled",
+]);
+export const inquiryStatusEnum = pgEnum("inquiry_status", [
+  "pending",
+  "responded",
+  "confirmed",
+  "cancelled",
+]);
+export const contactStatusEnum = pgEnum("contact_status", [
+  "pending",
+  "responded",
+]);
+
+export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   unionId: varchar("unionId", { length: 255 }).notNull().unique(),
   name: varchar("name", { length: 255 }),
   email: varchar("email", { length: 320 }),
   avatar: text("avatar"),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  role: roleEnum("role").default("user").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt")
     .defaultNow()
@@ -24,9 +41,9 @@ export const users = mysqlTable("users", {
 });
 
 // Keep original table from template
-export const reservationRequests = mysqlTable("reservation_requests", {
+export const reservationRequests = pgTable("reservation_requests", {
   id: serial("id").primaryKey(),
-  userId: bigint("userId", { mode: "number", unsigned: true }),
+  userId: bigint("userId", { mode: "number" }),
   checkInDate: varchar("checkInDate", { length: 64 }).notNull(),
   checkOutDate: varchar("checkOutDate", { length: 64 }).notNull(),
   guests: varchar("guests", { length: 32 }).notNull(),
@@ -35,14 +52,14 @@ export const reservationRequests = mysqlTable("reservation_requests", {
   fullName: varchar("fullName", { length: 255 }).notNull(),
   email: varchar("email", { length: 320 }).notNull(),
   message: text("message"),
-  status: mysqlEnum("status", ["pending", "confirmed", "cancelled"]).default("pending").notNull(),
+  status: reservationStatusEnum("status").default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
 // New tables for tour company
-export const tourInquiries = mysqlTable("tour_inquiries", {
+export const tourInquiries = pgTable("tour_inquiries", {
   id: serial("id").primaryKey(),
-  userId: bigint("userId", { mode: "number", unsigned: true }),
+  userId: bigint("userId", { mode: "number" }),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   email: varchar("email", { length: 320 }),
   whatsapp: varchar("whatsapp", { length: 64 }).notNull(),
@@ -55,11 +72,11 @@ export const tourInquiries = mysqlTable("tour_inquiries", {
   budgetRange: varchar("budgetRange", { length: 32 }),
   accommodation: varchar("accommodation", { length: 64 }),
   notes: text("notes"),
-  status: mysqlEnum("status", ["pending", "responded", "confirmed", "cancelled"]).default("pending").notNull(),
+  status: inquiryStatusEnum("status").default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
-export const contactMessages = mysqlTable("contact_messages", {
+export const contactMessages = pgTable("contact_messages", {
   id: serial("id").primaryKey(),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   contact: varchar("contact", { length: 320 }).notNull(),
@@ -67,7 +84,7 @@ export const contactMessages = mysqlTable("contact_messages", {
   travelDate: varchar("travelDate", { length: 32 }),
   groupSize: varchar("groupSize", { length: 32 }),
   message: text("message"),
-  status: mysqlEnum("status", ["pending", "responded"]).default("pending").notNull(),
+  status: contactStatusEnum("status").default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
