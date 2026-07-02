@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router';
+
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, tourCategories, getWhatsAppLink } from '@/data/tours';
-import { Clock, ArrowRight, Filter, ChevronDown } from 'lucide-react';
+import { Clock, Filter } from 'lucide-react';
 
 export default function Tours() {
   const { t } = useTranslation();

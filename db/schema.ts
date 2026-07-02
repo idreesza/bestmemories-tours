@@ -80,6 +80,7 @@ export const contactMessages = pgTable("contact_messages", {
   id: serial("id").primaryKey(),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   contact: varchar("contact", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 32 }),
   tourInterest: varchar("tourInterest", { length: 128 }),
   travelDate: varchar("travelDate", { length: 32 }),
   groupSize: varchar("groupSize", { length: 32 }),

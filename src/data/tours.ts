@@ -226,7 +226,7 @@ export const tourCategories = [
 ];
 
 export function getWhatsAppLink(message: string): string {
-  const phone = '962791231234'; // Placeholder - user should replace with real number
+  const phone = '962796544443';
   const encoded = encodeURIComponent(message);
   return `https://wa.me/${phone}?text=${encoded}`;
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, getWhatsAppLink } from '@/data/tours';
@@ -6,11 +6,12 @@ import { destinations } from '@/data/destinations';
 import { guides } from '@/data/guides';
 import { reviews } from '@/data/reviews';
 import { galleryImages } from '@/data/gallery';
+import { yearsInBusiness } from '@/data/business';
 import {
-  Star, Users, Clock, Globe, Shield, MessageCircle,
+  Star, Users, Clock, Globe, MessageCircle,
   ChevronDown, ChevronRight, ChevronLeft, MapPin,
   Phone, Mail, Check, ArrowRight, Lock, DollarSign,
-  Calendar, Sparkles
+  Calendar
 } from 'lucide-react';
 
 /* ─── HERO SLIDESHOW ─── */
@@ -75,7 +76,7 @@ function HeroSection() {
             {[
               { num: t('hero_stat_guests'), label: t('hero_stat_guests_label') },
               { num: t('hero_stat_destinations'), label: t('hero_stat_destinations_label') },
-              { num: t('hero_stat_experience'), label: t('hero_stat_experience_label') },
+              { num: `${yearsInBusiness()}+`, label: t('hero_stat_experience_label') },
               { num: t('hero_stat_languages'), label: t('hero_stat_languages_label') },
             ].map((stat) => (
               <div key={stat.label}>
@@ -729,7 +730,7 @@ function ContactCTA() {
 
             <div className="mt-8 space-y-4">
               <a
-                href="https://wa.me/962791231234"
+                href="https://wa.me/962796544443"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-colors"
@@ -744,7 +745,7 @@ function ContactCTA() {
               </a>
 
               <a
-                href="tel:+962791231234"
+                href="tel:+962796544443"
                 className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-colors"
               >
                 <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
@@ -752,12 +753,12 @@ function ContactCTA() {
                 </div>
                 <div>
                   <p className="text-white font-semibold">{t('contact_phone_label')}</p>
-                  <p className="text-white/70 text-sm">+962 79 123 1234</p>
+                  <p className="text-white/70 text-sm">+962 79 654 4443</p>
                 </div>
               </a>
 
               <a
-                href="mailto:info@bestmemories.jo"
+                href="mailto:info@bestmemories.tours"
                 className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-colors"
               >
                 <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
@@ -765,7 +766,7 @@ function ContactCTA() {
                 </div>
                 <div>
                   <p className="text-white font-semibold">{t('contact_email_label')}</p>
-                  <p className="text-white/70 text-sm">info@bestmemories.jo</p>
+                  <p className="text-white/70 text-sm">info@bestmemories.tours</p>
                 </div>
               </a>
             </div>

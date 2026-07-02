@@ -90,7 +90,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://wa.me/962791231234"
+                  href="https://wa.me/962796544443"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#25d366] transition-colors"
@@ -101,20 +101,20 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+962791231234"
+                  href="tel:+962796544443"
                   className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
                 >
                   <Phone size={16} />
-                  +962 79 123 1234
+                  +962 79 654 4443
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:info@bestmemories.jo"
+                  href="mailto:info@bestmemories.tours"
                   className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
                 >
                   <Mail size={16} />
-                  info@bestmemories.jo
+                  info@bestmemories.tours
                 </a>
               </li>
               <li className="flex items-start gap-2 text-[#c9b47a] text-sm">

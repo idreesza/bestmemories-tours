@@ -4,7 +4,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { Menu, X } from 'lucide-react';
 
 export default function Header() {
-  const { t, lang, setLang, isRTL } = useTranslation();
+  const { t, lang, setLang } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -26,6 +26,9 @@ export default function Header() {
     { code: 'ar', label: 'AR' },
     { code: 'fr', label: 'FR' },
     { code: 'es', label: 'ES' },
+    { code: 'zh', label: '中文' },
+    { code: 'it', label: 'IT' },
+    { code: 'pt', label: 'PT' },
   ];
 
   const navItems = [
@@ -85,7 +88,7 @@ export default function Header() {
               </button>
             ))}
             <a
-              href="https://wa.me/962791231234?text=Hi! I am interested in booking a tour in Jordan"
+              href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
               target="_blank"
               rel="noopener noreferrer"
               className="ml-3 px-4 py-2 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
@@ -133,7 +136,7 @@ export default function Header() {
               ))}
             </div>
             <a
-              href="https://wa.me/962791231234?text=Hi! I am interested in booking a tour in Jordan"
+              href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
               target="_blank"
               rel="noopener noreferrer"
               className="block mt-3 px-4 py-3 bg-[#25d366] text-white text-center font-semibold rounded-full"

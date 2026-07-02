@@ -1,0 +1,74 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "V2wcSNNmcJM_fLwskXLKp"
+uri = "file://attached_assets/stock_images/petra_treasury.jpg"
+type = "image"
+title = "Petra Treasury Al-Khazneh ancient facade Jordan"
+
+[[outputs]]
+id = "Q9b2cPPTkjk0wwrVBlJTy"
+uri = "file://attached_assets/stock_images/petra_monastery.jpg"
+type = "image"
+title = "Petra Monastery Ad-Deir hike Jordan"
+
+[[outputs]]
+id = "aulW5UY-yjvnmWcAoU4ua"
+uri = "file://attached_assets/stock_images/wadi_rum_jeep.jpg"
+type = "image"
+title = "Wadi Rum desert red sand dunes jeep tour Jordan"
+
+[[outputs]]
+id = "XdYaDNceSSDIkggoPP0Q9"
+uri = "file://attached_assets/stock_images/wadi_rum_camp.jpg"
+type = "image"
+title = "Wadi Rum bedouin camp night stars Jordan desert"
+
+[[outputs]]
+id = "0f5MLsVRjq8Lj3UlNMOiH"
+uri = "file://attached_assets/stock_images/dead_sea_floating.jpg"
+type = "image"
+title = "Dead Sea floating salt shore Jordan"
+
+[[outputs]]
+id = "y_DkIifWlaHLqiyle-P3B"
+uri = "file://attached_assets/stock_images/jerash_ruins.jpg"
+type = "image"
+title = "Jerash Roman ruins colonnade Jordan"
+
+[[outputs]]
+id = "W6mBpC12QzOR9_LM8Zf4x"
+uri = "file://attached_assets/stock_images/amman_citadel.jpg"
+type = "image"
+title = "Amman citadel Roman theater Jordan cityscape"
+
+[[outputs]]
+id = "z_1keqVLrtaQq2bjvLt44"
+uri = "file://attached_assets/stock_images/aqaba_red_sea.jpg"
+type = "image"
+title = "Aqaba Red Sea coral reef snorkeling Jordan"
+
+[[outputs]]
+id = "HEah00o8SlUAOiY3Go0J3"
+uri = "file://attached_assets/stock_images/mount_nebo.jpg"
+type = "image"
+title = "Mount Nebo view promised land Jordan"
+
+[[outputs]]
+id = "3NNfgh2yc9s0y0VO1F_al"
+uri = "file://attached_assets/stock_images/madaba_mosaic.jpg"
+type = "image"
+title = "Madaba mosaic map church Jordan"
+
+[[outputs]]
+id = "XEVZWPyzkZoq4TGmGh2IQ"
+uri = "file://attached_assets/stock_images/wadi_mujib.jpg"
+type = "image"
+title = "Wadi Mujib siq canyon river hike Jordan"
+
+[[outputs]]
+id = "1BiU9r9TJaKQX8j5dJlDf"
+uri = "file://attached_assets/stock_images/ajloun_castle.jpg"
+type = "image"
+title = "Ajloun castle fortress hills north Jordan"

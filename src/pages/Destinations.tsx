@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { destinations } from '@/data/destinations';
 import { tours, getWhatsAppLink } from '@/data/tours';
-import { MapPin, ArrowRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export default function Destinations() {
   const { t } = useTranslation();

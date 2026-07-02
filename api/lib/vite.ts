@@ -6,8 +6,47 @@ import path from "path";
 
 type App = Hono<{ Bindings: HttpBindings }>;
 
+const PRERENDERED_ROUTES = new Set([
+  "/",
+  "/tours",
+  "/destinations",
+  "/guides",
+  "/gallery",
+  "/contact",
+  "/custom-tour",
+  "/login",
+]);
+
+function setSecurityHeaders(headers: Headers) {
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+}
+
 export function serveStaticFiles(app: App) {
   const distPath = path.resolve(import.meta.dirname, "../dist/public");
+
+  app.use("*", async (c, next) => {
+    await next();
+    setSecurityHeaders(c.res.headers);
+  });
+
+  // Prerendered HTML routes (normalize trailing slashes)
+  app.get("*", async (c, next) => {
+    const pathname = c.req.path.replace(/\/+$/, "") || "/";
+    if (PRERENDERED_ROUTES.has(pathname)) {
+      const file =
+        pathname === "/"
+          ? path.join(distPath, "index.html")
+          : path.join(distPath, pathname.slice(1), "index.html");
+      if (fs.existsSync(file)) {
+        return c.html(fs.readFileSync(file, "utf-8"));
+      }
+    }
+    return next();
+  });
 
   app.use("*", serveStatic({ root: "./dist/public" }));
 
@@ -16,8 +55,9 @@ export function serveStaticFiles(app: App) {
     if (!accept.includes("text/html")) {
       return c.json({ error: "Not Found" }, 404);
     }
-    const indexPath = path.resolve(distPath, "index.html");
-    const content = fs.readFileSync(indexPath, "utf-8");
-    return c.html(content);
+    const notFoundPath = path.resolve(distPath, "404.html");
+    const fallbackPath = path.resolve(distPath, "index.html");
+    const usePath = fs.existsSync(notFoundPath) ? notFoundPath : fallbackPath;
+    return c.html(fs.readFileSync(usePath, "utf-8"), 404);
   });
 }

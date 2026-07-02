@@ -1,15 +1,36 @@
+import { useState } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, getWhatsAppLink } from '@/data/tours';
+import { trpc } from '@/providers/trpc';
 import { MessageCircle, Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 
 export default function Contact() {
   const { t } = useTranslation();
+  const [submitted, setSubmitted] = useState(false);
+  const createContact = trpc.contact.create.useMutation();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const msg = `Hi! I would like to inquire about a tour.\n\nName: ${data.get('name')}\nContact: ${data.get('contact')}\nTour: ${data.get('tour')}\nDate: ${data.get('date')}\nGroup: ${data.get('group')}\nMessage: ${data.get('message')}`;
+    createContact.mutate(
+      {
+        fullName: String(data.get('name') || ''),
+        contact: String(data.get('contact') || ''),
+        phone: String(data.get('phone') || '') || undefined,
+        tourInterest: String(data.get('tour') || '') || undefined,
+        travelDate: String(data.get('date') || '') || undefined,
+        groupSize: String(data.get('group') || '') || undefined,
+        message: String(data.get('message') || '') || undefined,
+      },
+      {
+        onSuccess: () => {
+          setSubmitted(true);
+          form.reset();
+        },
+      }
+    );
+    const msg = `Hi! I would like to inquire about a tour.\n\nName: ${data.get('name')}\nContact: ${data.get('contact')}\nPhone: ${data.get('phone')}\nTour: ${data.get('tour')}\nDate: ${data.get('date')}\nGroup: ${data.get('group')}\nMessage: ${data.get('message')}`;
     window.open(getWhatsAppLink(msg), '_blank');
   };
 
@@ -57,7 +78,7 @@ export default function Contact() {
 
               <div className="space-y-5">
                 <a
-                  href="https://wa.me/962791231234"
+                  href="https://wa.me/962796544443"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
@@ -67,13 +88,13 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-bold text-[#1a1a0f]">{t('contact_whatsapp_label')}</p>
-                    <p className="text-[#c0622a] font-medium">+962 79 123 1234</p>
+                    <p className="text-[#c0622a] font-medium">+962 79 654 4443</p>
                     <p className="text-[#7a7060] text-sm">{t('contact_whatsapp_note')}</p>
                   </div>
                 </a>
 
                 <a
-                  href="tel:+962791231234"
+                  href="tel:+962796544443"
                   className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
@@ -81,13 +102,13 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-bold text-[#1a1a0f]">{t('contact_phone_label')}</p>
-                    <p className="text-[#c0622a] font-medium">+962 79 123 1234</p>
+                    <p className="text-[#c0622a] font-medium">+962 79 654 4443</p>
                     <p className="text-[#7a7060] text-sm">{t('contact_phone_note')}</p>
                   </div>
                 </a>
 
                 <a
-                  href="mailto:info@bestmemories.jo"
+                  href="mailto:info@bestmemories.tours"
                   className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
@@ -95,7 +116,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-bold text-[#1a1a0f]">{t('contact_email_label')}</p>
-                    <p className="text-[#c0622a] font-medium">info@bestmemories.jo</p>
+                    <p className="text-[#c0622a] font-medium">info@bestmemories.tours</p>
                     <p className="text-[#7a7060] text-sm">{t('contact_email_note')}</p>
                   </div>
                 </a>
@@ -150,6 +171,15 @@ export default function Contact() {
                       className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                     />
                   </div>
+                  <div>
+                    <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_phone')}</label>
+                    <input
+                      name="phone"
+                      type="tel"
+                      placeholder={t('form_phone_placeholder')}
+                      className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
+                    />
+                  </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_tour')}</label>
@@ -200,6 +230,11 @@ export default function Contact() {
                     <Send size={18} />
                     {t('form_submit')}
                   </button>
+                  {submitted && (
+                    <p className="text-center text-[#2d5016] text-sm font-medium">
+                      {t('form_success')}
+                    </p>
+                  )}
                   <p className="text-center text-[#7a7060] text-xs">
                     {t('form_or_whatsapp')}
                   </p>

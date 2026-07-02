@@ -65,7 +65,7 @@ export default function CustomTour() {
             </p>
             <p className="text-[#7a7060] text-sm">
               If WhatsApp did not open, you can also message us directly at{' '}
-              <span className="text-[#c0622a] font-medium">+962 79 123 1234</span>
+              <span className="text-[#c0622a] font-medium">+962 79 654 4443</span>
             </p>
           </div>
         </section>

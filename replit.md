@@ -15,6 +15,26 @@ A multilingual (EN/AR/FR/ES) tourism website for private tour guides and drivers
 - Session is a JWT cookie signed with `SESSION_SECRET` (`api/auth/session.ts`)
 - Originally used Kimi OAuth + MySQL (imported project); migrated 2026-07 to Replit Auth + Postgres
 
+## Business Facts (single source of truth: `src/data/business.ts`)
+- Name: Best Memories Tour Guides & Drivers — Amman, Jordan
+- Domain: bestmemories.tours · Email: info@bestmemories.tours
+- Phone/WhatsApp: +962 79 654 4443 (wa.me/962796544443)
+- Founded 2011 — business age is always computed via `yearsInBusiness()`, never hardcoded
+- sameAs: TripAdvisor (d26456508) + Google Maps
+
+## Languages
+- 7 UI languages: EN/AR/FR/ES/ZH/IT/PT (`src/i18n/*.ts`), localStorage toggle, no per-language URLs (so no hreflang; prerender is English)
+
+## SEO / GEO / AIO (see docs/seo-audit-log.md)
+- Build-time SSR prerendering: `src/entry-server.tsx` + `scripts/prerender.mjs` → static HTML per route in `dist/public/<route>/index.html`
+- Per-page titles/descriptions/canonicals/OG/JSON-LD defined in `src/seo/routes.ts` (schema uses @id graph; no FAQPage/AggregateRating)
+- `public/robots.txt` (AI bots allowed, `Disallow: /*?*`), `public/llms.txt`, auto `sitemap.xml` at build
+- Production serving (`api/lib/vite.ts`): prerendered routes, real HTTP 404 via `404.html` (noindex), security headers
+- index.html head between `<!-- seo:head:start/end -->` markers is replaced per-route at build — keep markers intact
+
+## Contact Flow
+- Contact form saves to `contact_messages` (incl. phone), opens WhatsApp, and emails info@bestmemories.tours via Resend connector (`api/lib/email.ts`; logs a warning if Resend not connected)
+
 ## Running
 - Workflow "Start application" runs `npm run dev` (Vite on port 5000)
 - Schema changes: edit `db/schema.ts`, then `npm run db:push`
