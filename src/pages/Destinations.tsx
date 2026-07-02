@@ -1,15 +1,35 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { destinations } from '@/data/destinations';
+import { destinationPhotos } from '@/data/destination-photos';
 import { tours, getWhatsAppLink } from '@/data/tours';
-import { X } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Destinations() {
   const { t } = useTranslation();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const selected = destinations.find((d) => d.id === selectedId);
+  const photos = selected ? (destinationPhotos[selected.id] ?? []) : [];
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      else if (e.key === 'ArrowLeft')
+        setLightboxIndex((i) => (i === null ? i : (i - 1 + photos.length) % photos.length));
+      else if (e.key === 'ArrowRight')
+        setLightboxIndex((i) => (i === null ? i : (i + 1) % photos.length));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex !== null, photos.length]);
 
   const relatedTours = selected
     ? tours.filter((t) => selected.relatedTours.includes(t.id))
@@ -128,6 +148,28 @@ export default function Destinations() {
             <div className="p-6 sm:p-8">
               <p className="text-[#4a4535] leading-relaxed">{selected.description}</p>
 
+              {photos.length > 0 && (
+                <div className="mt-8">
+                  <h3 className="font-bold text-[#1a1a0f] mb-4">Photo Gallery</h3>
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                    {photos.map((photo, i) => (
+                      <button
+                        key={photo.src}
+                        onClick={() => setLightboxIndex(i)}
+                        className="relative aspect-square rounded-lg overflow-hidden group"
+                      >
+                        <img
+                          src={photo.thumb}
+                          alt={photo.alt}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {relatedTours.length > 0 && (
                 <div className="mt-8">
                   <h3 className="font-bold text-[#1a1a0f] mb-4">Related Tours</h3>
@@ -173,6 +215,55 @@ export default function Destinations() {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Lightbox */}
+      {selected && lightboxIndex !== null && photos[lightboxIndex] && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
+          onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={photos[lightboxIndex].alt}
+        >
+          <button
+            onClick={() => setLightboxIndex(null)}
+            className="absolute top-4 right-4 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors text-white"
+            aria-label="Close photo"
+          >
+            <X size={22} />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex((lightboxIndex - 1 + photos.length) % photos.length);
+            }}
+            className="absolute left-2 sm:left-6 w-11 h-11 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors text-white"
+            aria-label="Previous photo"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <div className="max-w-4xl max-h-[85vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={photos[lightboxIndex].src}
+              alt={photos[lightboxIndex].alt}
+              className="max-h-[75vh] max-w-full object-contain rounded-lg"
+            />
+            <p className="text-white/80 text-sm mt-3 text-center">
+              {photos[lightboxIndex].alt} · {lightboxIndex + 1}/{photos.length}
+            </p>
+          </div>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex((lightboxIndex + 1) % photos.length);
+            }}
+            className="absolute right-2 sm:right-6 w-11 h-11 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors text-white"
+            aria-label="Next photo"
+          >
+            <ChevronRight size={24} />
+          </button>
         </div>
       )}
     </div>
