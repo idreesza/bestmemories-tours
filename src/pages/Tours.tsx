@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react';
-
+import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, tourCategories, getWhatsAppLink } from '@/data/tours';
+import { getTourDetailByTourId } from '@/data/tour-details';
 import { Clock, Filter } from 'lucide-react';
 
 export default function Tours() {
@@ -178,12 +179,21 @@ export default function Tours() {
                   </div>
 
                   <div className="flex gap-2 mt-4">
-                    <button
-                      onClick={() => setExpandedId(expandedId === tour.id ? null : tour.id)}
-                      className="flex-1 py-2.5 border border-[#2d5016] text-[#2d5016] text-sm font-semibold rounded-full hover:bg-[#2d5016] hover:text-white transition-colors"
-                    >
-                      {expandedId === tour.id ? 'Hide Details' : t('tour_details')}
-                    </button>
+                    {getTourDetailByTourId(tour.id) ? (
+                      <Link
+                        to={`/tours/${getTourDetailByTourId(tour.id)!.slug}`}
+                        className="flex-1 py-2.5 border border-[#2d5016] text-[#2d5016] text-sm font-semibold rounded-full hover:bg-[#2d5016] hover:text-white transition-colors text-center"
+                      >
+                        {t('tour_details')}
+                      </Link>
+                    ) : (
+                      <button
+                        onClick={() => setExpandedId(expandedId === tour.id ? null : tour.id)}
+                        className="flex-1 py-2.5 border border-[#2d5016] text-[#2d5016] text-sm font-semibold rounded-full hover:bg-[#2d5016] hover:text-white transition-colors"
+                      >
+                        {expandedId === tour.id ? 'Hide Details' : t('tour_details')}
+                      </button>
+                    )}
                     <a
                       href={getWhatsAppLink(tour.whatsappMessage)}
                       target="_blank"

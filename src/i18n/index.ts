@@ -52,8 +52,17 @@ export function t(key: TranslationKey): string {
   return tr[key] || (translations.en as Record<string, string>)[key] || key;
 }
 
+export function isArabicPath(pathname: string): boolean {
+  return pathname === '/ar' || pathname.startsWith('/ar/');
+}
+
 export function initLang() {
   if (!isBrowser) return;
+  // URL prefix is authoritative: /ar* pages are always Arabic (matches SSR output)
+  if (isArabicPath(window.location.pathname)) {
+    setLang('ar');
+    return;
+  }
   const saved = localStorage.getItem('preferred_lang') as Language | null;
   if (saved && translations[saved]) {
     setLang(saved);

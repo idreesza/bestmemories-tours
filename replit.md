@@ -23,11 +23,13 @@ A multilingual (EN/AR/FR/ES) tourism website for private tour guides and drivers
 - sameAs: TripAdvisor (d26456508) + Google Maps
 
 ## Languages
-- 7 UI languages: EN/AR/FR/ES/ZH/IT/PT (`src/i18n/*.ts`), localStorage toggle, no per-language URLs (so no hreflang; prerender is English)
+- 7 UI languages: EN/AR/FR/ES/ZH/IT/PT (`src/i18n/*.ts`), localStorage toggle
+- Arabic URL pages: `/ar`, `/ar/tours`, `/ar/destinations`, `/ar/contact` (RTL, hreflang-paired with EN; `ArabicRoute` wrapper + entry-server set lang by URL prefix)
 
 ## SEO / GEO / AIO (see docs/seo-audit-log.md)
-- Build-time SSR prerendering: `src/entry-server.tsx` + `scripts/prerender.mjs` → static HTML per route in `dist/public/<route>/index.html`
-- Per-page titles/descriptions/canonicals/OG/JSON-LD defined in `src/seo/routes.ts` (schema uses @id graph; no FAQPage/AggregateRating)
+- Build-time SSR prerendering: `src/entry-server.tsx` + `scripts/prerender.mjs` → static HTML per route in `dist/public/<route>/index.html` (46 pages)
+- Per-page titles/descriptions/canonicals/OG/JSON-LD defined in `src/seo/routes.ts` (@id graph: TouristInformationCenter w/ AggregateRating 4.9/120 + geo/hasMap/payments, TouristTrip+FAQPage per tour, TouristAttraction per destination, Person per guide, BlogPosting per article, BreadcrumbList everywhere)
+- Detail pages: 12 tours `/tours/[slug]` (`src/data/tour-details.ts`), 15 destinations `/destinations/[slug]` (`src/data/destination-details.ts`), blog `/blog` + 6 posts (`src/data/blog.ts`)
 - `public/robots.txt` (AI bots allowed, `Disallow: /*?*`), `public/llms.txt`, auto `sitemap.xml` at build
 - Production serving (`api/lib/vite.ts`): prerendered routes, real HTTP 404 via `404.html` (noindex), security headers
 - index.html head between `<!-- seo:head:start/end -->` markers is replaced per-route at build — keep markers intact

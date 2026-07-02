@@ -7,6 +7,7 @@ export const ar: Record<keyof typeof en, string> = {
   nav_guides: "المرشدون والسائقون",
   nav_custom: "جولات مخصصة",
   nav_gallery: "معرض الصور",
+  nav_blog: "المدونة",
   nav_contact: "تواصل معنا",
   nav_book_now: "احجز الآن",
 

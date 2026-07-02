@@ -9,7 +9,15 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  const isHome = location.pathname === '/';
+  const isHome = location.pathname === '/' || location.pathname === '/ar';
+  const inArabicSpace = location.pathname === '/ar' || location.pathname.startsWith('/ar/');
+  const arPathMap: Record<string, string> = {
+    '/': '/ar',
+    '/tours': '/ar/tours',
+    '/destinations': '/ar/destinations',
+    '/contact': '/ar/contact',
+  };
+  const localizePath = (path: string) => (inArabicSpace && arPathMap[path] ? arPathMap[path] : path);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -37,6 +45,7 @@ export default function Header() {
     { label: t('nav_destinations'), path: '/destinations' },
     { label: t('nav_guides'), path: '/guides' },
     { label: t('nav_gallery'), path: '/gallery' },
+    { label: t('nav_blog'), path: '/blog' },
     { label: t('nav_contact'), path: '/contact' },
   ];
 
@@ -52,7 +61,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link
-            to="/"
+            to={inArabicSpace ? '/ar' : '/'}
             className={`font-serif text-lg lg:text-xl font-bold tracking-wide ${textColor} transition-colors duration-300`}
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
@@ -64,7 +73,7 @@ export default function Header() {
             {navItems.map((item) => (
               <Link
                 key={item.path}
-                to={item.path}
+                to={localizePath(item.path)}
                 className={`px-3 py-2 text-sm font-medium ${textColor} hover:text-[#c0622a] transition-colors rounded-md`}
               >
                 {item.label}
@@ -114,7 +123,7 @@ export default function Header() {
             {navItems.map((item) => (
               <Link
                 key={item.path}
-                to={item.path}
+                to={localizePath(item.path)}
                 className="block px-3 py-2 text-[#1a1a0f] hover:bg-[#f5edd8] rounded-md font-medium"
               >
                 {item.label}

@@ -8,6 +8,7 @@ export const zh: Record<keyof typeof en, string> = {
   nav_guides: "向导与司机",
   nav_custom: "定制行程",
   nav_gallery: "相册",
+  nav_blog: "博客",
   nav_contact: "联系我们",
   nav_book_now: "立即预订",
 

@@ -7,6 +7,7 @@ export const fr: Record<keyof typeof en, string> = {
   nav_guides: "Nos Guides",
   nav_custom: "Sur Mesure",
   nav_gallery: "Galerie",
+  nav_blog: "Blog",
   nav_contact: "Contact",
   nav_book_now: "Réserver",
 

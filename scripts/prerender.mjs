@@ -24,10 +24,20 @@ function buildHead(route) {
   const image = `${B}${route.image}`;
   const robots = route.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />';
   const schema = JSON.stringify(buildSchema(route));
+  const locale = route.lang === 'ar' ? 'ar_JO' : 'en_US';
+  let hreflangTags = '';
+  if (route.hreflang) {
+    const enUrl = route.hreflang.en === '/' ? `${B}/` : `${B}${route.hreflang.en}`;
+    const arUrl = `${B}${route.hreflang.ar}`;
+    hreflangTags = `
+    <link rel="alternate" hreflang="en" href="${enUrl}" />
+    <link rel="alternate" hreflang="ar" href="${arUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${enUrl}" />`;
+  }
   return `${HEAD_START}
     <title>${esc(route.title)}</title>
     <meta name="description" content="${esc(route.description)}" />
-    <link rel="canonical" href="${canonical}" />
+    <link rel="canonical" href="${canonical}" />${hreflangTags}
     ${robots}
     <meta name="author" content="${esc(BUSINESS.name)}" />
     <meta property="og:site_name" content="${esc(BUSINESS.shortName)}" />
@@ -36,7 +46,7 @@ function buildHead(route) {
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${image}" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="${locale}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(route.title)}" />
     <meta name="twitter:description" content="${esc(route.description)}" />
@@ -54,6 +64,9 @@ function renderPage(route, urlOverride) {
     throw new Error('SEO head markers not found in built index.html');
   }
   let html = template.slice(0, startIdx) + buildHead(route) + template.slice(endIdx);
+  if (route.lang === 'ar') {
+    html = html.replace('<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl">');
+  }
   const ROOT_PLACEHOLDER = '<div id="root"></div>';
   if (!html.includes(ROOT_PLACEHOLDER)) {
     throw new Error('Root placeholder <div id="root"></div> not found in built index.html');

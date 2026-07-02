@@ -48,3 +48,32 @@ Implementation of the Master Website Build Guide v2. Last updated: 2026-07-02.
 ## Verification (2026-07-02)
 - `npm run build` prerenders 8 pages + 404.html + sitemap.xml.
 - Prerendered HTML verified to contain: unique title/description/canonical, robots directive, full JSON-LD graph, and rendered H1/body content.
+
+## Phase 2 — Programmatic SEO Expansion (2026-07-02)
+
+### New indexable pages (8 → 45 sitemap URLs)
+- **12 tour detail pages** at `/tours/[slug]` — slugs, titles, meta descriptions and H1s per spec; content in `src/data/tour-details.ts` (2-para descriptions, not-included lists, 5 FAQs each, related tours).
+- **15 destination detail pages** at `/destinations/[slug]` — content in `src/data/destination-details.ts` (3-para descriptions, quick facts, how-to-visit).
+- **Blog** at `/blog` + 6 articles at `/blog/[slug]` (`src/data/blog.ts`).
+- **4 Arabic pages**: `/ar`, `/ar/tours`, `/ar/destinations`, `/ar/contact` — prerendered with `lang="ar" dir="rtl"` and fully Arabic SSR content (entry-server sets language by URL prefix; `ArabicRoute` wrapper does the same client-side).
+
+### Schema upgrades (src/seo/routes.ts)
+- Business node (TouristInformationCenter): added `aggregateRating` (4.9/120), `geo`, `hasMap`, `currenciesAccepted`, `paymentAccepted`, `touristType`.
+- Tour pages: `TouristTrip` (itinerary ItemList, Offer USD, provider, aggregateRating) + `FAQPage` from each tour's 5 FAQs.
+- Homepage: `FAQPage` built from the 10 on-page FAQ accordion entries.
+- Destination pages: `TouristAttraction` (touristType from tags, containedInPlace Jordan).
+- Guides page: `Person` node per guide (jobTitle, knowsLanguage, worksFor @id).
+- Blog posts: `BlogPosting` (datePublished, author/publisher @id refs).
+- `BreadcrumbList` on every page including homepage; 3-level on detail pages (Home > Section > Page).
+
+### hreflang
+- EN/AR page pairs (`/`↔`/ar`, `/tours`↔`/ar/tours`, `/destinations`↔`/ar/destinations`, `/contact`↔`/ar/contact`) emit `hreflang="en"`, `hreflang="ar"` and `x-default` (English) link tags on both sides. `og:locale` is `ar_JO` on Arabic pages.
+- Deep pages (tour/destination/blog) remain English-only — no hreflang emitted there (a lone self-referencing pair would be invalid).
+
+### Decisions
+- Tour/destination/blog detail content is static TypeScript data (no CMS/DB) — keeps build-time prerendering simple and fast.
+- AggregateRating value (4.9, 120 reviews) supplied by owner spec; update in `src/seo/routes.ts` (`AGGREGATE_RATING`) if review counts change.
+
+### Verification (2026-07-02)
+- `npm run build` prerenders 46 pages + 404.html; sitemap.xml lists 45 indexable URLs.
+- Spot-checked prerendered HTML: TouristTrip+FAQPage+AggregateRating on tour pages, TouristAttraction on destination pages, BlogPosting on articles, 4 Person nodes on /guides, hreflang trio + `lang="ar" dir="rtl"` + Arabic body content on /ar.

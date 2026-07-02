@@ -1,0 +1,298 @@
+You are working on the website bestmemories.tours — a private Jordan tour guide and driver company based in Amman, Jordan. The site already has 8 pages (/, /tours, /destinations, /guides, /gallery, /custom-tour, /contact, /login). The goal is to implement ALL of the following SEO improvements to rank #1 on Google for Jordanian tourism searches, both in English and Arabic. Work through every section completely before finishing.
+
+==========================================================
+SECTION 1 — INDIVIDUAL TOUR PAGES (HIGHEST PRIORITY)
+==========================================================
+
+Create a dedicated page for each of the 12 tours under /tours/[slug]. Each page must be pre-rendered as static HTML at build time (same as the existing pages). The 12 slugs and their details are:
+
+1. /tours/petra-full-day-tour
+   Title: Petra Full Day Private Tour with Local Guide | Best Memories
+   Meta desc: Explore Petra's Treasury, Monastery and ancient city on a private full-day tour with a licensed Jordanian guide. From $75 per person. Book by WhatsApp.
+   H1: Petra Full Day Private Tour
+   Duration: 10 hours | Price from: $75 per person | Type: Private Tour | Category: Historical, UNESCO
+
+2. /tours/wadi-rum-desert-experience
+   Title: Wadi Rum Desert Experience — Private Jeep Safari & Camel Ride | Best Memories
+   Meta desc: Private 4x4 jeep safari, camel ride, Lawrence Spring and sunset in Wadi Rum. Licensed local guide. From $85 per person. WhatsApp booking in minutes.
+   H1: Wadi Rum Desert Experience
+   Duration: 10 hours | Price from: $85 per person | Type: Private Tour | Category: Adventure, Desert
+
+3. /tours/petra-wadi-rum-2-day-tour
+   Title: Petra & Wadi Rum 2-Day Private Tour | Best Memories Jordan
+   Meta desc: Combine Petra and Wadi Rum in one 2-day private adventure. Full day at Petra, overnight desert camp, 4x4 safari. From $180 per person. WhatsApp to book.
+   H1: Petra & Wadi Rum 2-Day Tour
+   Duration: 2 days/1 night | Price from: $180 per person | Type: Private Tour | Category: Multi-Day
+
+4. /tours/classical-jordan-3-day-tour
+   Title: Classical Jordan 3-Day Private Tour — Amman, Petra & Wadi Rum | Best Memories
+   Meta desc: The best of Jordan in 3 days: Amman city tour, full day Petra, overnight Wadi Rum desert camp. Private guide. From $280 per person. Book on WhatsApp.
+   H1: Classical Jordan 3-Day Tour
+   Duration: 3 days/2 nights | Price from: $280 per person | Type: Private Tour | Category: Multi-Day
+
+5. /tours/dead-sea-baptism-site-tour
+   Title: Dead Sea & Baptism Site Private Day Tour | Best Memories Jordan
+   Meta desc: Float in the Dead Sea, enjoy a mud bath, and visit Bethany Beyond the Jordan — the Baptism Site of Jesus. Private guide. From $60 per person.
+   H1: Dead Sea & Baptism Site Tour
+   Duration: 8 hours | Price from: $60 per person | Type: Private Tour | Category: Wellness, Religious
+
+6. /tours/jerash-amman-city-tour
+   Title: Jerash & Amman City Private Day Tour | Best Memories Jordan
+   Meta desc: Explore the Roman ruins of Jerash and Amman's Citadel, Roman Theatre and souks with a private licensed guide. From $55 per person. WhatsApp booking.
+   H1: Jerash & Amman City Tour
+   Duration: 8 hours | Price from: $55 per person | Type: Private Tour | Category: Historical, Roman
+
+7. /tours/madaba-mount-nebo-tour
+   Title: Madaba Mosaic Map & Mount Nebo Private Half-Day Tour | Best Memories
+   Meta desc: Visit Madaba's 6th-century mosaic map and Moses' viewpoint at Mount Nebo with a private guide. Half-day tour from $40 per person. Book by WhatsApp.
+   H1: Madaba & Mount Nebo Tour
+   Duration: 5 hours | Price from: $40 per person | Type: Private Tour | Category: Religious, Historical
+
+8. /tours/aqaba-red-sea-adventure
+   Title: Aqaba & Red Sea Private Day Tour — Snorkeling & City Tour | Best Memories
+   Meta desc: Snorkel the Red Sea coral reefs, tour Aqaba Fort and the souk, optional sunset boat trip. Private guide. From $95 per person. WhatsApp to book.
+   H1: Aqaba & Red Sea Adventure
+   Duration: 10 hours | Price from: $95 per person | Type: Private Tour | Category: Adventure, Beach
+
+9. /tours/dana-biosphere-reserve-tour
+   Title: Dana Biosphere Reserve Private Hiking Tour | Best Memories Jordan
+   Meta desc: Hike Jordan's largest nature reserve, spot wildlife, enjoy canyon views, and meet Bedouin families. Private guide. From $65 per person. Book by WhatsApp.
+   H1: Dana Biosphere Reserve Tour
+   Duration: 9 hours | Price from: $65 per person | Type: Private Tour | Category: Nature, Hiking
+
+10. /tours/ajloun-castle-forest-tour
+    Title: Ajloun Castle & Forest Reserve Private Half-Day Tour | Best Memories
+    Meta desc: Visit Saladin's 12th-century castle and walk the Ajloun Forest Reserve with a private guide. Half-day from $45 per person. WhatsApp booking.
+    H1: Ajloun Castle & Forest Tour
+    Duration: 5 hours | Price from: $45 per person | Type: Private Tour | Category: Historical, Nature
+
+11. /tours/religious-biblical-jordan-tour
+    Title: Biblical Jordan Private Day Tour — Baptism Site, Mount Nebo & Madaba | Best Memories
+    Meta desc: A spiritual journey through biblical Jordan: Baptism Site, Mount Nebo, Madaba, Machaerus and Umm Qais. Private guide. From $70 per person.
+    H1: Religious & Biblical Jordan Tour
+    Duration: 9 hours | Price from: $70 per person | Type: Private Tour | Category: Religious
+
+12. /tours/wadi-mujib-siq-trail-tour
+    Title: Wadi Mujib Siq Trail Private Hiking Tour | Best Memories Jordan
+    Meta desc: Wade through the dramatic Wadi Mujib canyon, climb waterfalls, swim natural pools — the Grand Canyon of Jordan. From $50 per person. Book by WhatsApp.
+    H1: Wadi Mujib Siq Trail Tour
+    Duration: 4 hours | Price from: $50 per person | Type: Private Tour | Category: Adventure, Hiking
+
+Each individual tour page must include:
+- A hero image (reuse relevant existing images from the site)
+- Full itinerary/highlights section (write 150–200 words of original descriptive content for each tour)
+- What's included / what's not included lists
+- Price and duration info
+- A WhatsApp booking button linking to https://wa.me/962796544443 with a pre-filled message for that tour
+- An FAQ section with 4–5 questions specific to that tour
+- A "You might also like" section showing 2–3 related tours
+- Breadcrumb navigation: Home > Tours > [Tour Name]
+- Back link to /tours
+
+==========================================================
+SECTION 2 — INDIVIDUAL DESTINATION PAGES (HIGHEST PRIORITY)
+==========================================================
+
+Create a dedicated page for each of the 15 destinations under /destinations/[slug]. Each page must be pre-rendered as static HTML. The 15 slugs and details:
+
+1. /destinations/petra
+   Title: Petra Jordan — The Rose-Red City | Best Memories Tour Guide
+   Meta desc: Discover Petra, Jordan's most iconic UNESCO World Heritage Site. The Treasury, Monastery, Siq canyon and ancient Nabataean city — explore with a private guide.
+   H1: Petra — The Rose-Red City
+
+2. /destinations/wadi-rum
+   Title: Wadi Rum Jordan — Desert Safari & Stargazing | Best Memories
+   Meta desc: Wadi Rum, the Valley of the Moon — Jordan's protected desert wilderness. 4x4 safaris, Bedouin camps, camel rides and star-filled skies.
+   H1: Wadi Rum — Valley of the Moon
+
+3. /destinations/dead-sea
+   Title: Dead Sea Jordan — Float, Mud Bath & Wellness | Best Memories
+   Meta desc: The Dead Sea — the lowest point on Earth. Float effortlessly, enjoy mineral mud baths, and experience the unique healing waters of Jordan's natural wonder.
+   H1: Dead Sea — The Lowest Point on Earth
+
+4. /destinations/jerash
+   Title: Jerash Jordan — Roman Ruins & Colonnaded Streets | Best Memories
+   Meta desc: Jerash, the Pompeii of the East — the best preserved Roman city outside Italy. Explore colonnaded streets, temples, and ancient theatres with a private guide.
+   H1: Jerash — The Pompeii of the East
+
+5. /destinations/amman
+   Title: Amman Jordan — Ancient Citadel & Vibrant Capital | Best Memories
+   Meta desc: Explore Amman, Jordan's vibrant capital: the Roman Theatre, Citadel, Rainbow Street, and local markets. Private city tour with a licensed local guide.
+   H1: Amman — Jordan's Vibrant Capital
+
+6. /destinations/aqaba
+   Title: Aqaba Jordan — Red Sea Diving, Snorkeling & Beach | Best Memories
+   Meta desc: Aqaba on the Red Sea — world-class coral reefs, diving, snorkeling, Aqaba Fort and a lively souk. Explore with a private guide from Best Memories.
+   H1: Aqaba — Gateway to the Red Sea
+
+7. /destinations/madaba
+   Title: Madaba Jordan — Mosaic Map & Byzantine Art | Best Memories
+   Meta desc: Madaba, the City of Mosaics — home to the famous 6th-century mosaic map of the Holy Land. Explore Byzantine art and churches with a private guide.
+   H1: Madaba — The City of Mosaics
+
+8. /destinations/mount-nebo
+   Title: Mount Nebo Jordan — Moses' Viewpoint & Biblical Site | Best Memories
+   Meta desc: Mount Nebo, where Moses viewed the Promised Land. Stunning panoramic views across the Jordan Valley, Dead Sea and Jerusalem. A sacred biblical site.
+   H1: Mount Nebo — Moses' Viewpoint
+
+9. /destinations/baptism-site
+   Title: Baptism Site Jordan (Bethany Beyond the Jordan) | Best Memories
+   Meta desc: The Baptism Site of Jesus at Bethany Beyond the Jordan — a UNESCO World Heritage Site and one of the holiest Christian pilgrimage destinations in the world.
+   H1: Baptism Site — Bethany Beyond the Jordan
+
+10. /destinations/ajloun
+    Title: Ajloun Jordan — Medieval Castle & Forest Reserve | Best Memories
+    Meta desc: Ajloun Castle, built by Saladin in the 12th century, overlooks the lush Ajloun Forest Reserve and the Jordan Valley. Explore with a private guide.
+    H1: Ajloun — Castle & Forest Reserve
+
+11. /destinations/dana-biosphere
+    Title: Dana Biosphere Reserve Jordan — Nature & Hiking | Best Memories
+    Meta desc: Dana Biosphere Reserve — Jordan's largest nature reserve. Hike scenic trails, spot rare wildlife, visit Dana Village and meet local Bedouin families.
+    H1: Dana Biosphere Reserve
+
+12. /destinations/wadi-mujib
+    Title: Wadi Mujib Jordan — The Grand Canyon of Jordan | Best Memories
+    Meta desc: Wadi Mujib Siq Trail — wade through dramatic canyons, climb waterfalls and swim natural pools in the lowest nature reserve on Earth. Adventure hiking in Jordan.
+    H1: Wadi Mujib — The Grand Canyon of Jordan
+
+13. /destinations/main-hot-springs
+    Title: Ma'in Hot Springs Jordan — Thermal Waterfalls & Spa | Best Memories
+    Meta desc: Ma'in Hot Springs — Jordan's natural thermal waterfalls and mineral pools in a dramatic desert canyon. A unique wellness and relaxation destination.
+    H1: Ma'in Hot Springs — Desert Oasis Spa
+
+14. /destinations/kerak
+    Title: Kerak (Karak) Castle Jordan — Crusader Fortress | Best Memories
+    Meta desc: Kerak Castle — a mighty Crusader fortress perched on a mountain peak above the Dead Sea valley. One of the most impressive medieval castles in the Middle East.
+    H1: Kerak — Crusader Castle on the Mountain
+
+15. /destinations/umm-qais
+    Title: Umm Qais Jordan — Greek-Roman Ruins & Triple Country View | Best Memories
+    Meta desc: Umm Qais (Gadara) — ancient Greek-Roman Decapolis city with breathtaking views of Jordan, Syria and Israel. Explore ruins and mosaics with a private guide.
+    H1: Umm Qais — Where Three Countries Meet
+
+Each individual destination page must include:
+- A hero image
+- 200–300 words of original descriptive content about the destination
+- Key highlights/facts section
+- "How to visit" section mentioning private guide tours
+- A "Tours that visit this destination" section linking to relevant /tours/[slug] pages
+- Breadcrumb navigation: Home > Destinations > [Destination Name]
+- Back link to /destinations
+
+==========================================================
+SECTION 3 — SCHEMA MARKUP UPGRADES (ALL PAGES)
+==========================================================
+
+3A. Add FAQPage schema to ALL pages that contain FAQ accordions (homepage, each tour page). Example structure:
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is included in the tour price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our tour prices include a licensed private guide, comfortable air-conditioned vehicle, fuel, and any entrance fees listed. Meals are included where stated."
+      }
+    }
+    ... (add all existing FAQ questions)
+  ]
+}
+
+3B. Add AggregateRating schema to the homepage and each tour page:
+{
+  "@type": "AggregateRating",
+  "ratingValue": "4.9",
+  "reviewCount": "120",
+  "bestRating": "5",
+  "worstRating": "1"
+}
+Nest this inside the existing TouristInformationCenter schema node on the homepage, and inside the TouristTrip schema on each tour page.
+
+3C. Add TouristTrip schema to each individual tour page:
+{
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "[Tour Name]",
+  "description": "[Tour description]",
+  "touristType": "Private Tour",
+  "itinerary": { "@type": "ItemList", "itemListElement": [...highlights as ListItem] },
+  "offers": {
+    "@type": "Offer",
+    "price": "[base price]",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "provider": {
+    "@type": "TouristInformationCenter",
+    "name": "Best Memories Tour Guides & Drivers",
+    "url": "https://bestmemories.tours"
+  }
+}
+
+3D. Add TouristAttraction schema to each individual destination page.
+
+3E. Add Person schema to the /guides page for each guide:
+{
+  "@type": "Person",
+  "name": "Ahmad Al-Farsi",
+  "jobTitle": "Senior Tour Guide & Founder",
+  "worksFor": { "@id": "https://bestmemories.tours/#business" },
+  "knowsLanguage": ["English", "Arabic", "French"],
+  "description": "18 years experience. Petra specialist, archaeological sites, desert camping."
+}
+Add equivalent entries for Khalid Mansour and Omar Haddad.
+
+3F. Upgrade the existing TouristInformationCenter schema on the homepage to also include:
+- "geo": { "@type": "GeoCoordinates", "latitude": "31.9454", "longitude": "35.9284" }
+- "hasMap": "https://maps.google.com/?cid=18175275683528544661"
+- "currenciesAccepted": "USD, JOD"
+- "paymentAccepted": "Cash, Bank Transfer, WhatsApp Booking"
+- "touristType": ["Family", "Couples", "Solo Traveler", "Groups"]
+
+3G. Add BreadcrumbList schema to the homepage and every existing page that does not already have it (/tours, /destinations, /gallery, /custom-tour).
+
+==========================================================
+SECTION 4 — ARABIC LANGUAGE PAGES + HREFLANG
+==========================================================
+
+4A. Create Arabic versions of the following key pages. Use proper right-to-left (RTL) HTML (dir="rtl", lang="ar") and translate all content to Arabic:
+
+- /ar/ (Arabic homepage)
+  Title: جولات خاصة في الأردن مع مرشدين ومسؤولين محليين | بيست ميموريز
+  Meta desc: جولات خاصة في الأردن مع مرشدين سياحيين مرخصين. بتراء، وادي رم، البحر الميت، جرش والمزيد. احجز عبر واتساب في دقائق.
+
+- /ar/tours (Arabic tours listing page)
+  Title: باقات جولات الأردن — بتراء، وادي رم، البحر الميت | بيست ميموريز
+  Meta desc: جميع جولاتنا الخاصة في الأردن: بتراء، وادي رم، البحر الميت، جرش، عمّان وأكثر. جولات خاصة بالكامل مع مرشدين محترفين.
+
+- /ar/destinations (Arabic destinations page)
+  Title: وجهات الأردن السياحية — بتراء، وادي رم، البحر الميت والمزيد | بيست ميموريز
+  Meta desc: استكشف أجمل وجهات الأردن مع مرشد خاص: بتراء، وادي رم، البحر الميت، جرش، عمّان، العقبة وأكثر من 15 وجهة.
+
+- /ar/contact (Arabic contact page)
+  Title: تواصل معنا — احجز جولة خاصة في الأردن | بيست ميموريز
+  Meta desc: تواصل مع بيست ميموريز في عمّان، الأردن. واتساب +962 79 654 4443 أو راسلنا على info@bestmemories.tours للحصول على عرض سعر سريع.
+
+The Arabic pages must be full RTL-styled versions with the same design but all text in Arabic. The nav, footer, buttons, and headings must all be translated.
+
+4B. Add hreflang link tags to the <head> of EVERY page (both English and Arabic versions):
+
+On English pages:
+<link rel="alternate" hreflang="en" href="https://bestmemories.tours/[path]" />
+<link rel="alternate" hreflang="ar" href="https://bestmemories.tours/ar/[path]" />
+<link rel="alternate" hreflang="x-default" href="https://bestmemories.tours/[path]" />
+
+On Arabic pages:
+<link rel="alternate" hreflang="en" href="https://bestmemories.tours/[path]" />
+<link rel="alternate" hreflang="ar" href="https://bestmemories.tours/ar/[path]" />
+<link rel="alternate" hreflang="x-default" href="https://bestmemories.tours/[path]" />
+
+==========================================================
+SECTION 5 — BLOG / CONTENT SECTION
+==========================================================
+
+5A. Create a blog section at /blog with a listing page:
+  Title: Jordan Travel Blog — Tips, Guides & Inspiration | Best Memories
+  Meta desc: Travel tips, destination guides, and insider advice for visiting Jordan. Written by local guides with 15+ years of experience.

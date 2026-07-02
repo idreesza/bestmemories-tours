@@ -6,6 +6,7 @@ export const en = {
   nav_guides: "Our Guides & Drivers",
   nav_custom: "Custom Tours",
   nav_gallery: "Gallery",
+  nav_blog: "Blog",
   nav_contact: "Contact",
   nav_book_now: "Book Now",
 
