@@ -168,6 +168,9 @@ export const zh: Record<keyof typeof en, string> = {
   footer_contact: "联系我们",
   footer_copyright: "Best Memories 向导与司机。版权所有。",
   footer_licensed: "由约旦旅游局认证",
+  footer_privacy: "隐私政策",
+  footer_terms: "条款与条件",
+  footer_cancellation: "取消政策",
 
   // WhatsApp Float
   whatsapp_float: "通过 WhatsApp 聊天",

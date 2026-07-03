@@ -155,6 +155,9 @@ export const ar: Record<keyof typeof en, string> = {
   footer_contact: "تواصل معنا",
   footer_copyright: "Best Memories Tour Guides & Drivers. جميع الحقوق محفوظة.",
   footer_licensed: "مرخص من قبل مجلس السياحة الأردني",
+  footer_privacy: "سياسة الخصوصية",
+  footer_terms: "الشروط والأحكام",
+  footer_cancellation: "سياسة الإلغاء",
 
   whatsapp_float: "دردشة على واتساب",
 

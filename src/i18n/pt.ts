@@ -168,6 +168,9 @@ export const pt: Record<keyof typeof en, string> = {
   footer_contact: "Fale Conosco",
   footer_copyright: "Best Memories Tour Guides & Drivers. Todos os direitos reservados.",
   footer_licensed: "Licenciado pelo Conselho de Turismo da Jordânia",
+  footer_privacy: "Política de privacidade",
+  footer_terms: "Termos e condições",
+  footer_cancellation: "Política de cancelamento",
 
   // WhatsApp Float
   whatsapp_float: "Converse no WhatsApp",

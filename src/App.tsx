@@ -12,6 +12,8 @@ import CustomTour from '@/pages/CustomTour';
 import Blog from '@/pages/Blog';
 import BlogPost from '@/pages/BlogPost';
 import Login from '@/pages/Login';
+import LegalPage from '@/pages/LegalPage';
+import { legalPages } from '@/data/legal';
 import NotFound from '@/pages/NotFound';
 import LocaleRoute from '@/components/LocaleRoute';
 import { localePrefixes, type Language } from '@/i18n';
@@ -36,6 +38,9 @@ function App() {
         <Route path="/custom-tour" element={<CustomTour />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        {legalPages.map((page) => (
+          <Route key={page.slug} path={`/${page.slug}`} element={<LegalPage page={page} />} />
+        ))}
         {localizedLangs.map((lang) => {
           const prefix = localePrefixes[lang];
           return (

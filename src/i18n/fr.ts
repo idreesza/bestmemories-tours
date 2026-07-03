@@ -155,6 +155,9 @@ export const fr: Record<keyof typeof en, string> = {
   footer_contact: "Contactez-Nous",
   footer_copyright: "Best Memories Tour Guides & Drivers. Tous droits réservés.",
   footer_licensed: "Agréé par le Conseil du Tourisme de Jordanie",
+  footer_privacy: "Politique de confidentialité",
+  footer_terms: "Conditions générales",
+  footer_cancellation: "Politique d'annulation",
 
   whatsapp_float: "Chat WhatsApp",
 

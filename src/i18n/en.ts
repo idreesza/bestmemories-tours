@@ -166,6 +166,9 @@ export const en = {
   footer_contact: "Contact Us",
   footer_copyright: "Best Memories Tour Guides & Drivers. All rights reserved.",
   footer_licensed: "Licensed by Jordan Tourism Board",
+  footer_privacy: "Privacy Policy",
+  footer_terms: "Terms & Conditions",
+  footer_cancellation: "Cancellation Policy",
 
   // WhatsApp Float
   whatsapp_float: "Chat on WhatsApp",

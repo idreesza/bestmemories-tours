@@ -132,6 +132,17 @@ export default function Footer() {
           <p className="text-[#7a7060] text-xs">
             &copy; {new Date().getFullYear()} {t('footer_copyright')}
           </p>
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <Link to="/privacy-policy" className="text-[#7a7060] text-xs hover:text-[#c0622a] transition-colors">
+              {t('footer_privacy')}
+            </Link>
+            <Link to="/terms" className="text-[#7a7060] text-xs hover:text-[#c0622a] transition-colors">
+              {t('footer_terms')}
+            </Link>
+            <Link to="/cancellation-policy" className="text-[#7a7060] text-xs hover:text-[#c0622a] transition-colors">
+              {t('footer_cancellation')}
+            </Link>
+          </nav>
           <p className="text-[#7a7060] text-xs">{t('footer_licensed')}</p>
         </div>
       </div>

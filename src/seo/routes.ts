@@ -5,6 +5,7 @@ import { destinations } from '@/data/destinations';
 import { destinationDetails } from '@/data/destination-details';
 import { guides } from '@/data/guides';
 import { blogPosts } from '@/data/blog';
+import { legalPages } from '@/data/legal';
 import { translations, localePrefixes, type Language } from '@/i18n';
 import { galleryImages } from '@/data/gallery';
 import { en } from '@/i18n/en';
@@ -576,8 +577,17 @@ const otherLocaleRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
   });
 });
 
+const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
+  path: `/${page.slug}`,
+  title: page.seoTitle,
+  description: page.metaDescription,
+  image: '/images/hero/petra-hero.jpg',
+  breadcrumbName: page.h1,
+}));
+
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
+  ...legalRoutes,
   ...tourRoutes,
   ...destinationRoutes,
   ...blogPostRoutes,
