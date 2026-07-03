@@ -6,6 +6,7 @@ import { destinationDetails } from '@/data/destination-details';
 import { guides } from '@/data/guides';
 import { blogPosts } from '@/data/blog';
 import { translations, localePrefixes, type Language } from '@/i18n';
+import { galleryImages } from '@/data/gallery';
 import { en } from '@/i18n/en';
 import { ar } from '@/i18n/ar';
 
@@ -154,6 +155,28 @@ const staticRoutes: SeoRoute[] = [
     description: 'Browse private Jordan tour packages: Petra day trips, Wadi Rum desert safaris, Dead Sea escapes, Jerash and multi-day itineraries. Transparent pricing, instant WhatsApp booking.',
     image: '/images/tours/petra-full-day.jpg',
     breadcrumbName: 'Tours',
+    extraNodes: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${B}/tours#collection`,
+        name: 'Jordan Tour Packages & Day Trips',
+        url: `${B}/tours`,
+        about: { '@id': `${B}/#business` },
+        mainEntity: {
+          '@type': 'ItemList',
+          '@id': `${B}/tours#itemlist`,
+          itemListElement: tourDetails.map((detail, i) => {
+            const tour = tours.find((t) => t.id === detail.tourId);
+            return {
+              '@type': 'ListItem',
+              position: i + 1,
+              url: `${B}/tours/${detail.slug}`,
+              name: tour?.title ?? detail.h1,
+            };
+          }),
+        },
+      },
+    ],
   },
   {
     path: '/destinations',
@@ -161,6 +184,28 @@ const staticRoutes: SeoRoute[] = [
     description: 'Explore 15+ destinations across Jordan with a private guide: Petra, Wadi Rum, the Dead Sea, Jerash, Amman, Aqaba, Madaba, Mount Nebo, Dana and beyond.',
     image: '/images/destinations/wadi-rum.jpg',
     breadcrumbName: 'Destinations',
+    extraNodes: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${B}/destinations#collection`,
+        name: 'Jordan Destinations',
+        url: `${B}/destinations`,
+        about: { '@id': `${B}/#business` },
+        mainEntity: {
+          '@type': 'ItemList',
+          '@id': `${B}/destinations#itemlist`,
+          itemListElement: destinationDetails.map((detail, i) => {
+            const dest = destinations.find((d) => d.id === detail.destinationId);
+            return {
+              '@type': 'ListItem',
+              position: i + 1,
+              url: `${B}/destinations/${detail.slug}`,
+              name: dest?.name ?? detail.h1,
+            };
+          }),
+        },
+      },
+    ],
   },
   {
     path: '/guides',
@@ -185,6 +230,25 @@ const staticRoutes: SeoRoute[] = [
     description: 'Photos from our private tours across Jordan: Petra Treasury, Wadi Rum desert camps, Dead Sea shores, Jerash ruins, Amman Citadel, Aqaba reefs and more.',
     image: '/images/hero/wadi-rum-hero.jpg',
     breadcrumbName: 'Gallery',
+    extraNodes: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${B}/gallery#collection`,
+        name: 'Jordan Travel Photo Gallery',
+        url: `${B}/gallery`,
+        about: { '@id': `${B}/#business` },
+        mainEntity: {
+          '@type': 'ImageGallery',
+          '@id': `${B}/gallery#imagegallery`,
+          associatedMedia: galleryImages.map((img) => ({
+            '@type': 'ImageObject',
+            contentUrl: `${B}${img.src}`,
+            name: img.alt,
+            contentLocation: img.location,
+          })),
+        },
+      },
+    ],
   },
   {
     path: '/contact',
@@ -206,6 +270,32 @@ const staticRoutes: SeoRoute[] = [
     description: 'Travel tips, destination guides, and insider advice for visiting Jordan. Written by local guides with 15+ years of experience.',
     image: '/images/hero/petra-hero.jpg',
     breadcrumbName: 'Blog',
+    extraNodes: [
+      {
+        '@type': 'Blog',
+        '@id': `${B}/blog#blog`,
+        name: 'Jordan Travel Blog',
+        url: `${B}/blog`,
+        about: { '@id': `${B}/#business` },
+        blogPost: blogPosts.map((post) => ({
+          '@type': 'BlogPosting',
+          '@id': `${B}/blog/${post.slug}#article`,
+          headline: post.title,
+          url: `${B}/blog/${post.slug}`,
+          datePublished: post.date,
+        })),
+        mainEntity: {
+          '@type': 'ItemList',
+          '@id': `${B}/blog#itemlist`,
+          itemListElement: blogPosts.map((post, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: `${B}/blog/${post.slug}`,
+            name: post.title,
+          })),
+        },
+      },
+    ],
   },
   {
     path: '/login',

@@ -1,24 +1,26 @@
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+import { getTourDetailByTourId } from '@/data/tour-details';
+import { getDestinationDetailById } from '@/data/destination-details';
 
 export default function Footer() {
   const { t } = useTranslation();
 
   const tourLinks = [
-    { label: 'Petra Full Day', path: '/tours' },
-    { label: 'Wadi Rum Desert', path: '/tours' },
-    { label: 'Dead Sea & Baptism', path: '/tours' },
-    { label: 'Classical Jordan 3-Day', path: '/tours' },
+    { label: 'Petra Full Day', path: `/tours/${getTourDetailByTourId('petra-full-day')?.slug ?? ''}` },
+    { label: 'Wadi Rum Desert', path: `/tours/${getTourDetailByTourId('wadi-rum-desert')?.slug ?? ''}` },
+    { label: 'Dead Sea & Baptism', path: `/tours/${getTourDetailByTourId('dead-sea-baptism')?.slug ?? ''}` },
+    { label: 'Classical Jordan 3-Day', path: `/tours/${getTourDetailByTourId('classical-jordan-3day')?.slug ?? ''}` },
     { label: t('view_all_tours'), path: '/tours' },
   ];
 
   const destLinks = [
-    { label: 'Petra', path: '/destinations' },
-    { label: 'Wadi Rum', path: '/destinations' },
-    { label: 'Dead Sea', path: '/destinations' },
-    { label: 'Jerash', path: '/destinations' },
-    { label: 'Amman', path: '/destinations' },
+    { label: 'Petra', path: `/destinations/${getDestinationDetailById('petra')?.slug ?? ''}` },
+    { label: 'Wadi Rum', path: `/destinations/${getDestinationDetailById('wadi-rum')?.slug ?? ''}` },
+    { label: 'Dead Sea', path: `/destinations/${getDestinationDetailById('dead-sea')?.slug ?? ''}` },
+    { label: 'Jerash', path: `/destinations/${getDestinationDetailById('jerash')?.slug ?? ''}` },
+    { label: 'Amman', path: `/destinations/${getDestinationDetailById('amman')?.slug ?? ''}` },
     { label: t('view_all_destinations'), path: '/destinations' },
   ];
 

@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, getWhatsAppLink } from '@/data/tours';
 import { destinations } from '@/data/destinations';
+import { getTourDetailByTourId } from '@/data/tour-details';
+import { getDestinationDetailById } from '@/data/destination-details';
 import { guides } from '@/data/guides';
 import { reviews } from '@/data/reviews';
 import { galleryImages } from '@/data/gallery';
@@ -178,51 +180,57 @@ function FeaturedTours() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featured.map((tour) => (
-            <div
-              key={tour.id}
-              className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={tour.image}
-                  alt={tour.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <span className="absolute top-3 left-3 px-3 py-1 bg-[#2d5016] text-white text-xs font-semibold rounded-full">
-                  {t('tour_private')}
-                </span>
-              </div>
-              <div className="p-5">
-                <div className="flex items-center gap-2 text-[#7a7060] text-xs mb-2">
-                  <Clock size={14} />
-                  <span>{tour.duration} · {tour.durationHours} hrs</span>
-                </div>
-                <h3 className="font-bold text-[#1a1a0f] mb-2 group-hover:text-[#c0622a] transition-colors">
-                  {tour.title}
-                </h3>
-                <p className="text-[#7a7060] text-sm line-clamp-2 mb-4">
-                  {tour.description}
-                </p>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs text-[#7a7060]">{t('tour_from')}</span>
-                    <span className="text-xl font-bold text-[#c0622a] ml-1">${tour.price}</span>
-                    <span className="text-xs text-[#7a7060] ml-1">{t('tour_per_person')}</span>
+          {featured.map((tour) => {
+            const detail = getTourDetailByTourId(tour.id);
+            const tourHref = detail ? `/tours/${detail.slug}` : '/tours';
+            return (
+              <div
+                key={tour.id}
+                className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              >
+                <Link to={tourHref} className="relative h-52 overflow-hidden block">
+                  <img
+                    src={tour.image}
+                    alt={tour.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <span className="absolute top-3 left-3 px-3 py-1 bg-[#2d5016] text-white text-xs font-semibold rounded-full">
+                    {t('tour_private')}
+                  </span>
+                </Link>
+                <div className="p-5">
+                  <div className="flex items-center gap-2 text-[#7a7060] text-xs mb-2">
+                    <Clock size={14} />
+                    <span>{tour.duration} · {tour.durationHours} hrs</span>
                   </div>
-                  <a
-                    href={getWhatsAppLink(tour.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
-                  >
-                    {t('tour_book_whatsapp')}
-                  </a>
+                  <Link to={tourHref}>
+                    <h3 className="font-bold text-[#1a1a0f] mb-2 group-hover:text-[#c0622a] transition-colors">
+                      {tour.title}
+                    </h3>
+                  </Link>
+                  <p className="text-[#7a7060] text-sm line-clamp-2 mb-4">
+                    {tour.description}
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-xs text-[#7a7060]">{t('tour_from')}</span>
+                      <span className="text-xl font-bold text-[#c0622a] ml-1">${tour.price}</span>
+                      <span className="text-xs text-[#7a7060] ml-1">{t('tour_per_person')}</span>
+                    </div>
+                    <a
+                      href={getWhatsAppLink(tour.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+                    >
+                      {t('tour_book_whatsapp')}
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="text-center mt-10">
@@ -312,10 +320,13 @@ function DestinationsPreview() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featured.map((dest) => (
+          {featured.map((dest) => {
+            const detail = getDestinationDetailById(dest.id);
+            const destHref = detail ? `/destinations/${detail.slug}` : '/destinations';
+            return (
             <Link
               key={dest.id}
-              to="/destinations"
+              to={destHref}
               className="group relative aspect-[4/3] rounded-2xl overflow-hidden"
             >
               <img
@@ -342,7 +353,8 @@ function DestinationsPreview() {
                 <p className="text-white/80 text-sm mt-1 line-clamp-1">{dest.tagline}</p>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
 
         <div className="text-center mt-10">
