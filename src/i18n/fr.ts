@@ -170,6 +170,8 @@ export const fr: Record<keyof typeof en, string> = {
   page_contact_sub: "Prêt à planifier votre aventure en Jordanie? Nous sommes là pour vous aider. Contactez-nous via WhatsApp, téléphone ou email.",
   page_custom_title: "Concevez Votre Circuit Sur Mesure",
   page_custom_sub: "Vous ne trouvez pas exactement ce que vous cherchez? Dites-nous votre rêve jordanien et nous créerons un itinéraire sur mesure rien que pour vous.",
+  page_blog_title: "Blog de Voyage en Jordanie",
+  page_blog_sub: "Conseils, guides et inspiration pour visiter la Jordanie — rédigés par des guides locaux avec plus de 15 ans d'expérience.",
 
   filter_all: "Tous les Circuits",
   filter_day_trips: "Excursions d'un Jour",

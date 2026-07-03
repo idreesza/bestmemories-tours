@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
+import { getBasePath, getLocalizedPath, isLocalizedBasePath, type Language } from '@/i18n';
 import { Menu, X } from 'lucide-react';
 
 export default function Header() {
@@ -9,15 +10,11 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  const isHome = location.pathname === '/' || location.pathname === '/ar';
-  const inArabicSpace = location.pathname === '/ar' || location.pathname.startsWith('/ar/');
-  const arPathMap: Record<string, string> = {
-    '/': '/ar',
-    '/tours': '/ar/tours',
-    '/destinations': '/ar/destinations',
-    '/contact': '/ar/contact',
-  };
-  const localizePath = (path: string) => (inArabicSpace && arPathMap[path] ? arPathMap[path] : path);
+  const basePath = getBasePath(location.pathname);
+  const canLocalizeCurrentPage = isLocalizedBasePath(basePath);
+  const isHome = basePath === '/';
+
+  const localizePath = (path: string) => getLocalizedPath(path, lang);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -29,7 +26,7 @@ export default function Header() {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  const langs: { code: typeof lang; label: string }[] = [
+  const langs: { code: Language; label: string }[] = [
     { code: 'en', label: 'EN' },
     { code: 'ar', label: 'AR' },
     { code: 'fr', label: 'FR' },
@@ -38,6 +35,12 @@ export default function Header() {
     { code: 'it', label: 'IT' },
     { code: 'pt', label: 'PT' },
   ];
+
+  // When the current page has a real localized URL for every language, switching
+  // language navigates there so search engines and users land on a crawlable
+  // page. Otherwise (e.g. tour/destination/blog detail pages, which only exist
+  // in English today) the switch only updates the UI chrome language in place.
+  const langHref = (code: Language) => (canLocalizeCurrentPage ? getLocalizedPath(basePath, code) : undefined);
 
   const navItems = [
     { label: t('nav_home'), path: '/' },
@@ -53,6 +56,23 @@ export default function Header() {
   const textColor = scrolled || !isHome ? 'text-[#1a1a0f]' : 'text-white';
   const borderColor = scrolled || !isHome ? 'border-[#e8d5a3]' : 'border-white/20';
 
+  const LangButton = ({ code, label, className }: { code: Language; label: string; className: string }) => {
+    const href = langHref(code);
+    const activeClass = lang === code ? 'bg-[#c0622a] text-white' : className;
+    if (href) {
+      return (
+        <Link key={code} to={href} className={activeClass} onClick={() => setLang(code)}>
+          {label}
+        </Link>
+      );
+    }
+    return (
+      <button key={code} onClick={() => setLang(code)} className={activeClass}>
+        {label}
+      </button>
+    );
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${bg} ${borderColor} border-b`}
@@ -61,7 +81,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link
-            to={inArabicSpace ? '/ar' : '/'}
+            to={localizePath('/')}
             className={`font-serif text-lg lg:text-xl font-bold tracking-wide ${textColor} transition-colors duration-300`}
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
@@ -84,17 +104,12 @@ export default function Header() {
           {/* Right side: Lang + Book */}
           <div className="hidden lg:flex items-center gap-2">
             {langs.map((l) => (
-              <button
+              <LangButton
                 key={l.code}
-                onClick={() => setLang(l.code)}
-                className={`px-2 py-1 text-xs font-semibold rounded-full transition-all ${
-                  lang === l.code
-                    ? 'bg-[#c0622a] text-white'
-                    : `${textColor} hover:bg-[#e8d5a3]/30`
-                }`}
-              >
-                {l.label}
-              </button>
+                code={l.code}
+                label={l.label}
+                className={`px-2 py-1 text-xs font-semibold rounded-full transition-all ${textColor} hover:bg-[#e8d5a3]/30`}
+              />
             ))}
             <a
               href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
@@ -129,19 +144,14 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            <div className="flex gap-2 pt-3 border-t border-[#e8d5a3] mt-3">
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-[#e8d5a3] mt-3">
               {langs.map((l) => (
-                <button
+                <LangButton
                   key={l.code}
-                  onClick={() => setLang(l.code)}
-                  className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                    lang === l.code
-                      ? 'bg-[#c0622a] text-white'
-                      : 'bg-[#f5edd8] text-[#1a1a0f]'
-                  }`}
-                >
-                  {l.label}
-                </button>
+                  code={l.code}
+                  label={l.label}
+                  className="px-3 py-1 text-xs font-semibold rounded-full bg-[#f5edd8] text-[#1a1a0f]"
+                />
               ))}
             </div>
             <a

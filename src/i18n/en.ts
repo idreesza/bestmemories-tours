@@ -183,6 +183,8 @@ export const en = {
   page_contact_sub: "Ready to plan your Jordan adventure? We're here to help. Reach out via WhatsApp, phone, or email.",
   page_custom_title: "Design Your Custom Tour",
   page_custom_sub: "Can't find exactly what you're looking for? Tell us your dream Jordan experience and we'll create a tailor-made itinerary just for you.",
+  page_blog_title: "Jordan Travel Blog",
+  page_blog_sub: "Tips, guides and inspiration for visiting Jordan — written by local guides with 15+ years of experience.",
 
   // Filter
   filter_all: "All Tours",

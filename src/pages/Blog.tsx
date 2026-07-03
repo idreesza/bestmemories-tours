@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useTranslation } from '@/hooks/useTranslation';
 import { blogPosts } from '@/data/blog';
 import { Calendar } from 'lucide-react';
 
@@ -11,6 +12,7 @@ function formatDate(iso: string): string {
 }
 
 export default function Blog() {
+  const { t } = useTranslation();
   const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
@@ -30,10 +32,10 @@ export default function Blog() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Jordan Travel Blog
+            {t('page_blog_title')}
           </h1>
           <p className="text-white/80 mt-4 max-w-2xl mx-auto">
-            Tips, guides and inspiration for visiting Jordan — written by local guides with 15+ years of experience.
+            {t('page_blog_sub')}
           </p>
         </div>
       </section>

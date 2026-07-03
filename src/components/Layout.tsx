@@ -3,14 +3,16 @@ import { Outlet, useLocation } from 'react-router';
 import Header from './Header';
 import Footer from './Footer';
 import WhatsAppFloat from './WhatsAppFloat';
-import { initLang } from '@/i18n';
+import { syncLangForPath } from '@/i18n';
 
 export default function Layout() {
   const location = useLocation();
 
   useEffect(() => {
-    initLang();
-  }, []);
+    // Re-sync on every navigation, not just mount, so language state can
+    // never drift out of sync with the URL as the user clicks around.
+    syncLangForPath(location.pathname);
+  }, [location.pathname]);
 
   useEffect(() => {
     window.scrollTo(0, 0);

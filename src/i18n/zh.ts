@@ -185,6 +185,8 @@ export const zh: Record<keyof typeof en, string> = {
   page_contact_sub: "准备好规划您的约旦之旅了吗？我们随时为您提供帮助。请通过 WhatsApp、电话或电子邮件联系我们。",
   page_custom_title: "设计您的定制行程",
   page_custom_sub: "找不到完全符合您需求的行程？告诉我们您梦想中的约旦之旅，我们将为您量身打造专属行程。",
+  page_blog_title: "约旦旅行博客",
+  page_blog_sub: "关于约旦旅行的贴士、指南与灵感——由拥有超过15年经验的当地向导撰写。",
 
   // Filter
   filter_all: "全部行程",

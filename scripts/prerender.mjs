@@ -18,21 +18,36 @@ function esc(s) {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+const OG_LOCALES = {
+  en: 'en_US',
+  ar: 'ar_JO',
+  fr: 'fr_FR',
+  es: 'es_ES',
+  zh: 'zh_CN',
+  it: 'it_IT',
+  pt: 'pt_PT',
+};
+
 function buildHead(route) {
   const B = BUSINESS.domain;
   const canonical = route.path === '/' ? `${B}/` : `${B}${route.path}`;
   const image = `${B}${route.image}`;
   const robots = route.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />';
   const schema = JSON.stringify(buildSchema(route));
-  const locale = route.lang === 'ar' ? 'ar_JO' : 'en_US';
+  const locale = OG_LOCALES[route.lang] ?? OG_LOCALES.en;
   let hreflangTags = '';
   if (route.hreflang) {
-    const enUrl = route.hreflang.en === '/' ? `${B}/` : `${B}${route.hreflang.en}`;
-    const arUrl = `${B}${route.hreflang.ar}`;
-    hreflangTags = `
-    <link rel="alternate" hreflang="en" href="${enUrl}" />
-    <link rel="alternate" hreflang="ar" href="${arUrl}" />
-    <link rel="alternate" hreflang="x-default" href="${enUrl}" />`;
+    const tagFor = (lang, hrefPath) => {
+      const url = hrefPath === '/' ? `${B}/` : `${B}${hrefPath}`;
+      return `\n    <link rel="alternate" hreflang="${lang}" href="${url}" />`;
+    };
+    hreflangTags = Object.entries(route.hreflang)
+      .map(([lang, hrefPath]) => tagFor(lang, hrefPath))
+      .join('');
+    const enPath = route.hreflang.en;
+    if (enPath !== undefined) {
+      hreflangTags += tagFor('x-default', enPath);
+    }
   }
   return `${HEAD_START}
     <title>${esc(route.title)}</title>
@@ -64,8 +79,9 @@ function renderPage(route, urlOverride) {
     throw new Error('SEO head markers not found in built index.html');
   }
   let html = template.slice(0, startIdx) + buildHead(route) + template.slice(endIdx);
-  if (route.lang === 'ar') {
-    html = html.replace('<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl">');
+  if (route.lang && route.lang !== 'en') {
+    const dir = route.lang === 'ar' ? 'rtl' : 'ltr';
+    html = html.replace('<html lang="en" dir="ltr">', `<html lang="${route.lang}" dir="${dir}">`);
   }
   const ROOT_PLACEHOLDER = '<div id="root"></div>';
   if (!html.includes(ROOT_PLACEHOLDER)) {

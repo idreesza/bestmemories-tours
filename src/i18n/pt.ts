@@ -185,6 +185,8 @@ export const pt: Record<keyof typeof en, string> = {
   page_contact_sub: "Pronto para planejar a sua aventura na Jordânia? Estamos aqui para ajudar. Entre em contato via WhatsApp, telefone ou e-mail.",
   page_custom_title: "Crie o Seu Passeio Personalizado",
   page_custom_sub: "Não encontrou exatamente o que procurava? Conte-nos qual é a sua experiência dos sonhos na Jordânia e criaremos um roteiro sob medida só para você.",
+  page_blog_title: "Blog de Viagens à Jordânia",
+  page_blog_sub: "Dicas, guias e inspiração para visitar a Jordânia — escritos por guias locais com mais de 15 anos de experiência.",
 
   // Filter
   filter_all: "Todos os Passeios",

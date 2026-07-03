@@ -13,7 +13,12 @@ import Blog from '@/pages/Blog';
 import BlogPost from '@/pages/BlogPost';
 import Login from '@/pages/Login';
 import NotFound from '@/pages/NotFound';
-import ArabicRoute from '@/components/ArabicRoute';
+import LocaleRoute from '@/components/LocaleRoute';
+import { localePrefixes, type Language } from '@/i18n';
+
+const localizedLangs = (Object.keys(localePrefixes) as Language[]).filter(
+  (lang) => localePrefixes[lang] !== ''
+);
 
 function App() {
   return (
@@ -31,12 +36,21 @@ function App() {
         <Route path="/custom-tour" element={<CustomTour />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
-        <Route element={<ArabicRoute />}>
-          <Route path="/ar" element={<Home />} />
-          <Route path="/ar/tours" element={<Tours />} />
-          <Route path="/ar/destinations" element={<Destinations />} />
-          <Route path="/ar/contact" element={<Contact />} />
-        </Route>
+        {localizedLangs.map((lang) => {
+          const prefix = localePrefixes[lang];
+          return (
+            <Route key={lang} element={<LocaleRoute />}>
+              <Route path={prefix} element={<Home />} />
+              <Route path={`${prefix}/tours`} element={<Tours />} />
+              <Route path={`${prefix}/destinations`} element={<Destinations />} />
+              <Route path={`${prefix}/guides`} element={<Guides />} />
+              <Route path={`${prefix}/gallery`} element={<Gallery />} />
+              <Route path={`${prefix}/contact`} element={<Contact />} />
+              <Route path={`${prefix}/custom-tour`} element={<CustomTour />} />
+              <Route path={`${prefix}/blog`} element={<Blog />} />
+            </Route>
+          );
+        })}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

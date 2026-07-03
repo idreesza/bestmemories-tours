@@ -185,6 +185,8 @@ export const it: Record<keyof typeof en, string> = {
   page_contact_sub: "Pronto a pianificare la tua avventura in Giordania? Siamo qui per aiutarti. Contattaci tramite WhatsApp, telefono o email.",
   page_custom_title: "Crea il tuo tour su misura",
   page_custom_sub: "Non trovi esattamente quello che cerchi? Raccontaci l'esperienza in Giordania dei tuoi sogni e creeremo un itinerario su misura solo per te.",
+  page_blog_title: "Blog di Viaggio in Giordania",
+  page_blog_sub: "Consigli, guide e ispirazione per visitare la Giordania — scritti da guide locali con oltre 15 anni di esperienza.",
 
   // Filter
   filter_all: "Tutti i tour",

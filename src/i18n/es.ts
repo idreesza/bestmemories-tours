@@ -170,6 +170,8 @@ export const es: Record<keyof typeof en, string> = {
   page_contact_sub: "¿Listo para planificar tu aventura en Jordania? Estamos aquí para ayudar. Contáctanos vía WhatsApp, teléfono o email.",
   page_custom_title: "Diseña Tu Tour Personalizado",
   page_custom_sub: "¿No encuentras exactamente lo que buscas? Cuéntanos tu sueño jordano y crearemos un itinerario a tu medida solo para ti.",
+  page_blog_title: "Blog de Viajes a Jordania",
+  page_blog_sub: "Consejos, guías e inspiración para visitar Jordania — escritos por guías locales con más de 15 años de experiencia.",
 
   filter_all: "Todos los Tours",
   filter_day_trips: "Excursiones de un Día",

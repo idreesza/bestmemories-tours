@@ -5,6 +5,7 @@ import { destinations } from '@/data/destinations';
 import { destinationDetails } from '@/data/destination-details';
 import { guides } from '@/data/guides';
 import { blogPosts } from '@/data/blog';
+import { translations, localePrefixes, type Language } from '@/i18n';
 import { en } from '@/i18n/en';
 import { ar } from '@/i18n/ar';
 
@@ -18,8 +19,9 @@ export interface SeoRoute {
   noindex?: boolean;
   breadcrumbName?: string;
   breadcrumbs?: { name: string; path: string }[];
-  lang?: 'en' | 'ar';
-  hreflang?: { en: string; ar: string };
+  lang?: Language;
+  /** Maps every language that has a real URL for this page to its path. */
+  hreflang?: Partial<Record<Language, string>>;
   extraNodes?: object[];
 }
 
@@ -144,7 +146,6 @@ const staticRoutes: SeoRoute[] = [
     title: 'Private Jordan Tours with Local Guides & Drivers | Best Memories',
     description: `Private Jordan tours with licensed local guides and drivers — ${yearsInBusiness()}+ years of experience. Petra, Wadi Rum, Dead Sea, Jerash and more. Book by WhatsApp in minutes.`,
     image: '/images/hero/petra-hero.jpg',
-    hreflang: { en: '/', ar: '/ar' },
     extraNodes: [faqPageNode(`${B}/`, homeFaqs)],
   },
   {
@@ -153,7 +154,6 @@ const staticRoutes: SeoRoute[] = [
     description: 'Browse private Jordan tour packages: Petra day trips, Wadi Rum desert safaris, Dead Sea escapes, Jerash and multi-day itineraries. Transparent pricing, instant WhatsApp booking.',
     image: '/images/tours/petra-full-day.jpg',
     breadcrumbName: 'Tours',
-    hreflang: { en: '/tours', ar: '/ar/tours' },
   },
   {
     path: '/destinations',
@@ -161,7 +161,6 @@ const staticRoutes: SeoRoute[] = [
     description: 'Explore 15+ destinations across Jordan with a private guide: Petra, Wadi Rum, the Dead Sea, Jerash, Amman, Aqaba, Madaba, Mount Nebo, Dana and beyond.',
     image: '/images/destinations/wadi-rum.jpg',
     breadcrumbName: 'Destinations',
-    hreflang: { en: '/destinations', ar: '/ar/destinations' },
   },
   {
     path: '/guides',
@@ -193,7 +192,6 @@ const staticRoutes: SeoRoute[] = [
     description: `Contact Best Memories Tour Guides & Drivers in Amman, Jordan. WhatsApp ${BUSINESS.phoneDisplay} or email ${BUSINESS.email} for a fast, personalized tour quote.`,
     image: '/images/hero/petra-hero.jpg',
     breadcrumbName: 'Contact',
-    hreflang: { en: '/contact', ar: '/ar/contact' },
   },
   {
     path: '/custom-tour',
@@ -201,6 +199,13 @@ const staticRoutes: SeoRoute[] = [
     description: 'Design your own private Jordan itinerary — choose destinations, dates and pace, and get a personalized quote from a local guide within minutes on WhatsApp.',
     image: '/images/hero/dead-sea-hero.jpg',
     breadcrumbName: 'Custom Tour',
+  },
+  {
+    path: '/blog',
+    title: 'Jordan Travel Blog — Tips, Guides & Inspiration | Best Memories',
+    description: 'Travel tips, destination guides, and insider advice for visiting Jordan. Written by local guides with 15+ years of experience.',
+    image: '/images/hero/petra-hero.jpg',
+    breadcrumbName: 'Blog',
   },
   {
     path: '/login',
@@ -297,93 +302,197 @@ const destinationRoutes: SeoRoute[] = destinationDetails.flatMap((detail) => {
   ];
 });
 
-/* ── Blog routes: listing + BlogPosting per article ── */
-const blogRoutes: SeoRoute[] = [
+/* ── Blog post routes: BlogPosting + 2-level breadcrumb ── */
+const blogPostRoutes: SeoRoute[] = blogPosts.map((post) => {
+  const pageUrl = `${B}/blog/${post.slug}`;
+  return {
+    path: `/blog/${post.slug}`,
+    title: post.seoTitle,
+    description: post.metaDescription,
+    image: post.image,
+    breadcrumbs: [
+      { name: 'Blog', path: '/blog' },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ],
+    extraNodes: [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}#article`,
+        headline: post.title,
+        description: post.metaDescription,
+        image: `${B}${post.image}`,
+        datePublished: post.date,
+        dateModified: post.date,
+        url: pageUrl,
+        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+        author: { '@id': `${B}/#business` },
+        publisher: { '@id': `${B}/#business` },
+        inLanguage: 'en',
+      },
+    ],
+  } satisfies SeoRoute;
+});
+
+/**
+ * Top-level pages that have a real, crawlable, localized URL in every
+ * supported language (see `localizedBasePaths` in `src/i18n/index.ts`).
+ * Tour/destination/blog detail pages are intentionally excluded: their
+ * long-form content (itineraries, articles) only exists in English today,
+ * so producing `/xx/tours/petra-full-day` URLs for them would just serve
+ * duplicate English content under a foreign-language path.
+ */
+interface LocalizedPageDef {
+  base: string;
+  breadcrumbNameKey?: keyof typeof en;
+  titleFor: (t: Record<string, string>, lang: Language) => string;
+  descriptionFor: (t: Record<string, string>) => string;
+  image: string;
+}
+
+function homeFaqsFor(lang: Language) {
+  if (lang === 'ar') return homeFaqsAr;
+  if (lang === 'en') return homeFaqs;
+  const tr = translations[lang] as Record<string, string>;
+  return Array.from({ length: 10 }, (_, i) => ({
+    q: tr[`faq_${i + 1}_q`],
+    a: tr[`faq_${i + 1}_a`],
+  })).filter((f) => f.q && f.a);
+}
+
+const localizedPages: LocalizedPageDef[] = [
   {
-    path: '/blog',
-    title: 'Jordan Travel Blog — Tips, Guides & Inspiration | Best Memories',
-    description: 'Travel tips, destination guides, and insider advice for visiting Jordan. Written by local guides with 15+ years of experience.',
+    base: '',
+    titleFor: (t) => `${t.hero_title_1} ${t.hero_title_2}`,
+    descriptionFor: (t) => t.hero_sub,
     image: '/images/hero/petra-hero.jpg',
-    breadcrumbName: 'Blog',
   },
-  ...blogPosts.map((post) => {
-    const pageUrl = `${B}/blog/${post.slug}`;
-    return {
-      path: `/blog/${post.slug}`,
-      title: post.seoTitle,
-      description: post.metaDescription,
-      image: post.image,
-      breadcrumbs: [
-        { name: 'Blog', path: '/blog' },
-        { name: post.title, path: `/blog/${post.slug}` },
-      ],
-      extraNodes: [
-        {
-          '@type': 'BlogPosting',
-          '@id': `${pageUrl}#article`,
-          headline: post.title,
-          description: post.metaDescription,
-          image: `${B}${post.image}`,
-          datePublished: post.date,
-          dateModified: post.date,
-          url: pageUrl,
-          mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-          author: { '@id': `${B}/#business` },
-          publisher: { '@id': `${B}/#business` },
-          inLanguage: 'en',
-        },
-      ],
-    } satisfies SeoRoute;
-  }),
+  {
+    base: '/tours',
+    breadcrumbNameKey: 'nav_tours',
+    titleFor: (t) => t.page_tours_title,
+    descriptionFor: (t) => t.page_tours_sub,
+    image: '/images/tours/petra-full-day.jpg',
+  },
+  {
+    base: '/destinations',
+    breadcrumbNameKey: 'nav_destinations',
+    titleFor: (t) => t.page_destinations_title,
+    descriptionFor: (t) => t.page_destinations_sub,
+    image: '/images/destinations/wadi-rum.jpg',
+  },
+  {
+    base: '/guides',
+    breadcrumbNameKey: 'nav_guides',
+    titleFor: (t) => t.page_guides_title,
+    descriptionFor: (t) => t.page_guides_sub,
+    image: '/images/hero/petra-hero.jpg',
+  },
+  {
+    base: '/gallery',
+    breadcrumbNameKey: 'nav_gallery',
+    titleFor: (t) => t.page_gallery_title,
+    descriptionFor: (t) => t.page_gallery_sub,
+    image: '/images/hero/wadi-rum-hero.jpg',
+  },
+  {
+    base: '/contact',
+    breadcrumbNameKey: 'nav_contact',
+    titleFor: (t) => t.page_contact_title,
+    descriptionFor: (t) => t.page_contact_sub,
+    image: '/images/hero/petra-hero.jpg',
+  },
+  {
+    base: '/custom-tour',
+    breadcrumbNameKey: 'nav_custom',
+    titleFor: (t) => t.page_custom_title,
+    descriptionFor: (t) => t.page_custom_sub,
+    image: '/images/hero/dead-sea-hero.jpg',
+  },
+  {
+    base: '/blog',
+    breadcrumbNameKey: 'nav_blog',
+    titleFor: (t) => t.page_blog_title,
+    descriptionFor: (t) => t.page_blog_sub,
+    image: '/images/hero/petra-hero.jpg',
+  },
 ];
 
-/* ── Arabic routes (RTL, hreflang-paired with English equivalents) ── */
-const arabicRoutes: SeoRoute[] = [
-  {
-    path: '/ar',
+/** Hand-tuned Arabic homepage title carries over unchanged from the previous copy. */
+const homeOverrides: Partial<Record<Language, { title: string; description: string }>> = {
+  ar: {
     title: 'جولات خاصة في الأردن مع مرشدين وسائقين محليين | بيست ميموريز',
     description: 'جولات خاصة في الأردن مع مرشدين سياحيين مرخصين. بتراء، وادي رم، البحر الميت، جرش والمزيد. احجز عبر واتساب في دقائق.',
-    image: '/images/hero/petra-hero.jpg',
-    lang: 'ar',
-    breadcrumbName: 'الرئيسية',
-    hreflang: { en: '/', ar: '/ar' },
-    extraNodes: [faqPageNode(`${B}/ar`, homeFaqsAr)],
   },
-  {
-    path: '/ar/tours',
-    title: 'باقات جولات الأردن — بتراء، وادي رم، البحر الميت | بيست ميموريز',
-    description: 'جميع جولاتنا الخاصة في الأردن: بتراء، وادي رم، البحر الميت، جرش، عمّان وأكثر. جولات خاصة بالكامل مع مرشدين محترفين.',
-    image: '/images/tours/petra-full-day.jpg',
+};
+
+function buildHreflang(base: string): Partial<Record<Language, string>> {
+  const map: Partial<Record<Language, string>> = {};
+  for (const lang of Object.keys(localePrefixes) as Language[]) {
+    const prefix = localePrefixes[lang];
+    map[lang] = prefix ? `${prefix}${base}` : base || '/';
+  }
+  return map;
+}
+
+/** English + Arabic entries for the shared top-level pages (kept for continuity). */
+const englishAndArabicRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
+  const routes: SeoRoute[] = [];
+  const hreflang = buildHreflang(page.base);
+
+  // English (root) entry augments the matching staticRoutes entry with hreflang.
+  const enRoute = staticRoutes.find((r) => r.path === (page.base || '/'));
+  if (enRoute) {
+    enRoute.hreflang = hreflang;
+    if (page.base === '') {
+      enRoute.extraNodes = [faqPageNode(`${B}/`, homeFaqs)];
+    }
+  }
+
+  const arTr = translations.ar as unknown as Record<string, string>;
+  const arPath = `${localePrefixes.ar}${page.base}`;
+  const override = page.base === '' ? homeOverrides.ar : undefined;
+  routes.push({
+    path: arPath,
+    title: override?.title ?? `${page.titleFor(arTr, 'ar')} | بيست ميموريز`,
+    description: override?.description ?? page.descriptionFor(arTr),
+    image: page.image,
     lang: 'ar',
-    breadcrumbName: 'الجولات',
-    hreflang: { en: '/tours', ar: '/ar/tours' },
-  },
-  {
-    path: '/ar/destinations',
-    title: 'وجهات الأردن السياحية — بتراء، وادي رم، البحر الميت والمزيد | بيست ميموريز',
-    description: 'استكشف أجمل وجهات الأردن مع مرشد خاص: بتراء، وادي رم، البحر الميت، جرش، عمّان، العقبة وأكثر من 15 وجهة.',
-    image: '/images/destinations/wadi-rum.jpg',
-    lang: 'ar',
-    breadcrumbName: 'الوجهات',
-    hreflang: { en: '/destinations', ar: '/ar/destinations' },
-  },
-  {
-    path: '/ar/contact',
-    title: 'تواصل معنا — احجز جولة خاصة في الأردن | بيست ميموريز',
-    description: 'تواصل مع بيست ميموريز في عمّان، الأردن. واتساب +962 79 654 4443 أو راسلنا على info@bestmemories.tours للحصول على عرض سعر سريع.',
-    image: '/images/hero/petra-hero.jpg',
-    lang: 'ar',
-    breadcrumbName: 'تواصل معنا',
-    hreflang: { en: '/contact', ar: '/ar/contact' },
-  },
-];
+    breadcrumbName: page.breadcrumbNameKey ? arTr[page.breadcrumbNameKey] : undefined,
+    hreflang,
+    extraNodes: page.base === '' ? [faqPageNode(`${B}${arPath}`, homeFaqsAr)] : undefined,
+  });
+
+  return routes;
+});
+
+/* ── French / Spanish / Chinese / Italian / Portuguese routes ── */
+const otherLocaleRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
+  const hreflang = buildHreflang(page.base);
+  return (['fr', 'es', 'zh', 'it', 'pt'] as Language[]).map((lang) => {
+    const tr = translations[lang] as unknown as Record<string, string>;
+    const prefix = localePrefixes[lang];
+    const path = `${prefix}${page.base}`;
+    const pageUrl = `${B}${path}`;
+    return {
+      path,
+      title: `${page.titleFor(tr, lang)} | Best Memories`,
+      description: page.descriptionFor(tr),
+      image: page.image,
+      lang,
+      breadcrumbName: page.breadcrumbNameKey ? tr[page.breadcrumbNameKey] : undefined,
+      hreflang,
+      extraNodes: page.base === '' ? [faqPageNode(pageUrl, homeFaqsFor(lang))] : undefined,
+    } satisfies SeoRoute;
+  });
+});
 
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
   ...tourRoutes,
   ...destinationRoutes,
-  ...blogRoutes,
-  ...arabicRoutes,
+  ...blogPostRoutes,
+  ...englishAndArabicRoutes,
+  ...otherLocaleRoutes,
 ];
 
 export const notFoundRoute: SeoRoute = {
