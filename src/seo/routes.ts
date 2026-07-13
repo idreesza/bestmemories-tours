@@ -60,6 +60,7 @@ const businessNode = {
   openingHours: BUSINESS.openingHours,
   priceRange: '$$',
   image: `${B}/images/hero/petra-hero.jpg`,
+  logo: `${B}/icon-512.png`,
   sameAs: BUSINESS.sameAs,
   aggregateRating: AGGREGATE_RATING,
 };
