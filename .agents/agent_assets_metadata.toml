@@ -1,5 +1,28 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "Zf8bxaeBnFmr-_dyTmjaR"
+uri = "file://attached_assets/generated_images/logo_petra_badge.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ixTPtd9ibe1dTWz-8fOz9"
+uri = "file://attached_assets/generated_images/logo_bm_monogram.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "6vp2TzayMab54ckL7Hd-0"
+uri = "file://attached_assets/generated_images/logo_camel_dune.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "iqbTqFddoDIHv-Tv99V9w"
+uri = "file://attached_assets/generated_images/logo_arch_sun.png"
+type = "image"
+title = "generated_image"
 
 [[outputs]]
 id = "V2wcSNNmcJM_fLwskXLKp"
