@@ -34,6 +34,12 @@ A multilingual (EN/AR/FR/ES) tourism website for private tour guides and drivers
 - Production serving (`api/lib/vite.ts`): prerendered routes, real HTTP 404 via `404.html` (noindex), security headers
 - index.html head between `<!-- seo:head:start/end -->` markers is replaced per-route at build — keep markers intact
 
+## Culinary Trips
+- `/culinary-experiences`: 18 food experiences from `culinary_experiences` table (schema in `db/schema.ts`), lazily self-seeded on first API request from `db/culinary-seed.ts` (shared with frontend as prerender/SSR fallback so static HTML has real cards)
+- Page `src/pages/CulinaryExperiences.tsx`: 4 combined filters (city/dish/origin/min-rating), detail modal (not a route — avoids prod 404 on non-prerendered URLs) with WhatsApp booking + Google Maps + related tour links
+- Nav item "Culinary Trips" + homepage preview section; English-only page (not locale-prefixed)
+- NOTE: never import files under `api/` from frontend code — the /api URL prefix is intercepted in dev; shared code goes in `db/`
+
 ## Contact Flow
 - Contact form saves to `contact_messages` (incl. phone), opens WhatsApp, and emails info@bestmemories.tours via Resend connector (`api/lib/email.ts`; logs a warning if Resend not connected)
 

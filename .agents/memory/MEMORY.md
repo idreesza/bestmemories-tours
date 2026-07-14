@@ -1,0 +1,1 @@
+- [Client imports from api/ break in dev](api-path-client-imports.md) — /api URL prefix is intercepted by backend middleware; share code via db/ instead.

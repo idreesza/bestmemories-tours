@@ -14,7 +14,8 @@ export default function Header() {
   const canLocalizeCurrentPage = isLocalizedBasePath(basePath);
   const isHome = basePath === '/';
 
-  const localizePath = (path: string) => getLocalizedPath(path, lang);
+  const localizePath = (path: string) =>
+    isLocalizedBasePath(path === '/' ? '/' : path) ? getLocalizedPath(path, lang) : path;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -48,6 +49,7 @@ export default function Header() {
     { label: t('nav_destinations'), path: '/destinations' },
     { label: t('nav_guides'), path: '/guides' },
     { label: t('nav_gallery'), path: '/gallery' },
+    { label: t('nav_culinary'), path: '/culinary-experiences' },
     { label: t('nav_blog'), path: '/blog' },
     { label: t('nav_contact'), path: '/contact' },
   ];

@@ -6,6 +6,8 @@ import {
   text,
   timestamp,
   bigint,
+  integer,
+  real,
 } from "drizzle-orm/pg-core";
 
 export const roleEnum = pgEnum("role", ["user", "admin"]);
@@ -88,6 +90,30 @@ export const contactMessages = pgTable("contact_messages", {
   status: contactStatusEnum("status").default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
+
+export const culinaryExperiences = pgTable("culinary_experiences", {
+  id: serial("id").primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description").notNull(),
+  image: text("image").notNull(),
+  city: varchar("city", { length: 64 }).notNull(),
+  dishName: varchar("dishName", { length: 128 }).notNull(),
+  dishCategory: varchar("dishCategory", { length: 64 }).notNull(),
+  originCountry: varchar("originCountry", { length: 64 }).notNull(),
+  restaurantName: varchar("restaurantName", { length: 255 }).notNull(),
+  restaurantRating: real("restaurantRating").notNull(),
+  reviewCount: integer("reviewCount").notNull().default(0),
+  priceRange: varchar("priceRange", { length: 8 }).notNull(),
+  address: text("address").notNull(),
+  latitude: real("latitude"),
+  longitude: real("longitude"),
+  relatedTourId: varchar("relatedTourId", { length: 64 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type CulinaryExperience = typeof culinaryExperiences.$inferSelect;
+export type InsertCulinaryExperience = typeof culinaryExperiences.$inferInsert;
 
 export type ReservationRequest = typeof reservationRequests.$inferSelect;
 export type InsertReservationRequest = typeof reservationRequests.$inferInsert;

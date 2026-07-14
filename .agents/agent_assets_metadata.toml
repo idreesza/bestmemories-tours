@@ -24,6 +24,72 @@ uri = "file://attached_assets/generated_images/logo_arch_sun.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "SVUhkogX5hqV96Fy7D-BN"
+uri = "file://public/images/culinary/mansaf.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "1Po1SN9B2vIqi0jJ2fbCI"
+uri = "file://public/images/culinary/maqluba.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "6LUc5lgXgwh1up3XJ2FJ2"
+uri = "file://public/images/culinary/knafeh.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "O_bmWS8SqMkfc_0Mnu0ZP"
+uri = "file://public/images/culinary/falafel.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WS5PTMClaIEjW70PGzR6f"
+uri = "file://public/images/culinary/hummus.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AxwHVUxTlIySuDYL-opFC"
+uri = "file://public/images/culinary/shawarma.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "DlUGZkVEAiH4uTqQuMJlG"
+uri = "file://public/images/culinary/zarb.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ZK6WmkOaDoPQKUUhUmYje"
+uri = "file://public/images/culinary/mezze.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "1VJlH1pYOfZwwBL8QnXbX"
+uri = "file://public/images/culinary/kebab.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "eiwQwmvFtqyog3C9_jKM4"
+uri = "file://public/images/culinary/baklava.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "WPJ7jysvL0fKJK15-0DHX"
+uri = "file://public/images/culinary/tea-coffee.png"
+type = "image"
+title = "generated_image"
+
 [[outputs]]
 id = "V2wcSNNmcJM_fLwskXLKp"
 uri = "file://attached_assets/stock_images/petra_treasury.jpg"

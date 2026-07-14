@@ -13,6 +13,7 @@ import Blog from '@/pages/Blog';
 import BlogPost from '@/pages/BlogPost';
 import Login from '@/pages/Login';
 import LegalPage from '@/pages/LegalPage';
+import CulinaryExperiences from '@/pages/CulinaryExperiences';
 import { legalPages } from '@/data/legal';
 import NotFound from '@/pages/NotFound';
 import LocaleRoute from '@/components/LocaleRoute';
@@ -38,6 +39,7 @@ function App() {
         <Route path="/custom-tour" element={<CustomTour />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/culinary-experiences" element={<CulinaryExperiences />} />
         {legalPages.map((page) => (
           <Route key={page.slug} path={`/${page.slug}`} element={<LegalPage page={page} />} />
         ))}

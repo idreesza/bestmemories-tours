@@ -877,6 +877,63 @@ function ContactCTA() {
   );
 }
 
+/* ─── CULINARY PREVIEW ─── */
+function CulinaryPreview() {
+  const { t } = useTranslation();
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div className="grid grid-cols-2 gap-4">
+            <img
+              src="/images/culinary/mansaf.png"
+              alt="Traditional Jordanian mansaf"
+              className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover"
+              loading="lazy"
+            />
+            <img
+              src="/images/culinary/knafeh.png"
+              alt="Knafeh dessert"
+              className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover mt-6"
+              loading="lazy"
+            />
+            <img
+              src="/images/culinary/zarb.png"
+              alt="Bedouin zarb feast"
+              className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover"
+              loading="lazy"
+            />
+            <img
+              src="/images/culinary/mezze.png"
+              alt="Levantine mezze spread"
+              className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover mt-6"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p className="text-[#c0622a] font-semibold text-sm uppercase tracking-wider mb-2">
+              {t('home_culinary_eyebrow')}
+            </p>
+            <h2
+              className="text-3xl sm:text-4xl font-bold text-[#1a1a0f] mb-4"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+            >
+              {t('home_culinary_title')}
+            </h2>
+            <p className="text-[#7a7060] leading-relaxed mb-8">{t('home_culinary_sub')}</p>
+            <Link
+              to="/culinary-experiences"
+              className="inline-block px-8 py-3 bg-[#2d5016] text-white font-semibold rounded-full hover:bg-[#3d6b1f] transition-colors"
+            >
+              {t('home_culinary_cta')}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── HOME PAGE ─── */
 export default function Home() {
   return (
@@ -886,6 +943,7 @@ export default function Home() {
       <FeaturedTours />
       <WhyChooseUs />
       <DestinationsPreview />
+      <CulinaryPreview />
       <CustomTourCTA />
       <GuidesPreview />
       <ReviewsSection />

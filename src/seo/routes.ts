@@ -578,6 +578,15 @@ const otherLocaleRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
   });
 });
 
+const culinaryRoute: SeoRoute = {
+  path: '/culinary-experiences',
+  title: 'Culinary & Foodie Experiences in Jordan — Mansaf, Zarb & More',
+  description:
+    'Taste Jordan with a local guide: mansaf feasts in Amman, Bedouin zarb dinners in Wadi Rum, knafeh in downtown souks, Red Sea seafood in Aqaba and cooking classes. Book by WhatsApp.',
+  image: '/images/culinary/mezze.png',
+  breadcrumbName: 'Culinary Experiences',
+};
+
 const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
   path: `/${page.slug}`,
   title: page.seoTitle,
@@ -588,6 +597,7 @@ const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
 
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
+  culinaryRoute,
   ...legalRoutes,
   ...tourRoutes,
   ...destinationRoutes,
