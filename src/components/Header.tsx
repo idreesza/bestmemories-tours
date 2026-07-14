@@ -91,7 +91,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.path}
@@ -104,7 +104,7 @@ export default function Header() {
           </nav>
 
           {/* Right side: Lang + Book */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-2">
             {langs.map((l) => (
               <LangButton
                 key={l.code}
@@ -126,7 +126,7 @@ export default function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden p-2 ${textColor}`}
+            className={`xl:hidden p-2 ${textColor}`}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -135,7 +135,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#e8d5a3] shadow-lg">
+        <div className="xl:hidden bg-white border-t border-[#e8d5a3] shadow-lg">
           <div className="px-4 py-4 space-y-1">
             {navItems.map((item) => (
               <Link
