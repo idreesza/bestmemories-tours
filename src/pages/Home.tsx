@@ -57,7 +57,7 @@ function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl mt-20 lg:mt-24">
           <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
             {t('hero_eyebrow')}
           </span>
