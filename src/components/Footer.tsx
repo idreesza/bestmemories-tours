@@ -154,6 +154,17 @@ export default function Footer() {
             </Link>
           </nav>
           <p className="text-[#a89f8d] text-xs">{t('footer_licensed')}</p>
+          <p className="text-[#a89f8d] text-xs">
+            Website by{' '}
+            <a
+              href="https://koalas.social"
+              target="_blank"
+              rel="noopener"
+              className="text-[#e8d5a3] hover:text-white transition-colors underline underline-offset-2"
+            >
+              koalas.social
+            </a>
+          </p>
         </div>
       </div>
     </footer>
