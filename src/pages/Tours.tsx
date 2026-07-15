@@ -119,7 +119,7 @@ export default function Tours() {
                     {t('tour_private')}
                   </span>
                   {tour.popular && (
-                    <span className="absolute top-3 right-3 px-3 py-1 bg-[#c0622a] text-white text-xs font-semibold rounded-full">
+                    <span className="absolute top-3 right-3 px-3 py-1 bg-[#a04d1c] text-white text-xs font-semibold rounded-full">
                       Popular
                     </span>
                   )}
@@ -198,7 +198,7 @@ export default function Tours() {
                       href={getWhatsAppLink(tour.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-2.5 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors text-center"
+                      className="flex-1 py-2.5 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors text-center"
                     >
                       {t('tour_book_whatsapp')}
                     </a>

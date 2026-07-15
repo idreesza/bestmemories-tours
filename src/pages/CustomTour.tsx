@@ -304,7 +304,7 @@ export default function CustomTour() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 type="submit"
-                className="flex-1 py-4 bg-[#c0622a] text-white font-bold rounded-full hover:bg-[#9e4e20] transition-colors flex items-center justify-center gap-2 text-lg"
+                className="flex-1 py-4 bg-[#a04d1c] text-white font-bold rounded-full hover:bg-[#8a4118] transition-colors flex items-center justify-center gap-2 text-lg"
               >
                 <Send size={20} />
                 Request Custom Tour Quote
@@ -313,7 +313,7 @@ export default function CustomTour() {
                 href={getWhatsAppLink('Hi! I want to create a custom Jordan tour. Can you help me plan?')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-4 bg-[#25d366] text-white font-bold rounded-full hover:bg-[#1da851] transition-colors flex items-center justify-center gap-2 text-lg"
+                className="flex-1 py-4 bg-[#25d366] text-[#0b3d2a] font-bold rounded-full hover:bg-[#1da851] transition-colors flex items-center justify-center gap-2 text-lg"
               >
                 <MessageCircle size={20} />
                 Chat on WhatsApp Instead

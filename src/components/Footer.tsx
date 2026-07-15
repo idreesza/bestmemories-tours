@@ -37,10 +37,20 @@ export default function Footer() {
               {t('footer_tagline')}
             </p>
             <div className="flex gap-3">
-              <a href="#" className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors">
+              <a
+                href="https://wa.me/962796544443"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with us on WhatsApp"
+                className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors"
+              >
                 <MessageCircle size={16} className="text-white" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors">
+              <a
+                href="mailto:info@bestmemories.tours"
+                aria-label="Email us"
+                className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors"
+              >
                 <Mail size={16} className="text-white" />
               </a>
             </div>
@@ -56,7 +66,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                    className="text-[#c9b47a] text-sm hover:text-[#e8d5a3] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -75,7 +85,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                    className="text-[#c9b47a] text-sm hover:text-[#e8d5a3] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -104,7 +114,7 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+962796544443"
-                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#e8d5a3] transition-colors"
                 >
                   <Phone size={16} />
                   +962 79 654 4443
@@ -113,7 +123,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@bestmemories.tours"
-                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#c0622a] transition-colors"
+                  className="flex items-center gap-2 text-[#c9b47a] text-sm hover:text-[#e8d5a3] transition-colors"
                 >
                   <Mail size={16} />
                   info@bestmemories.tours
@@ -129,21 +139,21 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="mt-12 pt-6 border-t border-[#2d5016]/30 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-[#7a7060] text-xs">
+          <p className="text-[#a89f8d] text-xs">
             &copy; {new Date().getFullYear()} {t('footer_copyright')}
           </p>
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-            <Link to="/privacy-policy" className="text-[#7a7060] text-xs hover:text-[#c0622a] transition-colors">
+            <Link to="/privacy-policy" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_privacy')}
             </Link>
-            <Link to="/terms" className="text-[#7a7060] text-xs hover:text-[#c0622a] transition-colors">
+            <Link to="/terms" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_terms')}
             </Link>
-            <Link to="/cancellation-policy" className="text-[#7a7060] text-xs hover:text-[#c0622a] transition-colors">
+            <Link to="/cancellation-policy" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_cancellation')}
             </Link>
           </nav>
-          <p className="text-[#7a7060] text-xs">{t('footer_licensed')}</p>
+          <p className="text-[#a89f8d] text-xs">{t('footer_licensed')}</p>
         </div>
       </div>
     </footer>

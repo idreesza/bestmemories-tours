@@ -199,7 +199,7 @@ export default function CulinaryExperiences() {
             {hasFilters && (
               <button
                 onClick={clearFilters}
-                className="ml-auto flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-[#c0622a] hover:bg-[#c0622a]/10 rounded-full transition-colors"
+                className="ml-auto flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-[#c0622a] hover:bg-[#8a4118]/10 rounded-full transition-colors"
               >
                 <X size={14} />
                 {t('culinary_clear')}
@@ -241,7 +241,7 @@ export default function CulinaryExperiences() {
                   <span className="absolute top-3 left-3 px-3 py-1 bg-[#2d5016] text-white text-xs font-semibold rounded-full">
                     {exp.city}
                   </span>
-                  <span className="absolute top-3 right-3 px-3 py-1 bg-[#c0622a] text-white text-xs font-semibold rounded-full">
+                  <span className="absolute top-3 right-3 px-3 py-1 bg-[#a04d1c] text-white text-xs font-semibold rounded-full">
                     {exp.dishCategory}
                   </span>
                 </div>
@@ -317,7 +317,7 @@ export default function CulinaryExperiences() {
 
             <div className="p-6">
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="px-2.5 py-0.5 bg-[#c0622a]/10 text-[#c0622a] text-xs font-semibold rounded-full">
+                <span className="px-2.5 py-0.5 bg-[#a04d1c]/10 text-[#a04d1c] text-xs font-semibold rounded-full">
                   {selected.dishCategory}
                 </span>
                 <span className="px-2.5 py-0.5 bg-[#2d5016]/10 text-[#2d5016] text-xs font-semibold rounded-full">
@@ -334,7 +334,7 @@ export default function CulinaryExperiences() {
               >
                 {selected.name}
               </h2>
-              <p className="text-[#c0622a] font-semibold text-sm mb-4">{selected.restaurantName}</p>
+              <p className="text-[#a04d1c] font-semibold text-sm mb-4">{selected.restaurantName}</p>
 
               {/* Rating breakdown */}
               <div className="flex items-center gap-3 p-4 bg-[#faf7f0] rounded-xl mb-4">
@@ -391,7 +391,7 @@ export default function CulinaryExperiences() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full py-3 bg-[#25d366] text-white text-center font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+                className="block w-full py-3 bg-[#25d366] text-[#0b3d2a] text-center font-semibold rounded-full hover:bg-[#1da851] transition-colors"
               >
                 {t('culinary_book')}
               </a>

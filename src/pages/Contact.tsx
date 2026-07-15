@@ -97,7 +97,7 @@ export default function Contact() {
                   href="tel:+962796544443"
                   className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#a04d1c] flex items-center justify-center shrink-0">
                     <Phone size={22} className="text-white" />
                   </div>
                   <div>
@@ -111,7 +111,7 @@ export default function Contact() {
                   href="mailto:info@bestmemories.tours"
                   className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#a04d1c] flex items-center justify-center shrink-0">
                     <Mail size={22} className="text-white" />
                   </div>
                   <div>
@@ -225,7 +225,7 @@ export default function Contact() {
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3 bg-[#c0622a] text-white font-semibold rounded-full hover:bg-[#9e4e20] transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-colors flex items-center justify-center gap-2"
                   >
                     <Send size={18} />
                     {t('form_submit')}

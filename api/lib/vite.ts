@@ -33,6 +33,23 @@ export function serveStaticFiles(app: App) {
     setSecurityHeaders(c.res.headers);
   });
 
+  // Cache static assets aggressively: hashed bundles are immutable, media
+  // files change rarely. HTML is always revalidated so deploys show instantly.
+  app.use("*", async (c, next) => {
+    await next();
+    const p = c.req.path;
+    if (c.res.status !== 200) return;
+    if (p.startsWith("/assets/")) {
+      c.res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    } else if (/\.(png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i.test(p)) {
+      c.res.headers.set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
+    } else if (/\.(js|css)$/i.test(p)) {
+      c.res.headers.set("Cache-Control", "public, max-age=86400");
+    } else {
+      c.res.headers.set("Cache-Control", "no-cache");
+    }
+  });
+
   // Prerendered HTML routes (normalize trailing slashes)
   app.get("*", async (c, next) => {
     const pathname = c.req.path.replace(/\/+$/, "") || "/";

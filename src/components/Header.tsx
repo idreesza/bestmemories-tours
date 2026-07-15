@@ -60,7 +60,7 @@ export default function Header() {
 
   const LangButton = ({ code, label, className }: { code: Language; label: string; className: string }) => {
     const href = langHref(code);
-    const activeClass = lang === code ? 'bg-[#c0622a] text-white' : className;
+    const activeClass = lang === code ? 'bg-[#a04d1c] text-white' : className;
     if (href) {
       return (
         <Link key={code} to={href} className={activeClass} onClick={() => setLang(code)}>
@@ -117,7 +117,7 @@ export default function Header() {
               href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-3 px-4 py-2 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+              className="ml-3 px-4 py-2 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
             >
               {t('nav_book_now')}
             </a>
@@ -126,6 +126,7 @@ export default function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             className={`xl:hidden p-2 ${textColor}`}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -160,7 +161,7 @@ export default function Header() {
               href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
               target="_blank"
               rel="noopener noreferrer"
-              className="block mt-3 px-4 py-3 bg-[#25d366] text-white text-center font-semibold rounded-full"
+              className="block mt-3 px-4 py-3 bg-[#25d366] text-[#0b3d2a] text-center font-semibold rounded-full"
             >
               {t('nav_book_now')} via WhatsApp
             </a>

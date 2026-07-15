@@ -1,1 +1,2 @@
 - [Client imports from api/ break in dev](api-path-client-imports.md) — /api URL prefix is intercepted by backend middleware; share code via db/ instead.
+- [Local Lighthouse audits](local-lighthouse.md) — run lighthouse locally vs prod build; PSI API quota 429s; local perf numbers unreliable, a11y/SEO reliable.

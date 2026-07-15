@@ -8,7 +8,7 @@ export default function WhatsAppFloat() {
       href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 z-50 flex items-center gap-2 bg-[#25d366] text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+      className="fixed bottom-6 z-50 flex items-center gap-2 bg-[#25d366] text-[#0b3d2a] px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
       style={{
         right: '1.5rem',
         animation: 'pulse-green 2s infinite',

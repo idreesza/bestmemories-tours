@@ -71,7 +71,7 @@ export default function Guides() {
                     <div className="flex items-start justify-between mb-2">
                       <div>
                         <h3 className="font-bold text-[#1a1a0f] text-lg">{guide.name}</h3>
-                        <p className="text-[#c0622a] text-sm font-medium">{guide.title}</p>
+                        <p className="text-[#a04d1c] text-sm font-medium">{guide.title}</p>
                       </div>
                       {guide.available && (
                         <span className="px-2.5 py-1 bg-[#25d366]/10 text-[#25d366] text-xs font-semibold rounded-full">
@@ -121,7 +121,7 @@ export default function Guides() {
                       href={getWhatsAppLink(`Hi! I would like to book a tour with ${guide.name}`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
                     >
                       <MessageCircle size={16} />
                       {t('guide_book')} {guide.name.split(' ')[0]}

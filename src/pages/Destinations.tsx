@@ -51,7 +51,7 @@ export default function Destinations() {
                       {dest.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 bg-[#c0622a] text-white text-xs font-medium rounded-full"
+                          className="px-2 py-0.5 bg-[#a04d1c] text-white text-xs font-medium rounded-full"
                         >
                           {tag}
                         </span>

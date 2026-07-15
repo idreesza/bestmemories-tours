@@ -47,6 +47,8 @@ function HeroSection() {
           <img
             src={slide.image}
             alt={slide.alt}
+            fetchPriority={i === 0 ? 'high' : 'low'}
+            loading={i === 0 ? 'eager' : 'lazy'}
             className="w-full h-full object-cover"
           />
         </div>
@@ -94,7 +96,7 @@ function HeroSection() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/tours"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#c0622a] text-white font-semibold rounded-full hover:bg-[#9e4e20] transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-all hover:scale-105"
             >
               {t('hero_cta_primary')}
               <ArrowRight size={18} />
@@ -103,7 +105,7 @@ function HeroSection() {
               href={getWhatsAppLink('Hi! I am interested in booking a tour in Jordan')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25d366] text-white font-semibold rounded-full hover:bg-[#1da851] transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-all hover:scale-105"
             >
               <MessageCircle size={18} />
               {t('hero_cta_secondary')}
@@ -118,10 +120,15 @@ function HeroSection() {
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-all ${
-              i === current ? 'bg-white w-8' : 'bg-white/50'
-            }`}
-          />
+            aria-label={`Go to slide ${i + 1}`}
+            className="p-2 flex items-center justify-center"
+          >
+            <span
+              className={`block h-2.5 rounded-full transition-all ${
+                i === current ? 'bg-white w-8' : 'bg-white/50 w-2.5'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>
@@ -165,7 +172,7 @@ function FeaturedTours() {
     <section className="py-20 bg-[#faf7f0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-[#c0622a] text-sm font-semibold tracking-widest uppercase">
+          <span className="text-[#a04d1c] text-sm font-semibold tracking-widest uppercase">
             {t('section_tours_eyebrow')}
           </span>
           <h2
@@ -222,7 +229,7 @@ function FeaturedTours() {
                       href={getWhatsAppLink(tour.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+                      className="px-4 py-2 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
                     >
                       {t('tour_book_whatsapp')}
                     </a>
@@ -263,7 +270,7 @@ function WhyChooseUs() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-[#c0622a] text-sm font-semibold tracking-widest uppercase">
+          <span className="text-[#a04d1c] text-sm font-semibold tracking-widest uppercase">
             {t('section_why_eyebrow')}
           </span>
           <h2
@@ -305,7 +312,7 @@ function DestinationsPreview() {
     <section className="py-20 bg-[#faf7f0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-[#c0622a] text-sm font-semibold tracking-widest uppercase">
+          <span className="text-[#a04d1c] text-sm font-semibold tracking-widest uppercase">
             {t('section_destinations_eyebrow')}
           </span>
           <h2
@@ -341,7 +348,7 @@ function DestinationsPreview() {
                   {dest.tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 bg-[#c0622a] text-white text-xs font-medium rounded-full"
+                      className="px-2 py-0.5 bg-[#a04d1c] text-white text-xs font-medium rounded-full"
                     >
                       {tag}
                     </span>
@@ -411,7 +418,7 @@ function CustomTourCTA() {
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             to="/custom-tour"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#c0622a] text-white font-semibold rounded-full hover:bg-[#9e4e20] transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-all hover:scale-105"
           >
             {t('section_custom_cta')}
             <ArrowRight size={18} />
@@ -420,7 +427,7 @@ function CustomTourCTA() {
             href={getWhatsAppLink('Hi! I want to create a custom Jordan tour. Can you help me plan?')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25d366] text-white font-semibold rounded-full hover:bg-[#1da851] transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-all hover:scale-105"
           >
             <MessageCircle size={18} />
             {t('section_custom_whatsapp')}
@@ -440,7 +447,7 @@ function GuidesPreview() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-[#c0622a] text-sm font-semibold tracking-widest uppercase">
+          <span className="text-[#a04d1c] text-sm font-semibold tracking-widest uppercase">
             {t('section_guides_eyebrow')}
           </span>
           <h2
@@ -470,7 +477,7 @@ function GuidesPreview() {
               </div>
               <div className="p-5">
                 <h3 className="font-bold text-[#1a1a0f] text-lg">{guide.name}</h3>
-                <p className="text-[#c0622a] text-sm font-medium">{guide.title}</p>
+                <p className="text-[#a04d1c] text-sm font-medium">{guide.title}</p>
                 <p className="text-[#7a7060] text-xs mt-1">
                   {guide.experience} {t('guide_experience')} · {guide.languages.map((l) => l.name).join(', ')}
                 </p>
@@ -488,7 +495,7 @@ function GuidesPreview() {
                   href={getWhatsAppLink(`Hi! I would like to book a tour with ${guide.name}`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 block text-center px-4 py-2.5 bg-[#25d366] text-white text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+                  className="mt-4 block text-center px-4 py-2.5 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
                 >
                   {t('guide_book')} {guide.name.split(' ')[0]}
                 </a>
@@ -530,7 +537,7 @@ function ReviewsSection() {
     <section className="py-20 bg-[#faf7f0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-[#c0622a] text-sm font-semibold tracking-widest uppercase">
+          <span className="text-[#a04d1c] text-sm font-semibold tracking-widest uppercase">
             {t('section_reviews_eyebrow')}
           </span>
           <h2
@@ -567,12 +574,14 @@ function ReviewsSection() {
               <div className="flex gap-2">
                 <button
                   onClick={prev}
+                  aria-label="Previous review"
                   className="w-10 h-10 rounded-full border border-[#e8d5a3] flex items-center justify-center hover:bg-[#2d5016] hover:text-white hover:border-[#2d5016] transition-colors"
                 >
                   <ChevronLeft size={18} />
                 </button>
                 <button
                   onClick={next}
+                  aria-label="Next review"
                   className="w-10 h-10 rounded-full border border-[#e8d5a3] flex items-center justify-center hover:bg-[#2d5016] hover:text-white hover:border-[#2d5016] transition-colors"
                 >
                   <ChevronRight size={18} />
@@ -587,10 +596,15 @@ function ReviewsSection() {
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  i === current ? 'bg-[#c0622a] w-6' : 'bg-[#e8d5a3]'
-                }`}
-              />
+                aria-label={`Go to review ${i + 1}`}
+                className="p-2 flex items-center justify-center"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all ${
+                    i === current ? 'bg-[#a04d1c] w-6' : 'bg-[#e8d5a3] w-2'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>
@@ -608,7 +622,7 @@ function GalleryPreview() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <span className="text-[#c0622a] text-sm font-semibold tracking-widest uppercase">
+          <span className="text-[#a04d1c] text-sm font-semibold tracking-widest uppercase">
             {t('section_gallery_eyebrow')}
           </span>
           <h2
@@ -752,7 +766,7 @@ function ContactCTA() {
                 </div>
                 <div>
                   <p className="text-white font-semibold">{t('contact_whatsapp_label')}</p>
-                  <p className="text-white/70 text-sm">{t('contact_whatsapp_note')}</p>
+                  <p className="text-white/85 text-sm">{t('contact_whatsapp_note')}</p>
                 </div>
               </a>
 
@@ -760,12 +774,12 @@ function ContactCTA() {
                 href="tel:+962796544443"
                 className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-colors"
               >
-                <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#a04d1c] flex items-center justify-center shrink-0">
                   <Phone size={22} className="text-white" />
                 </div>
                 <div>
                   <p className="text-white font-semibold">{t('contact_phone_label')}</p>
-                  <p className="text-white/70 text-sm">+962 79 654 4443</p>
+                  <p className="text-white/85 text-sm">+962 79 654 4443</p>
                 </div>
               </a>
 
@@ -773,12 +787,12 @@ function ContactCTA() {
                 href="mailto:info@bestmemories.tours"
                 className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl hover:bg-white/20 transition-colors"
               >
-                <div className="w-12 h-12 rounded-full bg-[#c0622a] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#a04d1c] flex items-center justify-center shrink-0">
                   <Mail size={22} className="text-white" />
                 </div>
                 <div>
                   <p className="text-white font-semibold">{t('contact_email_label')}</p>
-                  <p className="text-white/70 text-sm">info@bestmemories.tours</p>
+                  <p className="text-white/85 text-sm">info@bestmemories.tours</p>
                 </div>
               </a>
             </div>
@@ -802,6 +816,7 @@ function ContactCTA() {
                 <input
                   name="name"
                   type="text"
+                  aria-label={t('form_name')}
                   placeholder={t('form_name_placeholder')}
                   required
                   className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
@@ -812,6 +827,7 @@ function ContactCTA() {
                 <input
                   name="contact"
                   type="text"
+                  aria-label={t('form_contact')}
                   placeholder={t('form_contact_placeholder')}
                   required
                   className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
@@ -822,6 +838,7 @@ function ContactCTA() {
                   <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_tour')}</label>
                   <select
                     name="tour"
+                    aria-label={t('form_tour')}
                     className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                   >
                     <option>{t('form_tour_select')}</option>
@@ -835,6 +852,7 @@ function ContactCTA() {
                   <input
                     name="date"
                     type="date"
+                    aria-label={t('form_date')}
                     className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                   />
                 </div>
@@ -843,6 +861,7 @@ function ContactCTA() {
                 <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_group_size')}</label>
                 <select
                   name="group"
+                  aria-label={t('form_group_size')}
                   className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                 >
                   <option>{t('form_group_1_2')}</option>
@@ -855,6 +874,7 @@ function ContactCTA() {
                 <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_message')}</label>
                 <textarea
                   name="message"
+                  aria-label={t('form_message')}
                   rows={3}
                   placeholder={t('form_message_placeholder')}
                   className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0] resize-none"
@@ -862,7 +882,7 @@ function ContactCTA() {
               </div>
               <button
                 type="submit"
-                className="w-full py-3 bg-[#c0622a] text-white font-semibold rounded-full hover:bg-[#9e4e20] transition-colors"
+                className="w-full py-3 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-colors"
               >
                 {t('form_submit')}
               </button>
@@ -911,7 +931,7 @@ function CulinaryPreview() {
             />
           </div>
           <div>
-            <p className="text-[#c0622a] font-semibold text-sm uppercase tracking-wider mb-2">
+            <p className="text-[#a04d1c] font-semibold text-sm uppercase tracking-wider mb-2">
               {t('home_culinary_eyebrow')}
             </p>
             <h2

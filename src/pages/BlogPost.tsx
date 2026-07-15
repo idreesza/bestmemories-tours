@@ -83,7 +83,7 @@ export default function BlogPost() {
               href={getWhatsAppLink('Hi! I read your blog and would like help planning a Jordan trip.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-8 py-3 bg-[#25d366] text-white font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+              className="inline-block px-8 py-3 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-colors"
             >
               Chat on WhatsApp
             </a>

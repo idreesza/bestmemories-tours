@@ -131,7 +131,7 @@ export default function DestinationDetail() {
               href={getWhatsAppLink(`Hi! I am interested in visiting ${destination.name}. Can you help me plan?`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full py-3 bg-[#25d366] text-white font-semibold rounded-full hover:bg-[#1da851] transition-colors text-center"
+              className="block w-full py-3 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-colors text-center"
             >
               Plan a Visit on WhatsApp
             </a>
