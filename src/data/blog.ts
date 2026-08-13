@@ -3,18 +3,35 @@ export interface BlogSection {
   paragraphs: string[];
 }
 
+export interface BlogFaq {
+  q: string;
+  a: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
   seoTitle: string;
   metaDescription: string;
   excerpt: string;
+  /** First published (ISO date). */
   date: string;
+  /** Last updated (ISO date); shown on the page and used as dateModified. */
+  updated?: string;
+  /** Author byline; defaults to "Written by our Amman-based guides". */
+  author?: string;
   image: string;
+  imageAlt?: string;
   sections: BlogSection[];
+  /** Per-post FAQ block, also emitted as FAQPage JSON-LD. */
+  faqs?: BlogFaq[];
+  /** Slugs of related blog posts to cross-link (topic cluster). */
+  related?: string[];
+  /** Internal links to relevant tour/destination pages. */
+  relatedLinks?: { label: string; path: string }[];
 }
 
-export const blogPosts: BlogPost[] = [
+const originalPosts: BlogPost[] = [
   {
     slug: 'best-time-to-visit-jordan',
     title: 'The Best Time to Visit Jordan: A Month-by-Month Guide',
@@ -267,6 +284,19 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+];
+
+import { cityGuidePosts } from './blog-posts/city-guides';
+import { planningPosts } from './blog-posts/planning-guides';
+import { itineraryPosts } from './blog-posts/itineraries';
+import { practicalPosts } from './blog-posts/practical-guides';
+
+export const blogPosts: BlogPost[] = [
+  ...originalPosts,
+  ...cityGuidePosts,
+  ...planningPosts,
+  ...itineraryPosts,
+  ...practicalPosts,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

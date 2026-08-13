@@ -1,2 +1,3 @@
 - [Client imports from api/ break in dev](api-path-client-imports.md) — /api URL prefix is intercepted by backend middleware; share code via db/ instead.
 - [Local Lighthouse audits](local-lighthouse.md) — run lighthouse locally vs prod build; PSI API quota 429s; local perf numbers unreliable, a11y/SEO reliable.
+- [SEO / prerender architecture](seo-prerender-architecture.md) — no client-side meta system; every new page needs an SeoRoute entry; verify crawler HTML in dist/, not the dev server.

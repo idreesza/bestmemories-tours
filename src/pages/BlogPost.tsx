@@ -18,13 +18,18 @@ export default function BlogPost() {
 
   if (!post) return <NotFound />;
 
-  const others = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const related = (post.related ?? [])
+    .map((s) => blogPosts.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const others = related.length > 0
+    ? related
+    : blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[300px] overflow-hidden">
-        <img src={post.image} alt={post.title} className="absolute inset-0 w-full h-full object-cover" />
+        <img src={post.image} alt={post.imageAlt ?? post.title} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20" />
         <div className="relative z-10 h-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
@@ -40,11 +45,13 @@ export default function BlogPost() {
           >
             {post.title}
           </h1>
-          <div className="flex items-center gap-1.5 text-white/80 text-sm mt-3">
+          <div className="flex items-center flex-wrap gap-1.5 text-white/80 text-sm mt-3">
             <Calendar size={14} />
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <time dateTime={post.updated ?? post.date}>
+              Last updated {formatDate(post.updated ?? post.date)}
+            </time>
             <span className="mx-1">·</span>
-            <span>Best Memories local guides</span>
+            <span>{post.author ?? 'Written by our Amman-based guides'}</span>
           </div>
         </div>
       </section>
@@ -70,6 +77,47 @@ export default function BlogPost() {
               ))}
             </div>
           ))}
+
+          {/* FAQ block */}
+          {post.faqs && post.faqs.length > 0 && (
+            <div className="mt-10">
+              <h2
+                className="text-2xl font-bold text-[#1a1a0f] mb-5"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-4">
+                {post.faqs.map((faq, i) => (
+                  <div key={i} className="bg-white rounded-xl p-5 shadow-sm">
+                    <h3 className="font-semibold text-[#1a1a0f] mb-2">{faq.q}</h3>
+                    <p className="text-[#4a4535] leading-relaxed text-sm">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Related service links */}
+          {post.relatedLinks && post.relatedLinks.length > 0 && (
+            <div className="mt-10 bg-[#f5edd8] border border-[#e8d5a3] rounded-2xl p-6">
+              <h2 className="text-lg font-bold text-[#1a1a0f] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Plan this trip with us
+              </h2>
+              <ul className="space-y-2">
+                {post.relatedLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link
+                      to={link.path}
+                      className="text-[#c0622a] font-semibold text-sm underline underline-offset-2 hover:text-[#a04f1f]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* CTA */}
           <div className="mt-10 bg-[#2d5016] rounded-2xl p-6 sm:p-8 text-center">

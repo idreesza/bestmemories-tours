@@ -13,7 +13,9 @@ function formatDate(iso: string): string {
 
 export default function Blog() {
   const { t } = useTranslation();
-  const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = [...blogPosts].sort((a, b) =>
+    (b.updated ?? b.date).localeCompare(a.updated ?? a.date),
+  );
 
   return (
     <div className="pt-20">
@@ -60,7 +62,9 @@ export default function Blog() {
                 <div className="p-5 flex-1 flex flex-col">
                   <div className="flex items-center gap-1.5 text-[#7a7060] text-xs mb-2">
                     <Calendar size={13} />
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
+                    <time dateTime={post.updated ?? post.date}>
+                      Updated {formatDate(post.updated ?? post.date)}
+                    </time>
                   </div>
                   <h2 className="font-bold text-[#1a1a0f] text-lg leading-snug group-hover:text-[#c0622a] transition-colors">
                     {post.title}

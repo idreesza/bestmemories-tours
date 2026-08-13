@@ -395,6 +395,19 @@ const destinationRoutes: SeoRoute[] = destinationDetails.flatMap((detail) => {
   ];
 });
 
+/** Map a byline to correct JSON-LD: named guides become Person, generic bylines the business. */
+function blogAuthorNode(byline?: string): object {
+  const named = byline?.match(/^Written by ([^,]+?)(?:,\s*(.+))?$/);
+  const name = named?.[1]?.trim();
+  if (!name || /guides?$/i.test(name)) return { '@id': `${B}/#business` };
+  return {
+    '@type': 'Person',
+    name,
+    ...(named?.[2] ? { jobTitle: named[2].trim() } : {}),
+    worksFor: { '@id': `${B}/#business` },
+  };
+}
+
 /* ── Blog post routes: BlogPosting + 2-level breadcrumb ── */
 const blogPostRoutes: SeoRoute[] = blogPosts.map((post) => {
   const pageUrl = `${B}/blog/${post.slug}`;
@@ -415,13 +428,14 @@ const blogPostRoutes: SeoRoute[] = blogPosts.map((post) => {
         description: post.metaDescription,
         image: `${B}${post.image}`,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         url: pageUrl,
         mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-        author: { '@id': `${B}/#business` },
+        author: blogAuthorNode(post.author),
         publisher: { '@id': `${B}/#business` },
         inLanguage: 'en',
       },
+      ...(post.faqs && post.faqs.length > 0 ? [faqPageNode(pageUrl, post.faqs)] : []),
     ],
   } satisfies SeoRoute;
 });
