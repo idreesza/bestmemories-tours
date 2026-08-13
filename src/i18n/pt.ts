@@ -294,6 +294,36 @@ export const pt: Record<keyof typeof en, string> = {
   tours_cta_b3: "✓ Datas flexíveis",
   tours_cta_b4: "✓ Grupos de todos os tamanhos são bem-vindos",
 
+  // Shared CTAs
+  plan_trip_kicker: "Planeie a Sua Viagem",
+  browse_tours: "Ver Passeios",
+
+  // FAQ page
+  faq_page_title: "Perguntas Frequentes",
+  faq_page_sub: "Tudo o que os viajantes nos perguntam sobre Amã, Petra, Jerash, Aqaba e o Mar Morto — respondido pela nossa equipe local na Jordânia.",
+  faq_nav_aria: "Categorias de perguntas frequentes",
+  faq_cta_title: "Ainda tem alguma dúvida?",
+  faq_cta_sub: "Pergunte-nos diretamente no WhatsApp — respondemos em minutos — ou explore os nossos passeios privados.",
+  faq_whatsapp_msg: "Olá! Tenho uma dúvida sobre visitar a Jordânia que não está nas suas perguntas frequentes.",
+  faq_seo_title: "FAQ de Viagem à Jordânia — Amã, Petra, Jerash, Aqaba e Mar Morto",
+  faq_seo_desc: "Respostas às perguntas que os viajantes mais fazem sobre a Jordânia: segurança, melhor época para visitar, preços de entrada, de quantos dias você precisa e como chegar a Petra, Jerash, Aqaba e ao Mar Morto.",
+
+  // Entry Ticket Prices page
+  ef_page_title: "Preços dos Bilhetes de Entrada",
+  ef_page_sub: "Preços oficiais de entrada nos locais mais visitados da Jordânia, para viajantes que pagam na bilheteira sem um Jordan Pass.",
+  ef_jp_note_1: "Estas são taxas de entrada avulsas pagas em cada local. Se você tiver um",
+  ef_jp_note_2: ", muitos destes locais — incluindo Petra, Wadi Rum, Jerash e mais — já estão cobertos, e o passe também dispensa a taxa do seu visto de turista.",
+  ef_col_ticket_fee: "Preço do Bilhete (sem Jordan Pass)",
+  ef_guide_title: "Preços de Guia Privado",
+  ef_guide_note: "Estas são taxas opcionais de guia local pagas diretamente no local, caso você queira um guia licenciado numa atração específica. São separadas dos nossos pacotes de passeios privados, que incluem sempre o seu próprio motorista profissional.",
+  ef_included: "Incluído no Preço do Bilhete",
+  ef_currency_note: "Os preços são em Dinares Jordanos (JD) e podem mudar — confirmaremos sempre as taxas atuais quando você reservar conosco.",
+  ef_cta_title: "Não tem certeza se o Jordan Pass vale a pena para a sua viagem?",
+  ef_cta_sub: "Conte-nos o seu roteiro no WhatsApp e faremos as contas por você — ou explore os nossos passeios privados com preços transparentes.",
+  ef_whatsapp_msg: "Olá! Tenho uma dúvida sobre os preços dos bilhetes de entrada e o Jordan Pass.",
+  ef_seo_title: "Preços de Entrada na Jordânia — Petra, Jerash, Wadi Rum e Mais",
+  ef_seo_desc: "Preços de entrada atuais nas atrações da Jordânia sem o Jordan Pass: Petra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, Local do Batismo 12 JD, Monte Nebo 3 JD e mais, numa só tabela.",
+
   // Jordan Pass locations
   loc_mount_nebo: "Monte Nebo",
   loc_madaba_churches: "Igrejas de Madaba",

@@ -8,7 +8,7 @@ import { blogPosts } from '@/data/blog';
 import { legalPages } from '@/data/legal';
 import { translations, localePrefixes, type Language } from '@/i18n';
 import { galleryImages } from '@/data/gallery';
-import { allFaqs } from '@/data/faqs';
+import { allFaqs, getAllFaqs } from '@/data/faqs';
 import { en } from '@/i18n/en';
 import { ar } from '@/i18n/ar';
 
@@ -522,6 +522,20 @@ const localizedPages: LocalizedPageDef[] = [
     descriptionFor: (t) => t.page_blog_sub,
     image: '/images/hero/petra-hero.jpg',
   },
+  {
+    base: '/faq',
+    breadcrumbNameKey: 'nav_faq',
+    titleFor: (t) => t.faq_seo_title,
+    descriptionFor: (t) => t.faq_seo_desc,
+    image: '/images/hero/petra-hero.jpg',
+  },
+  {
+    base: '/entry-fees',
+    breadcrumbNameKey: 'nav_entry_fees',
+    titleFor: (t) => t.ef_seo_title,
+    descriptionFor: (t) => t.ef_seo_desc,
+    image: '/images/hero/petra-hero.jpg',
+  },
 ];
 
 /** Hand-tuned Arabic homepage title carries over unchanged from the previous copy. */
@@ -541,13 +555,34 @@ function buildHreflang(base: string): Partial<Record<Language, string>> {
   return map;
 }
 
+const faqRoute: SeoRoute = {
+  path: '/faq',
+  title: 'Jordan Travel FAQ — Amman, Petra, Jerash, Aqaba & Dead Sea',
+  description:
+    'Answers to the questions travelers ask most about Jordan: safety, best time to visit, entrance fees, how many days you need, and how to get to Petra, Jerash, Aqaba and the Dead Sea.',
+  image: '/images/hero/petra-hero.jpg',
+  breadcrumbName: 'FAQ',
+  extraNodes: [faqPageNode(`${B}/faq`, allFaqs)],
+};
+
+const entryFeesRoute: SeoRoute = {
+  path: '/entry-fees',
+  title: 'Jordan Entry Ticket Prices — Petra, Jerash, Wadi Rum & More',
+  description:
+    'Current entrance fees for Jordan attractions without the Jordan Pass: Petra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, Baptism Site 12 JD, Mount Nebo 3 JD and more, in one table.',
+  image: '/images/hero/petra-hero.jpg',
+  breadcrumbName: 'Entry Ticket Prices',
+};
+
 /** English + Arabic entries for the shared top-level pages (kept for continuity). */
 const englishAndArabicRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
   const routes: SeoRoute[] = [];
   const hreflang = buildHreflang(page.base);
 
   // English (root) entry augments the matching staticRoutes entry with hreflang.
-  const enRoute = staticRoutes.find((r) => r.path === (page.base || '/'));
+  const enRoute =
+    staticRoutes.find((r) => r.path === (page.base || '/')) ??
+    (page.base === '/faq' ? faqRoute : page.base === '/entry-fees' ? entryFeesRoute : undefined);
   if (enRoute) {
     enRoute.hreflang = hreflang;
     if (page.base === '') {
@@ -566,7 +601,12 @@ const englishAndArabicRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
     lang: 'ar',
     breadcrumbName: page.breadcrumbNameKey ? arTr[page.breadcrumbNameKey] : undefined,
     hreflang,
-    extraNodes: page.base === '' ? [faqPageNode(`${B}${arPath}`, homeFaqsAr)] : undefined,
+    extraNodes:
+      page.base === ''
+        ? [faqPageNode(`${B}${arPath}`, homeFaqsAr)]
+        : page.base === '/faq'
+          ? [faqPageNode(`${B}${arPath}`, getAllFaqs('ar'))]
+          : undefined,
   });
 
   return routes;
@@ -588,7 +628,12 @@ const otherLocaleRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
       lang,
       breadcrumbName: page.breadcrumbNameKey ? tr[page.breadcrumbNameKey] : undefined,
       hreflang,
-      extraNodes: page.base === '' ? [faqPageNode(pageUrl, homeFaqsFor(lang))] : undefined,
+      extraNodes:
+        page.base === ''
+          ? [faqPageNode(pageUrl, homeFaqsFor(lang))]
+          : page.base === '/faq'
+            ? [faqPageNode(pageUrl, getAllFaqs(lang))]
+            : undefined,
     } satisfies SeoRoute;
   });
 });
@@ -600,25 +645,6 @@ const culinaryRoute: SeoRoute = {
     'Taste Jordan with a local guide: mansaf feasts in Amman, Bedouin zarb dinners in Wadi Rum, knafeh in downtown souks, Red Sea seafood in Aqaba and cooking classes. Book by WhatsApp.',
   image: '/images/culinary/mezze.png',
   breadcrumbName: 'Culinary Experiences',
-};
-
-const faqRoute: SeoRoute = {
-  path: '/faq',
-  title: 'Jordan Travel FAQ — Amman, Petra, Jerash, Aqaba & Dead Sea',
-  description:
-    'Answers to the questions travelers ask most about Jordan: safety, best time to visit, entrance fees, how many days you need, and how to get to Petra, Jerash, Aqaba and the Dead Sea.',
-  image: '/images/hero/petra-hero.jpg',
-  breadcrumbName: 'FAQ',
-  extraNodes: [faqPageNode(`${B}/faq`, allFaqs)],
-};
-
-const entryFeesRoute: SeoRoute = {
-  path: '/entry-fees',
-  title: 'Jordan Entry Ticket Prices — Petra, Jerash, Wadi Rum & More',
-  description:
-    'Current entrance fees for Jordan attractions without the Jordan Pass: Petra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, Baptism Site 12 JD, Mount Nebo 3 JD and more, in one table.',
-  image: '/images/hero/petra-hero.jpg',
-  breadcrumbName: 'Entry Ticket Prices',
 };
 
 const legalRoutes: SeoRoute[] = legalPages.map((page) => ({

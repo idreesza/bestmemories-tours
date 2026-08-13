@@ -1,3 +1,11 @@
+import type { Language } from '@/i18n';
+import { faqCategoriesAr } from './faqs.ar';
+import { faqCategoriesFr } from './faqs.fr';
+import { faqCategoriesEs } from './faqs.es';
+import { faqCategoriesZh } from './faqs.zh';
+import { faqCategoriesIt } from './faqs.it';
+import { faqCategoriesPt } from './faqs.pt';
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -235,3 +243,22 @@ export const faqCategories: FaqCategory[] = [
 ];
 
 export const allFaqs: FaqItem[] = faqCategories.flatMap((c) => c.items);
+
+/** Fully translated FAQ content per language (same categories/ids/order). */
+export const faqCategoriesByLang: Record<Language, FaqCategory[]> = {
+  en: faqCategories,
+  ar: faqCategoriesAr,
+  fr: faqCategoriesFr,
+  es: faqCategoriesEs,
+  zh: faqCategoriesZh,
+  it: faqCategoriesIt,
+  pt: faqCategoriesPt,
+};
+
+export function getFaqCategories(lang: Language): FaqCategory[] {
+  return faqCategoriesByLang[lang] ?? faqCategories;
+}
+
+export function getAllFaqs(lang: Language): FaqItem[] {
+  return getFaqCategories(lang).flatMap((c) => c.items);
+}

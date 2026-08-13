@@ -54,6 +54,8 @@ export const localizedBasePaths = [
   '/contact',
   '/custom-tour',
   '/blog',
+  '/faq',
+  '/entry-fees',
 ] as const;
 
 export type LocalizedBasePath = (typeof localizedBasePaths)[number];

@@ -276,6 +276,36 @@ export const fr: Record<keyof typeof en, string> = {
   tours_cta_b3: "✓ Dates flexibles",
   tours_cta_b4: "✓ Tous les groupes sont les bienvenus",
 
+  // Shared CTAs
+  plan_trip_kicker: "Planifiez votre voyage",
+  browse_tours: "Parcourir les circuits",
+
+  // FAQ page
+  faq_page_title: "Questions fréquentes",
+  faq_page_sub: "Tout ce que les voyageurs nous demandent sur Amman, Pétra, Jerash, Aqaba et la mer Morte — répondu par notre équipe locale en Jordanie.",
+  faq_nav_aria: "Catégories de FAQ",
+  faq_cta_title: "Vous avez encore une question ?",
+  faq_cta_sub: "Posez-nous votre question directement sur WhatsApp — nous répondons en quelques minutes — ou parcourez nos circuits privés.",
+  faq_whatsapp_msg: "Bonjour ! J'ai une question sur un voyage en Jordanie qui n'est pas abordée dans votre FAQ.",
+  faq_seo_title: "FAQ voyage Jordanie — Amman, Pétra, Jerash, Aqaba & mer Morte",
+  faq_seo_desc: "Réponses aux questions que les voyageurs se posent le plus sur la Jordanie : sécurité, meilleure période pour visiter, droits d'entrée, nombre de jours nécessaires, et comment rejoindre Pétra, Jerash, Aqaba et la mer Morte.",
+
+  // Entry Ticket Prices page
+  ef_page_title: "Prix des billets d'entrée",
+  ef_page_sub: "Droits d'entrée officiels des sites les plus visités de Jordanie, pour les voyageurs qui paient à l'entrée sans Jordan Pass.",
+  ef_jp_note_1: "Ce sont des droits d'entrée individuels payés sur chaque site. Si vous possédez un",
+  ef_jp_note_2: ", bon nombre de ces sites — dont Pétra, le Wadi Rum, Jerash et bien d'autres — sont déjà couverts, et le pass vous dispense également des frais de visa touristique.",
+  ef_col_ticket_fee: "Prix du billet (sans Jordan Pass)",
+  ef_guide_title: "Prix des guides privés",
+  ef_guide_note: "Ce sont des frais de guide local optionnels, payés directement sur place si vous souhaitez un guide agréé sur un site précis. Ils sont distincts de nos forfaits de circuits privés, qui incluent toujours votre propre chauffeur professionnel.",
+  ef_included: "Inclus avec le prix du billet",
+  ef_currency_note: "Les prix sont en dinars jordaniens (JD) et peuvent changer — nous confirmerons toujours les tarifs en vigueur lors de votre réservation avec nous.",
+  ef_cta_title: "Vous ne savez pas si le Jordan Pass vaut le coup pour votre voyage ?",
+  ef_cta_sub: "Indiquez-nous votre itinéraire sur WhatsApp et nous ferons le calcul pour vous — ou parcourez nos circuits privés aux prix transparents.",
+  ef_whatsapp_msg: "Bonjour ! J'ai une question sur les prix des billets d'entrée et le Jordan Pass.",
+  ef_seo_title: "Prix des billets d'entrée en Jordanie — Pétra, Jerash, Wadi Rum & plus",
+  ef_seo_desc: "Droits d'entrée actuels des attractions de Jordanie sans le Jordan Pass : Pétra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, site du Baptême 12 JD, mont Nébo 3 JD et bien d'autres, dans un seul tableau.",
+
   // Jordan Pass locations
   loc_mount_nebo: "Mont Nébo",
   loc_madaba_churches: "Églises de Madaba",

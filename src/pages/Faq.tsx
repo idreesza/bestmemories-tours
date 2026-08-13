@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import { faqCategories } from '@/data/faqs';
-
-const WHATSAPP_URL =
-  'https://wa.me/962796544443?text=' +
-  encodeURIComponent("Hello! I have a question about visiting Jordan that isn't covered in your FAQ.");
+import { getFaqCategories } from '@/data/faqs';
+import { useTranslation } from '@/hooks/useTranslation';
+import { getLocalizedPath } from '@/i18n';
 
 export default function Faq() {
+  const { t, lang } = useTranslation();
   const [open, setOpen] = useState<string | null>(null);
+  const faqCategories = getFaqCategories(lang);
+  const whatsappUrl = 'https://wa.me/962796544443?text=' + encodeURIComponent(t('faq_whatsapp_msg'));
 
   return (
     <div className="pt-20">
@@ -16,24 +17,21 @@ export default function Faq() {
       <section className="bg-[#1a1a0f] py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-[#e8d5a3] text-sm font-semibold tracking-[0.2em] uppercase mb-3">
-            Plan Your Trip
+            {t('plan_trip_kicker')}
           </p>
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Frequently Asked Questions
+            {t('faq_page_title')}
           </h1>
-          <p className="text-[#a89f8d] mt-4 max-w-2xl mx-auto">
-            Everything travelers ask us about Amman, Petra, Jerash, Aqaba and the Dead Sea —
-            answered by our local team in Jordan.
-          </p>
+          <p className="text-[#a89f8d] mt-4 max-w-2xl mx-auto">{t('faq_page_sub')}</p>
         </div>
       </section>
 
       {/* Category quick nav */}
       <nav
-        aria-label="FAQ categories"
+        aria-label={t('faq_nav_aria')}
         className="sticky top-20 z-20 bg-[#faf7f0]/95 backdrop-blur border-b border-[#e8d5a3]"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap gap-2 py-3 justify-center">
@@ -71,7 +69,7 @@ export default function Faq() {
                         onClick={() => setOpen(isOpen ? null : key)}
                         aria-expanded={isOpen}
                         aria-controls={`faq-a-${key}`}
-                        className="w-full flex items-center justify-between p-5 text-left"
+                        className="w-full flex items-center justify-between p-5 text-start"
                       >
                         <span className="font-semibold text-[#1a1a0f] pr-4">{faq.q}</span>
                         <ChevronDown
@@ -104,26 +102,24 @@ export default function Faq() {
             className="text-2xl sm:text-3xl font-bold text-white mb-3"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Still have a question?
+            {t('faq_cta_title')}
           </h2>
-          <p className="text-[#a89f8d] mb-6">
-            Ask us directly on WhatsApp — we answer within minutes — or browse our private tours.
-          </p>
+          <p className="text-[#a89f8d] mb-6">{t('faq_cta_sub')}</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href={WHATSAPP_URL}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#25d366] text-white font-semibold px-6 py-3 rounded-full hover:bg-[#1fb857] transition-colors"
             >
               <MessageCircle size={18} />
-              Chat on WhatsApp
+              {t('whatsapp_float')}
             </a>
             <Link
-              to="/tours"
+              to={getLocalizedPath('/tours', lang)}
               className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-6 py-3 rounded-full hover:bg-white/20 transition-colors"
             >
-              Browse Tours
+              {t('browse_tours')}
             </Link>
           </div>
         </div>

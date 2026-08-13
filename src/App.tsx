@@ -59,6 +59,8 @@ function App() {
               <Route path={`${prefix}/contact`} element={<Contact />} />
               <Route path={`${prefix}/custom-tour`} element={<CustomTour />} />
               <Route path={`${prefix}/blog`} element={<Blog />} />
+              <Route path={`${prefix}/faq`} element={<Faq />} />
+              <Route path={`${prefix}/entry-fees`} element={<EntryFees />} />
             </Route>
           );
         })}

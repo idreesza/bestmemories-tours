@@ -294,6 +294,36 @@ export const zh: Record<keyof typeof en, string> = {
   tours_cta_b3: "✓ 日期灵活",
   tours_cta_b4: "✓ 欢迎任何规模的团队",
 
+  // Shared CTAs
+  plan_trip_kicker: "规划您的行程",
+  browse_tours: "浏览行程",
+
+  // FAQ page
+  faq_page_title: "常见问题",
+  faq_page_sub: "旅行者向我们咨询的关于安曼、佩特拉、杰拉什、亚喀巴和死海的一切问题——由我们在约旦的当地团队为您解答。",
+  faq_nav_aria: "常见问题分类",
+  faq_cta_title: "还有疑问吗？",
+  faq_cta_sub: "直接在 WhatsApp 上向我们咨询——我们几分钟内即可回复——或浏览我们的私人行程。",
+  faq_whatsapp_msg: "您好！我有一个关于游览约旦的问题，在您的常见问题中没有找到答案。",
+  faq_seo_title: "约旦旅行常见问题——安曼、佩特拉、杰拉什、亚喀巴与死海",
+  faq_seo_desc: "解答旅行者关于约旦最常问的问题：安全状况、最佳游览时间、门票价格、需要待几天，以及如何前往佩特拉、杰拉什、亚喀巴和死海。",
+
+  // Entry Ticket Prices page
+  ef_page_title: "门票价格",
+  ef_page_sub: "约旦最热门景点的官方门票费用，适用于未持 Jordan Pass、在景点入口现场付费的旅行者。",
+  ef_jp_note_1: "这些是在各景点现场支付的单独门票费用。如果您持有",
+  ef_jp_note_2: "，其中许多景点——包括佩特拉、瓦地伦、杰拉什等——已经涵盖在内，而且该通行证还可免除您的旅游签证费。",
+  ef_col_ticket_fee: "门票费用（无 Jordan Pass）",
+  ef_guide_title: "私人导游价格",
+  ef_guide_note: "如果您希望在某个特定景点聘请持证的现场导游，这些是直接在现场支付的可选当地导游费用。它们与我们的私人行程套餐相互独立，而我们的套餐始终包含您专属的专业司机。",
+  ef_included: "已包含在门票价格中",
+  ef_currency_note: "价格以约旦第纳尔（JD）计价，可能会有变动——当您向我们预订时，我们会始终为您确认当前的费用。",
+  ef_cta_title: "不确定 Jordan Pass 对您的行程是否划算？",
+  ef_cta_sub: "在 WhatsApp 上告诉我们您的行程安排，我们会为您算一算——或浏览我们价格透明的私人行程。",
+  ef_whatsapp_msg: "您好！我有一个关于门票价格和 Jordan Pass 的问题。",
+  ef_seo_title: "约旦门票价格——佩特拉、杰拉什、瓦地伦等",
+  ef_seo_desc: "未使用 Jordan Pass 时约旦各景点的当前门票费用：佩特拉 50 JD、杰拉什 10 JD、瓦地伦 7 JD、受洗地 12 JD、尼波山 3 JD 等，一表尽览。",
+
   // Jordan Pass locations
   loc_mount_nebo: "尼波山",
   loc_madaba_churches: "马达巴教堂",
