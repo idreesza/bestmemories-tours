@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import { MessageCircle, Ticket } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
-import { entranceFees } from '@/data/entry-fees';
+import { entranceFees, guideFees } from '@/data/entry-fees';
+import { UserRound } from 'lucide-react';
 
 const WHATSAPP_URL =
   'https://wa.me/962796544443?text=' +
@@ -67,6 +68,44 @@ export default function EntryFees() {
                     <td className="px-4 py-3 border-b border-[#e8e0d0] text-[#1a1a0f]">{t(loc)}</td>
                     <td className="px-4 py-3 border-b border-[#e8e0d0] text-[#1a1a0f] font-medium">
                       {fee}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Private Guide Prices */}
+          <h2
+            className="text-2xl sm:text-3xl font-bold text-[#1a1a0f] mt-14 mb-6"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            Private Guide Prices
+          </h2>
+
+          <div className="bg-[#f5edd8] border border-[#e8d5a3] rounded-xl p-5 mb-8 flex items-start gap-3">
+            <UserRound size={20} className="shrink-0 text-[#2d5016] mt-0.5" />
+            <p className="text-sm text-[#4a4535] leading-relaxed">
+              These are optional local guide fees paid directly on-site if you'd like a licensed
+              site guide at a specific attraction. They are separate from our private tour
+              packages, which always include your own professional driver.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm sm:text-base bg-white rounded-xl overflow-hidden shadow-sm">
+              <thead>
+                <tr className="bg-[#2d5016] text-white">
+                  <th className="text-left px-4 py-3 font-semibold">{t('jp_col_location')}</th>
+                  <th className="text-left px-4 py-3 font-semibold">Guide Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {guideFees.map(([loc, fee], i) => (
+                  <tr key={loc} className={i % 2 === 1 ? 'bg-[#f5edd8]/60' : ''}>
+                    <td className="px-4 py-3 border-b border-[#e8e0d0] text-[#1a1a0f]">{t(loc)}</td>
+                    <td className="px-4 py-3 border-b border-[#e8e0d0] text-[#1a1a0f] font-medium">
+                      {fee === 'included' ? 'Included With Ticket Price' : fee}
                     </td>
                   </tr>
                 ))}

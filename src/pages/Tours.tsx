@@ -4,19 +4,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { tours, tourCategories, getWhatsAppLink, tierPrice, formatPrice, type Tour } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
-import { t as translate, type TranslationKey } from '@/i18n';
+import { t as translate } from '@/i18n';
 
-import { entranceFees } from '@/data/entry-fees';
-
-const guideFees: [TranslationKey, string][] = [
-  ['loc_petra', '50 JD'],
-  ['loc_citadel', '30 JD'],
-  ['loc_jerash', '30 JD'],
-  ['loc_ajloun_castle', '15 JD'],
-  ['loc_umm_qais', '15 JD'],
-  ['loc_baptism_site', 'included'],
-  ['loc_roman_theater', '20 JD'],
-];
+import { entranceFees, guideFees } from '@/data/entry-fees';
 
 function PricingTable({ tour }: { tour: Tour }) {
   return (

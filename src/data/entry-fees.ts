@@ -14,3 +14,14 @@ export const entranceFees: [TranslationKey, string][] = [
   ['loc_roman_theater', '2 JD'],
   ['loc_citadel', '3 JD'],
 ];
+
+/** Optional on-site private guide fees, in JD ('included' = covered by the ticket price). */
+export const guideFees: [TranslationKey, string][] = [
+  ['loc_petra', '50 JD'],
+  ['loc_citadel', '30 JD'],
+  ['loc_jerash', '30 JD'],
+  ['loc_ajloun_castle', '15 JD'],
+  ['loc_umm_qais', '15 JD'],
+  ['loc_baptism_site', 'included'],
+  ['loc_roman_theater', '20 JD'],
+];
