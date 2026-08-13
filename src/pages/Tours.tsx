@@ -4,67 +4,68 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { tours, tourCategories, getWhatsAppLink, tierPrice, formatPrice, type Tour } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
+import { t as translate, type TranslationKey } from '@/i18n';
 
-const entranceFees: [string, string][] = [
-  ['Mount Nebo', '3 JD'],
-  ['Madaba Churches', '11 JD'],
-  ['Baptism Site', '12 JD'],
-  ['Petra', '50 JD'],
-  ['Wadi Rum', '7 JD'],
-  ['Ajloun Castle', '3 JD'],
-  ['Jerash', '10 JD'],
-  ['Umm Qais', '5 JD'],
-  ['Blue Mosque', '1 JD'],
-  ['Roman Theater', '2 JD'],
-  ['The Citadel', '3 JD'],
+const entranceFees: [TranslationKey, string][] = [
+  ['loc_mount_nebo', '3 JD'],
+  ['loc_madaba_churches', '11 JD'],
+  ['loc_baptism_site', '12 JD'],
+  ['loc_petra', '50 JD'],
+  ['loc_wadi_rum', '7 JD'],
+  ['loc_ajloun_castle', '3 JD'],
+  ['loc_jerash', '10 JD'],
+  ['loc_umm_qais', '5 JD'],
+  ['loc_blue_mosque', '1 JD'],
+  ['loc_roman_theater', '2 JD'],
+  ['loc_citadel', '3 JD'],
 ];
 
-const guideFees: [string, string][] = [
-  ['Petra', '50 JD'],
-  ['The Citadel', '30 JD'],
-  ['Jerash', '30 JD'],
-  ['Ajloun Castle', '15 JD'],
-  ['Umm Qais', '15 JD'],
-  ['Baptism Site', 'Included with ticket'],
-  ['Roman Theater', '20 JD'],
+const guideFees: [TranslationKey, string][] = [
+  ['loc_petra', '50 JD'],
+  ['loc_citadel', '30 JD'],
+  ['loc_jerash', '30 JD'],
+  ['loc_ajloun_castle', '15 JD'],
+  ['loc_umm_qais', '15 JD'],
+  ['loc_baptism_site', 'included'],
+  ['loc_roman_theater', '20 JD'],
 ];
 
 function PricingTable({ tour }: { tour: Tour }) {
   return (
     <div className="border border-[#e8e0d0] rounded-xl overflow-hidden mb-4">
       <div className="flex justify-between items-center px-3.5 py-2.5 bg-[#2d5016] text-white">
-        <span className="text-sm text-white/85">1 Guest</span>
+        <span className="text-sm text-white/85">{translate('pt_1_guest')}</span>
         <span className="text-lg font-bold">{formatPrice(tour.price)}</span>
       </div>
       <div className="flex justify-between items-center px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
-        <span className="text-[#4a4535]">2 Guests</span>
+        <span className="text-[#4a4535]">{translate('pt_2_guests')}</span>
         <span className="font-semibold text-[#1a1a0f]">
           {formatPrice(tierPrice(tour.price, 2))}
-          <span className="text-[11px] text-[#7a7060] font-normal ml-1">/person · 20% off each</span>
+          <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_off_20')}</span>
         </span>
       </div>
       {tour.groupPricingOnRequest ? (
         <div className="flex justify-between items-center px-3.5 py-2 text-sm">
-          <span className="text-[#4a4535]">3–4+ Guests</span>
+          <span className="text-[#4a4535]">{translate('pt_3_4_guests')}</span>
           <span className="font-semibold text-[#1a1a0f]">
-            Ask via WhatsApp
-            <span className="text-[11px] text-[#7a7060] font-normal ml-1">for group rates</span>
+            {translate('pt_ask_whatsapp')}
+            <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_group_rates')}</span>
           </span>
         </div>
       ) : (
         <>
           <div className="flex justify-between items-center px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
-            <span className="text-[#4a4535]">3 Guests</span>
+            <span className="text-[#4a4535]">{translate('pt_3_guests')}</span>
             <span className="font-semibold text-[#1a1a0f]">
               {formatPrice(tierPrice(tour.price, 3))}
-              <span className="text-[11px] text-[#7a7060] font-normal ml-1">/person · 30% off each</span>
+              <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_off_30')}</span>
             </span>
           </div>
           <div className="flex justify-between items-center px-3.5 py-2 text-sm">
-            <span className="text-[#4a4535]">4 Guests</span>
+            <span className="text-[#4a4535]">{translate('pt_4_guests')}</span>
             <span className="font-semibold text-[#1a1a0f]">
               {formatPrice(tierPrice(tour.price, 4))}
-              <span className="text-[11px] text-[#7a7060] font-normal ml-1">/person · 40% off each</span>
+              <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_off_40')}</span>
             </span>
           </div>
         </>
@@ -88,7 +89,7 @@ export default function Tours() {
       <section className="relative py-16 lg:py-20 bg-gradient-to-br from-[#2d5016] via-[#3d6b1f] to-[#8a4318] overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-[#e8d5a3] text-xs sm:text-sm font-semibold tracking-[0.2em] mb-3">
-            PRIVATE TOURS · JORDAN
+            {t('tours_hero_eyebrow')}
           </p>
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
@@ -97,7 +98,7 @@ export default function Tours() {
             {t('page_tours_title')}
           </h1>
           <p className="text-white/85 mt-4 max-w-xl mx-auto text-lg">
-            Every tour is private — exclusively for your group. No mixing with strangers. No waiting. Just Jordan.
+            {t('tours_hero_sub')}
           </p>
 
           {/* Filter tabs */}
@@ -124,11 +125,11 @@ export default function Tours() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center sm:items-stretch divide-y sm:divide-y-0 sm:divide-x divide-white/20">
             {[
-              { icon: <Users size={22} />, label: '1st Guest', desc: 'Full price as listed' },
-              { icon: <BadgePercent size={22} />, label: '2nd Guest', desc: '20% discount' },
-              { icon: <BadgePercent size={22} />, label: '3rd Guest', desc: '30% discount' },
-              { icon: <BadgePercent size={22} />, label: '4th Guest', desc: '40% discount' },
-              { icon: <Baby size={22} />, label: 'Children', desc: 'Under 3: FREE · Ages 3–12: 40% discount' },
+              { icon: <Users size={22} />, label: t('pricing_guest_1'), desc: t('pricing_guest_1_desc') },
+              { icon: <BadgePercent size={22} />, label: t('pricing_guest_2'), desc: t('pricing_guest_2_desc') },
+              { icon: <BadgePercent size={22} />, label: t('pricing_guest_3'), desc: t('pricing_guest_3_desc') },
+              { icon: <BadgePercent size={22} />, label: t('pricing_guest_4'), desc: t('pricing_guest_4_desc') },
+              { icon: <Baby size={22} />, label: t('pricing_children'), desc: t('pricing_children_desc') },
             ].map((rule) => (
               <div key={rule.label} className="flex items-center gap-3 px-6 py-3 text-white w-full sm:w-auto justify-center">
                 <span className="text-[#e8d5a3]">{rule.icon}</span>
@@ -140,9 +141,9 @@ export default function Tours() {
             ))}
           </div>
           <p className="text-center text-white/85 text-sm mt-4">
-            <strong>Have a Jordan Pass?</strong> Entry fees to most sites are included —{' '}
+            <strong>{t('pricing_jp_bold')}</strong> {t('pricing_jp_text')}{' '}
             <a href="#jordan-pass" className="text-[#e8d5a3] underline underline-offset-2">
-              see the Jordan Pass table below
+              {t('pricing_jp_link')}
             </a>.
           </p>
         </div>
@@ -152,7 +153,7 @@ export default function Tours() {
       <section className="py-12 bg-[#faf7f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-[#7a7060] text-sm mb-6">
-            Showing {filtered.length} tour{filtered.length !== 1 ? 's' : ''} — all prices in USD
+            {t('tours_showing').replace('{count}', String(filtered.length))}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -190,7 +191,7 @@ export default function Tours() {
                     )}
 
                     <div className="text-xs text-[#4a4535] mb-4 px-3 py-2 bg-[#f5edd8] rounded-lg border-l-[3px] border-[#2d5016]">
-                      <span className="font-semibold text-[#2d5016] mr-1">Included:</span>
+                      <span className="font-semibold text-[#2d5016] mr-1">{t('tour_included_label')}</span>
                       {tour.includes.join(' + ')}
                     </div>
 
@@ -198,7 +199,7 @@ export default function Tours() {
 
                     {tour.optionals && (
                       <div className="mb-4 px-3 py-2.5 bg-[#fff8f0] border border-[#f0d5b0] rounded-lg">
-                        <p className="text-[11px] font-semibold text-[#8a4318] mb-1">Optional add-ons:</p>
+                        <p className="text-[11px] font-semibold text-[#8a4318] mb-1">{t('tour_optionals_label')}</p>
                         <ul className="list-disc pl-4 space-y-0.5">
                           {tour.optionals.map((opt) => (
                             <li key={opt} className="text-xs text-[#4a4535]">{opt}</li>
@@ -234,12 +235,12 @@ export default function Tours() {
 
           {filtered.length === 0 && (
             <div className="text-center py-20">
-              <p className="text-[#7a7060] text-lg">No tours match your selected filter.</p>
+              <p className="text-[#7a7060] text-lg">{t('tours_no_match')}</p>
               <button
                 onClick={() => setActiveFilter('all')}
                 className="mt-4 px-6 py-2 bg-[#2d5016] text-white rounded-full hover:bg-[#3d6b1f] transition-colors"
               >
-                Show All Tours
+                {t('tours_show_all')}
               </button>
             </div>
           )}
@@ -254,30 +255,29 @@ export default function Tours() {
               className="text-2xl sm:text-3xl font-bold text-[#1a1a0f] mb-3"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Jordan Pass — Entry Fees Explained
+              {t('jp_title')}
             </h2>
             <p className="text-[#4a4535]">
-              The <strong>Jordan Pass</strong> includes entry to most major sites and your Jordan
-              visa fee. If you don't have one, here are the standard entry ticket prices per person:
+              {t('jp_intro')}
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             <div>
               <h3 className="text-lg font-bold text-[#2d5016] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Entrance Fees (without Jordan Pass)
+                {t('jp_entrance_title')}
               </h3>
               <table className="w-full text-sm bg-white rounded-xl overflow-hidden shadow-sm">
                 <thead>
                   <tr className="bg-[#2d5016] text-white">
-                    <th className="text-left px-4 py-3 font-semibold">Location</th>
-                    <th className="text-left px-4 py-3 font-semibold">Ticket Price</th>
+                    <th className="text-left px-4 py-3 font-semibold">{t('jp_col_location')}</th>
+                    <th className="text-left px-4 py-3 font-semibold">{t('jp_col_ticket')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {entranceFees.map(([loc, fee], i) => (
                     <tr key={loc} className={i % 2 === 1 ? 'bg-[#f5edd8]/60' : ''}>
-                      <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{loc}</td>
+                      <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{t(loc)}</td>
                       <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{fee}</td>
                     </tr>
                   ))}
@@ -287,27 +287,26 @@ export default function Tours() {
 
             <div>
               <h3 className="text-lg font-bold text-[#2d5016] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Optional Guide Fees (per tour)
+                {t('jp_guide_title')}
               </h3>
               <table className="w-full text-sm bg-white rounded-xl overflow-hidden shadow-sm">
                 <thead>
                   <tr className="bg-[#2d5016] text-white">
-                    <th className="text-left px-4 py-3 font-semibold">Location</th>
-                    <th className="text-left px-4 py-3 font-semibold">Guide Price</th>
+                    <th className="text-left px-4 py-3 font-semibold">{t('jp_col_location')}</th>
+                    <th className="text-left px-4 py-3 font-semibold">{t('jp_col_guide')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {guideFees.map(([loc, fee], i) => (
                     <tr key={loc} className={i % 2 === 1 ? 'bg-[#f5edd8]/60' : ''}>
-                      <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{loc}</td>
-                      <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{fee}</td>
+                      <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{t(loc)}</td>
+                      <td className="px-4 py-2.5 border-b border-[#e8e0d0] text-[#1a1a0f]">{fee === 'included' ? t('jp_included_ticket') : fee}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <p className="text-xs text-[#7a7060] mt-3 px-3 py-2.5 bg-[#fff8f0] rounded-lg border-l-[3px] border-[#c0622a]">
-                Guides are optional for groups under 8 people. For groups of 8 or more, a licensed
-                guide is required.
+                {t('jp_guide_note')}
               </p>
             </div>
           </div>
@@ -315,17 +314,14 @@ export default function Tours() {
           <div className="flex gap-4 items-start bg-white rounded-xl px-6 py-5 shadow-sm border-l-4 border-[#2d5016] max-w-3xl mx-auto">
             <span className="text-2xl shrink-0" aria-hidden="true">💳</span>
             <p className="text-sm text-[#4a4535] leading-relaxed">
-              <strong>Our tip:</strong> The Jordan Pass (from ~$70 USD) includes entry to Petra,
-              Jerash, Ajloun, Umm Qais, Mount Nebo, Madaba, Baptism Site, Roman Theater, The Citadel,
-              and many more sites — plus your tourist visa on arrival. If you're staying 3+ nights in
-              Jordan and visiting multiple sites, it saves money.{' '}
+              <strong>{t('jp_tip_bold')}</strong> {t('jp_tip')}{' '}
               <a
                 href="https://www.jordanpass.jo"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#2d5016] underline underline-offset-2 font-medium"
               >
-                Learn more at jordanpass.jo →
+                {t('jp_tip_link')}
               </a>
             </p>
           </div>
@@ -339,10 +335,10 @@ export default function Tours() {
             className="text-2xl sm:text-3xl font-bold text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Can't find what you're looking for?
+            {t('tours_cta_title')}
           </h2>
           <p className="text-white/85 mb-8 max-w-md mx-auto">
-            Tell us your dates, group size, and interests — we'll build your perfect Jordan itinerary.
+            {t('tours_cta_sub')}
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-6">
             <a
@@ -352,20 +348,20 @@ export default function Tours() {
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-colors"
             >
               <MessageCircle size={20} />
-              WhatsApp for Custom Tour
+              {t('tours_cta_whatsapp')}
             </a>
             <Link
               to="/custom-tour"
               className="inline-flex items-center px-7 py-3.5 border border-white/60 text-white font-semibold rounded-full hover:bg-white hover:text-[#2d5016] transition-colors"
             >
-              Build My Itinerary
+              {t('tours_cta_build')}
             </Link>
           </div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/75">
-            <span>✓ Private tours only — never shared</span>
-            <span>✓ Free quote — no obligation</span>
-            <span>✓ Flexible dates</span>
-            <span>✓ All group sizes welcome</span>
+            <span>{t('tours_cta_b1')}</span>
+            <span>{t('tours_cta_b2')}</span>
+            <span>{t('tours_cta_b3')}</span>
+            <span>{t('tours_cta_b4')}</span>
           </div>
         </div>
       </section>
