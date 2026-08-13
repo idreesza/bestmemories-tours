@@ -177,6 +177,11 @@ export const ar: Record<keyof typeof en, string> = {
   page_blog_sub: "نصائح وأدلة وإلهام لزيارة الأردن — بقلم مرشدين محليين لديهم أكثر من 15 عامًا من الخبرة.",
 
   filter_all: "جميع الجولات",
+  filter_dead_sea: "البحر الميت",
+  filter_madaba: "مادبا والمواقع الدينية",
+  filter_jerash: "جرش والشمال",
+  filter_amman: "مدينة عمّان",
+  filter_petra: "البتراء ووادي رم",
   filter_day_trips: "جولات يومية",
   filter_multi_day: "متعددة الأيام",
   filter_adventure: "مغامرة",

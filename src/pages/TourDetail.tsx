@@ -136,7 +136,7 @@ export default function TourDetail() {
                 <span className="text-xs text-[#7a7060]">From</span>
                 <div>
                   <span className="text-4xl font-bold text-[#c0622a]">${tour.price}</span>
-                  <span className="text-sm text-[#7a7060] ml-1.5">per person</span>
+                  <span className="text-sm text-[#7a7060] ml-1.5">1st guest · 2nd guest 20% off</span>
                 </div>
               </div>
               <dl className="text-sm space-y-2 border-t border-[#e8d5a3] pt-4 mb-5">
@@ -194,7 +194,7 @@ export default function TourDetail() {
                   <div className="p-4">
                     <h3 className="font-bold text-[#1a1a0f] group-hover:text-[#c0622a] transition-colors">{rt.title}</h3>
                     <p className="text-sm text-[#7a7060] mt-1">
-                      {rd.durationLabel} · From ${rt.price} per person
+                      {rd.durationLabel} · From ${rt.price}
                     </p>
                   </div>
                 </Link>

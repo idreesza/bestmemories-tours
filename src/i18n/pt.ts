@@ -193,6 +193,11 @@ export const pt: Record<keyof typeof en, string> = {
 
   // Filter
   filter_all: "Todos os Passeios",
+  filter_dead_sea: "Mar Morto",
+  filter_madaba: "Madaba e Religioso",
+  filter_jerash: "Jerash e Norte",
+  filter_amman: "Cidade de Amã",
+  filter_petra: "Petra e Wadi Rum",
   filter_day_trips: "Passeios de Um Dia",
   filter_multi_day: "Vários Dias",
   filter_adventure: "Aventura",

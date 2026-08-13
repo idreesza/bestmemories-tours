@@ -177,6 +177,11 @@ export const fr: Record<keyof typeof en, string> = {
   page_blog_sub: "Conseils, guides et inspiration pour visiter la Jordanie — rédigés par des guides locaux avec plus de 15 ans d'expérience.",
 
   filter_all: "Tous les Circuits",
+  filter_dead_sea: "Mer Morte",
+  filter_madaba: "Madaba & Religieux",
+  filter_jerash: "Jerash & Nord",
+  filter_amman: "Ville d’Amman",
+  filter_petra: "Pétra & Wadi Rum",
   filter_day_trips: "Excursions d'un Jour",
   filter_multi_day: "Plusieurs Jours",
   filter_adventure: "Aventure",

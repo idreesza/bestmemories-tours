@@ -193,6 +193,11 @@ export const zh: Record<keyof typeof en, string> = {
 
   // Filter
   filter_all: "全部行程",
+  filter_dead_sea: "死海",
+  filter_madaba: "马达巴与宗教圣地",
+  filter_jerash: "杰拉什与北部",
+  filter_amman: "安曼市区",
+  filter_petra: "佩特拉与瓦地伦",
   filter_day_trips: "一日游",
   filter_multi_day: "多日游",
   filter_adventure: "冒险",

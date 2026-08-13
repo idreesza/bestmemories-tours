@@ -132,7 +132,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Wadi Rum Protected Area, Wadi Rum Village",
     latitude: 29.5765,
     longitude: 35.4208,
-    relatedTourId: "wadi-rum-desert",
+    relatedTourId: "petra-wadi-rum-2day",
   },
   {
     slug: "bedouin-tea-coffee-wadi-musa",
@@ -151,7 +151,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Near Petra Visitor Center, Wadi Musa",
     latitude: 30.3221,
     longitude: 35.4787,
-    relatedTourId: "petra-full-day",
+    relatedTourId: "petra-wadi-rum-2day",
   },
   {
     slug: "maqluba-my-moms-recipe-petra",
@@ -170,7 +170,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Main Street, Wadi Musa, Petra",
     latitude: 30.3195,
     longitude: 35.4795,
-    relatedTourId: "petra-full-day",
+    relatedTourId: "petra-wadi-rum-2day",
   },
   {
     slug: "kebab-al-wadi-petra",
@@ -208,7 +208,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Raghadan Street, City Center, Aqaba",
     latitude: 29.5267,
     longitude: 35.0078,
-    relatedTourId: "aqaba-red-sea",
+    relatedTourId: "petra-wadi-rum-aqaba-2day",
   },
   {
     slug: "grilled-fish-floka-aqaba",
@@ -227,7 +227,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Al-Nahda Street, Aqaba",
     latitude: 29.5312,
     longitude: 35.0063,
-    relatedTourId: "aqaba-red-sea",
+    relatedTourId: "petra-wadi-rum-aqaba-2day",
   },
   {
     slug: "hummus-fuul-al-fardous-aqaba",
@@ -246,7 +246,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Souk Area, City Center, Aqaba",
     latitude: 29.5289,
     longitude: 35.0055,
-    relatedTourId: "aqaba-red-sea",
+    relatedTourId: "petra-wadi-rum-aqaba-2day",
   },
   {
     slug: "musakhan-lebanese-house-jerash",
@@ -284,7 +284,7 @@ export const culinarySeedData: InsertCulinaryExperience[] = [
     address: "Jerash–Ajloun Road, Jerash",
     latitude: 32.2892,
     longitude: 35.8623,
-    relatedTourId: "ajloun-castle",
+    relatedTourId: "jerash-ajloun",
   },
   {
     slug: "fatteh-haret-jdoudna-madaba",

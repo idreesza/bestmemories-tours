@@ -8,10 +8,10 @@ export default function Footer() {
   const { t } = useTranslation();
 
   const tourLinks = [
-    { label: 'Petra Full Day', path: `/tours/${getTourDetailByTourId('petra-full-day')?.slug ?? ''}` },
-    { label: 'Wadi Rum Desert', path: `/tours/${getTourDetailByTourId('wadi-rum-desert')?.slug ?? ''}` },
+    { label: 'Petra & Wadi Rum 2-Day', path: `/tours/${getTourDetailByTourId('petra-wadi-rum-2day')?.slug ?? ''}` },
     { label: 'Dead Sea & Baptism', path: `/tours/${getTourDetailByTourId('dead-sea-baptism')?.slug ?? ''}` },
-    { label: 'Classical Jordan 3-Day', path: `/tours/${getTourDetailByTourId('classical-jordan-3day')?.slug ?? ''}` },
+    { label: 'Amman City & Jerash', path: `/tours/${getTourDetailByTourId('jerash-amman')?.slug ?? ''}` },
+    { label: 'Best of Jordan 3-Day', path: `/tours/${getTourDetailByTourId('classical-jordan-3day')?.slug ?? ''}` },
     { label: t('view_all_tours'), path: '/tours' },
   ];
 

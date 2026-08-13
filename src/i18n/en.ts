@@ -191,6 +191,11 @@ export const en = {
 
   // Filter
   filter_all: "All Tours",
+  filter_dead_sea: "Dead Sea",
+  filter_madaba: "Madaba & Religious",
+  filter_jerash: "Jerash & North",
+  filter_amman: "Amman City",
+  filter_petra: "Petra & Wadi Rum",
   filter_day_trips: "Day Trips",
   filter_multi_day: "Multi-Day",
   filter_adventure: "Adventure",

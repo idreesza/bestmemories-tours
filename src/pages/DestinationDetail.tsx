@@ -162,7 +162,7 @@ export default function DestinationDetail() {
                     <div className="p-4">
                       <h3 className="font-bold text-[#1a1a0f] group-hover:text-[#c0622a] transition-colors">{tour.title}</h3>
                       <p className="text-sm text-[#7a7060] mt-1">
-                        {tour.duration} · From ${tour.price} per person
+                        {tour.duration} · From ${tour.price}
                       </p>
                     </div>
                   </>
@@ -176,9 +176,13 @@ export default function DestinationDetail() {
                     {card}
                   </Link>
                 ) : (
-                  <div key={tour.id} className="group bg-[#faf7f0] rounded-2xl overflow-hidden shadow-sm">
+                  <Link
+                    key={tour.id}
+                    to="/tours"
+                    className="group bg-[#faf7f0] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
+                  >
                     {card}
-                  </div>
+                  </Link>
                 );
               })}
             </div>

@@ -20,7 +20,7 @@ export const destinations: Destination[] = [
     description: 'Carved directly into vibrant red, white, and pink sandstone cliff faces, the prehistoric Jordanian city of Petra was "lost" to the Western world for hundreds of years. This UNESCO World Heritage Site reveals the ingenuity of the Nabataean people who carved an entire city into the rose-red rock more than 2,000 years ago. Walk through the narrow Siq canyon to behold the iconic Treasury facade, then explore the Monastery, Royal Tombs, and ancient amphitheater.',
     image: '/images/hero/petra-hero.jpg',
     tags: ['UNESCO Heritage', 'Ancient City', 'Hiking'],
-    relatedTours: ['petra-full-day', 'petra-wadi-rum-2day', 'classical-jordan-3day'],
+    relatedTours: ['petra-wadi-rum-2day', 'petra-wadi-rum-aqaba-2day', 'classical-jordan-3day'],
   },
   {
     id: 'wadi-rum',
@@ -31,7 +31,7 @@ export const destinations: Destination[] = [
     description: "Also known as the Valley of the Moon, Wadi Rum is a protected desert wilderness in southern Jordan. This dramatic landscape features towering sandstone mountains, natural arches, and ancient rock inscriptions. Experience Bedouin hospitality at a desert camp, ride a camel across golden dunes, take a thrilling 4x4 jeep safari, and watch one of the most spectacular sunsets on Earth. Wadi Rum was famously featured in Lawrence of Arabia.",
     image: '/images/hero/wadi-rum-hero.jpg',
     tags: ['UNESCO Heritage', 'Desert', 'Adventure'],
-    relatedTours: ['wadi-rum-desert', 'petra-wadi-rum-2day', 'classical-jordan-3day'],
+    relatedTours: ['petra-wadi-rum-2day', 'kings-road-3day', 'classical-jordan-3day'],
   },
   {
     id: 'dead-sea',
@@ -75,7 +75,7 @@ export const destinations: Destination[] = [
     description: "Jordan's only coastal city, Aqaba sits on the northern tip of the Red Sea and offers world-class diving and snorkeling among pristine coral reefs. Explore the 14th-century Mamluk Fort, wander through the bustling fish market, and enjoy fresh seafood at waterfront restaurants. With year-round warm waters, spectacular marine life, and luxury beach resorts, Aqaba is the perfect place to relax after exploring Jordan's desert and historical sites.",
     image: '/images/destinations/aqaba.jpg',
     tags: ['Beach', 'Diving', 'Marine Life'],
-    relatedTours: ['aqaba-red-sea'],
+    relatedTours: ['petra-wadi-rum-aqaba-2day', 'complete-jordan-4day'],
   },
   {
     id: 'madaba',
@@ -86,7 +86,7 @@ export const destinations: Destination[] = [
     description: "Known as the 'City of Mosaics,' Madaba is famous for its spectacular Byzantine mosaic art. The crown jewel is the 6th-century Madaba Map, a detailed mosaic floor map of the Holy Land in the Greek Orthodox Church of St. George. This ancient masterpiece is the oldest surviving cartographic depiction of the region. Madaba is also a vibrant city with excellent restaurants, artisan workshops, and a warm, welcoming atmosphere.",
     image: '/images/destinations/madaba.jpg',
     tags: ['Mosaics', 'Byzantine Art', 'Culture'],
-    relatedTours: ['madaba-nebo', 'biblical-jordan'],
+    relatedTours: ['madaba-nebo', 'madaba-nebo-baptism'],
   },
   {
     id: 'mount-nebo',
@@ -97,7 +97,7 @@ export const destinations: Destination[] = [
     description: "According to biblical tradition, Mount Nebo is the mountain from which Moses viewed the Promised Land before his death. Today, it offers one of the most spectacular panoramic views in the Middle East — on a clear day, you can see the Dead Sea, the Jordan Valley, Jericho, and even Jerusalem. The memorial site features a serpentine cross sculpture and excavated remains of a 4th-century church with beautiful mosaic floors.",
     image: '/images/tours/madaba-nebo.jpg',
     tags: ['Biblical Site', 'Viewpoint', 'Religious'],
-    relatedTours: ['madaba-nebo', 'biblical-jordan'],
+    relatedTours: ['madaba-nebo', 'madaba-nebo-baptism'],
   },
   {
     id: 'baptism-site',
@@ -108,7 +108,7 @@ export const destinations: Destination[] = [
     description: "The Baptism Site 'Bethany Beyond the Jordan' is one of the most important Christian pilgrimage destinations in the world. This is where Jesus Christ was baptized by John the Baptist. The UNESCO World Heritage Site includes ancient churches, baptism pools, hermit caves, and the tranquil banks of the Jordan River. Archaeological discoveries have confirmed this as the authentic location described in the New Testament.",
     image: '/images/tours/dead-sea-baptism.jpg',
     tags: ['UNESCO Heritage', 'Christian', 'Pilgrimage'],
-    relatedTours: ['dead-sea-baptism', 'biblical-jordan'],
+    relatedTours: ['dead-sea-baptism', 'madaba-nebo-baptism'],
   },
   {
     id: 'ajloun',
@@ -119,7 +119,7 @@ export const destinations: Destination[] = [
     description: "Ajloun Castle is a remarkable 12th-century fortress built by one of Saladin's generals to defend against Crusader attacks. The castle's impressive architecture includes massive towers, arched halls, and a commanding view of the Jordan Valley. Nearby, the Ajloun Forest Reserve is a rare green oasis of oak, pistachio, and strawberry trees, offering hiking trails through one of Jordan's most beautiful natural landscapes.",
     image: '/images/tours/ajloun-castle.jpg',
     tags: ['Castle', 'Hiking', 'Nature'],
-    relatedTours: ['ajloun-castle'],
+    relatedTours: ['jerash-ajloun', 'jerash-ajloun-umm-qais'],
   },
   {
     id: 'dana',
@@ -130,7 +130,7 @@ export const destinations: Destination[] = [
     description: "The Dana Biosphere Reserve is Jordan's largest nature reserve, encompassing dramatic mountains, sandstone cliffs, and four distinct bio-geographical zones. The 500-year-old Dana Village, built from local stone, perches on a cliff edge overlooking the stunning Wadi Dana gorge. Home to rare wildlife including the Nubian ibex and Syrian wolf, the reserve offers world-class hiking trails through diverse terrain from forested highlands to rocky desert.",
     image: '/images/tours/dana-biosphere.jpg',
     tags: ['Nature Reserve', 'Hiking', 'Wildlife'],
-    relatedTours: ['dana-biosphere'],
+    relatedTours: ['kings-road-3day'],
   },
   {
     id: 'wadi-mujib',
@@ -141,7 +141,7 @@ export const destinations: Destination[] = [
     description: "Wadi Mujib is a spectacular deep canyon that cuts through mountains and descends to the Dead Sea, the lowest nature reserve on Earth. The Siq Trail takes you on an exhilarating adventure through rushing water, climbing waterfalls, and swimming in natural pools surrounded by towering sandstone walls reaching 1,000 meters high. This is Jordan's ultimate adventure experience, suitable for all fitness levels with safety equipment provided.",
     image: '/images/tours/wadi-mujib.jpg',
     tags: ['Adventure', 'Canyon', 'Water Trail'],
-    relatedTours: ['wadi-mujib'],
+    relatedTours: ['dead-sea-main-hot-springs', 'dead-sea-baptism'],
   },
   {
     id: 'main-hot-springs',
@@ -174,6 +174,6 @@ export const destinations: Destination[] = [
     description: "Umm Qais (ancient Gadara) is one of the most impressive Decapolis cities, perched on a hilltop with sweeping views of the Sea of Galilee, the Golan Heights, and the Jordan Valley — you can see Jordan, Israel, and Syria simultaneously. Built from striking black basalt stone, the ruins include a colonnaded street, theater, basilica, and underground burial chambers. The site's cafe offers the most spectacular dining view in Jordan.",
     image: '/images/tours/biblical-jordan.jpg',
     tags: ['Decapolis', 'Ruins', 'Viewpoint'],
-    relatedTours: ['biblical-jordan'],
+    relatedTours: ['madaba-nebo-baptism'],
   },
 ];
