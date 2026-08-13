@@ -6,19 +6,7 @@ import { getTourDetailByTourId } from '@/data/tour-details';
 import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
 import { t as translate, type TranslationKey } from '@/i18n';
 
-const entranceFees: [TranslationKey, string][] = [
-  ['loc_mount_nebo', '3 JD'],
-  ['loc_madaba_churches', '11 JD'],
-  ['loc_baptism_site', '12 JD'],
-  ['loc_petra', '50 JD'],
-  ['loc_wadi_rum', '7 JD'],
-  ['loc_ajloun_castle', '3 JD'],
-  ['loc_jerash', '10 JD'],
-  ['loc_umm_qais', '5 JD'],
-  ['loc_blue_mosque', '1 JD'],
-  ['loc_roman_theater', '2 JD'],
-  ['loc_citadel', '3 JD'],
-];
+import { entranceFees } from '@/data/entry-fees';
 
 const guideFees: [TranslationKey, string][] = [
   ['loc_petra', '50 JD'],

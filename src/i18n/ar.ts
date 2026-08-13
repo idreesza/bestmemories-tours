@@ -9,6 +9,8 @@ export const ar: Record<keyof typeof en, string> = {
   nav_gallery: "معرض الصور",
   nav_blog: "المدونة",
   nav_contact: "تواصل معنا",
+  nav_faq: "الأسئلة الشائعة",
+  nav_entry_fees: "أسعار تذاكر الدخول",
   nav_book_now: "احجز الآن",
 
   hero_eyebrow: "مرشدون وسائقون خاصون في الأردن",

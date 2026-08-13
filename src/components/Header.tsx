@@ -51,6 +51,8 @@ export default function Header() {
     { label: t('nav_gallery'), path: '/gallery' },
     { label: t('nav_culinary'), path: '/culinary-experiences' },
     { label: t('nav_blog'), path: '/blog' },
+    { label: t('nav_faq'), path: '/faq' },
+    { label: t('nav_entry_fees'), path: '/entry-fees' },
     { label: t('nav_contact'), path: '/contact' },
   ];
 

@@ -8,6 +8,8 @@ export const en = {
   nav_gallery: "Gallery",
   nav_blog: "Blog",
   nav_contact: "Contact",
+  nav_faq: "FAQ",
+  nav_entry_fees: "Entry Fees",
   nav_book_now: "Book Now",
 
   // Hero

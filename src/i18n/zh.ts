@@ -10,6 +10,8 @@ export const zh: Record<keyof typeof en, string> = {
   nav_gallery: "相册",
   nav_blog: "博客",
   nav_contact: "联系我们",
+  nav_faq: "常见问题",
+  nav_entry_fees: "门票价格",
   nav_book_now: "立即预订",
 
   // Hero

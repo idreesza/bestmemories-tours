@@ -152,6 +152,12 @@ export default function Footer() {
             <Link to="/cancellation-policy" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_cancellation')}
             </Link>
+            <Link to="/faq" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+              {t('nav_faq')}
+            </Link>
+            <Link to="/entry-fees" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+              {t('nav_entry_fees')}
+            </Link>
           </nav>
           <p className="text-[#a89f8d] text-xs">{t('footer_licensed')}</p>
           <p className="text-[#a89f8d] text-xs">

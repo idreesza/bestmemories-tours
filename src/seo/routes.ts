@@ -8,6 +8,7 @@ import { blogPosts } from '@/data/blog';
 import { legalPages } from '@/data/legal';
 import { translations, localePrefixes, type Language } from '@/i18n';
 import { galleryImages } from '@/data/gallery';
+import { allFaqs } from '@/data/faqs';
 import { en } from '@/i18n/en';
 import { ar } from '@/i18n/ar';
 
@@ -587,6 +588,25 @@ const culinaryRoute: SeoRoute = {
   breadcrumbName: 'Culinary Experiences',
 };
 
+const faqRoute: SeoRoute = {
+  path: '/faq',
+  title: 'Jordan Travel FAQ — Amman, Petra, Jerash, Aqaba & Dead Sea',
+  description:
+    'Answers to the questions travelers ask most about Jordan: safety, best time to visit, entrance fees, how many days you need, and how to get to Petra, Jerash, Aqaba and the Dead Sea.',
+  image: '/images/hero/petra-hero.jpg',
+  breadcrumbName: 'FAQ',
+  extraNodes: [faqPageNode(`${B}/faq`, allFaqs)],
+};
+
+const entryFeesRoute: SeoRoute = {
+  path: '/entry-fees',
+  title: 'Jordan Entry Ticket Prices — Petra, Jerash, Wadi Rum & More',
+  description:
+    'Current entrance fees for Jordan attractions without the Jordan Pass: Petra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, Baptism Site 12 JD, Mount Nebo 3 JD and more, in one table.',
+  image: '/images/hero/petra-hero.jpg',
+  breadcrumbName: 'Entry Ticket Prices',
+};
+
 const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
   path: `/${page.slug}`,
   title: page.seoTitle,
@@ -598,6 +618,8 @@ const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
   culinaryRoute,
+  faqRoute,
+  entryFeesRoute,
   ...legalRoutes,
   ...tourRoutes,
   ...destinationRoutes,

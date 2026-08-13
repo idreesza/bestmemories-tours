@@ -10,6 +10,8 @@ export const pt: Record<keyof typeof en, string> = {
   nav_gallery: "Galeria",
   nav_blog: "Blog",
   nav_contact: "Contato",
+  nav_faq: "Perguntas frequentes",
+  nav_entry_fees: "Preços de entrada",
   nav_book_now: "Reservar Agora",
 
   // Hero
