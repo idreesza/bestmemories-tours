@@ -17,6 +17,18 @@ const PRERENDERED_ROUTES = new Set([
   "/login",
 ]);
 
+// Old tour detail pages that Google may still have indexed. 301 them to the
+// closest live page so old links keep working and SEO value is preserved.
+const REMOVED_TOUR_REDIRECTS: Record<string, string> = {
+  "/tours/petra-full-day-tour": "/tours/petra-wadi-rum-2-day-tour",
+  "/tours/wadi-rum-desert-experience": "/tours/petra-wadi-rum-2-day-tour",
+  "/tours/aqaba-red-sea-adventure": "/tours",
+  "/tours/dana-biosphere-reserve-tour": "/tours",
+  "/tours/ajloun-castle-forest-tour": "/tours/jerash-amman-city-tour",
+  "/tours/religious-biblical-jordan-tour": "/tours/dead-sea-baptism-site-tour",
+  "/tours/wadi-mujib-siq-trail-tour": "/tours/dead-sea-baptism-site-tour",
+};
+
 function setSecurityHeaders(headers: Headers) {
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "SAMEORIGIN");
@@ -53,6 +65,10 @@ export function serveStaticFiles(app: App) {
   // Prerendered HTML routes (normalize trailing slashes)
   app.get("*", async (c, next) => {
     const pathname = c.req.path.replace(/\/+$/, "") || "/";
+    const redirect = REMOVED_TOUR_REDIRECTS[pathname];
+    if (redirect) {
+      return c.redirect(redirect, 301);
+    }
     if (PRERENDERED_ROUTES.has(pathname)) {
       const file =
         pathname === "/"
