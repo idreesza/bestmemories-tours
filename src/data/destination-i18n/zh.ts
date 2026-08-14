@@ -2,6 +2,8 @@ import type { DestinationDetailTranslations } from './index';
 
 export const destinationDetailsZh: DestinationDetailTranslations = {
   petra: {
+    tagline: '玫瑰红之城——世界新七大奇迹之一',
+    tags: ['UNESCO世界遗产', '古城', '徒步'],
     seoTitle: '约旦佩特拉——玫瑰红古城 | Best Memories 私人向导',
     metaDescription:
       '探访佩特拉,约旦最具代表性的联合国教科文组织世界遗产。卡兹尼神殿、修道院、蛇道峡谷与古老的纳巴泰城——在私人向导陪同下深度游览。',
@@ -23,6 +25,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '佩特拉位于安曼以南、车程约 3 小时之处,而体验它最好的方式,莫过于由持证向导带领的私人游览——遗址占地超过 60 平方公里,若无当地知识,它的故事便无从窥见。我们的佩特拉全日游包含约旦境内任意地点的酒店接送、门票、持证向导及午餐,多日行程更可将佩特拉与瓦迪拉姆、死海串联在一起。',
   },
   'wadi-rum': {
+    tagline: '月亮谷——约旦的沙漠荒野',
+    tags: ['UNESCO世界遗产', '沙漠', '探险'],
     seoTitle: '约旦瓦迪拉姆——沙漠越野与观星 | Best Memories',
     metaDescription:
       '瓦迪拉姆,月亮谷——约旦受保护的沙漠荒野。四驱越野、贝都因营地、骑骆驼与漫天繁星。',
@@ -44,6 +48,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '瓦迪拉姆位于安曼以南 4 小时车程处,距亚喀巴或佩特拉约 1 小时。入口设在游客中心,而这片保护区只能由当地贝都因司机带领探索——这正是我们私人游所安排的,连同酒店接送、午餐与日落时段的精准把握。我们的 2 日游可将它与佩特拉串联,并安排在星空下的沙漠营地过夜。',
   },
   'dead-sea': {
+    tagline: '地球最低点——自然漂浮体验',
+    tags: ['自然奇观', '养生', '游泳'],
     seoTitle: '约旦死海——漂浮、泥浴与养生 | Best Memories',
     metaDescription:
       '死海——地球陆地最低点。毫不费力地漂浮,享受矿物泥浴,体验约旦这一自然奇观独有的疗愈之水。',
@@ -65,6 +71,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '死海距安曼不到一小时车程,是约旦最轻松的一日游。最佳的下水方式,是通过配有淋浴、泳池与各项设施的海滩度假村——这一切都在我们的私人死海与洗礼地之旅中安排妥当;该行程将漂浮与「约旦河外的伯大尼」相结合,并包含酒店接送与私人向导。',
   },
   jerash: {
+    tagline: '东方庞贝——保存最完好的罗马古城',
+    tags: ['罗马遗迹', '历史', '建筑'],
     seoTitle: '约旦杰拉什——罗马遗址与列柱大街 | Best Memories',
     metaDescription:
       '杰拉什,东方庞贝——意大利以外保存最完好的罗马城市。在私人向导陪同下,探访列柱大街、神庙与古剧场。',
@@ -86,6 +94,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '杰拉什就在安曼以北 50 分钟车程处。遗址广阔,其中的故事需要有人娓娓道来——一位持证私人向导能让这些石头重获生命。我们的杰拉什与安曼城市游,会在凉爽的清晨时分游览遗址,并在同一整天里将其与首都的城堡山、罗马剧场和露天市集结合起来,门票与接送皆已包含。',
   },
   amman: {
+    tagline: '约旦活力之都——古今交融',
+    tags: ['首都', '文化', '美食'],
     seoTitle: '约旦安曼——古老城堡山与活力之都 | Best Memories',
     metaDescription:
       '探访约旦活力四射的首都安曼:罗马剧场、城堡山、彩虹街与本地市集。由持证当地向导带领的私人城市游。',
@@ -107,6 +117,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '大多数旅程都始于、也终于安曼,而半天时间加一位当地向导,便足以为你揭开它的面貌:城堡山、罗马剧场、市集与街头美食,在一段轻松的环线里一网打尽。我们的杰拉什与安曼城市游把首都与罗马时代的北方结合起来,或者你也可以向我们订制一场安曼的美食与文化漫步。',
   },
   aqaba: {
+    tagline: '红海门户——珊瑚礁与清澈海水',
+    tags: ['海滩', '潜水', '海洋生物'],
     seoTitle: '约旦亚喀巴——红海潜水、浮潜与海滩 | Best Memories',
     metaDescription:
       '红海之滨的亚喀巴——世界级珊瑚礁、潜水、浮潜、亚喀巴古堡与热闹的市集。跟随 Best Memories 的私人向导一同探访。',
@@ -128,6 +140,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '亚喀巴距安曼 4 小时、距瓦迪拉姆 1 小时、距佩特拉 2 小时,因此非常适合放在南部路线的收尾。我们的私人亚喀巴与红海探险之旅涵盖含装备的向导浮潜、古堡与老城,并可选择潜水或日落游船——还提供约旦境内任意地点的接送。',
   },
   madaba: {
+    tagline: '马赛克之城——千年艺术',
+    tags: ['马赛克', '拜占庭艺术', '文化'],
     seoTitle: '约旦马代巴——马赛克地图与拜占庭艺术 | Best Memories',
     metaDescription:
       '马代巴,马赛克之城——著名的 6 世纪圣地马赛克地图所在地。在私人向导陪同下,探访拜占庭艺术与教堂。',
@@ -149,6 +163,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '马代巴距安曼 30 分钟车程,在我们的私人半日马代巴与尼波山之旅中,它与尼波山自然成对——教堂门票、马赛克作坊参观、持证向导与酒店接送皆已包含。午后再加一场死海漂浮,便成就完美的一整天。',
   },
   'mount-nebo': {
+    tagline: '摩西远眺之地——应许之地全景',
+    tags: ['圣经遗址', '观景点', '宗教'],
     seoTitle: '约旦尼波山——摩西观景点与圣经遗址 | Best Memories',
     metaDescription:
       '尼波山,摩西眺望应许之地之处。俯瞰约旦河谷、死海与耶路撒冷的壮丽全景。一处神圣的圣经遗址。',
@@ -170,6 +186,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '尼波山距安曼 45 分钟、距马代巴 10 分钟车程——在我们的私人半日马代巴与尼波山之旅中,两者珠联璧合;它也可以作为「圣经约旦」全日游的一部分,与洗礼地一同游览。清晨时分,越过河谷的视野最为清澈。',
   },
   'baptism-site': {
+    tagline: '耶稣受洗之地——约旦河外的伯大尼',
+    tags: ['UNESCO世界遗产', '基督教', '朝圣'],
     seoTitle: '约旦洗礼地(约旦河外的伯大尼) | Best Memories',
     metaDescription:
       '「约旦河外的伯大尼」耶稣受洗之地——联合国教科文组织世界遗产,也是世界上最神圣的基督教朝圣目的地之一。',
@@ -191,6 +209,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '进入该遗址须搭乘游客中心的官方接驳车并由向导带领——这些安排都由我们的私人死海与洗礼地之旅为你打理,连同酒店接送与午后的死海度假村时光。洗礼仪式可提前预约安排。',
   },
   ajloun: {
+    tagline: '中世纪城堡与葱郁森林保护区',
+    tags: ['城堡', '徒步', '自然'],
     seoTitle: '约旦阿杰隆——中世纪城堡与森林保护区 | Best Memories',
     metaDescription:
       '萨拉丁于 12 世纪修建的阿杰隆城堡,俯瞰着郁郁葱葱的阿杰隆森林保护区与约旦河谷。在私人向导陪同下探访。',
@@ -212,6 +232,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '阿杰隆距安曼 90 分钟车程。我们的私人半日阿杰隆城堡与森林之旅包含城堡、由向导带领的保护区徒步与村庄合作社,并可与杰拉什无缝组合,成就完整的约旦北部一日。春天是野花盛放的季节。',
   },
   'dana-biosphere': {
+    tagline: '约旦最大的自然保护区——野生动物的家园',
+    tags: ['自然保护区', '徒步', '野生动物'],
     seoTitle: '约旦达纳生物圈保护区——自然与徒步 | Best Memories',
     metaDescription:
       '达纳生物圈保护区——约旦最大的自然保护区。徒步风景步道,寻觅珍稀野生动物,造访达纳村,结识当地贝都因人家。',
@@ -233,6 +255,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '达纳距安曼 3 小时、距佩特拉 1 小时车程。我们的私人达纳生物圈保护区之旅包含一位持证自然向导、RSCN 门票、野餐午餐,以及与你体能相匹配的步道——你也可延长行程,入住达纳民宿或费南生态旅舍过夜。',
   },
   'wadi-mujib': {
+    tagline: '约旦大峡谷——探险之旅',
+    tags: ['探险', '峡谷', '溯溪'],
     seoTitle: '约旦瓦迪穆吉布——约旦的大峡谷 | Best Memories',
     metaDescription:
       '瓦迪穆吉布蛇道步道——蹚过壮丽峡谷、攀爬瀑布、畅游天然水潭,在地球上最低的自然保护区里探险徒步。约旦冒险徒步之旅。',
@@ -254,6 +278,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '穆吉布探险中心在死海公路上,距安曼一小时车程。我们的私人瓦迪穆吉布蛇道步道之旅涵盖交通、门票与装备,并在午后将峡谷与一场死海漂浮相搭配——成就终极的探险与放松之日。',
   },
   'main-hot-springs': {
+    tagline: '天然温泉瀑布——沙漠绿洲水疗',
+    tags: ['养生', '瀑布', '水疗'],
     seoTitle: '约旦马因温泉——热泉瀑布与水疗 | Best Memories',
     metaDescription:
       '马因温泉——约旦位于壮丽沙漠峡谷中的天然热泉瀑布与矿物泉池。一处独一无二的养生与放松目的地。',
@@ -275,6 +301,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '马因很容易加入任何一段死海或马代巴行程——距安曼约 90 分钟车程。你可以请我们把温泉纳入私人死海一日游或订制的养生之旅;门票、时间安排,以及(如你所愿)峡谷度假酒店的水疗预约,都由我们代为打理。',
   },
   kerak: {
+    tagline: '山巅雄伟的十字军城堡',
+    tags: ['十字军城堡', '中世纪', '历史'],
     seoTitle: '约旦克拉克(卡拉克)城堡——十字军堡垒 | Best Memories',
     metaDescription:
       '克拉克城堡——一座巍然屹立于死海谷地上方山峰的雄伟十字军堡垒。中东最令人叹为观止的中世纪城堡之一。',
@@ -296,6 +324,8 @@ export const destinationDetailsZh: DestinationDetailTranslations = {
       '克拉克坐落在国王大道上,距安曼约 2 小时、距佩特拉约 2 小时车程——非常适合作为南下这条风景路线上由向导带领的一站,或纳入我们的「经典约旦」行程。有向导会大不一样:城堡的七层空间,只会向懂得该往何处看的人讲述它的故事。',
   },
   'umm-qais': {
+    tagline: '希腊罗马德卡波利斯古城——一览三国',
+    tags: ['德卡波利斯', '遗迹', '观景点'],
     seoTitle: '约旦乌姆盖斯——希腊罗马遗址与三国交界景致 | Best Memories',
     metaDescription:
       '乌姆盖斯(加大拉)——古老的希腊罗马德卡波利斯城市,坐拥约旦、叙利亚与以色列的绝美景致。在私人向导陪同下探访遗址与马赛克。',

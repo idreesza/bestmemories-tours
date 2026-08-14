@@ -2,6 +2,8 @@ import type { DestinationDetailTranslations } from './index';
 
 export const destinationDetailsEs: DestinationDetailTranslations = {
   petra: {
+    tagline: 'La ciudad rosa — una de las nuevas siete maravillas del mundo',
+    tags: ['Patrimonio UNESCO', 'Ciudad antigua', 'Senderismo'],
     seoTitle: 'Petra, Jordania — La ciudad rosa del desierto | Best Memories',
     metaDescription:
       'Descubre Petra, el Patrimonio de la Humanidad más emblemático de Jordania. El Tesoro, el Monasterio, el cañón del Siq y la antigua ciudad nabatea — explórala con un guía privado.',
@@ -23,6 +25,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Petra está a 3 horas en coche al sur de Amán, y con diferencia la mejor manera de vivirla es un tour privado con un guía autorizado: el sitio abarca más de 60 km² y sus historias resultan invisibles sin conocimiento local. Nuestro Tour de Día Completo por Petra incluye recogida en el hotel en cualquier punto de Jordania, entradas, un guía autorizado y almuerzo, y las opciones de varios días combinan Petra con Wadi Rum y el mar Muerto.',
   },
   'wadi-rum': {
+    tagline: 'El Valle de la Luna — el desierto salvaje de Jordania',
+    tags: ['Patrimonio UNESCO', 'Desierto', 'Aventura'],
     seoTitle: 'Wadi Rum, Jordania — Safari en el desierto y estrellas | Best Memories',
     metaDescription:
       'Wadi Rum, el Valle de la Luna — la naturaleza desértica protegida de Jordania. Safaris en 4x4, campamentos beduinos, paseos en camello y cielos cuajados de estrellas.',
@@ -44,6 +48,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Wadi Rum se encuentra a 4 horas al sur de Amán y a 1 hora de Áqaba o Petra. El acceso es a través del Centro de Visitantes, y el área protegida solo puede explorarse con conductores beduinos locales, que es exactamente lo que organizan nuestros tours privados, junto con la recogida en el hotel, el almuerzo y el momento idóneo para el atardecer. Combínalo con Petra en nuestro tour de 2 días, con una noche en un campamento bajo las estrellas.',
   },
   'dead-sea': {
+    tagline: 'El punto más bajo de la Tierra — flota de forma natural',
+    tags: ['Maravilla natural', 'Bienestar', 'Baño'],
     seoTitle: 'Mar Muerto, Jordania — Flota, baños de barro y bienestar | Best Memories',
     metaDescription:
       'El mar Muerto — el punto más bajo de la Tierra. Flota sin esfuerzo, disfruta de baños de barro mineral y vive las singulares aguas curativas de esta maravilla natural de Jordania.',
@@ -65,6 +71,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'El mar Muerto está a menos de una hora de Amán, lo que lo convierte en la excursión de un día más fácil de Jordania. Se accede mejor a través de resorts de playa con duchas, piscinas e instalaciones, todo organizado en nuestro tour privado del Mar Muerto y el Sitio del Bautismo, que combina el baño flotante con Betania más allá del Jordán e incluye recogida en el hotel y un guía privado.',
   },
   jerash: {
+    tagline: 'La Pompeya de Oriente — la ciudad romana mejor conservada',
+    tags: ['Ruinas romanas', 'Histórico', 'Arquitectura'],
     seoTitle: 'Jerash, Jordania — Ruinas romanas y calles con columnas | Best Memories',
     metaDescription:
       'Jerash, la Pompeya de Oriente — la ciudad romana mejor conservada fuera de Italia. Explora calles con columnas, templos y teatros antiguos con un guía privado.',
@@ -86,6 +94,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Jerash está a solo 50 minutos al norte de Amán. El sitio es extenso y sus historias necesitan ser contadas: un guía privado autorizado da vida a las piedras. Nuestro Tour por la Ciudad de Jerash y Amán recorre las ruinas en las frescas horas de la mañana y las combina con la Ciudadela de la capital, el Teatro Romano y los zocos en un día completo, con entradas y recogida incluidas.',
   },
   amman: {
+    tagline: 'La vibrante capital de Jordania — lo antiguo y lo moderno',
+    tags: ['Capital', 'Cultura', 'Gastronomía'],
     seoTitle: 'Amán, Jordania — Ciudadela antigua y capital vibrante | Best Memories',
     metaDescription:
       'Explora Amán, la vibrante capital de Jordania: el Teatro Romano, la Ciudadela, Rainbow Street y los mercados locales. Tour privado por la ciudad con un guía local autorizado.',
@@ -107,6 +117,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'La mayoría de los viajes empiezan y terminan en Amán, y media jornada con un guía local la descubre por completo: Ciudadela, Teatro Romano, zocos y comida callejera en un circuito relajado. Nuestro Tour por la Ciudad de Jerash y Amán combina la capital con el norte romano, o pídenos un paseo gastronómico y cultural a medida por Amán.',
   },
   aqaba: {
+    tagline: 'La puerta del mar Rojo — arrecifes de coral y aguas cristalinas',
+    tags: ['Playa', 'Buceo', 'Vida marina'],
     seoTitle: 'Áqaba, Jordania — Buceo, snorkel y playa en el mar Rojo | Best Memories',
     metaDescription:
       'Áqaba, en el mar Rojo — arrecifes de coral de talla mundial, buceo, snorkel, el Fuerte de Áqaba y un animado zoco. Explórala con un guía privado de Best Memories.',
@@ -128,6 +140,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Áqaba está a 4 horas de Amán, a 1 hora de Wadi Rum y a 2 de Petra, por lo que encaja a la perfección al final de una ruta por el sur. Nuestra Aventura privada de Áqaba y el mar Rojo incluye snorkel guiado con equipo, el fuerte y el casco antiguo, y opcionalmente buceo o un paseo en barco al atardecer, con recogida desde cualquier punto de Jordania.',
   },
   madaba: {
+    tagline: 'La ciudad de los mosaicos — arte milenario',
+    tags: ['Mosaicos', 'Arte bizantino', 'Cultura'],
     seoTitle: 'Madaba, Jordania — Mapa de mosaico y arte bizantino | Best Memories',
     metaDescription:
       'Madaba, la Ciudad de los Mosaicos — hogar del famoso mapa de mosaico de Tierra Santa del siglo VI. Explora arte bizantino e iglesias con un guía privado.',
@@ -149,6 +163,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Madaba está a 30 minutos de Amán y se combina de forma natural con el Monte Nebo en nuestro Tour privado de media jornada de Madaba y el Monte Nebo —con entrada a las iglesias, visita a un taller de mosaicos, guía autorizado y recogida en el hotel incluidos—. Añade un baño flotante en el mar Muerto por la tarde para un día completo perfecto.',
   },
   'mount-nebo': {
+    tagline: 'El mirador de Moisés — panorámica de la Tierra Prometida',
+    tags: ['Sitio bíblico', 'Mirador', 'Religioso'],
     seoTitle: 'Monte Nebo, Jordania — El mirador de Moisés y sitio bíblico | Best Memories',
     metaDescription:
       'El Monte Nebo, donde Moisés contempló la Tierra Prometida. Impresionantes vistas panorámicas del valle del Jordán, el mar Muerto y Jerusalén. Un sagrado sitio bíblico.',
@@ -170,6 +186,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'El Monte Nebo está a 45 minutos de Amán y a 10 de Madaba: ambos se combinan a la perfección en nuestro Tour privado de media jornada de Madaba y el Monte Nebo, o como parte del día completo de la Jordania Bíblica con el Sitio del Bautismo. Las mañanas ofrecen las vistas más nítidas del valle.',
   },
   'baptism-site': {
+    tagline: 'El bautismo de Jesús — Betania más allá del Jordán',
+    tags: ['Patrimonio UNESCO', 'Cristiano', 'Peregrinación'],
     seoTitle: 'Sitio del Bautismo, Jordania (Betania más allá del Jordán) | Best Memories',
     metaDescription:
       'El Sitio del Bautismo de Jesús en Betania más allá del Jordán — Patrimonio de la Humanidad de la UNESCO y uno de los destinos de peregrinación cristiana más sagrados del mundo.',
@@ -191,6 +209,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Al sitio se accede con lanzaderas y guías oficiales desde el centro de visitantes —una logística de la que se encarga por ti nuestro Tour privado del Mar Muerto y el Sitio del Bautismo, junto con la recogida en el hotel y una tarde en un resort del mar Muerto—. Las ceremonias de bautismo pueden organizarse avisando con antelación.',
   },
   ajloun: {
+    tagline: 'Castillo medieval y frondosa reserva forestal',
+    tags: ['Castillo', 'Senderismo', 'Naturaleza'],
     seoTitle: 'Ajloun, Jordania — Castillo medieval y reserva forestal | Best Memories',
     metaDescription:
       'El Castillo de Ajloun, construido por Saladino en el siglo XII, domina la frondosa Reserva Forestal de Ajloun y el valle del Jordán. Explóralo con un guía privado.',
@@ -212,6 +232,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Ajloun está a 90 minutos de Amán. Nuestro Tour privado de media jornada del Castillo y el Bosque de Ajloun incluye el castillo, un paseo guiado por la reserva y las cooperativas del pueblo, y se combina a la perfección con Jerash para el día completo por el norte de Jordania. La primavera es la estación de las flores silvestres.',
   },
   'dana-biosphere': {
+    tagline: 'La mayor reserva natural de Jordania — refugio de fauna',
+    tags: ['Reserva natural', 'Senderismo', 'Fauna'],
     seoTitle: 'Reserva de la Biosfera de Dana, Jordania — Naturaleza y senderismo | Best Memories',
     metaDescription:
       'La Reserva de la Biosfera de Dana — la mayor reserva natural de Jordania. Recorre senderos escénicos, avista fauna rara, visita el pueblo de Dana y conoce a familias beduinas locales.',
@@ -233,6 +255,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Dana está a 3 horas de Amán y a 1 de Petra. Nuestro Tour privado de la Reserva de la Biosfera de Dana incluye un guía de naturaleza titulado, la entrada de la RSCN, un almuerzo tipo pícnic y senderos adaptados a tu forma física, o puedes ampliarlo con una noche en la Casa de Huéspedes de Dana o el Feynan Ecolodge.',
   },
   'wadi-mujib': {
+    tagline: 'El Gran Cañón de Jordania — la aventura te espera',
+    tags: ['Aventura', 'Cañón', 'Ruta acuática'],
     seoTitle: 'Wadi Mujib, Jordania — El Gran Cañón de Jordania | Best Memories',
     metaDescription:
       'La Siq Trail de Wadi Mujib — vadea espectaculares cañones, trepa cascadas y nada en pozas naturales en la reserva natural más baja de la Tierra. Senderismo de aventura en Jordania.',
@@ -254,6 +278,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'El Centro de Aventura del Mujib está a una hora de Amán por la carretera del mar Muerto. Nuestro Tour privado de la Siq Trail de Wadi Mujib cubre el transporte, la entrada y el equipo, y combina el cañón con un baño flotante en el mar Muerto por la tarde: el día definitivo de aventura y relax.',
   },
   'main-hot-springs': {
+    tagline: 'Cascadas termales naturales — spa oasis del desierto',
+    tags: ['Bienestar', 'Cascadas', 'Spa'],
     seoTitle: 'Aguas Termales de Ma’in, Jordania — Cascadas termales y spa | Best Memories',
     metaDescription:
       'Las Aguas Termales de Ma’in — las cascadas termales naturales y pozas minerales de Jordania en un espectacular cañón desértico. Un destino único de bienestar y relax.',
@@ -275,6 +301,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Ma’in es un complemento fácil para cualquier itinerario por el mar Muerto o Madaba —a unos 90 minutos de Amán—. Pídenos incluir las aguas termales en un día privado del mar Muerto o en un tour de bienestar a medida; organizamos la entrada, los horarios y, si lo deseas, las reservas de spa en el resort del cañón.',
   },
   kerak: {
+    tagline: 'Imponente castillo cruzado en la cima de una montaña',
+    tags: ['Castillo cruzado', 'Medieval', 'Historia'],
     seoTitle: 'Castillo de Kerak (Karak), Jordania — Fortaleza cruzada | Best Memories',
     metaDescription:
       'El Castillo de Kerak — una imponente fortaleza cruzada encaramada en la cima de una montaña sobre el valle del mar Muerto. Uno de los castillos medievales más impresionantes de Oriente Medio.',
@@ -296,6 +324,8 @@ export const destinationDetailsEs: DestinationDetailTranslations = {
       'Kerak se encuentra en la Carretera del Rey, a unas 2 horas de Amán y a 2 de Petra, ideal como parada guiada en la escénica ruta hacia el sur, o como parte de nuestros itinerarios de la Jordania Clásica. Un guía marca la diferencia: los siete niveles del castillo solo cuentan su historia a quienes saben dónde mirar.',
   },
   'umm-qais': {
+    tagline: 'Ciudad grecorromana de la Decápolis — vista de tres países',
+    tags: ['Decápolis', 'Ruinas', 'Mirador'],
     seoTitle: 'Umm Qais, Jordania — Ruinas grecorromanas y vista triple país | Best Memories',
     metaDescription:
       'Umm Qais (Gadara) — antigua ciudad grecorromana de la Decápolis con impresionantes vistas de Jordania, Siria e Israel. Explora ruinas y mosaicos con un guía privado.',

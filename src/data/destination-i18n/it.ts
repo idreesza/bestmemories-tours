@@ -2,6 +2,8 @@ import type { DestinationDetailTranslations } from './index';
 
 export const destinationDetailsIt: DestinationDetailTranslations = {
   petra: {
+    tagline: 'La città rosa — una delle nuove sette meraviglie del mondo',
+    tags: ['Patrimonio UNESCO', 'Città antica', 'Escursionismo'],
     seoTitle: 'Petra Giordania — La città rosa | Best Memories Guida Turistica',
     metaDescription:
       'Scopri Petra, il sito Patrimonio dell’Umanità UNESCO più iconico della Giordania. Il Tesoro, il Monastero, il canyon del Siq e l’antica città nabatea — esplorala con una guida privata.',
@@ -23,6 +25,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Petra si trova a 3 ore di auto a sud di Amman, e di gran lunga il modo migliore per viverla è un tour privato con una guida autorizzata — il sito si estende su oltre 60 km² e le sue storie restano invisibili senza una conoscenza locale. Il nostro Tour di Petra di un’intera giornata include il prelievo in hotel ovunque in Giordania, i biglietti d’ingresso, una guida autorizzata e il pranzo, mentre le opzioni di più giorni combinano Petra con il Wadi Rum e il Mar Morto.',
   },
   'wadi-rum': {
+    tagline: 'La Valle della Luna — il deserto selvaggio della Giordania',
+    tags: ['Patrimonio UNESCO', 'Deserto', 'Avventura'],
     seoTitle: 'Wadi Rum Giordania — Safari nel deserto e osservazione delle stelle | Best Memories',
     metaDescription:
       'Wadi Rum, la Valle della Luna — la natura selvaggia e protetta del deserto giordano. Safari in 4x4, campi beduini, escursioni in cammello e cieli pieni di stelle.',
@@ -44,6 +48,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Il Wadi Rum si trova a 4 ore a sud di Amman e a 1 ora da Aqaba o Petra. L’ingresso avviene tramite il Centro Visitatori, e l’area protetta può essere esplorata solo con autisti beduini locali — esattamente ciò che organizzano i nostri tour privati, insieme al prelievo in hotel, al pranzo e alla giusta tempistica per il tramonto. Combinalo con Petra nel nostro tour di 2 giorni, con un pernottamento in campo sotto le stelle.',
   },
   'dead-sea': {
+    tagline: 'Il punto più basso della Terra — galleggia naturalmente',
+    tags: ['Meraviglia naturale', 'Benessere', 'Nuoto'],
     seoTitle: 'Mar Morto Giordania — Galleggiamento, fanghi e benessere | Best Memories',
     metaDescription:
       'Il Mar Morto — il punto più basso della Terra. Galleggia senza sforzo, goditi i bagni di fango minerale e vivi le uniche acque curative di questa meraviglia naturale della Giordania.',
@@ -65,6 +71,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Il Mar Morto è a meno di un’ora da Amman, il che ne fa la gita di un giorno più semplice della Giordania. L’accesso è migliore attraverso i resort sulla spiaggia, con docce, piscine e servizi — tutto organizzato nel nostro tour privato del Mar Morto e del Sito del Battesimo, che abbina il galleggiamento a Betania oltre il Giordano e include il prelievo in hotel e una guida privata.',
   },
   jerash: {
+    tagline: 'La Pompei d\'Oriente — la città romana meglio conservata',
+    tags: ['Rovine romane', 'Storico', 'Architettura'],
     seoTitle: 'Jerash Giordania — Rovine romane e vie colonnate | Best Memories',
     metaDescription:
       'Jerash, la Pompei d’Oriente — la città romana meglio conservata fuori dall’Italia. Esplora vie colonnate, templi e antichi teatri con una guida privata.',
@@ -86,6 +94,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Jerash è a soli 50 minuti a nord di Amman. Il sito è vasto e le sue storie hanno bisogno di essere raccontate — una guida privata autorizzata dà vita alle pietre. Il nostro Tour della città di Jerash e Amman visita le rovine nelle fresche ore del mattino e le abbina alla Cittadella della capitale, al Teatro Romano e ai suq in un’unica giornata intera, biglietti d’ingresso e prelievo inclusi.',
   },
   amman: {
+    tagline: 'La vivace capitale della Giordania — antico e moderno',
+    tags: ['Capitale', 'Cultura', 'Gastronomia'],
     seoTitle: 'Amman Giordania — Antica Cittadella e capitale vivace | Best Memories',
     metaDescription:
       'Esplora Amman, la vivace capitale della Giordania: il Teatro Romano, la Cittadella, Rainbow Street e i mercati locali. Tour privato della città con una guida locale autorizzata.',
@@ -107,6 +117,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'La maggior parte dei viaggi inizia e finisce ad Amman, e mezza giornata con una guida locale ne svela i segreti: Cittadella, Teatro Romano, suq e street food in un rilassato giro ad anello. Il nostro Tour della città di Jerash e Amman combina la capitale con il nord romano, oppure chiedici una passeggiata gastronomica e culturale su misura ad Amman.',
   },
   aqaba: {
+    tagline: 'La porta del Mar Rosso — barriere coralline e acque limpide',
+    tags: ['Spiaggia', 'Immersioni', 'Vita marina'],
     seoTitle: 'Aqaba Giordania — Immersioni, snorkeling e spiagge sul Mar Rosso | Best Memories',
     metaDescription:
       'Aqaba sul Mar Rosso — barriere coralline di livello mondiale, immersioni, snorkeling, il Forte di Aqaba e un vivace suq. Esplorala con una guida privata di Best Memories.',
@@ -128,6 +140,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Aqaba è a 4 ore da Amman, a 1 ora dal Wadi Rum e a 2 da Petra, quindi si inserisce perfettamente alla fine di un percorso meridionale. La nostra Avventura privata ad Aqaba e sul Mar Rosso comprende snorkeling guidato con attrezzatura, il forte e la città vecchia, e in opzione immersioni o una gita in barca al tramonto — con prelievo da qualsiasi punto della Giordania.',
   },
   madaba: {
+    tagline: 'La città dei mosaici — arte millenaria',
+    tags: ['Mosaici', 'Arte bizantina', 'Cultura'],
     seoTitle: 'Madaba Giordania — La mappa a mosaico e l’arte bizantina | Best Memories',
     metaDescription:
       'Madaba, la Città dei Mosaici — sede della famosa mappa a mosaico della Terra Santa del VI secolo. Esplora l’arte bizantina e le chiese con una guida privata.',
@@ -149,6 +163,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Madaba è a 30 minuti da Amman e si abbina naturalmente al Monte Nebo nel nostro Tour privato di mezza giornata di Madaba e Monte Nebo — ingresso alle chiese, visita a una bottega di mosaico, guida autorizzata e prelievo in hotel inclusi. Aggiungi un galleggiamento nel Mar Morto nel pomeriggio per una perfetta giornata intera.',
   },
   'mount-nebo': {
+    tagline: 'Il belvedere di Mosè — panorama sulla Terra Promessa',
+    tags: ['Sito biblico', 'Panorama', 'Religioso'],
     seoTitle: 'Monte Nebo Giordania — Il belvedere di Mosè e sito biblico | Best Memories',
     metaDescription:
       'Il Monte Nebo, dove Mosè contemplò la Terra Promessa. Splendide viste panoramiche sulla Valle del Giordano, il Mar Morto e Gerusalemme. Un sacro sito biblico.',
@@ -170,6 +186,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Il Monte Nebo è a 45 minuti da Amman e a 10 da Madaba — i due si combinano perfettamente nel nostro Tour privato di mezza giornata di Madaba e Monte Nebo, o come parte dell’intera giornata della Giordania Biblica con il Sito del Battesimo. Le mattine offrono le viste più limpide sulla valle.',
   },
   'baptism-site': {
+    tagline: 'Il battesimo di Gesù — Betania oltre il Giordano',
+    tags: ['Patrimonio UNESCO', 'Cristiano', 'Pellegrinaggio'],
     seoTitle: 'Sito del Battesimo Giordania (Betania oltre il Giordano) | Best Memories',
     metaDescription:
       'Il Sito del Battesimo di Gesù a Betania oltre il Giordano — sito Patrimonio dell’Umanità UNESCO e una delle mete di pellegrinaggio cristiano più sacre al mondo.',
@@ -191,6 +209,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Al sito si accede con navette e guide ufficiali dal centro visitatori — una logistica di cui si occupa per te il nostro Tour privato del Mar Morto e del Sito del Battesimo, insieme al prelievo in hotel e a un pomeriggio in un resort sul Mar Morto. Le cerimonie di battesimo possono essere organizzate con preavviso.',
   },
   ajloun: {
+    tagline: 'Castello medievale e rigogliosa riserva forestale',
+    tags: ['Castello', 'Escursionismo', 'Natura'],
     seoTitle: 'Ajloun Giordania — Castello medievale e riserva forestale | Best Memories',
     metaDescription:
       'Il Castello di Ajloun, costruito da Saladino nel XII secolo, domina la rigogliosa Riserva Forestale di Ajloun e la Valle del Giordano. Esploralo con una guida privata.',
@@ -212,6 +232,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Ajloun è a 90 minuti da Amman. Il nostro Tour privato di mezza giornata del Castello e della Foresta di Ajloun include il castello, una passeggiata guidata nella riserva e le cooperative dei villaggi, e si combina senza soluzione di continuità con Jerash per la completa giornata nel nord della Giordania. La primavera è la stagione dei fiori selvatici.',
   },
   'dana-biosphere': {
+    tagline: 'La più grande riserva naturale della Giordania — rifugio della fauna',
+    tags: ['Riserva naturale', 'Escursionismo', 'Fauna'],
     seoTitle: 'Riserva della Biosfera di Dana Giordania — Natura ed escursioni | Best Memories',
     metaDescription:
       'Riserva della Biosfera di Dana — la più grande riserva naturale della Giordania. Percorri sentieri panoramici, avvista fauna rara, visita il villaggio di Dana e incontra le famiglie beduine locali.',
@@ -233,6 +255,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Dana è a 3 ore da Amman e a 1 da Petra. Il nostro Tour privato della Riserva della Biosfera di Dana include una guida naturalistica certificata, il biglietto d’ingresso della RSCN, un pranzo al sacco e sentieri adatti al tuo livello di forma fisica — oppure prolunga con un pernottamento alla Dana Guesthouse o al Feynan Ecolodge.',
   },
   'wadi-mujib': {
+    tagline: 'Il Grand Canyon della Giordania — l\'avventura ti aspetta',
+    tags: ['Avventura', 'Canyon', 'Percorso acquatico'],
     seoTitle: 'Wadi Mujib Giordania — Il Grand Canyon della Giordania | Best Memories',
     metaDescription:
       'Sentiero del Siq del Wadi Mujib — guada drammatici canyon, scala cascate e nuota in piscine naturali nella riserva naturale più bassa della Terra. Escursionismo d’avventura in Giordania.',
@@ -254,6 +278,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Il Mujib Adventure Centre è a un’ora da Amman sulla strada del Mar Morto. Il nostro Tour privato del Sentiero del Siq del Wadi Mujib comprende trasporto, ingresso e attrezzatura, e abbina il canyon a un galleggiamento nel Mar Morto nel pomeriggio — la giornata definitiva tra avventura e relax.',
   },
   'main-hot-springs': {
+    tagline: 'Cascate termali naturali — spa oasi nel deserto',
+    tags: ['Benessere', 'Cascate', 'Spa'],
     seoTitle: 'Terme di Ma’in Giordania — Cascate termali e spa | Best Memories',
     metaDescription:
       'Terme di Ma’in — le cascate termali naturali e le piscine minerali della Giordania in un drammatico canyon desertico. Una destinazione unica per benessere e relax.',
@@ -275,6 +301,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Ma’in è un’aggiunta facile a qualsiasi itinerario del Mar Morto o di Madaba — a circa 90 minuti da Amman. Chiedici di includere le terme in una giornata privata al Mar Morto o in un tour benessere su misura; organizziamo l’ingresso, la tempistica e, se lo desideri, le prenotazioni della spa al resort del canyon.',
   },
   kerak: {
+    tagline: 'Possente castello crociato in cima a una montagna',
+    tags: ['Castello crociato', 'Medievale', 'Storia'],
     seoTitle: 'Castello di Kerak (Karak) Giordania — Fortezza crociata | Best Memories',
     metaDescription:
       'Castello di Kerak — una possente fortezza crociata arroccata su una cima montuosa sopra la valle del Mar Morto. Uno dei castelli medievali più imponenti del Medio Oriente.',
@@ -296,6 +324,8 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
       'Kerak si trova sulla Strada dei Re, a circa 2 ore da Amman e 2 da Petra — ideale come sosta guidata lungo la panoramica via verso sud, o come parte dei nostri itinerari della Giordania Classica. Una guida fa la differenza: i sette livelli del castello raccontano la loro storia solo a chi sa dove guardare.',
   },
   'umm-qais': {
+    tagline: 'Città greco-romana della Decapoli — vista su tre Paesi',
+    tags: ['Decapoli', 'Rovine', 'Panorama'],
     seoTitle: 'Umm Qais Giordania — Rovine greco-romane e vista su tre Paesi | Best Memories',
     metaDescription:
       'Umm Qais (Gadara) — antica città greco-romana della Decapoli con viste mozzafiato su Giordania, Siria e Israele. Esplora rovine e mosaici con una guida privata.',

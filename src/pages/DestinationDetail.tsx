@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { destinations } from '@/data/destinations';
 import { getDestinationDetailBySlug } from '@/data/destination-details';
-import { getLocalizedDestinationDetail } from '@/data/destination-i18n';
+import { getLocalizedDestinationDetail, getLocalizedDestinationCard } from '@/data/destination-i18n';
 import { destinationPhotos } from '@/data/destination-photos';
 import { tours, getWhatsAppLink } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
@@ -40,6 +40,10 @@ export default function DestinationDetail() {
   if (!detail || !destination) return <NotFound />;
 
   const relatedTours = tours.filter((t) => destination.relatedTours.includes(t.id));
+  const card = getLocalizedDestinationCard(detail.slug, lang, {
+    tagline: destination.tagline,
+    tags: destination.tags,
+  });
 
   return (
     <div className="pt-20">
@@ -63,9 +67,9 @@ export default function DestinationDetail() {
           >
             {detail.h1}
           </h1>
-          <p className="text-white/85 mt-3 max-w-2xl">{destination.tagline}</p>
+          <p className="text-white/85 mt-3 max-w-2xl">{card.tagline}</p>
           <div className="flex gap-2 mt-4 flex-wrap">
-            {destination.tags.map((tag) => (
+            {card.tags.map((tag) => (
               <span key={tag} className="px-3 py-1 bg-white/15 backdrop-blur-sm text-white text-xs rounded-full">
                 {tag}
               </span>

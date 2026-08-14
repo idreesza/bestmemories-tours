@@ -13,6 +13,8 @@ import { destinationDetailsPt } from './pt';
  * Shared fields (slug, destinationId, images, related tours) stay canonical.
  */
 export interface DestinationDetailTranslation {
+  tagline: string;
+  tags: string[];
   seoTitle: string;
   metaDescription: string;
   h1: string;
@@ -57,4 +59,19 @@ export function getLocalizedDestinationDetail(
     facts: tr.facts,
     howToVisit: tr.howToVisit,
   };
+}
+
+/**
+ * Returns the localized tagline and tags for a destination card/hero, keyed by
+ * the canonical destination slug, falling back to the English values.
+ */
+export function getLocalizedDestinationCard(
+  slug: string,
+  lang: Language,
+  fallback: { tagline: string; tags: string[] },
+): { tagline: string; tags: string[] } {
+  if (lang === 'en') return fallback;
+  const tr = destinationDetailsByLang[lang]?.[slug];
+  if (!tr) return fallback;
+  return { tagline: tr.tagline, tags: tr.tags };
 }

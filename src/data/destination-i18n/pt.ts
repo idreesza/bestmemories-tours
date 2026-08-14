@@ -2,6 +2,8 @@ import type { DestinationDetailTranslations } from './index';
 
 export const destinationDetailsPt: DestinationDetailTranslations = {
   petra: {
+    tagline: 'A cidade rosa — uma das novas sete maravilhas do mundo',
+    tags: ['Património UNESCO', 'Cidade antiga', 'Caminhada'],
     seoTitle: 'Petra, Jordânia — A Cidade Rosa | Best Memories Guia Turístico',
     metaDescription:
       'Descubra Petra, o mais icónico Sítio do Património Mundial da UNESCO na Jordânia. O Tesouro, o Mosteiro, o desfiladeiro do Siq e a antiga cidade nabateia — explore com um guia privado.',
@@ -23,6 +25,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Petra fica a 3 horas de carro a sul de Amã e, de longe, a melhor forma de a viver é com um passeio privado acompanhado por um guia licenciado — o sítio abrange mais de 60 km² e as suas histórias são invisíveis sem conhecimento local. O nosso Passeio de Dia Inteiro a Petra inclui recolha no hotel em qualquer ponto da Jordânia, bilhetes de entrada, um guia licenciado e almoço, e as opções de vários dias combinam Petra com Wadi Rum e o Mar Morto.',
   },
   'wadi-rum': {
+    tagline: 'O Vale da Lua — o deserto selvagem da Jordânia',
+    tags: ['Património UNESCO', 'Deserto', 'Aventura'],
     seoTitle: 'Wadi Rum, Jordânia — Safári no Deserto e Observação de Estrelas | Best Memories',
     metaDescription:
       'Wadi Rum, o Vale da Lua — a região desértica protegida da Jordânia. Safáris em 4x4, acampamentos beduínos, passeios de camelo e céus repletos de estrelas.',
@@ -44,6 +48,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Wadi Rum fica a 4 horas a sul de Amã e a 1 hora de Aqaba ou de Petra. A entrada faz-se pelo Centro de Visitantes, e a área protegida só pode ser explorada com condutores beduínos locais — exatamente o que os nossos passeios privados organizam, juntamente com recolha no hotel, almoço e o horário certo para o pôr do sol. Combine-o com Petra no nosso passeio de 2 dias, com uma noite num acampamento sob as estrelas.',
   },
   'dead-sea': {
+    tagline: 'O ponto mais baixo da Terra — flutue naturalmente',
+    tags: ['Maravilha natural', 'Bem-estar', 'Natação'],
     seoTitle: 'Mar Morto, Jordânia — Flutuar, Banho de Lama e Bem-Estar | Best Memories',
     metaDescription:
       'O Mar Morto — o ponto mais baixo da Terra. Flutue sem esforço, desfrute de banhos de lama mineral e viva as águas curativas únicas desta maravilha natural da Jordânia.',
@@ -65,6 +71,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'O Mar Morto fica a menos de uma hora de Amã, o que faz dele a excursão de um dia mais fácil da Jordânia. O acesso é melhor através de resorts de praia com duches, piscinas e infraestruturas — tudo organizado no nosso passeio privado ao Mar Morto e Local do Batismo, que combina o mergulho flutuante com Betânia, Além do Jordão, e inclui recolha no hotel e um guia privado.',
   },
   jerash: {
+    tagline: 'A Pompeia do Oriente — a cidade romana mais bem preservada',
+    tags: ['Ruínas romanas', 'Histórico', 'Arquitetura'],
     seoTitle: 'Jerash, Jordânia — Ruínas Romanas e Ruas Colunadas | Best Memories',
     metaDescription:
       'Jerash, a Pompeia do Oriente — a cidade romana mais bem preservada fora de Itália. Explore ruas colunadas, templos e teatros antigos com um guia privado.',
@@ -86,6 +94,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Jerash fica apenas a 50 minutos a norte de Amã. O sítio é grande e as suas histórias precisam de ser contadas — um guia privado licenciado dá vida às pedras. O nosso Passeio pela Cidade de Jerash e Amã percorre as ruínas nas horas frescas da manhã e combina-as com a Cidadela, o Teatro Romano e os souks da capital num dia inteiro, com bilhetes de entrada e recolha incluídos.',
   },
   amman: {
+    tagline: 'A vibrante capital da Jordânia — o antigo encontra o moderno',
+    tags: ['Capital', 'Cultura', 'Gastronomia'],
     seoTitle: 'Amã, Jordânia — Cidadela Antiga e Capital Vibrante | Best Memories',
     metaDescription:
       'Explore Amã, a vibrante capital da Jordânia: o Teatro Romano, a Cidadela, a Rainbow Street e os mercados locais. Passeio privado pela cidade com um guia local licenciado.',
@@ -107,6 +117,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'A maioria das viagens começa e termina em Amã, e meio dia com um guia local abre-a: Cidadela, Teatro Romano, souks e comida de rua num circuito descontraído. O nosso Passeio pela Cidade de Jerash e Amã combina a capital com o norte romano, ou peça-nos um passeio personalizado de gastronomia e cultura por Amã.',
   },
   aqaba: {
+    tagline: 'O portal do Mar Vermelho — recifes de coral e águas cristalinas',
+    tags: ['Praia', 'Mergulho', 'Vida marinha'],
     seoTitle: 'Aqaba, Jordânia — Mergulho, Snorkeling e Praia no Mar Vermelho | Best Memories',
     metaDescription:
       'Aqaba, no Mar Vermelho — recifes de coral de classe mundial, mergulho, snorkeling, o Forte de Aqaba e um souk animado. Explore com um guia privado da Best Memories.',
@@ -128,6 +140,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Aqaba fica a 4 horas de Amã, a 1 hora de Wadi Rum e a 2 de Petra, encaixando-se assim perfeitamente no fim de uma rota pelo sul. A nossa Aventura Privada em Aqaba e no Mar Vermelho inclui snorkeling guiado com equipamento, o forte e a cidade antiga, e opcionalmente mergulho ou um passeio de barco ao pôr do sol — com recolha em qualquer ponto da Jordânia.',
   },
   madaba: {
+    tagline: 'A cidade dos mosaicos — arte milenar',
+    tags: ['Mosaicos', 'Arte bizantina', 'Cultura'],
     seoTitle: 'Madaba, Jordânia — Mapa em Mosaico e Arte Bizantina | Best Memories',
     metaDescription:
       'Madaba, a Cidade dos Mosaicos — lar do famoso mapa em mosaico da Terra Santa do século VI. Explore a arte e as igrejas bizantinas com um guia privado.',
@@ -149,6 +163,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Madaba fica a 30 minutos de Amã e combina-se naturalmente com o Monte Nebo no nosso Passeio Privado de Meio Dia a Madaba e ao Monte Nebo — com entrada nas igrejas, visita a uma oficina de mosaico, guia licenciado e recolha no hotel incluídos. Acrescente um mergulho flutuante no Mar Morto à tarde para um dia inteiro perfeito.',
   },
   'mount-nebo': {
+    tagline: 'O miradouro de Moisés — panorama da Terra Prometida',
+    tags: ['Sítio bíblico', 'Miradouro', 'Religioso'],
     seoTitle: 'Monte Nebo, Jordânia — Miradouro de Moisés e Sítio Bíblico | Best Memories',
     metaDescription:
       'Monte Nebo, onde Moisés contemplou a Terra Prometida. Vistas panorâmicas deslumbrantes sobre o Vale do Jordão, o Mar Morto e Jerusalém. Um sítio bíblico sagrado.',
@@ -170,6 +186,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'O Monte Nebo fica a 45 minutos de Amã e a 10 de Madaba — os dois combinam-se na perfeição no nosso Passeio Privado de Meio Dia a Madaba e ao Monte Nebo, ou como parte do dia inteiro da Jordânia Bíblica com o Local do Batismo. As manhãs oferecem as vistas mais nítidas sobre o vale.',
   },
   'baptism-site': {
+    tagline: 'O batismo de Jesus — Betânia além do Jordão',
+    tags: ['Património UNESCO', 'Cristão', 'Peregrinação'],
     seoTitle: 'Local do Batismo, Jordânia (Betânia, Além do Jordão) | Best Memories',
     metaDescription:
       'O Local do Batismo de Jesus em Betânia, Além do Jordão — Sítio do Património Mundial da UNESCO e um dos mais sagrados destinos de peregrinação cristã do mundo.',
@@ -191,6 +209,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'O acesso ao sítio faz-se com transporte oficial e guias a partir do centro de visitantes — uma logística que o nosso Passeio Privado ao Mar Morto e Local do Batismo trata por si, juntamente com recolha no hotel e uma tarde num resort do Mar Morto. As cerimónias de batismo podem ser organizadas com aviso prévio.',
   },
   ajloun: {
+    tagline: 'Castelo medieval e exuberante reserva florestal',
+    tags: ['Castelo', 'Caminhada', 'Natureza'],
     seoTitle: 'Ajloun, Jordânia — Castelo Medieval e Reserva Florestal | Best Memories',
     metaDescription:
       'O Castelo de Ajloun, construído por Saladino no século XII, domina a exuberante Reserva Florestal de Ajloun e o Vale do Jordão. Explore com um guia privado.',
@@ -212,6 +232,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Ajloun fica a 90 minutos de Amã. O nosso Passeio Privado de Meio Dia ao Castelo e Floresta de Ajloun inclui o castelo, uma caminhada guiada pela reserva e as cooperativas das aldeias, e combina-se sem esforço com Jerash para o dia completo pelo norte da Jordânia. A primavera é a estação das flores silvestres.',
   },
   'dana-biosphere': {
+    tagline: 'A maior reserva natural da Jordânia — refúgio de vida selvagem',
+    tags: ['Reserva natural', 'Caminhada', 'Vida selvagem'],
     seoTitle: 'Reserva da Biosfera de Dana, Jordânia — Natureza e Caminhadas | Best Memories',
     metaDescription:
       'Reserva da Biosfera de Dana — a maior reserva natural da Jordânia. Percorra trilhos cénicos, aviste fauna rara, visite a Aldeia de Dana e conheça famílias beduínas locais.',
@@ -233,6 +255,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Dana fica a 3 horas de Amã e a 1 de Petra. O nosso Passeio Privado à Reserva da Biosfera de Dana inclui um guia de natureza certificado, o bilhete de entrada da RSCN, um almoço-piquenique e trilhos ajustados à sua condição física — ou prolongue com uma noite na Casa de Hóspedes de Dana ou no Feynan Ecolodge.',
   },
   'wadi-mujib': {
+    tagline: 'O Grand Canyon da Jordânia — a aventura espera por si',
+    tags: ['Aventura', 'Desfiladeiro', 'Trilho aquático'],
     seoTitle: 'Wadi Mujib, Jordânia — O Grand Canyon da Jordânia | Best Memories',
     metaDescription:
       'Wadi Mujib Siq Trail — atravesse desfiladeiros dramáticos, suba cascatas e nade em piscinas naturais na reserva natural mais baixa da Terra. Caminhada de aventura na Jordânia.',
@@ -254,6 +278,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'O Centro de Aventura de Mujib fica a uma hora de Amã, na estrada do Mar Morto. O nosso Passeio Privado ao Wadi Mujib Siq Trail cobre o transporte, a entrada e o equipamento, e combina o desfiladeiro com um mergulho flutuante no Mar Morto à tarde — o dia definitivo de aventura e relaxamento.',
   },
   'main-hot-springs': {
+    tagline: 'Cascatas termais naturais — spa oásis no deserto',
+    tags: ['Bem-estar', 'Cascatas', 'Spa'],
     seoTitle: 'Termas de Ma\'in, Jordânia — Cascatas Termais e Spa | Best Memories',
     metaDescription:
       'Termas de Ma\'in — as cascatas termais naturais e piscinas minerais da Jordânia num dramático desfiladeiro no deserto. Um destino único de bem-estar e relaxamento.',
@@ -275,6 +301,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Ma\'in é um complemento fácil a qualquer itinerário pelo Mar Morto ou por Madaba — cerca de 90 minutos de Amã. Peça-nos para incluir as termas num dia privado no Mar Morto ou num passeio de bem-estar personalizado; tratamos da entrada, do horário e, se assim o desejar, das reservas de spa no resort do desfiladeiro.',
   },
   kerak: {
+    tagline: 'Imponente castelo cruzado no topo de uma montanha',
+    tags: ['Castelo cruzado', 'Medieval', 'História'],
     seoTitle: 'Castelo de Kerak (Karak), Jordânia — Fortaleza Cruzada | Best Memories',
     metaDescription:
       'Castelo de Kerak — uma poderosa fortaleza cruzada empoleirada num pico de montanha acima do vale do Mar Morto. Um dos mais impressionantes castelos medievais do Médio Oriente.',
@@ -296,6 +324,8 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
       'Kerak fica na Estrada dos Reis, a cerca de 2 horas de Amã e a 2 de Petra — ideal como uma paragem guiada na cénica rota sul, ou como parte dos nossos itinerários da Jordânia Clássica. Um guia faz toda a diferença: os sete níveis do castelo contam a sua história apenas a quem sabe onde procurar.',
   },
   'umm-qais': {
+    tagline: 'Cidade greco-romana da Decápole — vista de três países',
+    tags: ['Decápole', 'Ruínas', 'Miradouro'],
     seoTitle: 'Umm Qais, Jordânia — Ruínas Greco-Romanas e Vista Tripla | Best Memories',
     metaDescription:
       'Umm Qais (Gadara) — antiga cidade greco-romana da Decápole com vistas deslumbrantes sobre a Jordânia, a Síria e Israel. Explore ruínas e mosaicos com um guia privado.',

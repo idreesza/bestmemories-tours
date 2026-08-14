@@ -5,6 +5,7 @@ import { tours, getWhatsAppLink } from '@/data/tours';
 import { destinations } from '@/data/destinations';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { getDestinationDetailById } from '@/data/destination-details';
+import { getLocalizedDestinationCard } from '@/data/destination-i18n';
 import { guides } from '@/data/guides';
 import { reviews } from '@/data/reviews';
 import { galleryImages } from '@/data/gallery';
@@ -305,7 +306,7 @@ function WhyChooseUs() {
 
 /* ─── DESTINATIONS PREVIEW ─── */
 function DestinationsPreview() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const featured = destinations.slice(0, 6);
 
   return (
@@ -330,6 +331,10 @@ function DestinationsPreview() {
           {featured.map((dest) => {
             const detail = getDestinationDetailById(dest.id);
             const destHref = detail ? `/destinations/${detail.slug}` : '/destinations';
+            const localized = getLocalizedDestinationCard(detail?.slug ?? dest.id, lang, {
+              tagline: dest.tagline,
+              tags: dest.tags,
+            });
             return (
             <Link
               key={dest.id}
@@ -345,7 +350,7 @@ function DestinationsPreview() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a0f]/80 via-[#1a1a0f]/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5">
                 <div className="flex gap-2 mb-2">
-                  {dest.tags.slice(0, 2).map((tag) => (
+                  {localized.tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
                       className="px-2 py-0.5 bg-[#a04d1c] text-white text-xs font-medium rounded-full"
@@ -357,7 +362,7 @@ function DestinationsPreview() {
                 <h3 className="text-xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
                   {dest.name}
                 </h3>
-                <p className="text-white/80 text-sm mt-1 line-clamp-1">{dest.tagline}</p>
+                <p className="text-white/80 text-sm mt-1 line-clamp-1">{localized.tagline}</p>
               </div>
             </Link>
             );
