@@ -55,6 +55,9 @@ import { blogBodiesEs } from './bodies/es';
 import { blogBodiesZh } from './bodies/zh';
 import { blogBodiesIt } from './bodies/it';
 import { blogBodiesPt } from './bodies/pt';
+import { getLocalizedRelatedLinkLabel } from './related-links';
+
+export { getLocalizedRelatedLinkLabel } from './related-links';
 
 const blogBodiesByLang: Partial<Record<Language, BlogBodyTranslations>> = {
   ar: blogBodiesAr,
@@ -73,7 +76,8 @@ export function hasLocalizedBlogBody(slug: string, lang: Language): boolean {
 /**
  * Returns the post with title, excerpt, SEO fields, sections and FAQs
  * localized for `lang`, falling back to the English source content for any
- * missing piece. Dates, images, slugs and related links are shared.
+ * missing piece. Dates, images, slugs and related-link paths are shared;
+ * related-link labels are localized when a translation exists.
  */
 export function getLocalizedBlogPost(post: BlogPost, lang: Language): BlogPost {
   if (lang === 'en') return post;
@@ -87,5 +91,9 @@ export function getLocalizedBlogPost(post: BlogPost, lang: Language): BlogPost {
     metaDescription: body?.metaDescription ?? post.metaDescription,
     sections: body?.sections ?? post.sections,
     faqs: body?.faqs ?? post.faqs,
+    relatedLinks: post.relatedLinks?.map((link) => ({
+      ...link,
+      label: getLocalizedRelatedLinkLabel(link.label, lang),
+    })),
   };
 }
