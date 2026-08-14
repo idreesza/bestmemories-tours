@@ -348,4 +348,11 @@ export const it: Record<keyof typeof en, string> = {
   blog_cta_sub: "Organizziamo tour privati in tutta la Giordania: un messaggio e il tuo viaggio è in mani locali.",
   blog_cta_btn: "Chatta su WhatsApp",
   blog_more: "Altro dal blog",
+
+  dest_all_destinations: "Tutte le destinazioni",
+  dest_photo_gallery: "Galleria fotografica",
+  dest_how_to_visit: "Come visitare",
+  dest_quick_facts: "In breve",
+  dest_plan_whatsapp: "Pianifica la visita su WhatsApp",
+  dest_tours_that_visit: "Tour che visitano {name}",
 };

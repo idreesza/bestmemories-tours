@@ -54,6 +54,7 @@ function App() {
               <Route path={prefix} element={<Home />} />
               <Route path={`${prefix}/tours`} element={<Tours />} />
               <Route path={`${prefix}/destinations`} element={<Destinations />} />
+              <Route path={`${prefix}/destinations/:slug`} element={<DestinationDetail />} />
               <Route path={`${prefix}/guides`} element={<Guides />} />
               <Route path={`${prefix}/gallery`} element={<Gallery />} />
               <Route path={`${prefix}/contact`} element={<Contact />} />

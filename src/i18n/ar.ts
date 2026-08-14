@@ -330,4 +330,11 @@ export const ar: Record<keyof typeof en, string> = {
   blog_cta_sub: "نخطط وننفذ جولات خاصة في جميع أنحاء الأردن — رسالة واحدة وتصبح رحلتك بأيدٍ محلية أمينة.",
   blog_cta_btn: "دردش عبر واتساب",
   blog_more: "المزيد من المدونة",
+
+  dest_all_destinations: "جميع الوجهات",
+  dest_photo_gallery: "معرض الصور",
+  dest_how_to_visit: "كيف تزورها",
+  dest_quick_facts: "حقائق سريعة",
+  dest_plan_whatsapp: "خطط لزيارتك عبر واتساب",
+  dest_tours_that_visit: "جولات تزور {name}",
 };

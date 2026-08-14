@@ -346,4 +346,12 @@ export const en = {
   blog_cta_sub: "We plan and run private tours across all of Jordan — one message and your trip is in local hands.",
   blog_cta_btn: "Chat on WhatsApp",
   blog_more: "More From the Blog",
+
+  // Destination detail UI
+  dest_all_destinations: "All destinations",
+  dest_photo_gallery: "Photo Gallery",
+  dest_how_to_visit: "How to Visit",
+  dest_quick_facts: "Quick Facts",
+  dest_plan_whatsapp: "Plan a Visit on WhatsApp",
+  dest_tours_that_visit: "Tours That Visit {name}",
 } as const;

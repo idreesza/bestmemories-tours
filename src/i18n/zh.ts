@@ -346,4 +346,11 @@ export const zh: Record<keyof typeof en, string> = {
   blog_cta_sub: "我们策划并运营覆盖全约旦的私人定制游——一条消息，您的旅程即可交给当地专家。",
   blog_cta_btn: "在 WhatsApp 上聊聊",
   blog_more: "更多博客文章",
+
+  dest_all_destinations: "所有目的地",
+  dest_photo_gallery: "照片图库",
+  dest_how_to_visit: "如何游览",
+  dest_quick_facts: "速览",
+  dest_plan_whatsapp: "通过 WhatsApp 规划行程",
+  dest_tours_that_visit: "游览{name}的旅行团",
 };

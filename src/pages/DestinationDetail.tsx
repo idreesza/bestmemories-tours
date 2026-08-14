@@ -2,15 +2,20 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { destinations } from '@/data/destinations';
 import { getDestinationDetailBySlug } from '@/data/destination-details';
+import { getLocalizedDestinationDetail } from '@/data/destination-i18n';
 import { destinationPhotos } from '@/data/destination-photos';
 import { tours, getWhatsAppLink } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import NotFound from '@/pages/NotFound';
+import { useTranslation } from '@/hooks/useTranslation';
+import { getLocalizedPath } from '@/i18n';
 import { X, ChevronLeft, ChevronRight, ArrowLeft, MapPin, Check } from 'lucide-react';
 
 export default function DestinationDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const detail = slug ? getDestinationDetailBySlug(slug) : undefined;
+  const { lang, t } = useTranslation();
+  const sourceDetail = slug ? getDestinationDetailBySlug(slug) : undefined;
+  const detail = sourceDetail ? getLocalizedDestinationDetail(sourceDetail, lang) : undefined;
   const destination = detail ? destinations.find((d) => d.id === detail.destinationId) : undefined;
   const photos = destination ? (destinationPhotos[destination.id] ?? []) : [];
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -45,9 +50,9 @@ export default function DestinationDetail() {
         <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
             <ol className="flex items-center gap-1.5 flex-wrap">
-              <li><Link to="/" className="hover:text-white">Home</Link></li>
+              <li><Link to={getLocalizedPath('/', lang)} className="hover:text-white">{t('nav_home')}</Link></li>
               <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li><Link to="/destinations" className="hover:text-white">Destinations</Link></li>
+              <li><Link to={getLocalizedPath('/destinations', lang)} className="hover:text-white">{t('nav_destinations')}</Link></li>
               <li aria-hidden="true"><ChevronRight size={14} /></li>
               <li className="text-white font-medium" aria-current="page">{destination.name}</li>
             </ol>
@@ -72,8 +77,8 @@ export default function DestinationDetail() {
       <section className="py-12 bg-[#faf7f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2">
-            <Link to="/destinations" className="inline-flex items-center gap-1.5 text-[#2d5016] text-sm font-semibold hover:underline mb-6">
-              <ArrowLeft size={16} /> All destinations
+            <Link to={getLocalizedPath('/destinations', lang)} className="inline-flex items-center gap-1.5 text-[#2d5016] text-sm font-semibold hover:underline mb-6">
+              <ArrowLeft size={16} /> {t('dest_all_destinations')}
             </Link>
 
             {detail.longDescription.map((p, i) => (
@@ -84,7 +89,7 @@ export default function DestinationDetail() {
             {photos.length > 0 && (
               <div className="mt-10">
                 <h2 className="text-2xl font-bold text-[#1a1a0f] mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  Photo Gallery
+                  {t('dest_photo_gallery')}
                 </h2>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                   {photos.map((photo, i) => (
@@ -109,7 +114,7 @@ export default function DestinationDetail() {
             {/* How to visit */}
             <div className="mt-10 bg-white rounded-2xl shadow-sm p-6">
               <h2 className="text-2xl font-bold text-[#1a1a0f] mb-3 flex items-center gap-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                <MapPin size={22} className="text-[#c0622a]" /> How to Visit
+                <MapPin size={22} className="text-[#c0622a]" /> {t('dest_how_to_visit')}
               </h2>
               <p className="text-[#4a4535] leading-relaxed">{detail.howToVisit}</p>
             </div>
@@ -118,7 +123,7 @@ export default function DestinationDetail() {
           {/* Sidebar */}
           <aside className="lg:col-span-1">
             <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
-              <h2 className="font-bold text-[#1a1a0f] mb-4">Quick Facts</h2>
+              <h2 className="font-bold text-[#1a1a0f] mb-4">{t('dest_quick_facts')}</h2>
               <ul className="space-y-2.5">
                 {detail.facts.map((fact) => (
                   <li key={fact} className="flex items-start gap-2 text-sm text-[#4a4535]">
@@ -133,7 +138,7 @@ export default function DestinationDetail() {
               rel="noopener noreferrer"
               className="block w-full py-3 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-colors text-center"
             >
-              Plan a Visit on WhatsApp
+              {t('dest_plan_whatsapp')}
             </a>
           </aside>
         </div>
@@ -144,7 +149,7 @@ export default function DestinationDetail() {
         <section className="py-12 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-[#1a1a0f] mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Tours That Visit {destination.name}
+              {t('dest_tours_that_visit').replace('{name}', destination.name)}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedTours.map((tour) => {
