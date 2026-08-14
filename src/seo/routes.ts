@@ -722,17 +722,13 @@ const adventureDetailRoutes: SeoRoute[] = adventures.map((adv) => {
     ],
     extraNodes: [
       {
-        '@type': 'Event',
-        name: adv.title,
+        '@type': 'TouristAttraction',
+        name: `${adv.title} in ${adv.location}`,
         description: adv.shortDescription,
-        location: {
-          '@type': 'Place',
-          name: adv.location,
-          address: { '@type': 'PostalAddress', addressCountry: 'JO' },
-        },
-        organizer: { '@id': `${B}/#business` },
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        eventStatus: 'https://schema.org/EventScheduled',
+        touristType: adv.experienceLevel,
+        address: { '@type': 'PostalAddress', addressLocality: adv.location.split(',')[0].trim(), addressCountry: 'JO' },
+        isAccessibleForFree: false,
+        publicAccess: true,
       },
     ],
   };

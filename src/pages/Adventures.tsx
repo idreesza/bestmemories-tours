@@ -1,12 +1,19 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
 import { AlertTriangle, ChevronRight, Clock, MapPin } from 'lucide-react';
 
 const seasonalTag = (a: { bestTime: string }) => a.bestTime;
 
+const isCategory = (v: string | null): v is AdventureCategory =>
+  adventureCategories.some((c) => c.id === v);
+
 export default function Adventures() {
-  const [active, setActive] = useState<AdventureCategory | 'all'>('all');
+  const [searchParams] = useSearchParams();
+  const initialCategory = searchParams.get('category');
+  const [active, setActive] = useState<AdventureCategory | 'all'>(
+    isCategory(initialCategory) ? initialCategory : 'all'
+  );
 
   const filtered = active === 'all'
     ? adventures
@@ -117,6 +124,7 @@ export default function Adventures() {
                     <img
                       src={adv.image}
                       alt={adv.title}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />

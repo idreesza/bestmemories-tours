@@ -77,7 +77,7 @@ export const adventures: Adventure[] = [
         ],
       },
     ],
-    image: '/images/tours/aqaba-red-sea.jpg',
+    image: '/images/adventures/scuba-diving-aqaba.jpg',
     popular: true,
   },
   {
@@ -106,7 +106,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Wind and rough seas push surface chop that clouds shallow reef visibility fast. Sun exposure is extreme year-round in Aqaba — sunscreen, a rash guard, and a hat between dips are not optional. Early morning is calmer and cooler.',
     weatherSeverity: 'moderate',
-    image: '/images/tours/aqaba-red-sea.jpg',
+    image: '/images/adventures/snorkeling-aqaba.jpg',
   },
   {
     id: 'jet-skiing-aqaba',
@@ -134,7 +134,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'CRITICAL: Strong northerly winds November through February push the bay into chop that makes jet skiing genuinely dangerous for beginners and miserable for everyone else. Check wind forecasts (Windy.com) before booking. Early morning — 7–10 AM — offers the calmest conditions across all seasons.',
     weatherSeverity: 'critical',
-    image: '/images/tours/aqaba-red-sea.jpg',
+    image: '/images/adventures/jet-skiing-aqaba.jpg',
   },
   {
     id: 'parasailing-aqaba',
@@ -162,7 +162,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Wind-dependent — operators cancel above 20–25 knots for safety. Height restrictions apply for children. Sun exposure at altitude is intense even with a hat; apply reef-safe SPF 50 before boarding. Afternoon winds pick up: book the morning slot.',
     weatherSeverity: 'high',
-    image: '/images/tours/aqaba-red-sea.jpg',
+    image: '/images/adventures/parasailing-aqaba.jpg',
   },
   {
     id: 'windsurfing-aqaba',
@@ -190,7 +190,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Wind-dependent by definition — conditions vary daily even in prime season; always check a marine forecast. Summer heat is extreme (air 40°C+) and winds are light and inconsistent, making summer sessions uncomfortable and unproductive. Beginners should book lessons rather than equipment-only.',
     weatherSeverity: 'moderate',
-    image: '/images/tours/aqaba-red-sea.jpg',
+    image: '/images/adventures/windsurfing-aqaba.jpg',
   },
 
   // ── DESERT & AERIAL ─────────────────────────────────────────
@@ -220,7 +220,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Extreme summer heat — air temperatures reach 45°C+ and the sand surface can exceed 70°C; heat stroke risk is real and rapid above 38°C. Spring sandstorms (March–April) can reduce visibility to metres in minutes — operators should cancel automatically but always check. Dehydration hits fast in dry desert air: drink 500 ml before you even start.',
     weatherSeverity: 'high',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/atv-quad-biking-wadi-rum.jpg',
     popular: true,
   },
   {
@@ -249,7 +249,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Extreme summer heat makes long open-top jeep drives genuinely dangerous — sustained 45°C+ air temps cause heat exhaustion even with shade and water. Spring sandstorms appear with little warning; rough terrain amplifies vehicle motion on soft dune surfaces. Always carry more water than you think you need.',
     weatherSeverity: 'high',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/4wd-jeep-safari.jpg',
     popular: true,
   },
   {
@@ -278,7 +278,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Summer heat above 35°C is genuinely stressful for animals — reputable operators will refuse to run treks in peak summer heat, and if they don\'t, you should refuse to book. Camels can be unpredictable when startled; stay calm, move slowly, and follow the handler\'s instructions. Inner thigh soreness is not a warning — it\'s a guarantee.',
     weatherSeverity: 'moderate',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/camel-trekking-wadi-rum.jpg',
   },
   {
     id: 'horseback-riding-jordan',
@@ -306,7 +306,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Heat above 35°C stresses horses significantly — summer rides are typically refused by responsible operators. Rocky terrain at Petra is unforgiving if a horse stumbles; do not attempt anything faster than a walk in narrow canyon sections. Beginners: expect significant inner thigh soreness after 60+ minutes. Wear long trousers.',
     weatherSeverity: 'moderate',
-    image: '/images/hero/petra-hero.jpg',
+    image: '/images/adventures/horseback-riding-jordan.jpg',
   },
   {
     id: 'skydiving-jordan',
@@ -335,7 +335,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'WEATHER CRITICAL — jumps are cancelled if wind exceeds 18 knots at altitude or if cloud cover blocks safe exit height. Not suitable for heart conditions, recent surgeries, back problems, or anyone with a doctor\'s restriction on physical exertion. Minimum age typically 18; maximum weight around 100 kg. Extreme psychological stress is normal and expected.',
     weatherSeverity: 'critical',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/skydiving-jordan.jpg',
   },
   {
     id: 'paragliding-paramotor-jordan',
@@ -363,7 +363,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'WIND CRITICAL — flights are cancelled when wind exceeds 20 knots; gusts above this level are dangerous for both paragliding and paramotor. Summer thermal activity creates chaotic, unpredictable air columns that are unsafe for tourist flights. Always book with operators who have certified gear and do not fly in marginal conditions — in paragliding, optimism is a liability.',
     weatherSeverity: 'critical',
-    image: '/images/hero/petra-hero.jpg',
+    image: '/images/adventures/paragliding-paramotor-jordan.jpg',
   },
   {
     id: 'hot-air-balloon-wadi-rum',
@@ -392,7 +392,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'WIND CRITICAL — balloons are grounded when surface wind exceeds 10–12 knots or conditions are unstable at altitude. This means cancellation rates can be 30–40% in spring months. Book with a flexible refund policy. Wake-up call is 4–5 AM; you will be standing for the entire 45–75 minute flight with no bathroom option. Dress in layers — basket level at 300 m is cold at dawn.',
     weatherSeverity: 'critical',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/hot-air-balloon-wadi-rum.jpg',
     popular: true,
   },
   {
@@ -422,7 +422,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Winter nights (December–February) drop to 0–10°C — ask about heating and blanket provision before booking, and bring a warm layer regardless of what they tell you. Spring sandstorms arrive without warning and can fill your tent, your dinner, and your lungs with fine red dust. Facilities are basic at most camps; manage expectations accordingly.',
     weatherSeverity: 'moderate',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/bedouin-desert-camping.jpg',
   },
 
   // ── CLIMBING & HIKING ────────────────────────────────────────
@@ -452,7 +452,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Summer heat makes Wadi Rum climbing genuinely dangerous — rock surface temperatures reach 50°C+ and hold heat long after sundown. Winter winds on exposed ridges are biting. Physical fitness is required; single-pitch sport routes suit beginners, but multi-pitch routes should only be attempted with prior trad or sport climbing experience. Loose holds exist — always test before committing weight.',
     weatherSeverity: 'high',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/rock-climbing-jordan.jpg',
   },
   {
     id: 'petra-hiking-trekking',
@@ -491,7 +491,7 @@ export const adventures: Adventure[] = [
         ],
       },
     ],
-    image: '/images/hero/petra-hero.jpg',
+    image: '/images/adventures/petra-hiking-trekking.jpg',
     popular: true,
   },
   {
@@ -519,7 +519,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Summer temperatures of 45–50°C in Wadi Rum are genuinely life-threatening without immediate shade and water access — this is not hyperbole. The reserve has no shade infrastructure beyond occasional rock overhangs. Spring sandstorms reduce visibility to metres. Remote terrain means rescue times are long; always hike with a guide outside the main village area, carry 3 litres of water minimum per person, and tell someone where you are going.',
     weatherSeverity: 'critical',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/wadi-rum-hiking-trekking.jpg',
   },
   {
     id: 'dead-sea-valley-hiking',
@@ -546,7 +546,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Flash floods are the primary hazard in winter and spring — slot canyon hikes (Mujib Siq Trail) are closed when rain is forecast anywhere upstream, even if the sky above you is blue. Slippery limestone after rain is a genuine ankle-breaker. Summer valley temperatures at sea level exceed 45°C, while the altitude difference between valley floor and rim creates rapid weather changes. Always check the Jordan RSCN site for current trail status before visiting.',
     weatherSeverity: 'high',
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/adventures/dead-sea-valley-hiking.jpg',
   },
 
   // ── CANYONING ───────────────────────────────────────────────
@@ -588,7 +588,7 @@ export const adventures: Adventure[] = [
         ],
       },
     ],
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/adventures/wadi-al-mujib-canyoning.jpg',
     popular: true,
   },
   {
@@ -618,7 +618,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Flash flood risk applies even on clear days if rain has fallen upstream in the 48 hours prior. Water is cold (8–16°C) and sustained cold-water immersion for 4–6 hours causes meaningful core temperature drop — wetsuits are not optional. This route is physically demanding: 4–6 hours of active canyoning requires a solid aerobic base. Not suitable for non-swimmers.',
     weatherSeverity: 'critical',
-    image: '/images/hero/petra-hero.jpg',
+    image: '/images/adventures/wadi-karak-canyoning.jpg',
   },
   {
     id: 'zarqa-main-canyoning',
@@ -646,7 +646,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Slippery surfaces around thermal water are a genuine hazard — algae growth on hot-spring wetted rock makes grip unpredictable. Thermal water temperatures (40–60°C) can cause burns if you stay in the hottest channels; the guide will direct you away. Water temperature swings between hot spring outflows and cold river inflows happen over metres — sudden cold immersion after heat is a cardiac stress risk for people with heart conditions.',
     weatherSeverity: 'high',
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/adventures/zarqa-main-canyoning.jpg',
   },
 
   // ── OTHER ADVENTURES ─────────────────────────────────────────
@@ -676,7 +676,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Rain cancels zip-line operations — wet steel cables and wooden platforms create serious fall risk. High winds are also grounds for closure. Fear of heights is the most common reason people abort mid-course; ask about the course profile before committing if you are unsure. The forest path between platforms is uneven: appropriate footwear required.',
     weatherSeverity: 'moderate',
-    image: '/images/tours/ajloun-castle.jpg',
+    image: '/images/adventures/zip-lining-ajloun.jpg',
   },
   {
     id: 'sandboarding-wadi-rum',
@@ -703,7 +703,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Summer sand surface temperatures at Wadi Rum exceed 70°C — contact with bare skin causes instant burns; never touch the surface with exposed hands or arms in summer. The sand is fine enough to enter every body orifice: sunglasses, a buff over the nose, and a hat are essential. Sand in the eyes is painful and temporarily blinding; keep goggles handy.',
     weatherSeverity: 'high',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/sandboarding-wadi-rum.jpg',
   },
   {
     id: 'dead-sea-floating-mud-spa',
@@ -731,7 +731,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Extreme salinity irritates any open cuts, scratches, or razor burn severely — do not shave for 24 hours before visiting and stay out if you have any open wounds. Salt water in the eyes is extremely painful and temporarily disabling; waterproof goggles or extreme caution when leaning back. Time limits apply: 15–20 minutes in the water is sufficient and recommended; longer immersion irritates skin. The sun at the Dead Sea is intense: you are below sea level in a geological depression with UV reflecting off salt water.',
     weatherSeverity: 'moderate',
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/adventures/dead-sea-floating-mud-spa.jpg',
     popular: true,
   },
   {
@@ -760,7 +760,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'WEATHER CRITICAL — operations are cancelled when wind exceeds 18 knots; wind at height is unpredictable and affects trajectory. Medical restrictions apply: heart conditions, back injuries, recent surgery, pregnancy, and epilepsy are all contraindications. Maximum weight limits apply (typically 100–110 kg). The psychological stress of standing at the edge is significant and real; some people find they cannot proceed — this is completely normal and operators will not pressure you.',
     weatherSeverity: 'critical',
-    image: '/images/tours/aqaba-red-sea.jpg',
+    image: '/images/adventures/bungee-jumping-aqaba.jpg',
   },
   {
     id: 'off-road-motorcycle-jordan',
@@ -789,7 +789,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Prior motorcycle experience is genuinely required — not just road bike experience but off-road capability. High injury risk on technical terrain: rocky surfaces, sand traps, and trail drops. Extreme heat in summer makes sustained riding in protective gear dangerous; dehydration occurs faster than you think. Eastern desert has very limited phone coverage and no petrol stations outside major towns — mechanical breakdowns in the field require a support vehicle.',
     weatherSeverity: 'high',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/off-road-motorcycle-jordan.jpg',
   },
   {
     id: 'bedouin-cultural-immersion',
@@ -818,7 +818,7 @@ export const adventures: Adventure[] = [
     ],
     weatherWarning: 'Winter nights drop to 0–10°C — bring a warm jacket even if daytime temperatures are mild. Dust and sand are present everywhere in desert camps; if you have respiratory sensitivities, discuss this with the operator. Basic facilities at most traditional camps: squat toilets, limited hot water. Embrace it.',
     weatherSeverity: 'moderate',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/adventures/bedouin-cultural-immersion.jpg',
   },
 ];
 

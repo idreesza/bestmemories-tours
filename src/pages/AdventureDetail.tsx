@@ -62,7 +62,7 @@ export default function AdventureDetail() {
               <li aria-hidden="true"><ChevronRight size={13} /></li>
               <li><Link to="/adventures" className="hover:text-white">Adventures</Link></li>
               <li aria-hidden="true"><ChevronRight size={13} /></li>
-              <li><Link to={`/adventures#${adv.category}`} className="hover:text-white">{catInfo.label}</Link></li>
+              <li><Link to={`/adventures?category=${adv.category}`} className="hover:text-white">{catInfo.label}</Link></li>
               <li aria-hidden="true"><ChevronRight size={13} /></li>
               <li className="text-white font-medium" aria-current="page">{adv.title}</li>
             </ol>
@@ -263,6 +263,7 @@ export default function AdventureDetail() {
                     <img
                       src={rel.image}
                       alt={rel.title}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
