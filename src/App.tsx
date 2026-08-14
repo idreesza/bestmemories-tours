@@ -14,6 +14,8 @@ import BlogPost from '@/pages/BlogPost';
 import Login from '@/pages/Login';
 import LegalPage from '@/pages/LegalPage';
 import CulinaryExperiences from '@/pages/CulinaryExperiences';
+import Adventures from '@/pages/Adventures';
+import AdventureDetail from '@/pages/AdventureDetail';
 import Faq from '@/pages/Faq';
 import EntryFees from '@/pages/EntryFees';
 import { legalPages } from '@/data/legal';
@@ -42,6 +44,8 @@ function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/culinary-experiences" element={<CulinaryExperiences />} />
+        <Route path="/adventures" element={<Adventures />} />
+        <Route path="/adventures/:slug" element={<AdventureDetail />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/entry-fees" element={<EntryFees />} />
         {legalPages.map((page) => (

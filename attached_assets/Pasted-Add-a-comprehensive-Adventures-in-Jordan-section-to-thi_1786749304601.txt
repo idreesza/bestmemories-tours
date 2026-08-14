@@ -1,0 +1,133 @@
+Add a comprehensive "Adventures in Jordan" section to this tour guide website. Create both a main landing page and individual detailed pages for each adventure activity.
+
+Main Adventures Hub Page
+
+Create an adventures.html page that serves as the central hub with:
+
+Header: "🏜️ Adventures in Jordan"
+Subheader: "Explore the Most Thrilling Experiences"
+Yellow warning banner: "⚠️ NOTE: Many adventures are seasonal and weather-dependent. Always check current conditions before booking."
+Main navigation menu with categories: Home, Water Sports, Desert & Aerial, Climbing & Hiking, Canyoning, Other Adventures
+Grid of adventure cards (6 columns, responsive) showing:
+Icon/emoji for each category
+Category name
+1-2 line description
+Seasonal tag (e.g., "Best Oct-May", "Year-round")
+Click to go to detailed page
+Individual Adventure Detail Pages
+
+Create detailed pages for each adventure with this structure:
+
+WATER SPORTS ADVENTURES:
+
+Scuba Diving (Aqaba, Red Sea) - Beginner to Advanced
+Best: April-May, Sept-Nov (22-26°C)
+Weather warning: Wind conditions affect boat ops, visibility 15-25m
+Include: Location, Experience Level, Duration, Best Time, What's Included, Description, Weather & Conditions
+Snorkeling (Aqaba) - All Ages
+Best: Year-round, especially April-May
+Weather warning: Wind/rough seas, sun exposure extreme
+Jet Skiing (Aqaba) - Beginner to Advanced
+Best: March-May, Sept-Nov (calm waters)
+Weather warning: CRITICAL - Strong northerly winds Nov-Feb, early mornings best
+Parasailing (Aqaba) - All Levels
+Best: April-May, Sept-Nov
+Weather warning: Wind-dependent, height restrictions, intense sun
+Windsurfing (Aqaba) - Intermediate to Advanced
+Best: November-March (15-25 knots wind)
+Weather warning: Wind-dependent, extreme summer heat
+
+DESERT & AERIAL ADVENTURES:
+6. ATV & Quad Biking (Wadi Rum)
+
+Best: October-April (cool temps)
+Weather warning: Extreme summer heat (45°C+), sandstorms in spring, dehydration risk
+4WD Jeep Safari Tours (Wadi Rum, Desert)
+Best: October-April
+Weather warning: Extreme heat summer, sandstorms, rough terrain
+Camel Trekking (Wadi Rum)
+Best: October-April
+Weather warning: Summer heat stressful for animals, camel behavior unpredictable
+Horseback Riding (Wadi Rum, Petra)
+Best: October-April
+Weather warning: Heat stressful for horses, rocky terrain risk, inner thigh soreness
+Skydiving (Near Amman - Skydive Jordan)
+Best: October-April (stable weather)
+Weather warning: WEATHER CRITICAL - Cancelled if wind >18 knots, not for heart conditions, extreme stress
+Paragliding & Paramotor (Petra, Wadi Rum)
+Best: October-April
+Weather warning: WIND CRITICAL - >20 knots cancels, thermal conditions chaotic in summer
+Hot Air Balloon Rides (Wadi Rum)
+Best: October-April
+Weather warning: WIND CRITICAL - >10-12 knots cancels, no bathroom, 4-5 AM wake-up
+Bedouin Desert Camping (Wadi Rum)
+Year-round, best Oct-April
+Weather warning: Winter cold (0-10°C), sandstorms, limited facilities
+
+CLIMBING & HIKING:
+14. Rock Climbing (Wadi Rum, Aqaba, Dead Sea)
+- Best: October-April
+- Weather warning: Summer heat dangerous, winter winds, fitness required
+
+Petra Hiking & Trekking
+Best: October-April
+Weather warning: Summer 35-40°C+, crowds, water critical, ankle injury risk
+Wadi Rum Hiking & Trekking
+Best: October-April
+Weather warning: Summer 45-50°C dangerous, sandstorms, remote location, dehydration risk
+Dead Sea & Jordan Valley Hiking
+Best: March-May, Sept-Oct
+Weather warning: Flash flood risk winter/spring, slippery rocks, altitude changes
+
+CANYONING:
+18. Wadi al-Mujib Canyoning (Siq Trail)
+- Best: March-June, Sept-Oct
+- Weather warning: FLASH FLOOD RISK critical, cold water (10-15°C), slippery surfaces
+
+Wadi Karak Canyoning
+Best: March-June, Sept-Oct
+Weather warning: Flash flood risk, cold water, 4-6 hours physically demanding
+Zarqa Ma'in Waterfall Canyoning
+Best: March-May
+Weather warning: Slippery surfaces, thermal water hot, water temp swings
+
+OTHER ADVENTURES:
+21. Zip-lining & Canopy Tours (Ajloun Forest)
+- Best: April-May, Sept-Oct
+- Weather warning: Rain cancels, wind dangerous, fear of heights issue
+
+Sandboarding (Wadi Rum Dunes)
+Best: October-April
+Weather warning: Summer sand 70°C+, friction burns risk
+Dead Sea Floating & Mud Spa
+Year-round, best April-May, Sept-Oct
+Weather warning: Extreme salinity irritates eyes, salt burns wounds, time limits
+Bungee Jumping (Aqaba area)
+Best: October-April
+Weather warning: WEATHER CRITICAL - Wind >18 knots, medical restrictions, extreme stress
+Off-Road Motorcycle Tours (Eastern Desert, Wadi Rum)
+Best: October-April
+Weather warning: Requires experience, high injury risk, extreme heat, dehydration
+Bedouin Cultural Immersion (Wadi Rum)
+Year-round, best Oct-April
+Weather warning: Winter cold, basic facilities, dust/sand everywhere
+Design Requirements:
+Professional, cohesive styling matching existing website
+Responsive design (mobile, tablet, desktop)
+Each activity page includes:
+Large title with emoji
+4-column info grid: Location, Experience Level, Duration, and key detail
+Description section
+"What's Included" bulleted list
+"Best Time to Visit" with specific months and temperatures
+Yellow warning box: "📅 Best Time to Visit" with seasonal details
+Red warning box: "⚠️ Weather & Conditions" with specific hazards
+Optional sections based on activity (Popular Routes, Trail Features, etc.)
+Navigation links between pages
+Back button to hub page
+Styling:
+Color scheme: Purple/blue gradients for headers (matching adventure theme)
+Cards with hover effects
+Clear typography hierarchy
+Icons/emojis for visual interest
+Mobile-responsive grid layouts

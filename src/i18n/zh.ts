@@ -13,6 +13,7 @@ export const zh: Record<keyof typeof en, string> = {
   nav_faq: "常见问题",
   nav_entry_fees: "门票价格",
   nav_book_now: "立即预订",
+  nav_adventures: "探险活动",
 
   // Hero
   hero_eyebrow: "约旦私人向导与司机",

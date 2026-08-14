@@ -11,6 +11,7 @@ import {
   hasLocalizedDestinationDetail,
 } from '@/data/destination-i18n';
 import { legalPages } from '@/data/legal';
+import { adventures, adventureCategories } from '@/data/adventures';
 import { translations, localePrefixes, type Language } from '@/i18n';
 import { galleryImages } from '@/data/gallery';
 import { allFaqs, getAllFaqs } from '@/data/faqs';
@@ -697,6 +698,46 @@ const culinaryRoute: SeoRoute = {
   breadcrumbName: 'Culinary Experiences',
 };
 
+const adventuresHubRoute: SeoRoute = {
+  path: '/adventures',
+  title: 'Adventures in Jordan — Diving, Hiking, Canyoning, Balloons & More | Best Memories',
+  description: 'Explore 26 adventures across Jordan: scuba diving in Aqaba, hot air balloons over Wadi Rum, canyoning in Wadi Mujib, rock climbing, camel trekking and more. Seasonal tips included.',
+  image: '/images/hero/wadi-rum-hero.jpg',
+  breadcrumbName: 'Adventures',
+  breadcrumbs: [{ name: 'Adventures', path: '/adventures' }],
+};
+
+const adventureDetailRoutes: SeoRoute[] = adventures.map((adv) => {
+  const cat = adventureCategories.find((c) => c.id === adv.category)!;
+  return {
+    path: `/adventures/${adv.slug}`,
+    title: `${adv.title} in Jordan — ${adv.location} | Best Memories`,
+    description: `${adv.shortDescription} Best time: ${adv.bestTime}. ${adv.experienceLevel}.`,
+    image: adv.image,
+    breadcrumbName: adv.title,
+    breadcrumbs: [
+      { name: 'Adventures', path: '/adventures' },
+      { name: cat.label, path: `/adventures` },
+      { name: adv.title, path: `/adventures/${adv.slug}` },
+    ],
+    extraNodes: [
+      {
+        '@type': 'Event',
+        name: adv.title,
+        description: adv.shortDescription,
+        location: {
+          '@type': 'Place',
+          name: adv.location,
+          address: { '@type': 'PostalAddress', addressCountry: 'JO' },
+        },
+        organizer: { '@id': `${B}/#business` },
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        eventStatus: 'https://schema.org/EventScheduled',
+      },
+    ],
+  };
+});
+
 const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
   path: `/${page.slug}`,
   title: page.seoTitle,
@@ -707,6 +748,8 @@ const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
 
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
+  adventuresHubRoute,
+  ...adventureDetailRoutes,
   culinaryRoute,
   faqRoute,
   entryFeesRoute,

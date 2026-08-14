@@ -11,6 +11,7 @@ export const en = {
   nav_faq: "FAQ",
   nav_entry_fees: "Entry Fees",
   nav_book_now: "Book Now",
+  nav_adventures: "Adventures",
 
   // Hero
   hero_eyebrow: "Private Tour Guides & Drivers in Jordan",

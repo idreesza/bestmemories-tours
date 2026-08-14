@@ -12,6 +12,7 @@ export const es: Record<keyof typeof en, string> = {
   nav_faq: "Preguntas frecuentes",
   nav_entry_fees: "Precios de entradas",
   nav_book_now: "Reservar",
+  nav_adventures: "Aventuras",
 
   hero_eyebrow: "Guías y Conductores Privados en Jordania",
   hero_title_1: "Descubre Jordania",
