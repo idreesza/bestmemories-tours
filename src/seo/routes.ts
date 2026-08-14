@@ -416,6 +416,9 @@ const blogPostRoutes: SeoRoute[] = blogPosts.map((post) => {
     title: post.seoTitle,
     description: post.metaDescription,
     image: post.image,
+    // Post bodies only exist in English, so no /xx/blog/:slug alternates:
+    // emit only the en alternate, which prerender also turns into x-default.
+    hreflang: { en: `/blog/${post.slug}` },
     breadcrumbs: [
       { name: 'Blog', path: '/blog' },
       { name: post.title, path: `/blog/${post.slug}` },
