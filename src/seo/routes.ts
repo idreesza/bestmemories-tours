@@ -321,6 +321,9 @@ const tourRoutes: SeoRoute[] = tourDetails.flatMap((detail) => {
       title: detail.seoTitle,
       description: detail.metaDescription,
       image: tour.image,
+      // Tour content only exists in English, so emit only the en alternate,
+      // which prerender also turns into x-default.
+      hreflang: { en: `/tours/${detail.slug}` },
       breadcrumbs: [
         { name: 'Tours', path: '/tours' },
         { name: tour.title, path: `/tours/${detail.slug}` },
@@ -374,6 +377,9 @@ const destinationRoutes: SeoRoute[] = destinationDetails.flatMap((detail) => {
       title: detail.seoTitle,
       description: detail.metaDescription,
       image: dest.image,
+      // Destination content only exists in English, so emit only the en alternate,
+      // which prerender also turns into x-default.
+      hreflang: { en: `/destinations/${detail.slug}` },
       breadcrumbs: [
         { name: 'Destinations', path: '/destinations' },
         { name: dest.name, path: `/destinations/${detail.slug}` },
