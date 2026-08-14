@@ -319,4 +319,8 @@ export const ar: Record<keyof typeof en, string> = {
   loc_blue_mosque: "المسجد الأزرق",
   loc_roman_theater: "المدرج الروماني",
   loc_citadel: "جبل القلعة",
+
+  // Blog index UI
+  blog_read_more: "اقرأ المزيد ←",
+  blog_updated: "تم التحديث",
 };

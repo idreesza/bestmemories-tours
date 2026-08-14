@@ -319,4 +319,8 @@ export const es: Record<keyof typeof en, string> = {
   loc_blue_mosque: "Mezquita Azul",
   loc_roman_theater: "Teatro Romano",
   loc_citadel: "La Ciudadela",
+
+  // Blog index UI
+  blog_read_more: "Leer más →",
+  blog_updated: "Actualizado",
 };

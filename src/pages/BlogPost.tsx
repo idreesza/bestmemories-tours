@@ -3,6 +3,8 @@ import { getBlogPostBySlug, blogPosts } from '@/data/blog';
 import { getWhatsAppLink } from '@/data/tours';
 import NotFound from '@/pages/NotFound';
 import { Calendar, ChevronRight, ArrowLeft } from 'lucide-react';
+import { useTranslation } from '@/hooks/useTranslation';
+import { getLocalizedPath } from '@/i18n';
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
@@ -14,6 +16,8 @@ function formatDate(iso: string): string {
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
+  const { lang } = useTranslation();
+  const blogIndexPath = getLocalizedPath('/blog', lang);
   const post = slug ? getBlogPostBySlug(slug) : undefined;
 
   if (!post) return <NotFound />;
@@ -34,9 +38,9 @@ export default function BlogPost() {
         <div className="relative z-10 h-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
             <ol className="flex items-center gap-1.5 flex-wrap">
-              <li><Link to="/" className="hover:text-white">Home</Link></li>
+              <li><Link to={getLocalizedPath('/', lang)} className="hover:text-white">Home</Link></li>
               <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
+              <li><Link to={blogIndexPath} className="hover:text-white">Blog</Link></li>
             </ol>
           </nav>
           <h1
@@ -58,7 +62,7 @@ export default function BlogPost() {
 
       <section className="py-12 bg-[#faf7f0]">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/blog" className="inline-flex items-center gap-1.5 text-[#2d5016] text-sm font-semibold hover:underline mb-8">
+          <Link to={blogIndexPath} className="inline-flex items-center gap-1.5 text-[#2d5016] text-sm font-semibold hover:underline mb-8">
             <ArrowLeft size={16} /> All articles
           </Link>
 

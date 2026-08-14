@@ -2,9 +2,20 @@ import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { blogPosts } from '@/data/blog';
 import { Calendar } from 'lucide-react';
+import type { Language } from '@/i18n';
 
-function formatDate(iso: string): string {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+const localeDateLocale: Record<Language, string> = {
+  en: 'en-US',
+  ar: 'ar',
+  fr: 'fr-FR',
+  es: 'es-ES',
+  zh: 'zh-CN',
+  it: 'it-IT',
+  pt: 'pt-BR',
+};
+
+function formatDate(iso: string, lang: Language): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(localeDateLocale[lang], {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -12,7 +23,7 @@ function formatDate(iso: string): string {
 }
 
 export default function Blog() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const posts = [...blogPosts].sort((a, b) =>
     (b.updated ?? b.date).localeCompare(a.updated ?? a.date),
   );
@@ -63,14 +74,14 @@ export default function Blog() {
                   <div className="flex items-center gap-1.5 text-[#7a7060] text-xs mb-2">
                     <Calendar size={13} />
                     <time dateTime={post.updated ?? post.date}>
-                      Updated {formatDate(post.updated ?? post.date)}
+                      {t('blog_updated')} {formatDate(post.updated ?? post.date, lang)}
                     </time>
                   </div>
                   <h2 className="font-bold text-[#1a1a0f] text-lg leading-snug group-hover:text-[#c0622a] transition-colors">
                     {post.title}
                   </h2>
                   <p className="text-[#7a7060] text-sm mt-2 line-clamp-3 flex-1">{post.excerpt}</p>
-                  <span className="mt-4 text-[#2d5016] text-sm font-semibold">Read more &rarr;</span>
+                  <span className="mt-4 text-[#2d5016] text-sm font-semibold">{t('blog_read_more')}</span>
                 </div>
               </Link>
             ))}

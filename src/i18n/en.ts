@@ -335,4 +335,8 @@ export const en = {
   loc_blue_mosque: "Blue Mosque",
   loc_roman_theater: "Roman Theater",
   loc_citadel: "The Citadel",
+
+  // Blog index UI
+  blog_read_more: "Read more →",
+  blog_updated: "Updated",
 } as const;
