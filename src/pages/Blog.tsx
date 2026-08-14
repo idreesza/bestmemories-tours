@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { blogPosts } from '@/data/blog';
+import { getLocalizedBlogCard } from '@/data/blog-i18n';
 import { Calendar } from 'lucide-react';
 import type { Language } from '@/i18n';
 
@@ -56,7 +57,9 @@ export default function Blog() {
       <section className="py-14 bg-[#faf7f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {posts.map((post) => (
+            {posts.map((post) => {
+              const card = getLocalizedBlogCard(post, lang);
+              return (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
@@ -65,7 +68,7 @@ export default function Blog() {
                 <div className="h-52 overflow-hidden">
                   <img
                     src={post.image}
-                    alt={post.title}
+                    alt={card.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -78,13 +81,14 @@ export default function Blog() {
                     </time>
                   </div>
                   <h2 className="font-bold text-[#1a1a0f] text-lg leading-snug group-hover:text-[#c0622a] transition-colors">
-                    {post.title}
+                    {card.title}
                   </h2>
-                  <p className="text-[#7a7060] text-sm mt-2 line-clamp-3 flex-1">{post.excerpt}</p>
+                  <p className="text-[#7a7060] text-sm mt-2 line-clamp-3 flex-1">{card.excerpt}</p>
                   <span className="mt-4 text-[#2d5016] text-sm font-semibold">{t('blog_read_more')}</span>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
