@@ -3,7 +3,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { blogPosts } from '@/data/blog';
 import { getLocalizedBlogCard } from '@/data/blog-i18n';
 import { Calendar } from 'lucide-react';
-import type { Language } from '@/i18n';
+import { getLocalizedPath, type Language } from '@/i18n';
 
 const localeDateLocale: Record<Language, string> = {
   en: 'en-US',
@@ -62,7 +62,7 @@ export default function Blog() {
               return (
               <Link
                 key={post.slug}
-                to={`/blog/${post.slug}`}
+                to={`${getLocalizedPath('/blog', lang)}/${post.slug}`}
                 className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 <div className="h-52 overflow-hidden">

@@ -1,5 +1,5 @@
 import type { Language } from '@/i18n';
-import type { BlogPost } from '../blog';
+import type { BlogPost, BlogSection, BlogFaq } from '../blog';
 import { blogCardsAr } from './ar';
 import { blogCardsFr } from './fr';
 import { blogCardsEs } from './es';
@@ -36,5 +36,56 @@ export function getLocalizedBlogCard(
   return {
     title: translated?.title ?? post.title,
     excerpt: translated?.excerpt ?? post.excerpt,
+  };
+}
+
+/** Localized full body content for a blog post, keyed by slug. */
+export interface BlogBodyTranslation {
+  seoTitle: string;
+  metaDescription: string;
+  sections: BlogSection[];
+  faqs?: BlogFaq[];
+}
+
+export type BlogBodyTranslations = Record<string, BlogBodyTranslation>;
+
+import { blogBodiesAr } from './bodies/ar';
+import { blogBodiesFr } from './bodies/fr';
+import { blogBodiesEs } from './bodies/es';
+import { blogBodiesZh } from './bodies/zh';
+import { blogBodiesIt } from './bodies/it';
+import { blogBodiesPt } from './bodies/pt';
+
+const blogBodiesByLang: Partial<Record<Language, BlogBodyTranslations>> = {
+  ar: blogBodiesAr,
+  fr: blogBodiesFr,
+  es: blogBodiesEs,
+  zh: blogBodiesZh,
+  it: blogBodiesIt,
+  pt: blogBodiesPt,
+};
+
+/** Whether a full body translation exists for this slug + language. */
+export function hasLocalizedBlogBody(slug: string, lang: Language): boolean {
+  return Boolean(blogBodiesByLang[lang]?.[slug]);
+}
+
+/**
+ * Returns the post with title, excerpt, SEO fields, sections and FAQs
+ * localized for `lang`, falling back to the English source content for any
+ * missing piece. Dates, images, slugs and related links are shared.
+ */
+export function getLocalizedBlogPost(post: BlogPost, lang: Language): BlogPost {
+  if (lang === 'en') return post;
+  const card = getLocalizedBlogCard(post, lang);
+  const body = blogBodiesByLang[lang]?.[post.slug];
+  return {
+    ...post,
+    title: card.title,
+    excerpt: card.excerpt,
+    seoTitle: body?.seoTitle ?? post.seoTitle,
+    metaDescription: body?.metaDescription ?? post.metaDescription,
+    sections: body?.sections ?? post.sections,
+    faqs: body?.faqs ?? post.faqs,
   };
 }

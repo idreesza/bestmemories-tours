@@ -337,4 +337,13 @@ export const zh: Record<keyof typeof en, string> = {
   loc_blue_mosque: "蓝色清真寺",
   loc_roman_theater: "罗马剧场",
   loc_citadel: "城堡山",
+  blog_read_more: "阅读全文 →",
+  blog_updated: "更新于",
+  blog_all_articles: "全部文章",
+  blog_byline: "由我们常驻安曼的向导撰写",
+  blog_plan_trip: "与我们一起规划这次行程",
+  blog_cta_title: "准备好与当地向导一起体验约旦了吗？",
+  blog_cta_sub: "我们策划并运营覆盖全约旦的私人定制游——一条消息，您的旅程即可交给当地专家。",
+  blog_cta_btn: "在 WhatsApp 上聊聊",
+  blog_more: "更多博客文章",
 };

@@ -339,4 +339,11 @@ export const en = {
   // Blog index UI
   blog_read_more: "Read more →",
   blog_updated: "Updated",
+  blog_all_articles: "All articles",
+  blog_byline: "Written by our Amman-based guides",
+  blog_plan_trip: "Plan this trip with us",
+  blog_cta_title: "Ready to experience Jordan with a local guide?",
+  blog_cta_sub: "We plan and run private tours across all of Jordan — one message and your trip is in local hands.",
+  blog_cta_btn: "Chat on WhatsApp",
+  blog_more: "More From the Blog",
 } as const;

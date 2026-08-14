@@ -1,13 +1,18 @@
 import { Link, useParams } from 'react-router';
 import { getBlogPostBySlug, blogPosts } from '@/data/blog';
+import { getLocalizedBlogPost, getLocalizedBlogCard } from '@/data/blog-i18n';
 import { getWhatsAppLink } from '@/data/tours';
 import NotFound from '@/pages/NotFound';
 import { Calendar, ChevronRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
-import { getLocalizedPath } from '@/i18n';
+import { getLocalizedPath, type Language } from '@/i18n';
 
-function formatDate(iso: string): string {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+const dateLocales: Record<Language, string> = {
+  en: 'en-US', ar: 'ar', fr: 'fr-FR', es: 'es-ES', zh: 'zh-CN', it: 'it-IT', pt: 'pt-PT',
+};
+
+function formatDate(iso: string, lang: Language): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(dateLocales[lang], {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -16,11 +21,13 @@ function formatDate(iso: string): string {
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
-  const { lang } = useTranslation();
+  const { lang, t } = useTranslation();
   const blogIndexPath = getLocalizedPath('/blog', lang);
-  const post = slug ? getBlogPostBySlug(slug) : undefined;
+  const sourcePost = slug ? getBlogPostBySlug(slug) : undefined;
 
-  if (!post) return <NotFound />;
+  if (!sourcePost) return <NotFound />;
+
+  const post = getLocalizedBlogPost(sourcePost, lang);
 
   const related = (post.related ?? [])
     .map((s) => blogPosts.find((p) => p.slug === s))
@@ -38,9 +45,9 @@ export default function BlogPost() {
         <div className="relative z-10 h-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
             <ol className="flex items-center gap-1.5 flex-wrap">
-              <li><Link to={getLocalizedPath('/', lang)} className="hover:text-white">Home</Link></li>
+              <li><Link to={getLocalizedPath('/', lang)} className="hover:text-white">{t('nav_home')}</Link></li>
               <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li><Link to={blogIndexPath} className="hover:text-white">Blog</Link></li>
+              <li><Link to={blogIndexPath} className="hover:text-white">{t('nav_blog')}</Link></li>
             </ol>
           </nav>
           <h1
@@ -52,10 +59,10 @@ export default function BlogPost() {
           <div className="flex items-center flex-wrap gap-1.5 text-white/80 text-sm mt-3">
             <Calendar size={14} />
             <time dateTime={post.updated ?? post.date}>
-              Last updated {formatDate(post.updated ?? post.date)}
+              {t('blog_updated')} {formatDate(post.updated ?? post.date, lang)}
             </time>
             <span className="mx-1">·</span>
-            <span>{post.author ?? 'Written by our Amman-based guides'}</span>
+            <span>{post.author ?? t('blog_byline')}</span>
           </div>
         </div>
       </section>
@@ -63,7 +70,7 @@ export default function BlogPost() {
       <section className="py-12 bg-[#faf7f0]">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link to={blogIndexPath} className="inline-flex items-center gap-1.5 text-[#2d5016] text-sm font-semibold hover:underline mb-8">
-            <ArrowLeft size={16} /> All articles
+            <ArrowLeft size={16} /> {t('blog_all_articles')}
           </Link>
 
           {post.sections.map((section, i) => (
@@ -89,7 +96,7 @@ export default function BlogPost() {
                 className="text-2xl font-bold text-[#1a1a0f] mb-5"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                Frequently Asked Questions
+                {t('section_faq_title')}
               </h2>
               <div className="space-y-4">
                 {post.faqs.map((faq, i) => (
@@ -106,7 +113,7 @@ export default function BlogPost() {
           {post.relatedLinks && post.relatedLinks.length > 0 && (
             <div className="mt-10 bg-[#f5edd8] border border-[#e8d5a3] rounded-2xl p-6">
               <h2 className="text-lg font-bold text-[#1a1a0f] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Plan this trip with us
+                {t('blog_plan_trip')}
               </h2>
               <ul className="space-y-2">
                 {post.relatedLinks.map((link) => (
@@ -126,10 +133,10 @@ export default function BlogPost() {
           {/* CTA */}
           <div className="mt-10 bg-[#2d5016] rounded-2xl p-6 sm:p-8 text-center">
             <h2 className="text-xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Ready to experience Jordan with a local guide?
+              {t('blog_cta_title')}
             </h2>
             <p className="text-white/80 text-sm mt-2 mb-5">
-              We plan and run private tours across all of Jordan — one message and your trip is in local hands.
+              {t('blog_cta_sub')}
             </p>
             <a
               href={getWhatsAppLink('Hi! I read your blog and would like help planning a Jordan trip.')}
@@ -137,7 +144,7 @@ export default function BlogPost() {
               rel="noopener noreferrer"
               className="inline-block px-8 py-3 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-colors"
             >
-              Chat on WhatsApp
+              {t('blog_cta_btn')}
             </a>
           </div>
         </article>
@@ -148,31 +155,34 @@ export default function BlogPost() {
         <section className="py-12 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-[#1a1a0f] mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-              More From the Blog
+              {t('blog_more')}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {others.map((p) => (
+              {others.map((p) => {
+                const card = getLocalizedBlogCard(p, lang);
+                return (
                 <Link
                   key={p.slug}
-                  to={`/blog/${p.slug}`}
+                  to={`${getLocalizedPath('/blog', lang)}/${p.slug}`}
                   className="group bg-[#faf7f0] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
                   <div className="h-40 overflow-hidden">
                     <img
                       src={p.image}
-                      alt={p.title}
+                      alt={card.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                   </div>
                   <div className="p-4">
                     <h3 className="font-bold text-[#1a1a0f] text-sm leading-snug group-hover:text-[#c0622a] transition-colors">
-                      {p.title}
+                      {card.title}
                     </h3>
-                    <p className="text-xs text-[#7a7060] mt-1.5">{formatDate(p.date)}</p>
+                    <p className="text-xs text-[#7a7060] mt-1.5">{formatDate(p.date, lang)}</p>
                   </div>
                 </Link>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

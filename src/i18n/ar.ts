@@ -323,4 +323,11 @@ export const ar: Record<keyof typeof en, string> = {
   // Blog index UI
   blog_read_more: "اقرأ المزيد ←",
   blog_updated: "تم التحديث",
+  blog_all_articles: "جميع المقالات",
+  blog_byline: "بقلم مرشدينا المقيمين في عمّان",
+  blog_plan_trip: "خطط لهذه الرحلة معنا",
+  blog_cta_title: "هل أنت مستعد لاكتشاف الأردن مع مرشد محلي؟",
+  blog_cta_sub: "نخطط وننفذ جولات خاصة في جميع أنحاء الأردن — رسالة واحدة وتصبح رحلتك بأيدٍ محلية أمينة.",
+  blog_cta_btn: "دردش عبر واتساب",
+  blog_more: "المزيد من المدونة",
 };

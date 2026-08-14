@@ -41,9 +41,10 @@ export const rtlLanguages: Language[] = ['ar'];
 
 /**
  * The set of top-level pages that have real, crawlable localized URLs for
- * every supported language. Detail pages (tour/destination/blog detail)
- * only exist in English today because their long-form content has not been
- * translated, so they are intentionally excluded from this list.
+ * every supported language. Tour/destination detail pages only exist in
+ * English today because their long-form content has not been translated, so
+ * they are intentionally excluded from this list. Blog detail pages are
+ * localized too, but as a dynamic pattern — see `isLocalizedBasePath`.
  */
 export const localizedBasePaths = [
   '',
@@ -134,6 +135,8 @@ export function getLocalizedPath(basePath: string, lang: Language): string {
 /** Whether `basePath` (canonical English path) has a crawlable localized URL. */
 export function isLocalizedBasePath(basePath: string): boolean {
   const normalized = basePath === '/' ? '' : basePath;
+  // Blog detail pages have fully translated bodies and real /xx/blog/<slug> URLs.
+  if (normalized.startsWith('/blog/')) return true;
   return (localizedBasePaths as readonly string[]).includes(normalized);
 }
 
@@ -148,9 +151,9 @@ export function isLocalizedBasePath(basePath: string): boolean {
  *   `localizedBasePaths`): English is authoritative too — landing on `/` or
  *   `/tours` always means English, regardless of a stale localStorage
  *   preference from a previous visit.
- * - Unprefixed pages that have no localized URL (tour/destination/blog
- *   detail pages, which only exist in English): language is a soft,
- *   client-only preference, so we honor the saved preference here.
+ * - Unprefixed pages that have no localized URL (tour/destination detail
+ *   pages, which only exist in English): language is a soft, client-only
+ *   preference, so we honor the saved preference here.
  */
 export function syncLangForPath(pathname: string) {
   if (!isBrowser) return;

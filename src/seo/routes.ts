@@ -5,6 +5,7 @@ import { destinations } from '@/data/destinations';
 import { destinationDetails } from '@/data/destination-details';
 import { guides } from '@/data/guides';
 import { blogPosts } from '@/data/blog';
+import { getLocalizedBlogPost, hasLocalizedBlogBody } from '@/data/blog-i18n';
 import { legalPages } from '@/data/legal';
 import { translations, localePrefixes, type Language } from '@/i18n';
 import { galleryImages } from '@/data/gallery';
@@ -414,48 +415,65 @@ function blogAuthorNode(byline?: string): object {
   };
 }
 
-/* ── Blog post routes: BlogPosting + 2-level breadcrumb ── */
-const blogPostRoutes: SeoRoute[] = blogPosts.map((post) => {
-  const pageUrl = `${B}/blog/${post.slug}`;
-  return {
-    path: `/blog/${post.slug}`,
-    title: post.seoTitle,
-    description: post.metaDescription,
-    image: post.image,
-    // Post bodies only exist in English, so no /xx/blog/:slug alternates:
-    // emit only the en alternate, which prerender also turns into x-default.
-    hreflang: { en: `/blog/${post.slug}` },
-    breadcrumbs: [
-      { name: 'Blog', path: '/blog' },
-      { name: post.title, path: `/blog/${post.slug}` },
-    ],
-    extraNodes: [
-      {
-        '@type': 'BlogPosting',
-        '@id': `${pageUrl}#article`,
-        headline: post.title,
-        description: post.metaDescription,
-        image: `${B}${post.image}`,
-        datePublished: post.date,
-        dateModified: post.updated ?? post.date,
-        url: pageUrl,
-        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-        author: blogAuthorNode(post.author),
-        publisher: { '@id': `${B}/#business` },
-        inLanguage: 'en',
-      },
-      ...(post.faqs && post.faqs.length > 0 ? [faqPageNode(pageUrl, post.faqs)] : []),
-    ],
-  } satisfies SeoRoute;
+/* ── Blog post routes: BlogPosting + 2-level breadcrumb, in every language
+      that has a full body translation (English always; see blog-i18n). ── */
+const blogPostRoutes: SeoRoute[] = blogPosts.flatMap((post) => {
+  // Languages with a real URL for this post: en + all with translated bodies.
+  const langs = (Object.keys(localePrefixes) as Language[]).filter(
+    (lang) => lang === 'en' || hasLocalizedBlogBody(post.slug, lang),
+  );
+  const hreflang: Partial<Record<Language, string>> = {};
+  for (const lang of langs) {
+    hreflang[lang] = `${localePrefixes[lang]}/blog/${post.slug}`;
+  }
+
+  return langs.map((lang) => {
+    const localized = getLocalizedBlogPost(post, lang);
+    const path = `${localePrefixes[lang]}/blog/${post.slug}`;
+    const pageUrl = `${B}${path}`;
+    const tr = translations[lang] as unknown as Record<string, string>;
+    return {
+      path,
+      title: localized.seoTitle,
+      description: localized.metaDescription,
+      image: post.image,
+      ...(lang !== 'en' ? { lang } : {}),
+      hreflang,
+      breadcrumbs: [
+        { name: tr.nav_blog ?? 'Blog', path: `${localePrefixes[lang]}/blog` },
+        { name: localized.title, path },
+      ],
+      extraNodes: [
+        {
+          '@type': 'BlogPosting',
+          '@id': `${pageUrl}#article`,
+          headline: localized.title,
+          description: localized.metaDescription,
+          image: `${B}${post.image}`,
+          datePublished: post.date,
+          dateModified: post.updated ?? post.date,
+          url: pageUrl,
+          mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+          author: blogAuthorNode(post.author),
+          publisher: { '@id': `${B}/#business` },
+          inLanguage: lang,
+        },
+        ...(localized.faqs && localized.faqs.length > 0
+          ? [faqPageNode(pageUrl, localized.faqs)]
+          : []),
+      ],
+    } satisfies SeoRoute;
+  });
 });
 
 /**
  * Top-level pages that have a real, crawlable, localized URL in every
  * supported language (see `localizedBasePaths` in `src/i18n/index.ts`).
- * Tour/destination/blog detail pages are intentionally excluded: their
- * long-form content (itineraries, articles) only exists in English today,
- * so producing `/xx/tours/petra-full-day` URLs for them would just serve
- * duplicate English content under a foreign-language path.
+ * Tour/destination detail pages are intentionally excluded: their
+ * long-form content (itineraries) only exists in English today, so producing
+ * `/xx/tours/petra-full-day` URLs for them would just serve duplicate
+ * English content under a foreign-language path. Blog detail pages DO have
+ * fully translated bodies and localized routes (see blogPostRoutes above).
  */
 interface LocalizedPageDef {
   base: string;

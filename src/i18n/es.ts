@@ -323,4 +323,11 @@ export const es: Record<keyof typeof en, string> = {
   // Blog index UI
   blog_read_more: "Leer más →",
   blog_updated: "Actualizado",
+  blog_all_articles: "Todos los artículos",
+  blog_byline: "Escrito por nuestros guías de Ammán",
+  blog_plan_trip: "Planifica este viaje con nosotros",
+  blog_cta_title: "¿Listo para vivir Jordania con un guía local?",
+  blog_cta_sub: "Planificamos y realizamos tours privados por toda Jordania: un mensaje y tu viaje queda en manos locales.",
+  blog_cta_btn: "Chatea por WhatsApp",
+  blog_more: "Más del blog",
 };

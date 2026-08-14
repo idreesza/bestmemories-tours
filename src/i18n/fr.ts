@@ -323,4 +323,11 @@ export const fr: Record<keyof typeof en, string> = {
   // Blog index UI
   blog_read_more: "Lire la suite →",
   blog_updated: "Mis à jour",
+  blog_all_articles: "Tous les articles",
+  blog_byline: "Écrit par nos guides basés à Amman",
+  blog_plan_trip: "Planifiez ce voyage avec nous",
+  blog_cta_title: "Prêt à découvrir la Jordanie avec un guide local ?",
+  blog_cta_sub: "Nous organisons des circuits privés dans toute la Jordanie — un message et votre voyage est entre des mains locales.",
+  blog_cta_btn: "Discuter sur WhatsApp",
+  blog_more: "Plus d'articles du blog",
 };
