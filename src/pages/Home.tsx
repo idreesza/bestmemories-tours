@@ -333,6 +333,7 @@ function DestinationsPreview() {
             const detail = getDestinationDetailById(dest.id);
             const destHref = getLocalizedPath(detail ? `/destinations/${detail.slug}` : '/destinations', lang);
             const localized = getLocalizedDestinationCard(detail?.slug ?? dest.id, lang, {
+              name: dest.name,
               tagline: dest.tagline,
               tags: dest.tags,
             });
@@ -344,7 +345,7 @@ function DestinationsPreview() {
             >
               <img
                 src={dest.image}
-                alt={dest.name}
+                alt={localized.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -361,7 +362,7 @@ function DestinationsPreview() {
                   ))}
                 </div>
                 <h3 className="text-xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  {dest.name}
+                  {localized.name}
                 </h3>
                 <p className="text-white/80 text-sm mt-1 line-clamp-1">{localized.tagline}</p>
               </div>

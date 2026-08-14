@@ -41,6 +41,7 @@ export default function DestinationDetail() {
 
   const relatedTours = tours.filter((t) => destination.relatedTours.includes(t.id));
   const card = getLocalizedDestinationCard(detail.slug, lang, {
+    name: destination.name,
     tagline: destination.tagline,
     tags: destination.tags,
   });
@@ -58,7 +59,7 @@ export default function DestinationDetail() {
               <li aria-hidden="true"><ChevronRight size={14} /></li>
               <li><Link to={getLocalizedPath('/destinations', lang)} className="hover:text-white">{t('nav_destinations')}</Link></li>
               <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li className="text-white font-medium" aria-current="page">{destination.name}</li>
+              <li className="text-white font-medium" aria-current="page">{card.name}</li>
             </ol>
           </nav>
           <h1
@@ -153,7 +154,7 @@ export default function DestinationDetail() {
         <section className="py-12 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-[#1a1a0f] mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-              {t('dest_tours_that_visit').replace('{name}', destination.name)}
+              {t('dest_tours_that_visit').replace('{name}', card.name)}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedTours.map((tour) => {

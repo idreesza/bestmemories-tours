@@ -40,6 +40,7 @@ export default function Destinations() {
             {destinations.map((dest) => {
               const detail = getDestinationDetailById(dest.id);
               const localized = getLocalizedDestinationCard(detail?.slug ?? dest.id, lang, {
+                name: dest.name,
                 tagline: dest.tagline,
                 tags: dest.tags,
               });
@@ -47,7 +48,7 @@ export default function Destinations() {
                 <>
                   <img
                     src={dest.image}
-                    alt={dest.name}
+                    alt={localized.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -67,11 +68,11 @@ export default function Destinations() {
                       className="text-xl font-bold text-white"
                       style={{ fontFamily: "'Playfair Display', serif" }}
                     >
-                      {dest.name}
+                      {localized.name}
                     </h3>
                     <p className="text-white/80 text-sm mt-1 line-clamp-1">{localized.tagline}</p>
                     <span className="inline-block mt-2 text-white/90 text-xs font-semibold underline underline-offset-2">
-                      Explore {dest.name} &rarr;
+                      {t('destination_explore')} {localized.name} &rarr;
                     </span>
                   </div>
                 </>
