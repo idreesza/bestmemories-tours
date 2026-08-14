@@ -6,6 +6,7 @@ import { destinations } from '@/data/destinations';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { getDestinationDetailById } from '@/data/destination-details';
 import { getLocalizedDestinationCard } from '@/data/destination-i18n';
+import { getLocalizedPath } from '@/i18n';
 import { guides } from '@/data/guides';
 import { reviews } from '@/data/reviews';
 import { galleryImages } from '@/data/gallery';
@@ -330,7 +331,7 @@ function DestinationsPreview() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((dest) => {
             const detail = getDestinationDetailById(dest.id);
-            const destHref = detail ? `/destinations/${detail.slug}` : '/destinations';
+            const destHref = getLocalizedPath(detail ? `/destinations/${detail.slug}` : '/destinations', lang);
             const localized = getLocalizedDestinationCard(detail?.slug ?? dest.id, lang, {
               tagline: dest.tagline,
               tags: dest.tags,
@@ -371,7 +372,7 @@ function DestinationsPreview() {
 
         <div className="text-center mt-10">
           <Link
-            to="/destinations"
+            to={getLocalizedPath('/destinations', lang)}
             className="inline-flex items-center gap-2 px-6 py-3 border-2 border-[#2d5016] text-[#2d5016] font-semibold rounded-full hover:bg-[#2d5016] hover:text-white transition-all"
           >
             {t('view_all_destinations')}

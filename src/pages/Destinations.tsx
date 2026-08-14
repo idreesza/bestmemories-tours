@@ -3,6 +3,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { destinations } from '@/data/destinations';
 import { getDestinationDetailById } from '@/data/destination-details';
 import { getLocalizedDestinationCard } from '@/data/destination-i18n';
+import { getLocalizedPath } from '@/i18n';
 
 export default function Destinations() {
   const { t, lang } = useTranslation();
@@ -78,7 +79,7 @@ export default function Destinations() {
               return detail ? (
                 <Link
                   key={dest.id}
-                  to={`/destinations/${detail.slug}`}
+                  to={getLocalizedPath(`/destinations/${detail.slug}`, lang)}
                   className="group relative aspect-[4/3] rounded-2xl overflow-hidden text-left block"
                 >
                   {card}
