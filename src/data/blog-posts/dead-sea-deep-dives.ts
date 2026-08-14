@@ -12,8 +12,8 @@ export const deadSeaDeepDivePosts: BlogPost[] = [
     date: '2025-06-18',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/dead-sea-hero.jpg',
-    imageAlt: 'A visitor floating effortlessly on their back in the Dead Sea',
+    image: '/images/blog/is-it-safe-to-swim-in-the-dead-sea.jpg',
+    imageAlt: 'A visitor wading carefully into the salt-crusted shallows of the Dead Sea',
     sections: [
       {
         paragraphs: [
@@ -91,8 +91,8 @@ export const deadSeaDeepDivePosts: BlogPost[] = [
     date: '2025-05-22',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/dead-sea-baptism.jpg',
-    imageAlt: 'Sun loungers and calm water at a Dead Sea beach near Amman',
+    image: '/images/blog/dead-sea-day-trip-from-amman.jpg',
+    imageAlt: 'Sun loungers facing the calm Dead Sea at a resort beach',
     sections: [
       {
         paragraphs: [
@@ -168,8 +168,8 @@ export const deadSeaDeepDivePosts: BlogPost[] = [
     date: '2025-07-09',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/dead-sea-hero.jpg',
-    imageAlt: 'Calm turquoise water and salt formations along the Dead Sea shore',
+    image: '/images/blog/best-time-to-visit-dead-sea.jpg',
+    imageAlt: 'Warm winter sunlight over calm Dead Sea water and salt-crusted rocks',
     sections: [
       {
         paragraphs: [
@@ -242,8 +242,8 @@ export const deadSeaDeepDivePosts: BlogPost[] = [
     date: '2025-08-04',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'The Treasury at Petra glowing at the end of the Siq',
+    image: '/images/blog/amman-dead-sea-petra-route.jpg',
+    imageAlt: 'A winding road descending from the Jordanian highlands toward the Dead Sea valley',
     sections: [
       {
         paragraphs: [

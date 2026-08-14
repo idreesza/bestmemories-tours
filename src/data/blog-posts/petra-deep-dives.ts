@@ -12,8 +12,8 @@ export const petraDeepDivePosts: BlogPost[] = [
     date: '2025-03-18',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/hero/petra-hero.jpg',
-    imageAlt: 'The Treasury (Al-Khazneh) glowing at the end of the Siq in Petra, Jordan',
+    image: '/images/blog/how-many-days-in-petra.jpg',
+    imageAlt: 'The huge Monastery facade at Petra with a tiny visitor for scale',
     sections: [
       {
         paragraphs: [
@@ -90,8 +90,8 @@ export const petraDeepDivePosts: BlogPost[] = [
     date: '2025-02-11',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/petra-full-day.jpg',
-    imageAlt: 'Visitors walking through the narrow Siq gorge toward the Treasury in Petra',
+    image: '/images/blog/petra-entry-fees-explained.jpg',
+    imageAlt: 'Visitors at the Petra entrance gate in the early morning',
     sections: [
       {
         paragraphs: [
@@ -167,8 +167,8 @@ export const petraDeepDivePosts: BlogPost[] = [
     date: '2025-01-28',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/hero/petra-hero.jpg',
-    imageAlt: 'Candles lighting the Treasury facade in Petra during Petra by Night',
+    image: '/images/blog/petra-by-night-guide.jpg',
+    imageAlt: 'The Treasury at Petra lit by hundreds of candles at night',
     sections: [
       {
         paragraphs: [
@@ -244,8 +244,8 @@ export const petraDeepDivePosts: BlogPost[] = [
     date: '2025-04-09',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/petra-hero.jpg',
-    imageAlt: 'The Monastery (Ad-Deir) carved into rose sandstone cliffs in Petra',
+    image: '/images/blog/petra-monastery-hike.jpg',
+    imageAlt: 'Hikers on the steep rock-cut steps to Petra\'s Monastery',
     sections: [
       {
         paragraphs: [
@@ -321,8 +321,8 @@ export const petraDeepDivePosts: BlogPost[] = [
     date: '2025-05-06',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/petra-full-day.jpg',
-    imageAlt: 'Early morning light on the Treasury at the end of the Siq in Petra',
+    image: '/images/blog/petra-one-day-itinerary.jpg',
+    imageAlt: 'View over Petra\'s theatre and colonnaded street from the Royal Tombs',
     sections: [
       {
         paragraphs: [

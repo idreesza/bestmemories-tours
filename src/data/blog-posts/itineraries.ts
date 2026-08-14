@@ -12,8 +12,8 @@ export const itineraryPosts: BlogPost[] = [
     date: '2025-03-18',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/petra-full-day.jpg',
-    imageAlt: 'The Treasury facade at Petra glowing at the end of the Siq, seen on a three-day Jordan trip',
+    image: '/images/blog/jordan-3-day-itinerary.jpg',
+    imageAlt: 'A hiker overlooking Petra\'s sandstone valley at sunrise',
     sections: [
       {
         paragraphs: [
@@ -98,8 +98,8 @@ export const itineraryPosts: BlogPost[] = [
     date: '2025-04-09',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'A private tour vehicle on the desert road between Petra and Wadi Rum in southern Jordan',
+    image: '/images/blog/jordan-5-day-itinerary.jpg',
+    imageAlt: 'Travelers riding a 4x4 across the red sands of Wadi Rum',
     sections: [
       {
         paragraphs: [
@@ -191,8 +191,8 @@ export const itineraryPosts: BlogPost[] = [
     date: '2025-05-21',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/wadi-rum-hero.jpg',
-    imageAlt: 'Red sand dunes and towering sandstone cliffs in Wadi Rum on a relaxed ten-day Jordan tour',
+    image: '/images/blog/jordan-10-day-itinerary.jpg',
+    imageAlt: 'A traveler relaxing with tea above a Jordanian canyon at sunset',
     sections: [
       {
         paragraphs: [
@@ -291,8 +291,8 @@ export const itineraryPosts: BlogPost[] = [
     date: '2025-06-11',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/hero/petra-hero.jpg',
-    imageAlt: 'The winding road through southern Jordan on the way from Amman to Petra',
+    image: '/images/blog/amman-to-petra-transfer-guide.jpg',
+    imageAlt: 'A car on the winding Kings Highway through Wadi Mujib canyon',
     sections: [
       {
         paragraphs: [

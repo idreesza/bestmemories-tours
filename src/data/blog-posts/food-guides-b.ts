@@ -12,8 +12,8 @@ export const foodGuidePostsB: BlogPost[] = [
     date: '2025-06-11',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'A vertical shawarma cone turning on its spit in an Amman street-food shop',
+    image: '/images/blog/shawarma-in-jordan.jpg',
+    imageAlt: 'A shawarma spit being sliced in a Jordanian street eatery',
     sections: [
       {
         paragraphs: [
@@ -97,8 +97,8 @@ export const foodGuidePostsB: BlogPost[] = [
     date: '2025-06-27',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/wadi-rum-hero.jpg',
-    imageAlt: 'A Bedouin cook lifting the lid off a buried zarb oven in the Wadi Rum desert',
+    image: '/images/blog/zarb-bedouin-barbecue.jpg',
+    imageAlt: 'A zarb barbecue rack being lifted from an underground desert oven',
     sections: [
       {
         paragraphs: [
@@ -175,8 +175,8 @@ export const foodGuidePostsB: BlogPost[] = [
     date: '2025-07-09',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'A spread of Jordanian mezze small plates including hummus, tabbouleh and bread',
+    image: '/images/blog/jordanian-mezze-guide.jpg',
+    imageAlt: 'A spread of Jordanian mezze small plates with pita bread',
     sections: [
       {
         paragraphs: [
@@ -254,8 +254,8 @@ export const foodGuidePostsB: BlogPost[] = [
     date: '2025-07-22',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/hero/wadi-rum-hero.jpg',
-    imageAlt: 'A brass dallah coffee pot pouring Arabic coffee into a small handleless cup',
+    image: '/images/blog/arabic-coffee-tea-jordan.jpg',
+    imageAlt: 'Arabic coffee poured from a brass dallah beside glasses of mint tea',
     sections: [
       {
         paragraphs: [
@@ -332,8 +332,8 @@ export const foodGuidePostsB: BlogPost[] = [
     date: '2025-08-04',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/aqaba.jpg',
-    imageAlt: 'A plate of grilled fresh Red Sea fish served at a waterfront restaurant in Aqaba',
+    image: '/images/blog/what-to-eat-petra-aqaba-dead-sea.jpg',
+    imageAlt: 'Grilled fish with spiced rice at a seaside restaurant in Aqaba',
     sections: [
       {
         paragraphs: [

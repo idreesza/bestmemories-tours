@@ -12,8 +12,8 @@ export const ammanDeepDivePosts: BlogPost[] = [
     date: '2025-06-11',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'View across the pale limestone hills of Amman, Jordan, at golden hour',
+    image: '/images/blog/where-is-amman-located.jpg',
+    imageAlt: 'Panoramic view of the white limestone hills and buildings of Amman',
     sections: [
       {
         paragraphs: [
@@ -90,8 +90,8 @@ export const ammanDeepDivePosts: BlogPost[] = [
     date: '2025-05-27',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'The Roman columns of the Temple of Hercules at the Amman Citadel overlooking the city',
+    image: '/images/blog/amman-citadel-guide.jpg',
+    imageAlt: 'Temple of Hercules columns at the Amman Citadel overlooking the city',
     sections: [
       {
         paragraphs: [
@@ -167,8 +167,8 @@ export const ammanDeepDivePosts: BlogPost[] = [
     date: '2025-07-03',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'Evening crowds and café lights along Rainbow Street in Jabal Amman',
+    image: '/images/blog/rainbow-street-guide.jpg',
+    imageAlt: 'Cafés and string lights along Rainbow Street in Amman at evening',
     sections: [
       {
         paragraphs: [
@@ -244,8 +244,8 @@ export const ammanDeepDivePosts: BlogPost[] = [
     date: '2025-06-24',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'Rooftops and hillside neighborhoods of Amman, Jordan, under afternoon light',
+    image: '/images/blog/best-neighborhoods-in-amman.jpg',
+    imageAlt: 'A stone stairway street with cafés and bougainvillea in an Amman neighborhood',
     sections: [
       {
         paragraphs: [
@@ -321,8 +321,8 @@ export const ammanDeepDivePosts: BlogPost[] = [
     date: '2025-07-18',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'Amman city lights spread across the hills at night',
+    image: '/images/blog/amman-at-night.jpg',
+    imageAlt: 'Amman city lights at night seen from a rooftop café',
     sections: [
       {
         paragraphs: [

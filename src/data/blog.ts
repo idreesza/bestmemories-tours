@@ -41,7 +41,8 @@ const originalPosts: BlogPost[] = [
     excerpt:
       'Spring roses in Petra, summer stars in Wadi Rum, winter warmth at the Dead Sea — a local guide explains exactly when to come and why.',
     date: '2026-05-14',
-    image: '/images/hero/petra-hero.jpg',
+    image: '/images/blog/best-time-to-visit-jordan.jpg',
+    imageAlt: 'Green spring hills of northern Jordan with blooming black iris wildflowers',
     sections: [
       {
         paragraphs: [
@@ -84,7 +85,8 @@ const originalPosts: BlogPost[] = [
     excerpt:
       'Tickets, trails, timing and the mistakes everyone makes — a licensed Petra guide shares everything a first-time visitor needs to know.',
     date: '2026-04-02',
-    image: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-1.jpg',
+    image: '/images/blog/petra-visitor-guide.jpg',
+    imageAlt: 'The Treasury facade at Petra seen from the end of the Siq canyon',
     sections: [
       {
         paragraphs: [
@@ -127,7 +129,8 @@ const originalPosts: BlogPost[] = [
     excerpt:
       'Zarb dinners, star-filled skies and the great bubble-tent question — what a night in the Wadi Rum desert is really like, and how to choose your camp.',
     date: '2026-03-10',
-    image: '/images/destinations/wadi-rum/wadi-rum-sunset-camp-jordan-1.jpg',
+    image: '/images/blog/wadi-rum-camping-guide.jpg',
+    imageAlt: 'Bubble tent and Bedouin camp at dusk in the Wadi Rum desert',
     sections: [
       {
         paragraphs: [
@@ -165,7 +168,8 @@ const originalPosts: BlogPost[] = [
     excerpt:
       'One week, the whole Kingdom: the exact route our guides recommend, from Roman Jerash to the Red Sea, with the timing that makes it effortless.',
     date: '2026-02-18',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/blog/jordan-7-day-itinerary.jpg',
+    imageAlt: 'A car on an open desert highway heading toward the mountains of southern Jordan',
     sections: [
       {
         paragraphs: [
@@ -208,7 +212,8 @@ const originalPosts: BlogPost[] = [
     excerpt:
       'Don\'t shave that morning, guard your eyes, and leave the silver jewelry at home — a dozen hard-earned tips for the world\'s strangest swim.',
     date: '2026-01-22',
-    image: '/images/destinations/dead-sea/dead-sea-floating-jordan-1.jpg',
+    image: '/images/blog/dead-sea-tips.jpg',
+    imageAlt: 'A traveler floating on their back in the Dead Sea with salt-crusted shore',
     sections: [
       {
         paragraphs: [
@@ -250,7 +255,8 @@ const originalPosts: BlogPost[] = [
     excerpt:
       'One purchase that covers your visa, Petra, Wadi Rum, Jerash and 30+ sites — here\'s the simple math on when the Jordan Pass pays off.',
     date: '2025-12-09',
-    image: '/images/destinations/jerash/jerash-oval-plaza-jordan-1.jpg',
+    image: '/images/blog/jordan-pass-guide.jpg',
+    imageAlt: 'Traveler holding a passport and sightseeing pass at an ancient site entrance in Jordan',
     sections: [
       {
         paragraphs: [

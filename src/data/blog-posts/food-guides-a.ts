@@ -12,8 +12,8 @@ export const foodGuidePostsA: BlogPost[] = [
     date: '2025-06-18',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'A spread of Jordanian mezze dishes on a table in Amman',
+    image: '/images/blog/jordan-food-guide.jpg',
+    imageAlt: 'An overhead spread of Jordanian dishes including hummus, falafel and flatbread',
     sections: [
       {
         paragraphs: [
@@ -97,8 +97,8 @@ export const foodGuidePostsA: BlogPost[] = [
     date: '2025-07-05',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'A large shared platter of mansaf — lamb over rice with almonds and pine nuts',
+    image: '/images/blog/mansaf-jordan-national-dish.jpg',
+    imageAlt: 'A traditional platter of mansaf with lamb, rice and jameed sauce',
     sections: [
       {
         paragraphs: [
@@ -175,8 +175,8 @@ export const foodGuidePostsA: BlogPost[] = [
     date: '2025-07-22',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'Maqluba being flipped from a pot onto a serving tray',
+    image: '/images/blog/maqluba-explained.jpg',
+    imageAlt: 'A pot of maqluba being flipped upside-down onto a platter',
     sections: [
       {
         paragraphs: [
@@ -253,8 +253,8 @@ export const foodGuidePostsA: BlogPost[] = [
     date: '2025-08-09',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'A plate of hummus with falafel, pickles and bread in downtown Amman',
+    image: '/images/blog/best-falafel-hummus-amman.jpg',
+    imageAlt: 'Crispy falafel and a bowl of creamy hummus with olive oil in Amman',
     sections: [
       {
         paragraphs: [
@@ -331,8 +331,8 @@ export const foodGuidePostsA: BlogPost[] = [
     date: '2025-08-26',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'A tray of orange-topped knafeh being sliced in downtown Amman',
+    image: '/images/blog/knafeh-guide.jpg',
+    imageAlt: 'A slice of knafeh lifted from the tray with melting cheese stretching',
     sections: [
       {
         paragraphs: [

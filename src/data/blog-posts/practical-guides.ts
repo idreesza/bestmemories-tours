@@ -12,8 +12,8 @@ export const practicalPosts: BlogPost[] = [
     date: '2025-04-18',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/hero/dead-sea-hero.jpg',
-    imageAlt: 'A visitor floating on the salt-heavy blue water of the Dead Sea under a clear sky.',
+    image: '/images/blog/what-to-pack-petra-dead-sea.jpg',
+    imageAlt: 'A flat-lay of packing essentials for Petra and the Dead Sea',
     sections: [
       {
         paragraphs: [
@@ -95,8 +95,8 @@ export const practicalPosts: BlogPost[] = [
     date: '2025-03-22',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'The white stone hills of Amman with the Roman Theater and Citadel in the distance.',
+    image: '/images/blog/best-time-to-visit-amman.jpg',
+    imageAlt: 'Blossoming trees on a sunny spring street in Amman',
     sections: [
       {
         paragraphs: [
@@ -178,8 +178,8 @@ export const practicalPosts: BlogPost[] = [
     date: '2025-05-30',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/aqaba.jpg',
-    imageAlt: 'The turquoise Red Sea at Aqaba with fishing boats and the desert mountains behind.',
+    image: '/images/blog/best-time-to-visit-aqaba.jpg',
+    imageAlt: 'Swimmers enjoying sunny weather on the Red Sea at Aqaba',
     sections: [
       {
         paragraphs: [
@@ -261,8 +261,8 @@ export const practicalPosts: BlogPost[] = [
     date: '2025-06-11',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/wadi-rum-desert.jpg',
-    imageAlt: 'The red sand dunes and sandstone cliffs of Wadi Rum, a common stop on the road to Aqaba.',
+    image: '/images/blog/how-to-get-from-amman-to-aqaba.jpg',
+    imageAlt: 'The long straight Desert Highway heading south toward Aqaba',
     sections: [
       {
         paragraphs: [

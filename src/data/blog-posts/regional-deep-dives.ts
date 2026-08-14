@@ -12,8 +12,8 @@ export const regionalDeepDivePosts: BlogPost[] = [
     date: '2025-04-18',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/hero/jerash-hero.jpg',
-    imageAlt: 'The oval Forum and colonnaded street of the Roman ruins at Jerash, Jordan',
+    image: '/images/blog/getting-to-jerash-from-amman.jpg',
+    imageAlt: 'The green olive-grove hills on the road from Amman to Jerash',
     sections: [
       {
         paragraphs: [
@@ -91,8 +91,8 @@ export const regionalDeepDivePosts: BlogPost[] = [
     date: '2025-05-30',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/tours/jerash-amman.jpg',
-    imageAlt: 'Roman theatre seating at Jerash, Jordan, used as a festival concert venue',
+    image: '/images/blog/jerash-festival-guide.jpg',
+    imageAlt: 'The Roman theatre of Jerash lit up for a festival concert at night',
     sections: [
       {
         paragraphs: [
@@ -169,8 +169,8 @@ export const regionalDeepDivePosts: BlogPost[] = [
     date: '2025-06-12',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/aqaba.jpg',
-    imageAlt: 'Coral reef and clear turquoise Red Sea water off the coast of Aqaba, Jordan',
+    image: '/images/blog/aqaba-diving-snorkeling.jpg',
+    imageAlt: 'A colorful coral reef with fish in the Red Sea off Aqaba',
     sections: [
       {
         paragraphs: [
@@ -246,8 +246,8 @@ export const regionalDeepDivePosts: BlogPost[] = [
     date: '2025-07-08',
     updated: '2026-08-14',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/petra-wadi-rum-2day.jpg',
-    imageAlt: 'Red sand dunes and sandstone mountains of Wadi Rum on the route between Petra and Aqaba',
+    image: '/images/blog/combining-petra-wadi-rum-aqaba.jpg',
+    imageAlt: 'A camel caravan crossing Wadi Rum at sunset',
     sections: [
       {
         paragraphs: [
@@ -325,8 +325,8 @@ export const regionalDeepDivePosts: BlogPost[] = [
     date: '2025-08-02',
     updated: '2026-08-14',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/wadi-rum.jpg',
-    imageAlt: 'An empty desert highway stretching through southern Jordan toward distant mountains',
+    image: '/images/blog/private-driver-vs-self-driving-jordan.jpg',
+    imageAlt: 'A private driver welcoming travelers into an SUV at a desert overlook',
     sections: [
       {
         paragraphs: [

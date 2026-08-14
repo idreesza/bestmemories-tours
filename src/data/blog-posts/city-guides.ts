@@ -12,8 +12,8 @@ export const cityGuidePosts: BlogPost[] = [
     date: '2025-04-18',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'View across the white stone hills of Amman with the Roman Theatre in the foreground',
+    image: '/images/blog/is-amman-worth-visiting.jpg',
+    imageAlt: 'The Roman Theatre of Amman with the modern city behind',
     sections: [
       {
         paragraphs: [
@@ -100,8 +100,8 @@ export const cityGuidePosts: BlogPost[] = [
     date: '2025-05-06',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'Rooftops and minarets of downtown Amman climbing the surrounding hills at golden hour',
+    image: '/images/blog/things-to-do-in-amman.jpg',
+    imageAlt: 'A busy market street in downtown Amman with spice and fruit stalls',
     sections: [
       {
         paragraphs: [
@@ -189,8 +189,8 @@ export const cityGuidePosts: BlogPost[] = [
     date: '2025-06-11',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/jerash-hero.jpg',
-    imageAlt: 'The colonnaded Oval Plaza and long Cardo of the Roman city of Jerash under a blue sky',
+    image: '/images/blog/things-to-do-in-jerash.jpg',
+    imageAlt: 'The colonnaded Oval Plaza of the Roman city of Jerash from above',
     sections: [
       {
         paragraphs: [
@@ -278,8 +278,8 @@ export const cityGuidePosts: BlogPost[] = [
     date: '2025-07-02',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/destinations/aqaba.jpg',
-    imageAlt: 'The calm blue waters of the Red Sea at Aqaba with desert mountains behind the shore',
+    image: '/images/blog/is-aqaba-worth-visiting.jpg',
+    imageAlt: 'Boats on the turquoise Red Sea at Aqaba with desert mountains behind',
     sections: [
       {
         paragraphs: [
@@ -365,8 +365,8 @@ export const cityGuidePosts: BlogPost[] = [
     date: '2025-08-20',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/dead-sea-hero.jpg',
-    imageAlt: 'A visitor floating effortlessly on the mineral-blue water of the Dead Sea in Jordan',
+    image: '/images/blog/things-to-do-at-the-dead-sea.jpg',
+    imageAlt: 'Visitors applying mineral mud at a Dead Sea beach in Jordan',
     sections: [
       {
         paragraphs: [

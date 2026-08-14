@@ -12,8 +12,8 @@ export const planningPosts: BlogPost[] = [
     date: '2025-04-18',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/destinations/amman.jpg',
-    imageAlt: 'View over the white stone buildings and hills of central Amman, Jordan',
+    image: '/images/blog/is-jordan-safe-to-visit.jpg',
+    imageAlt: 'A Jordanian shopkeeper welcoming travelers with tea in an Amman market',
     sections: [
       {
         paragraphs: [
@@ -106,8 +106,8 @@ export const planningPosts: BlogPost[] = [
     date: '2025-03-22',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/petra-hero.jpg',
-    imageAlt: 'The rose-red facade of the Treasury at Petra glowing at the end of the Siq',
+    image: '/images/blog/is-petra-worth-visiting.jpg',
+    imageAlt: 'The Treasury at Petra seen from the canyon-rim viewpoint above',
     sections: [
       {
         paragraphs: [
@@ -191,8 +191,8 @@ export const planningPosts: BlogPost[] = [
     date: '2025-05-06',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/jerash-hero.jpg',
-    imageAlt: 'The oval colonnaded forum and standing columns of the Roman city of Jerash',
+    image: '/images/blog/is-jerash-worth-visiting.jpg',
+    imageAlt: 'Hadrian\'s Arch, the grand Roman gateway at Jerash',
     sections: [
       {
         paragraphs: [
@@ -276,8 +276,8 @@ export const planningPosts: BlogPost[] = [
     date: '2025-06-11',
     updated: '2026-08-13',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/dead-sea-hero.jpg',
-    imageAlt: 'Calm turquoise Dead Sea water with salt formations along the Jordanian shore',
+    image: '/images/blog/is-the-dead-sea-worth-visiting.jpg',
+    imageAlt: 'White salt formations along the Dead Sea shoreline at golden hour',
     sections: [
       {
         paragraphs: [
@@ -361,8 +361,8 @@ export const planningPosts: BlogPost[] = [
     date: '2025-02-19',
     updated: '2026-08-13',
     author: 'Written by Omar, licensed Amman guide',
-    image: '/images/tours/classical-jordan.jpg',
-    imageAlt: 'A private tour vehicle on a Jordanian desert road with sandstone mountains beyond',
+    image: '/images/blog/how-many-days-in-jordan.jpg',
+    imageAlt: 'A traveler tracing a route on a map of Jordan while planning a trip',
     sections: [
       {
         paragraphs: [
