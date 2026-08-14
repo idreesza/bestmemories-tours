@@ -5,7 +5,7 @@ import { getWhatsAppLink } from '@/data/tours';
 import NotFound from '@/pages/NotFound';
 import { Calendar, ChevronRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
-import { getLocalizedPath, type Language } from '@/i18n';
+import { getLocalizedPath, isLocalizedBasePath, type Language } from '@/i18n';
 
 const dateLocales: Record<Language, string> = {
   en: 'en-US', ar: 'ar', fr: 'fr-FR', es: 'es-ES', zh: 'zh-CN', it: 'it-IT', pt: 'pt-PT',
@@ -119,7 +119,7 @@ export default function BlogPost() {
                 {post.relatedLinks.map((link) => (
                   <li key={link.path}>
                     <Link
-                      to={link.path}
+                      to={isLocalizedBasePath(link.path) ? getLocalizedPath(link.path, lang) : link.path}
                       className="text-[#c0622a] font-semibold text-sm underline underline-offset-2 hover:text-[#a04f1f]"
                     >
                       {link.label}
