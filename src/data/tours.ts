@@ -423,6 +423,17 @@ export function tierPrice(basePrice: number, guests: 2 | 3 | 4): number {
   return Math.round(value * 100) / 100;
 }
 
+/**
+ * Total price for a group: guest 1 pays full base price; each additional
+ * guest pays their own tier rate (2nd −20%, 3rd −30%, 4th −40%).
+ * e.g. base $160 → 2 guests $288, 3 guests $400, 4 guests $496.
+ */
+export function groupTotal(basePrice: number, guests: 1 | 2 | 3 | 4): number {
+  let total = basePrice;
+  for (let n = 2 as 2 | 3 | 4; n <= guests; n++) total += tierPrice(basePrice, n);
+  return Math.round(total * 100) / 100;
+}
+
 export function formatPrice(value: number): string {
   return Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`;
 }

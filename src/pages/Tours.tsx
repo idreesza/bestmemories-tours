@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
-import { tours, tourCategories, getWhatsAppLink, tierPrice, formatPrice, type Tour } from '@/data/tours';
+import { tours, tourCategories, getWhatsAppLink, tierPrice, groupTotal, formatPrice, type Tour } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
 import { t as translate } from '@/i18n';
@@ -15,11 +15,13 @@ function PricingTable({ tour }: { tour: Tour }) {
         <span className="text-sm text-white/85">{translate('pt_1_guest')}</span>
         <span className="text-lg font-bold">{formatPrice(tour.price)}</span>
       </div>
-      <div className="flex justify-between items-center px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
+      <div className="flex justify-between items-center gap-2 px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
         <span className="text-[#4a4535]">{translate('pt_2_guests')}</span>
-        <span className="font-semibold text-[#1a1a0f]">
-          {formatPrice(tierPrice(tour.price, 2))}
-          <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_off_20')}</span>
+        <span className="font-semibold text-[#1a1a0f] text-right">
+          {formatPrice(groupTotal(tour.price, 2))} {translate('pt_total')}
+          <span className="block text-[11px] text-[#7a7060] font-normal">
+            {translate('pt_guest2_note').replace('{price}', formatPrice(tierPrice(tour.price, 2)))}
+          </span>
         </span>
       </div>
       {tour.groupPricingOnRequest ? (
@@ -32,18 +34,22 @@ function PricingTable({ tour }: { tour: Tour }) {
         </div>
       ) : (
         <>
-          <div className="flex justify-between items-center px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
+          <div className="flex justify-between items-center gap-2 px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
             <span className="text-[#4a4535]">{translate('pt_3_guests')}</span>
-            <span className="font-semibold text-[#1a1a0f]">
-              {formatPrice(tierPrice(tour.price, 3))}
-              <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_off_30')}</span>
+            <span className="font-semibold text-[#1a1a0f] text-right">
+              {formatPrice(groupTotal(tour.price, 3))} {translate('pt_total')}
+              <span className="block text-[11px] text-[#7a7060] font-normal">
+                {translate('pt_guest3_note').replace('{price}', formatPrice(tierPrice(tour.price, 3)))}
+              </span>
             </span>
           </div>
-          <div className="flex justify-between items-center px-3.5 py-2 text-sm">
+          <div className="flex justify-between items-center gap-2 px-3.5 py-2 text-sm">
             <span className="text-[#4a4535]">{translate('pt_4_guests')}</span>
-            <span className="font-semibold text-[#1a1a0f]">
-              {formatPrice(tierPrice(tour.price, 4))}
-              <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_off_40')}</span>
+            <span className="font-semibold text-[#1a1a0f] text-right">
+              {formatPrice(groupTotal(tour.price, 4))} {translate('pt_total')}
+              <span className="block text-[11px] text-[#7a7060] font-normal">
+                {translate('pt_guest4_note').replace('{price}', formatPrice(tierPrice(tour.price, 4)))}
+              </span>
             </span>
           </div>
         </>

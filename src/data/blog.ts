@@ -290,6 +290,12 @@ import { cityGuidePosts } from './blog-posts/city-guides';
 import { planningPosts } from './blog-posts/planning-guides';
 import { itineraryPosts } from './blog-posts/itineraries';
 import { practicalPosts } from './blog-posts/practical-guides';
+import { ammanDeepDivePosts } from './blog-posts/amman-deep-dives';
+import { petraDeepDivePosts } from './blog-posts/petra-deep-dives';
+import { regionalDeepDivePosts } from './blog-posts/regional-deep-dives';
+import { deadSeaDeepDivePosts } from './blog-posts/dead-sea-deep-dives';
+import { foodGuidePostsA } from './blog-posts/food-guides-a';
+import { foodGuidePostsB } from './blog-posts/food-guides-b';
 
 export const blogPosts: BlogPost[] = [
   ...originalPosts,
@@ -297,6 +303,12 @@ export const blogPosts: BlogPost[] = [
   ...planningPosts,
   ...itineraryPosts,
   ...practicalPosts,
+  ...ammanDeepDivePosts,
+  ...petraDeepDivePosts,
+  ...regionalDeepDivePosts,
+  ...deadSeaDeepDivePosts,
+  ...foodGuidePostsA,
+  ...foodGuidePostsB,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
