@@ -102,7 +102,7 @@ export async function sendBookingEmails(
   const table = bookingRows(data);
 
   const business = await sendResendEmail(apiKey, {
-    from: "Best Memories Website <onboarding@resend.dev>",
+    from: "Best Memories Tours <bookings@bestmemories.tours>",
     to: [BOOKING_NOTIFY_EMAIL],
     reply_to: data.email,
     subject: `New booking request from ${data.fullName}`,
@@ -110,7 +110,7 @@ export async function sendBookingEmails(
   });
 
   const customer = await sendResendEmail(apiKey, {
-    from: "Best Memories Tours <onboarding@resend.dev>",
+    from: "Best Memories Tours <bookings@bestmemories.tours>",
     to: [data.email],
     reply_to: BOOKING_NOTIFY_EMAIL,
     subject: "We received your booking request — Best Memories Tours",
@@ -180,7 +180,7 @@ ${rows
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Best Memories Website <onboarding@resend.dev>",
+        from: "Best Memories Tours <hello@bestmemories.tours>",
         to: [NOTIFY_EMAIL],
         reply_to: data.contact.includes("@") ? data.contact : undefined,
         subject: `New tour inquiry from ${data.fullName}`,
