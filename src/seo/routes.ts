@@ -575,6 +575,13 @@ const localizedPages: LocalizedPageDef[] = [
     image: '/images/hero/dead-sea-hero.jpg',
   },
   {
+    base: '/booking',
+    breadcrumbNameKey: 'nav_book_now',
+    titleFor: (t) => t.page_booking_title,
+    descriptionFor: (t) => t.page_booking_sub,
+    image: '/images/hero/wadi-rum-hero.jpg',
+  },
+  {
     base: '/blog',
     breadcrumbNameKey: 'nav_blog',
     titleFor: (t) => t.page_blog_title,

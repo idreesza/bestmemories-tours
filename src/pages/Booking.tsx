@@ -1,10 +1,27 @@
 import { useState } from 'react';
 import { tours, getWhatsAppLink } from '@/data/tours';
-import { adventures, adventureCategories } from '@/data/adventures';
+import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
+import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import { trpc } from '@/providers/trpc';
 import { Check, MessageCircle, Send } from 'lucide-react';
+import { useTranslation } from '@/hooks/useTranslation';
+import type { TranslationKey } from '@/i18n';
+
+type TFunc = (key: TranslationKey) => string;
+
+function localizedCatLabel(id: AdventureCategory, t: TFunc): string {
+  const map: Record<AdventureCategory, string> = {
+    'water-sports':    t('adv_cat_water_sports'),
+    'desert-aerial':   t('adv_cat_desert_aerial'),
+    'climbing-hiking': t('adv_cat_climbing_hiking'),
+    'canyoning':       t('adv_cat_canyoning'),
+    'other':           t('adv_cat_other'),
+  };
+  return map[id] ?? id;
+}
 
 export default function Booking() {
+  const { t, lang } = useTranslation();
   const [selectedTours, setSelectedTours] = useState<string[]>([]);
   const [selectedAdventures, setSelectedAdventures] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -52,24 +69,23 @@ export default function Booking() {
             className="text-2xl sm:text-3xl font-bold text-[#1a1a0f] mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Request received!
+            {t('booking_success_title')}
           </h1>
           <p className="text-[#4a4535] mb-3">
             {emailedCopy
-              ? 'Thank you — your booking request is on its way to us, and a copy has been emailed to you.'
-              : 'Thank you — we have received your booking request.'}
+              ? t('booking_success_body_email')
+              : t('booking_success_body')}
           </p>
           <p className="text-[#7a7060] mb-8">
-            We will get back to you shortly to discuss the options, answer all your questions and
-            agree on the best setup for your trip.
+            {t('booking_success_detail')}
           </p>
           <a
-            href={getWhatsAppLink('Hi! I just sent a booking request through the website.')}
+            href={getWhatsAppLink(t('booking_whatsapp_msg_sent'))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#25d366] text-[#0b3d2a] font-semibold rounded-full hover:bg-[#1da851] transition-colors"
           >
-            <MessageCircle size={18} /> Chat with us on WhatsApp
+            <MessageCircle size={18} /> {t('booking_success_whatsapp')}
           </a>
         </div>
       </div>
@@ -93,11 +109,10 @@ export default function Booking() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Book Your Jordan Trip
+            {t('booking_hero_title')}
           </h1>
           <p className="text-white/80 mt-4 max-w-2xl mx-auto">
-            Pick the tours and adventures you're interested in, tell us about yourself, and we'll
-            email you back to plan the perfect setup — no commitment, just a conversation.
+            {t('booking_hero_sub')}
           </p>
         </div>
       </section>
@@ -117,21 +132,21 @@ export default function Booking() {
             {/* Your info */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold text-[#1a1a0f] mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-                1. Your Information
+                {t('booking_section1_title')}
               </h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#4a4535] mb-1">Full Name *</label>
+                  <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_name_label')} *</label>
                   <input
                     name="name"
                     type="text"
                     required
-                    placeholder="Your full name"
+                    placeholder={t('booking_name_placeholder')}
                     className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#4a4535] mb-1">Email *</label>
+                  <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_email_label')} *</label>
                   <input
                     name="email"
                     type="email"
@@ -141,21 +156,21 @@ export default function Booking() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#4a4535] mb-1">WhatsApp / Phone</label>
+                  <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_whatsapp_label')}</label>
                   <input
                     name="whatsapp"
                     type="tel"
-                    placeholder="+1 555 000 0000"
+                    placeholder={t('booking_whatsapp_placeholder')}
                     className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#4a4535] mb-1">Number of Travelers</label>
+                  <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_travelers_label')}</label>
                   <select
                     name="travelers"
                     className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                   >
-                    <option value="">Select…</option>
+                    <option value="">{t('booking_travelers_select')}</option>
                     <option>1</option>
                     <option>2</option>
                     <option>3</option>
@@ -164,11 +179,11 @@ export default function Booking() {
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-sm font-medium text-[#4a4535] mb-1">Travel Dates (approximate is fine)</label>
+                  <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_dates_label')}</label>
                   <input
                     name="dates"
                     type="text"
-                    placeholder="e.g. March 10–17, or 'sometime in spring'"
+                    placeholder={t('booking_dates_placeholder')}
                     className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
                   />
                 </div>
@@ -178,10 +193,10 @@ export default function Booking() {
             {/* Tours */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold text-[#1a1a0f] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                2. Tours You're Interested In
+                {t('booking_section2_title')}
               </h2>
               <p className="text-sm text-[#7a7060] mb-6">
-                Choose as many as you like — we'll help you combine them into the best itinerary.
+                {t('booking_section2_sub')}
               </p>
               <div className="grid sm:grid-cols-2 gap-2.5">
                 {tours.map((tour) => {
@@ -204,7 +219,7 @@ export default function Booking() {
                       <span>
                         <span className="block text-sm font-semibold text-[#1a1a0f]">{tour.title}</span>
                         <span className="block text-xs text-[#7a7060]">
-                          {tour.duration} · from ${tour.price}
+                          {tour.duration} · {t('tour_from')} ${tour.price}
                         </span>
                       </span>
                     </label>
@@ -216,10 +231,10 @@ export default function Booking() {
             {/* Adventures */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold text-[#1a1a0f] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                3. Adventures You Want to Try
+                {t('booking_section3_title')}
               </h2>
               <p className="text-sm text-[#7a7060] mb-6">
-                Optional — add any experiences you'd like us to arrange alongside your tours.
+                {t('booking_section3_sub')}
               </p>
               {adventureCategories.map((cat) => {
                 const list = adventures.filter((a) => a.category === cat.id);
@@ -227,10 +242,11 @@ export default function Booking() {
                 return (
                   <div key={cat.id} className="mb-6 last:mb-0">
                     <h3 className="text-sm font-bold text-[#4a4535] uppercase tracking-wide mb-2.5">
-                      {cat.emoji} {cat.label}
+                      {cat.emoji} {localizedCatLabel(cat.id, t)}
                     </h3>
                     <div className="grid sm:grid-cols-2 gap-2.5">
                       {list.map((adv) => {
+                        const locAdv = getLocalizedAdventure(adv, lang);
                         const label = `${adv.title} (${adv.location})`;
                         const active = selectedAdventures.includes(label);
                         return (
@@ -250,7 +266,7 @@ export default function Booking() {
                             />
                             <span>
                               <span className="block text-sm font-semibold text-[#1a1a0f]">
-                                {adv.emoji} {adv.title}
+                                {adv.emoji} {locAdv.title}
                               </span>
                               <span className="block text-xs text-[#7a7060]">{adv.location} · {adv.duration}</span>
                             </span>
@@ -266,16 +282,15 @@ export default function Booking() {
             {/* Notes */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold text-[#1a1a0f] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
-                4. Notes & Questions
+                {t('booking_section4_title')}
               </h2>
               <p className="text-sm text-[#7a7060] mb-4">
-                Anything else we should know? Dietary needs, mobility considerations, budget, special
-                occasions, or any questions on your mind — ask away.
+                {t('booking_section4_sub')}
               </p>
               <textarea
                 name="notes"
                 rows={5}
-                placeholder="Tell us anything that will help us plan your perfect trip…"
+                placeholder={t('booking_notes_placeholder')}
                 className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0] resize-none"
               />
             </div>
@@ -288,19 +303,18 @@ export default function Booking() {
                 className="inline-flex items-center gap-2 px-10 py-3.5 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-colors disabled:opacity-60"
               >
                 <Send size={18} />
-                {createBooking.isPending ? 'Sending…' : 'Send Booking Request'}
+                {createBooking.isPending ? t('booking_submit_pending') : t('booking_submit')}
               </button>
               {createBooking.isError && (
                 <p className="text-sm text-red-700 mt-3">
-                  Something went wrong sending your request. Please try again, or message us on{' '}
-                  <a className="underline" href={getWhatsAppLink('Hi! I tried to send a booking request but got an error.')} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
+                  {t('booking_error')}{' '}
+                  <a className="underline" href={getWhatsAppLink(t('booking_whatsapp_msg_error'))} target="_blank" rel="noopener noreferrer">
+                    {t('booking_error_whatsapp')}
                   </a>.
                 </p>
               )}
               <p className="text-xs text-[#7a7060] mt-4">
-                No payment now — we'll email you back to discuss the options and agree on the best
-                setup together. A copy of your request is sent to your email.
+                {t('booking_footer_note')}
               </p>
             </div>
           </form>
