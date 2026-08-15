@@ -267,6 +267,13 @@ const staticRoutes: SeoRoute[] = [
     breadcrumbName: 'Contact',
   },
   {
+    path: '/booking',
+    title: 'Book Your Jordan Trip — Tours & Adventures | Best Memories',
+    description: 'Pick the private tours and adventures you want, send your details, and we\'ll email you back to plan the perfect Jordan itinerary together — no payment required.',
+    image: '/images/hero/wadi-rum-hero.jpg',
+    breadcrumbName: 'Booking',
+  },
+  {
     path: '/custom-tour',
     title: 'Build a Custom Jordan Tour Itinerary | Best Memories',
     description: 'Design your own private Jordan itinerary — choose destinations, dates and pace, and get a personalized quote from a local guide within minutes on WhatsApp.',

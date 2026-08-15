@@ -78,6 +78,20 @@ export const tourInquiries = pgTable("tour_inquiries", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
+export const bookingRequests = pgTable("booking_requests", {
+  id: serial("id").primaryKey(),
+  fullName: varchar("fullName", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  whatsapp: varchar("whatsapp", { length: 64 }),
+  numTravelers: varchar("numTravelers", { length: 32 }),
+  travelDates: varchar("travelDates", { length: 128 }),
+  tours: text("tours"),
+  adventures: text("adventures"),
+  notes: text("notes"),
+  status: inquiryStatusEnum("status").default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
 export const contactMessages = pgTable("contact_messages", {
   id: serial("id").primaryKey(),
   fullName: varchar("fullName", { length: 255 }).notNull(),

@@ -1,4 +1,5 @@
 const NOTIFY_EMAIL = "info@bestmemories.tours";
+const BOOKING_NOTIFY_EMAIL = "yahya_zaatreh@hotmail.com";
 
 async function getResendApiKey(): Promise<string | null> {
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
@@ -27,6 +28,107 @@ async function getResendApiKey(): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+export interface BookingEmailData {
+  fullName: string;
+  email: string;
+  whatsapp?: string | null;
+  numTravelers?: string | null;
+  travelDates?: string | null;
+  tours: string[];
+  adventures: string[];
+  notes?: string | null;
+}
+
+const escHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function bookingRows(data: BookingEmailData): string {
+  const rows: [string, string][] = [
+    ["Name", data.fullName],
+    ["Email", data.email],
+    ["WhatsApp / Phone", data.whatsapp || "—"],
+    ["Travelers", data.numTravelers || "—"],
+    ["Travel Dates", data.travelDates || "—"],
+    ["Tours", data.tours.length ? data.tours.join("; ") : "—"],
+    ["Adventures", data.adventures.length ? data.adventures.join("; ") : "—"],
+    ["Notes / Questions", data.notes || "—"],
+  ];
+  return `<table border="0" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
+${rows
+    .map(
+      ([k, v]) =>
+        `<tr><td style="font-weight:bold;vertical-align:top">${escHtml(k)}</td><td>${escHtml(v)}</td></tr>`,
+    )
+    .join("\n")}
+</table>`;
+}
+
+async function sendResendEmail(
+  apiKey: string,
+  payload: Record<string, unknown>,
+): Promise<{ sent: boolean; error?: string }> {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = await res.text();
+      console.error("Resend send failed:", res.status, body);
+      return { sent: false, error: `Resend API error ${res.status}` };
+    }
+    return { sent: true };
+  } catch (err) {
+    console.error("Resend send error:", err);
+    return { sent: false, error: String(err) };
+  }
+}
+
+/** Sends the booking request to the business and a confirmation copy to the customer. */
+export async function sendBookingEmails(
+  data: BookingEmailData,
+): Promise<{ businessSent: boolean; customerSent: boolean; error?: string }> {
+  const apiKey = await getResendApiKey();
+  if (!apiKey) {
+    return { businessSent: false, customerSent: false, error: "Resend connection not configured" };
+  }
+
+  const table = bookingRows(data);
+
+  const business = await sendResendEmail(apiKey, {
+    from: "Best Memories Website <onboarding@resend.dev>",
+    to: [BOOKING_NOTIFY_EMAIL],
+    reply_to: data.email,
+    subject: `New booking request from ${data.fullName}`,
+    html: `<h2>New Booking Request — bestmemories.tours</h2>${table}`,
+  });
+
+  const customer = await sendResendEmail(apiKey, {
+    from: "Best Memories Tours <onboarding@resend.dev>",
+    to: [data.email],
+    reply_to: BOOKING_NOTIFY_EMAIL,
+    subject: "We received your booking request — Best Memories Tours",
+    html: `<div style="font-family:sans-serif">
+<h2>Thank you, ${escHtml(data.fullName)}!</h2>
+<p>We received your booking request and will get back to you shortly to discuss the options, answer your questions and agree on the best setup for your trip.</p>
+<p>Here is a copy of what you sent us:</p>
+${table}
+<p>Want a faster reply? Message us on <a href="https://wa.me/962796544443">WhatsApp (+962 79 654 4443)</a>.</p>
+<p>— Best Memories Tours, Amman, Jordan</p>
+</div>`,
+  });
+
+  return {
+    businessSent: business.sent,
+    customerSent: customer.sent,
+    error: business.error || customer.error,
+  };
 }
 
 export interface ContactEmailData {

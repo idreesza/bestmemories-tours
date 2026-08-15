@@ -116,14 +116,12 @@ export default function Header() {
                 className={`px-2 py-1 text-xs font-semibold rounded-full transition-all ${textColor} hover:bg-[#e8d5a3]/30`}
               />
             ))}
-            <a
-              href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={localizePath('/booking')}
               className="ml-3 px-4 py-2 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
             >
               {t('nav_book_now')}
-            </a>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -160,14 +158,13 @@ export default function Header() {
                 />
               ))}
             </div>
-            <a
-              href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={localizePath('/booking')}
+              onClick={() => setMobileOpen(false)}
               className="block mt-3 px-4 py-3 bg-[#25d366] text-[#0b3d2a] text-center font-semibold rounded-full"
             >
-              {t('nav_book_now')} via WhatsApp
-            </a>
+              {t('nav_book_now')}
+            </Link>
           </div>
         </div>
       )}

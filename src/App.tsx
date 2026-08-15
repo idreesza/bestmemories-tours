@@ -9,6 +9,7 @@ import Guides from '@/pages/Guides';
 import Gallery from '@/pages/Gallery';
 import Contact from '@/pages/Contact';
 import CustomTour from '@/pages/CustomTour';
+import Booking from '@/pages/Booking';
 import Blog from '@/pages/Blog';
 import BlogPost from '@/pages/BlogPost';
 import Login from '@/pages/Login';
@@ -41,6 +42,7 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/custom-tour" element={<CustomTour />} />
+        <Route path="/booking" element={<Booking />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/culinary-experiences" element={<CulinaryExperiences />} />
@@ -63,6 +65,7 @@ function App() {
               <Route path={`${prefix}/gallery`} element={<Gallery />} />
               <Route path={`${prefix}/contact`} element={<Contact />} />
               <Route path={`${prefix}/custom-tour`} element={<CustomTour />} />
+              <Route path={`${prefix}/booking`} element={<Booking />} />
               <Route path={`${prefix}/blog`} element={<Blog />} />
               <Route path={`${prefix}/blog/:slug`} element={<BlogPost />} />
               <Route path={`${prefix}/faq`} element={<Faq />} />
