@@ -1,5 +1,6 @@
 const NOTIFY_EMAIL = "info@bestmemories.tours";
 const BOOKING_NOTIFY_EMAIL = "yahya_zaatreh@hotmail.com";
+const CC_NOTIFY_EMAIL = "idrees.csst@gmail.com";
 
 async function getResendApiKey(): Promise<string | null> {
   // Prefer an explicit secret; fall back to the Resend connector settings.
@@ -106,6 +107,7 @@ export async function sendBookingEmails(
   const business = await sendResendEmail(apiKey, {
     from: "Best Memories Tours <bookings@bestmemories.tours>",
     to: [BOOKING_NOTIFY_EMAIL],
+    cc: [CC_NOTIFY_EMAIL],
     reply_to: data.email,
     subject: `New booking request from ${data.fullName}`,
     html: `<h2>New Booking Request — bestmemories.tours</h2>${table}`,
@@ -184,6 +186,7 @@ ${rows
       body: JSON.stringify({
         from: "Best Memories Tours <hello@bestmemories.tours>",
         to: [NOTIFY_EMAIL],
+        cc: [CC_NOTIFY_EMAIL],
         reply_to: data.contact.includes("@") ? data.contact : undefined,
         subject: `New tour inquiry from ${data.fullName}`,
         html,
