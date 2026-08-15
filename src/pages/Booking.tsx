@@ -3,6 +3,7 @@ import { tours, getWhatsAppLink } from '@/data/tours';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
 import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import { trpc } from '@/providers/trpc';
+import DateRangePicker from '@/components/DateRangePicker';
 import { Check, MessageCircle, Send } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TranslationKey } from '@/i18n';
@@ -180,12 +181,7 @@ export default function Booking() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_dates_label')}</label>
-                  <input
-                    name="dates"
-                    type="text"
-                    placeholder={t('booking_dates_placeholder')}
-                    className="w-full px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0]"
-                  />
+                  <DateRangePicker name="dates" placeholder={t('booking_dates_placeholder')} />
                 </div>
               </div>
             </div>
