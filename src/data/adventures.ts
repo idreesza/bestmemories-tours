@@ -820,6 +820,36 @@ export const adventures: Adventure[] = [
     weatherSeverity: 'moderate',
     image: '/images/adventures/bedouin-cultural-immersion.jpg',
   },
+  {
+    id: 'glass-dome-stargazing-wadi-rum',
+    slug: 'glass-dome-stargazing-wadi-rum',
+    category: 'other',
+    emoji: '✨',
+    title: 'Glass Dome Stargazing',
+    location: 'Wadi Rum',
+    experienceLevel: 'All levels',
+    duration: 'Overnight',
+    bestTime: 'Year-round; clearest skies May–Sept',
+    bestTimeMonths: 'May, June, July, August, September',
+    bestTimeTemps: 'Summer nights 15–25°C with near-zero cloud cover; winter skies are crisp but nights drop to 0–5°C',
+    shortDescription: 'Fall asleep under the Milky Way in a transparent bubble dome — Wadi Rum\'s night sky, delivered to your pillow.',
+    description: [
+      'Wadi Rum is one of the darkest inhabited places on Earth. There are no cities for miles, no light pollution worth mentioning, and on a moonless night the Milky Way is not a faint smudge — it is a river of light that arcs from horizon to horizon. The glass domes exist to make sure you don\'t sleep through it.',
+      'These are full-comfort bubble suites: a proper bed, air conditioning or heating, a private bathroom, and a transparent panoramic roof aimed straight at the sky. You check in before sunset, watch the desert turn from gold to violet to black, and then the show starts — shooting stars included at no extra charge, subject to the universe\'s scheduling.',
+      'Most camps pair the night with classic Wadi Rum extras: a zarb dinner cooked underground, Bedouin tea by the fire, and an optional sunrise jeep tour the next morning. It is the desert\'s greatest spectacle experienced horizontally, under a duvet. Adventure does not always require cardio.',
+    ],
+    includes: [
+      'Overnight stay in a private transparent dome suite',
+      'Dinner (typically zarb or mezze) and breakfast',
+      'Private bathroom, heating/air conditioning',
+      'Bedouin tea and fireside evening at the camp',
+      'Optional add-ons: sunrise jeep tour, camel ride, guided stargazing session',
+    ],
+    weatherWarning: 'The domes themselves are climate-controlled, but check the lunar calendar — a full moon washes out all but the brightest stars, so aim for the week around a new moon. Winter nights outside the dome drop to 0–5°C; bring layers for the fireside evening. Rare sandstorms (mainly spring) can reduce visibility — camps will advise on conditions.',
+    weatherSeverity: 'moderate',
+    image: '/images/adventures/glass-dome-stargazing-wadi-rum.jpg',
+    popular: true,
+  },
 ];
 
 export function getAdventureBySlug(slug: string): Adventure | undefined {
