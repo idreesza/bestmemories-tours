@@ -12,6 +12,7 @@ import {
 } from '@/data/destination-i18n';
 import { legalPages } from '@/data/legal';
 import { adventures, adventureCategories } from '@/data/adventures';
+import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import { translations, localePrefixes, type Language } from '@/i18n';
 import { galleryImages } from '@/data/gallery';
 import { allFaqs, getAllFaqs } from '@/data/faqs';
@@ -705,40 +706,55 @@ const culinaryRoute: SeoRoute = {
   breadcrumbName: 'Culinary Experiences',
 };
 
-const adventuresHubRoute: SeoRoute = {
-  path: '/adventures',
-  title: 'Adventures in Jordan — Diving, Hiking, Canyoning, Balloons & More | Best Memories',
-  description: 'Explore 26 adventures across Jordan: scuba diving in Aqaba, hot air balloons over Wadi Rum, canyoning in Wadi Mujib, rock climbing, camel trekking and more. Seasonal tips included.',
-  image: '/images/hero/wadi-rum-hero.jpg',
-  breadcrumbName: 'Adventures',
-  breadcrumbs: [{ name: 'Adventures', path: '/adventures' }],
-};
+const adventuresHubHreflang: Partial<Record<Language, string>> = {};
+for (const _lang of Object.keys(localePrefixes) as Language[]) {
+  adventuresHubHreflang[_lang] = `${localePrefixes[_lang]}/adventures`;
+}
 
-const adventureDetailRoutes: SeoRoute[] = adventures.map((adv) => {
+const adventureDetailRoutes: SeoRoute[] = adventures.flatMap((adv) => {
   const cat = adventureCategories.find((c) => c.id === adv.category)!;
-  return {
-    path: `/adventures/${adv.slug}`,
-    title: `${adv.title} in Jordan — ${adv.location} | Best Memories`,
-    description: `${adv.shortDescription} Best time: ${adv.bestTime}. ${adv.experienceLevel}.`,
-    image: adv.image,
-    breadcrumbName: adv.title,
-    breadcrumbs: [
-      { name: 'Adventures', path: '/adventures' },
-      { name: cat.label, path: `/adventures` },
-      { name: adv.title, path: `/adventures/${adv.slug}` },
-    ],
-    extraNodes: [
-      {
-        '@type': 'TouristAttraction',
-        name: `${adv.title} in ${adv.location}`,
-        description: adv.shortDescription,
-        touristType: adv.experienceLevel,
-        address: { '@type': 'PostalAddress', addressLocality: adv.location.split(',')[0].trim(), addressCountry: 'JO' },
-        isAccessibleForFree: false,
-        publicAccess: true,
-      },
-    ],
-  };
+
+  // Build hreflang map for this adventure (all langs)
+  const hreflang: Partial<Record<Language, string>> = {};
+  for (const lang of Object.keys(localePrefixes) as Language[]) {
+    hreflang[lang] = `${localePrefixes[lang]}/adventures/${adv.slug}`;
+  }
+
+  return (Object.keys(localePrefixes) as Language[]).map((lang) => {
+    const prefix = localePrefixes[lang];
+    const locAdv = getLocalizedAdventure(adv, lang);
+    const path = `${prefix}/adventures/${adv.slug}`;
+    return {
+      path,
+      title: `${locAdv.title} in Jordan — ${adv.location} | Best Memories`,
+      description: `${locAdv.shortDescription} Best time: ${adv.bestTime}. ${adv.experienceLevel}.`,
+      image: adv.image,
+      breadcrumbName: locAdv.title,
+      breadcrumbs: [
+        { name: 'Adventures', path: `${prefix}/adventures` },
+        { name: cat.label, path: `${prefix}/adventures` },
+        { name: locAdv.title, path },
+      ],
+      hreflang,
+      ...(lang !== 'en' ? { lang } : {}),
+      extraNodes: [
+        {
+          '@type': 'Event',
+          name: locAdv.title,
+          description: locAdv.shortDescription,
+          location: {
+            '@type': 'Place',
+            name: adv.location,
+            address: { '@type': 'PostalAddress', addressCountry: 'JO' },
+          },
+          organizer: { '@id': `${B}/#business` },
+          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+          eventStatus: 'https://schema.org/EventScheduled',
+          inLanguage: lang,
+        },
+      ],
+    } satisfies SeoRoute;
+  });
 });
 
 const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
@@ -749,9 +765,25 @@ const legalRoutes: SeoRoute[] = legalPages.map((page) => ({
   breadcrumbName: page.h1,
 }));
 
+const adventuresHubRoutes: SeoRoute[] = (Object.keys(localePrefixes) as Language[]).map((lang) => {
+  const prefix = localePrefixes[lang];
+  const path = `${prefix}/adventures`;
+  const tr = translations[lang] as unknown as Record<string, string>;
+  return {
+    path,
+    title: 'Adventures in Jordan — Diving, Hiking, Canyoning, Balloons & More | Best Memories',
+    description: 'Explore adventures across Jordan: scuba diving in Aqaba, hot air balloons over Wadi Rum, canyoning in Wadi Mujib, rock climbing, camel trekking and more. Seasonal tips included.',
+    image: '/images/hero/wadi-rum-hero.jpg',
+    breadcrumbName: tr.nav_adventures ?? 'Adventures',
+    breadcrumbs: [{ name: tr.nav_adventures ?? 'Adventures', path }],
+    hreflang: adventuresHubHreflang,
+    ...(lang !== 'en' ? { lang } : {}),
+  } satisfies SeoRoute;
+});
+
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
-  adventuresHubRoute,
+  ...adventuresHubRoutes,
   ...adventureDetailRoutes,
   culinaryRoute,
   faqRoute,

@@ -57,6 +57,7 @@ export const localizedBasePaths = [
   '/blog',
   '/faq',
   '/entry-fees',
+  '/adventures',
 ] as const;
 
 export type LocalizedBasePath = (typeof localizedBasePaths)[number];
@@ -139,6 +140,7 @@ export function isLocalizedBasePath(basePath: string): boolean {
   // /xx/blog/<slug> and /xx/destinations/<slug> URLs.
   if (normalized.startsWith('/blog/')) return true;
   if (normalized.startsWith('/destinations/')) return true;
+  if (normalized.startsWith('/adventures/')) return true;
   return (localizedBasePaths as readonly string[]).includes(normalized);
 }
 

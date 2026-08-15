@@ -1,0 +1,476 @@
+import type { AdventureTranslations } from './index';
+
+export const adventureTranslationsEs: AdventureTranslations = {
+  'scuba-diving-aqaba': {
+    title: 'Buceo con equipo',
+    shortDescription: 'Explora arrecifes de coral, naufragios de la Segunda Guerra Mundial y peces multicolores en las cristalinas aguas del mar Rojo.',
+    description: [
+      'Aqaba se encuentra en la punta noreste del mar Rojo — uno de los diez mejores destinos de buceo del mundo y, sin duda, el más accesible. No hay que volar a las Maldivas; basta con conducir cuatro horas al sur de Amán.',
+      'La bahía ofrece una extraordinaria variedad de inmersiones concentradas en una pequeña zona: arrecifes de orilla a los que se llega caminando, barcos intencionalmente hundidos cubiertos ahora de coral blando, y paredes de aguas abiertas que se precipitan al azul. La visibilidad alcanza regularmente los 15–25 m, con picos de 30 m en condiciones de calma.',
+      'Los buceadores certificados pueden contratar un guía y dirigirse directamente a los naufragios. El Cedar Pride es un carguero libanés hundido en 1985 que hoy es un arrecife vivo a 10–28 m de profundidad, y posiblemente uno de los naufragios más fotografiados de Oriente Medio. Los principiantes pueden completar el curso completo de aguas abiertas PADI en dos o tres días aquí mismo.',
+    ],
+    includes: [
+      'Alquiler de equipo (máscara, aletas, traje de neopreno, BCD, regulador)',
+      'Guía divemaster o instructor',
+      'Tarifas de barco para inmersiones offshore',
+      'Briefing de buceo y equipo de seguridad',
+      'Botellas y rellenos de aire',
+    ],
+    weatherWarning: 'Las condiciones de viento afectan a las operaciones con barco y a la visibilidad en superficie — los días de oleaje suponen la cancelación de inmersiones en barco. El agua es cálida en verano pero las temperaturas del aire superan los 40 °C; la deshidratación por encima de la superficie es el verdadero enemigo. Bucear por la mañana temprano.',
+    extras: [
+      {
+        heading: 'Sitios de buceo populares',
+        items: [
+          'Naufragio Cedar Pride — icónico carguero libanés a 10–28 m',
+          'First Bay (Coral Azul) — arrecife de casa ideal para principiantes',
+          'El Tanque — un tanque Centurion británico hundido en 1999 a 5 m',
+          'Power Station — inmersión en pared con corriente, nivel intermedio+',
+          'Japanese Garden — jardín de coral poco profundo, perfecto para esnórquelistas y nuevos buceadores',
+        ],
+      },
+    ],
+  },
+  'snorkeling-aqaba': {
+    title: 'Esnórquel',
+    shortDescription: 'Flota sobre jardines de coral repletos de peces loro, morenas y peces payaso — sin experiencia necesaria.',
+    description: [
+      'Los arrecifes poco profundos de Aqaba comienzan a pocos metros de la orilla, lo que significa que el esnórquel aquí no requiere absolutamente ningún barco, ni certificación, ni valentía — solo una máscara y unas aletas que puedes alquilar por unos pocos dinares.',
+      'El Japanese Garden y los arrecifes de orilla de First Bay son perfectos para principiantes: tranquilos, poco profundos y tan coloridos que parece que alguien hubiera colocado un acuario tropical en el desierto. Nubes de peces sargento te seguirán buscando migas (por favor, no los alimentes realmente).',
+      'Para una experiencia más salvaje, un corto trayecto en barco alcanza los arrecifes exteriores donde puedes flotar sobre el naufragio Cedar Pride en solo 5 m de agua y asomarte a la cubierta de abajo — sin necesidad de scuba.',
+    ],
+    includes: [
+      'Alquiler de esnórquel, máscara y aletas',
+      'Chaleco salvavidas si es necesario',
+      'Información sobre la fauna marina local',
+      'Recomendaciones de protección solar',
+    ],
+    weatherWarning: 'El viento y el mar agitado generan oleaje en superficie que enturbia rápidamente la visibilidad en los arrecifes poco profundos. La exposición solar es extrema durante todo el año en Aqaba — la crema solar, un licra y un sombrero entre los chapuzones no son opcionales. La mañana temprana es más tranquila y fresca.',
+  },
+  'jet-skiing-aqaba': {
+    title: 'Moto de agua',
+    shortDescription: 'Cruza el brillante mar Rojo a toda velocidad con Arabia Saudí, Egipto e Israel visibles simultáneamente en el horizonte.',
+    description: [
+      'Aqaba es posiblemente el único lugar del mundo donde puedes ver cuatro países simultáneamente desde una moto de agua: Jordania bajo tus pies, Arabia Saudí al sur, Egipto al suroeste e Israel al noroeste. Eso es o profundamente inspirador o profundamente distractor — probablemente ambas cosas.',
+      'La bahía está lo suficientemente protegida como para que los principiantes se adapten rápidamente, y es lo suficientemente amplia como para que los jinetes experimentados abran el acelerador en aguas abiertas. Los centros de alquiler a lo largo del paseo marítimo sur ofrecen motos individuales o en tándem por media hora.',
+      'Mejores sesiones: primera hora de la mañana antes de que se levante el viento y antes de que el sol convierta el aire en un horno. Los cascos y chalecos salvavidas son obligatorios en los operadores de buena reputación.',
+    ],
+    includes: [
+      'Alquiler de moto de agua (individual o tándem)',
+      'Chaleco salvavidas y briefing de seguridad',
+      'Escolta de instructor para principiantes',
+      'Zona de conducción designada',
+    ],
+    weatherWarning: 'CRÍTICO: Los fuertes vientos del norte de noviembre a febrero empujan a la bahía hacia un oleaje que hace que la moto de agua sea genuinamente peligrosa para los principiantes y miserable para todos los demás. Consulta las previsiones de viento (Windy.com) antes de reservar. Temprano por la mañana — 7–10 AM — ofrece las condiciones más calmas en todas las estaciones.',
+  },
+  'parasailing-aqaba': {
+    title: 'Parasailing',
+    shortDescription: 'Remonta 50–100 m sobre el mar Rojo y contempla los cuatro países a la vez desde un paracaídas.',
+    description: [
+      'El parasailing en Aqaba tiene tanto que ver con las vistas como con la adrenalina. A la altura de crucero puedes distinguir las costas de Arabia Saudí, Egipto e Israel mientras el mar Rojo brilla debajo en tonos que van del turquesa al azul zafiro profundo según la profundidad.',
+      'El paseo en sí es sorprendentemente sereno — vas remolcado tras una lancha rápida, despegues suavemente de la plataforma, asciendes y flotas en relativo silencio durante 15–30 minutos antes de ser recogido suavemente. Es genuinamente accesible para los principiantes nerviosos.',
+      'Los paquetes estándar ofrecen vuelos individuales o en tándem; el tándem es popular entre parejas y padres con hijos lo suficientemente altos para llevar un arnés (generalmente 120 cm+).',
+    ],
+    includes: [
+      'Arnés completo y equipo de seguridad',
+      'Chaleco salvavidas',
+      'Barco y tripulación',
+      'Despegue y aterrizaje desde la cubierta del barco (sin mojarse)',
+    ],
+    weatherWarning: 'Depende del viento — los operadores cancelan por encima de 20–25 nudos por seguridad. Se aplican restricciones de altura para niños. La exposición solar a gran altitud es intensa incluso con sombrero; aplica SPF 50 resistente al agua antes de subir. Los vientos de la tarde se intensifican: reserva el turno de mañana.',
+  },
+  'windsurfing-aqaba': {
+    title: 'Windsurf',
+    shortDescription: 'Navega con los famosos vientos del norte de Aqaba en invierno — algunos de los vientos térmicos más constantes de Oriente Medio.',
+    description: [
+      'Los windsurfistas saben algo que el resto del mundo aún no ha descubierto: Aqaba en invierno es una joya. Los mismos vientos del norte que mantienen a las motos de agua fuera del agua de noviembre a marzo son exactamente lo que los windsurfistas vienen a buscar aquí — térmicas constantes de 15–25 nudos, agua relativamente cálida y casi ninguna multitud.',
+      'La geografía de la bahía canaliza y acelera los vientos del norte, creando condiciones fiables difíciles de encontrar en otros lugares de la región en esta época del año. Los navegantes avanzados pueden trabajar en la bahía exterior; los principiantes tienen una franja costera más tranquila para acostumbrarse.',
+      'El alquiler y las clases están disponibles en varios clubes de playa a lo largo del paseo sur. Trae un traje de 4–5 mm en enero; el agua es manejable pero la sensación térmica es real.',
+    ],
+    includes: [
+      'Alquiler de tabla y vela',
+      'Traje de neopreno (si es necesario)',
+      'Clases para principiantes con instructor certificado (bajo petición)',
+      'Escolta de seguridad para sesiones en aguas abiertas',
+    ],
+    weatherWarning: 'Por definición depende del viento — las condiciones varían diariamente incluso en plena temporada; consulta siempre una previsión marina. El calor estival es extremo (aire 40 °C+) y los vientos son ligeros e inconsistentes, haciendo que las sesiones de verano sean incómodas e improductivas. Los principiantes deben reservar clases en lugar de solo equipo.',
+  },
+  'atv-quad-biking-wadi-rum': {
+    title: 'Quad & ATV',
+    shortDescription: 'Lánzate por las dunas y los suelos de cañón de Wadi Rum en un quad con arena roja marciana volando en todas direcciones.',
+    description: [
+      'Wadi Rum en quad es una experiencia completamente diferente a Wadi Rum a pie o en jeep. Cubres terreno rápidamente, sientes el terreno bajo las ruedas en tiempo real, y hay algo profundamente satisfactorio en deslizar un quad de lado en una duna suave y que absolutamente nadie te juzgue por ello.',
+      'Las rutas serpentean entre imponentes montañas de arenisca, a través de suaves campos de dunas rojas y por el llano de arenisca compacta de los antiguos lechos de ríos secos. Los guías conducen grupos pequeños para que no sigas a Google Maps hasta un callejón sin salida, y el ritmo se adapta al nivel de comodidad del grupo.',
+      'Los principiantes reciben un briefing de 10 minutos y una vuelta de práctica antes de salir. No se necesita experiencia previa, aunque debes sentirte cómodo dirigiendo una bicicleta y no tener miedo activo de desviarte un poco.',
+    ],
+    includes: [
+      'ATV/quad con casco y guantes',
+      'Briefing de seguridad y vuelta de práctica',
+      'Guía local beduino con licencia',
+      'Agua durante la sesión',
+    ],
+    weatherWarning: 'Calor extremo en verano — las temperaturas del aire alcanzan 45 °C+ y la superficie de arena puede superar los 70 °C; el riesgo de golpe de calor es real y rápido por encima de los 38 °C. Las tormentas de arena de primavera (marzo–abril) pueden reducir la visibilidad a metros en cuestión de minutos — los operadores deberían cancelar automáticamente, pero comprueba siempre. La deshidratación es rápida en el aire seco del desierto: bebe 500 ml antes de empezar.',
+  },
+  '4wd-jeep-safari': {
+    title: 'Safari en jeep 4×4',
+    shortDescription: 'La experiencia clásica de Wadi Rum: un guía beduino, un antiguo Land Cruiser y un océano de desierto rojo.',
+    description: [
+      'Un safari en jeep 4×4 es la forma predeterminada de experimentar la escala de Wadi Rum — el valle es vasto, las formaciones rocosas están separadas por kilómetros y algunos sitios solo son accesibles por pistas sin asfalto que requieren una distancia al suelo adecuada y un conductor que lo ha hecho mil veces.',
+      'Las rutas estándar visitan la Casa de Lawrence de Arabia (se alojó aquí durante la Revuelta Árabe), el Puente de Roca Um Fruth (el escalable), el Cañón Khazali con sus antiguas inscripciones nabateas, el cinturón de dunas rojas y las llanuras conocidas como Manantial de Lawrence. Las rutas más largas alcanzan sitios que pocos visitantes ven.',
+      'Los guías beduinos conducen sus propios vehículos con una familiaridad que roza lo sobrenatural — estas familias han navegado por este desierto durante siglos, y se nota.',
+    ],
+    includes: [
+      'Vehículo 4×4 abierto o cerrado',
+      'Guía-conductor beduino con licencia',
+      'Paradas en los sitios clave de Wadi Rum',
+      'Té con el guía (en la mayoría de las rutas)',
+    ],
+    weatherWarning: 'El calor extremo en verano hace que los largos viajes en jeep descubierto sean genuinamente peligrosos — las temperaturas sostenidas de 45 °C+ causan agotamiento por calor incluso con sombra y agua. Las tormentas de arena de primavera aparecen con poca antelación; el terreno accidentado amplifica el movimiento del vehículo en superficies de dunas blandas. Lleva siempre más agua de la que crees que necesitas.',
+  },
+  'camel-trekking-wadi-rum': {
+    title: 'Paseo en camello',
+    shortDescription: 'Cruza el desierto a 5 km/h como lo hacían los comerciantes hace dos mil años — y descubre por qué los camellos parecen permanentemente poco impresionados.',
+    description: [
+      'Los camellos tienen un don extraordinario para mirarte como si fueras el raro, y un paseo en camello por Wadi Rum te dará mucho tiempo para reflexionar sobre esa mirada. Sin embargo, son animales magníficos — sorprendentemente altos en la silla, sorprendentemente suaves en terreno llano y capaces de transportar a un turista completamente equipado durante horas sin quejarse.',
+      'Las rutas suelen pasar por zonas de dunas suaves y a lo largo de las bases de los cañones donde las paredes rocosas proporcionan sombra natural. Los conductores beduinos caminan al lado o montan en un camello guía, marcando un ritmo que se siente a la vez ancestral y completamente tranquilo.',
+      'La silla está acolchada pero es firme — espera un leve dolor en la cara interna de los muslos al día siguiente si vas más de una hora. Considera que es el recargo de autenticidad jordana.',
+    ],
+    includes: [
+      'Camello entrenado con conductor beduino',
+      'Briefing de seguridad y ayuda para montar',
+      'Mantas de silla y orientación básica',
+      'Té con los conductores al final del paseo',
+    ],
+    weatherWarning: 'El calor estival por encima de 35 °C es genuinamente estresante para los animales — los operadores responsables se negarán a hacer paseos durante los picos de calor estival, y si no lo hacen, deberías negarte a reservar. Los camellos pueden ser impredecibles cuando se asustan; mantén la calma, muévete despacio y sigue las instrucciones del conductor. El dolor en la cara interna de los muslos no es una advertencia — es una garantía.',
+  },
+  'horseback-riding-jordan': {
+    title: 'Equitación',
+    shortDescription: 'Cabalga por los valles rojo-rosados de Petra o por el desierto abierto de Wadi Rum en bien entrenados caballos árabes.',
+    description: [
+      'Hay algo genuinamente cinematográfico en acercarse a Petra a caballo — las paredes del cañón Siq elevándose a ambos lados, la piedra rojo-rosada estrechándose hacia el Tesoro, y el conocimiento de que los comerciantes nabateos hacían exactamente esto durante quinientos años. Los caballos están disponibles desde la entrada del recinto para el corto paseo hasta la entrada del Siq.',
+      'En Wadi Rum, los paseos más largos cruzan el desierto abierto y bordean las bases de los cañones en caballos de paso seguros que conocen bien el terreno. Los conductores beduinos permanecen cerca durante todo el recorrido, especialmente para los principiantes. El ritmo es al paso durante la mayor parte de la ruta con suaves trotes en terreno abierto y llano.',
+      'Los paseos en Petra tienden a ser más cortos y turísticos; los de Wadi Rum se sienten más salvajes e inmersivos. Ambos merecen la pena si tienes tiempo para los dos.',
+    ],
+    includes: [
+      'Caballo entrenado con conductor',
+      'Casco y equipo de seguridad básico',
+      'Instrucción de equitación para principiantes',
+      'Escolta del conductor durante todo el recorrido',
+    ],
+    weatherWarning: 'El calor por encima de 35 °C estresa significativamente a los caballos — los operadores responsables suelen rechazar paseos con calor estival extremo. El terreno rocoso en Petra es despiadado si un caballo tropieza; no intentes nada más rápido que el paso en las secciones de cañón estrechas. Principiantes: espera un dolor considerable en la cara interna de los muslos tras 60+ minutos. Lleva pantalones largos.',
+  },
+  'skydiving-jordan': {
+    title: 'Paracaidismo',
+    shortDescription: 'Caída libre en tándem desde 4.000 m sobre Jordania — 60 segundos de puro terror, luego el vuelo en paracaídas más tranquilo de tu vida.',
+    description: [
+      'Skydive Jordan opera desde un aeródromo cerca de Amán, ofreciendo saltos en tándem desde 4.000 m que te llevan sobre paisajes que incluyen el mar Muerto (el punto más bajo de la Tierra), el valle del Jordán y, en días despejados, las colinas de Jerusalén. Es un escenario genuinamente inusual para el habitual "no puedo creer que lo hice".',
+      'Los saltos en tándem no requieren experiencia previa — estás sujeto a un instructor certificado que gestiona todo el salto. El entrenamiento en tierra dura 30–60 minutos y cubre la posición del cuerpo, las señales de despliegue y cómo aterrizar sin caer de bruces. Luego subes a un avión muy pequeño y piensas en tus decisiones de vida.',
+      'La caída libre dura aproximadamente 60 segundos desde 4.000 m, alcanzando la velocidad terminal de unos 200 km/h, antes de que el despliegue del paracaídas te lleve a un planeo de 5–7 minutos hasta la zona de aterrizaje.',
+    ],
+    includes: [
+      'Sesión de entrenamiento en tierra',
+      'Salto en tándem con instructor USPA certificado',
+      'Todo el arnés y equipo de salto',
+      'Certificado de finalización',
+      'Paquete de vídeo/foto disponible por separado',
+    ],
+    weatherWarning: 'CLIMA CRÍTICO — los saltos se cancelan si el viento supera 18 nudos en altitud o si la cobertura de nubes bloquea la altura de salida segura. No apto para problemas cardíacos, operaciones recientes, problemas de espalda o cualquier restricción médica al esfuerzo físico. Edad mínima generalmente 18 años; peso máximo aproximadamente 100 kg. El estrés psicológico extremo es normal y esperado.',
+  },
+  'paragliding-paramotor-jordan': {
+    title: 'Parapente y Paramoteur',
+    shortDescription: 'Vuela silenciosamente sobre las montañas rojo-rosadas de Petra o el suelo desértico de Wadi Rum — posiblemente el vuelo más hermoso de Oriente Medio.',
+    description: [
+      'El parapente en tándem requiere el mismo valor que subir a un teleférico — es decir, muy poco. Te sientas en un arnés frente a un instructor, corres tres pasos cuesta abajo y de repente estás en el aire y el suelo está muy lejos y es extremadamente silencioso.',
+      'Las tierras altas de Petra ofrecen vuelos especialmente dramáticos — montañas rojo-rosadas, valles profundos y ocasionales vistazos de antiguas fachadas talladas muy abajo. El desierto abierto de Wadi Rum proporciona planeos más largos con la escala surrealista del valle aún más aparente desde arriba.',
+      'El paramoteur (planeador motorizado) da al piloto más control sobre la dirección y permite volar desde terreno llano, ampliando el alcance y permitiendo rutas más flexibles. Gran opción cuando las térmicas son ligeras.',
+    ],
+    includes: [
+      'Vuelo en tándem con piloto-instructor certificado',
+      'Arnés completo y casco',
+      'Briefing en tierra sobre la posición del cuerpo',
+      'Grabación GoPro del vuelo (bajo petición)',
+    ],
+    weatherWarning: 'VIENTO CRÍTICO — los vuelos se cancelan cuando el viento supera 20 nudos; las ráfagas por encima de ese nivel son peligrosas tanto para el parapente como para el paramoteur. La actividad térmica estival crea columnas de aire caóticas e impredecibles que no son seguras para los vuelos turísticos. Reserva siempre con operadores que tengan equipo certificado y no vuelen en condiciones marginales — en parapente, el optimismo es un pasivo.',
+  },
+  'hot-air-balloon-wadi-rum': {
+    title: 'Vuelo en globo aerostático',
+    shortDescription: 'Deriva silenciosamente sobre Wadi Rum al amanecer — todo el imposible valle desplegado bajo ti en tonos naranja y rojo.',
+    description: [
+      'El globo aerostático sobre Wadi Rum es una de esas experiencias que desafía toda descripción adecuada y se parece exactamente a cada foto que has visto de él, excepto que además no suena a nada — solo el rugido ocasional del quemador, luego el silencio, luego el desierto a 300 metros debajo de ti.',
+      'Los vuelos despegan con la primera luz para captar la hora dorada y el aire matutino más tranquilo. Derivas con el viento (ese es el punto de un globo — vas adonde el aire te lleva), y la ruta varía cada día. En buenas mañanas, toda la zona protegida de Wadi Rum se despliega bajo ti como un museo geológico.',
+      'La cesta acoge a 8–16 pasajeros según el operador del globo. Permaneces de pie durante todo el vuelo; no hay asientos en el sentido convencional. Tampoco hay baño, y el vuelo suele durar 45–75 minutos — planifícalo en consecuencia.',
+    ],
+    includes: [
+      'Recogida antes del amanecer desde el pueblo o campamento de Wadi Rum',
+      'Equipo de inflado y lanzamiento',
+      'Piloto y equipo de seguridad',
+      'Vehículo de seguimiento para el aterrizaje',
+      'Desayuno beduino tradicional tras el aterrizaje (la mayoría de operadores)',
+    ],
+    weatherWarning: 'VIENTO CRÍTICO — los globos permanecen en tierra cuando el viento en superficie supera 10–12 nudos o las condiciones son inestables en altitud. Esto significa tasas de cancelación del 30–40% en los meses de primavera. Reserva con una política de reembolso flexible. La llamada de despertador es a las 4–5 AM; estarás de pie durante todo el vuelo de 45–75 minutos sin opción de baño. Vístete en capas — a nivel de cesta a 300 m hace frío al amanecer.',
+  },
+  'bedouin-desert-camping': {
+    title: 'Camping beduino en el desierto',
+    shortDescription: 'Duerme bajo los cielos más claros de Oriente Medio en un campamento beduino, con té junto a la hoguera y estrellas tan brillantes que parecen artificiales.',
+    description: [
+      'Wadi Rum tiene algunos de los cielos más oscuros de Oriente Medio — casi ninguna contaminación lumínica, aire seco y un horizonte que se extiende para siempre. Dormir aquí es menos acampar y más mirar hacia arriba con la boca abierta hasta quedarse dormido.',
+      'Los campamentos beduinos van desde simples colchonetas sobre alfombras bajo tiendas de pelo de cabra hasta elaboradas operaciones de "glamping" con cúpulas privadas, camas de verdad y wifi sorprendentemente bueno. La elección dice mucho sobre qué tipo de viajero eres, y ninguna de las dos es incorrecta.',
+      'Las tardes incluyen una hoguera, té preparado en una tetera ennegrecida, una cena de zarb (carne y verduras enterradas en brasas) y el silencio de una de las áreas protegidas más grandes de Jordania. Es genuinamente emotivo, incluso para las personas que se describen a sí mismas como "no muy de camping".',
+    ],
+    includes: [
+      'Alojamiento en tienda o refugio beduino tradicional',
+      'Cena (zarb o mezze habitualmente)',
+      'Desayuno',
+      'Ropa de cama y mantas',
+      'Hoguera y té por la tarde',
+    ],
+    weatherWarning: 'Las noches de invierno (diciembre–febrero) bajan a 0–10 °C — pregunta sobre la calefacción y las mantas antes de reservar, y lleva ropa de abrigo independientemente de lo que te digan. Las tormentas de arena de primavera llegan sin aviso y pueden llenar tu tienda, tu cena y tus pulmones de fina polvo rojo. Las instalaciones son básicas en la mayoría de los campamentos; gestiona las expectativas en consecuencia.',
+  },
+  'rock-climbing-jordan': {
+    title: 'Escalada en roca',
+    shortDescription: 'Escala la antigua arenisca nabatea en uno de los mejores destinos de escalada al aire libre del mundo.',
+    description: [
+      'Los acantilados de arenisca de Wadi Rum están entre los mejores terrenos de escalada al aire libre de Oriente Medio — cientos de rutas establecidas que van desde losas suaves para principiantes hasta caras en desplome de varias longitudes que han atraído a escaladores de primer nivel durante décadas.',
+      'La escalada en Petra sigue una propuesta totalmente diferente: los acantilados de arenisca nabatea sobre la ciudad ocultan rutas cuidadosamente documentadas por las primeras generaciones de escaladores jordanos, con vistas que se precipitan sobre las tumbas y el Tesoro — posiciones que los visitantes ordinarios nunca verán.',
+      'El acceso a la cuerda mediante formación con guía está disponible para los no escaladores; los escaladores competentes pueden encontrar compañeros locales y topos en los operadores de aventura de Wadi Rum. Trae tus propias zapatillas si es posible — el alquiler está disponible pero el calzado ajustado marca una diferencia real en la arenisca.',
+    ],
+    includes: [
+      'Guía de escalada certificado',
+      'Todo el equipo de cuerdas (si no se incluye en el paquete)',
+      'Briefing de seguridad e introducción a la técnica para principiantes',
+      'Descenso en rápel desde las vías superiores',
+    ],
+    weatherWarning: 'El calor estival supera los 40 °C en superficie de roca — tocar la arenisca con las manos desnudas en pleno verano provoca quemaduras; empieza las vías a la sombra al amanecer. La roca mojada tras la lluvia pierde dramáticamente su fricción; nunca escales arenisca jordana en las 24 horas siguientes a la lluvia. Los escasos días de invierno con viento enfrían la roca por debajo de la temperatura de comodidad de las manos.',
+  },
+  'wadi-rum-hiking-trekking': {
+    title: 'Senderismo y trekking en Wadi Rum',
+    shortDescription: 'Camina por dunas rojo marte, escala paredes de cañón y encuentra inscripciones nabateas en las caras de arenisca.',
+    description: [
+      'Wadi Rum a pie es una propuesta completamente diferente a Wadi Rum en jeep. Al ritmo de caminar, la escala se vuelve comprensible, los detalles se vuelven visibles — impresiones de fósiles en la arenisca, petroglifos nabateos en las paredes de los cañones, plantas del desierto en flor tras la lluvia — y el silencio se vuelve total.',
+      'Las caminatas más cortas exploran el sistema de cañones entre el pueblo de Rum y los sitios principales: Khazali Canyon tiene una fácil caminata de 2 km hasta antiguas tallas accesibles para cualquier visitante razonablemente en forma. Las caminatas más largas cruzan campos de dunas abiertos y ascienden crestas para vistas panorámicas de la reserva de 720 km².',
+      'Los senderistas que pernoctan en la sección sur del Jordan Trail pasan por Wadi Rum durante varios días en ruta de Petra a Aqaba — una de las mejores caminatas de larga distancia de Oriente Medio.',
+    ],
+    includes: [
+      'Guía beduino con licencia (obligatorio para rutas de montaña)',
+      'Planificación de ruta y briefing de seguridad',
+      'Comunicación satelital de emergencia (lleva el guía)',
+    ],
+    weatherWarning: 'Las temperaturas estivales de 45–50 °C en Wadi Rum son genuinamente peligrosas para la vida sin acceso inmediato a sombra y agua — no es una hipérbole. La reserva no tiene infraestructura de sombra más allá de ocasionales salientes rocosos. Las tormentas de arena de primavera reducen la visibilidad a metros. El terreno remoto significa tiempos de rescate largos; camina siempre con un guía fuera del área principal del pueblo, lleva un mínimo de 3 litros de agua por persona e informa a alguien de adónde vas.',
+  },
+  'dead-sea-valley-hiking': {
+    title: 'Senderismo Mar Muerto y Valle del Jordán',
+    shortDescription: 'Camina por los wadis sobre el punto más bajo del mundo, con vistas al Mar Muerto bajo el nivel del mar.',
+    description: [
+      'El Valle del Jordán desciende desde las tierras altas de Amán hasta el Mar Muerto — 430 m bajo el nivel del mar — a través de una serie de wadis estacionales que se llenan con el agua de lluvia invernal y se secan en hermosos cañones de piedra caliza tallada en primavera. El senderismo aquí es diferente a cualquier otro lugar: literalmente estás descendiendo bajo el nivel del mar, el aire se espesa y el paisaje cambia de la ladera mediterránea arbustiva al valle subtropical.',
+      'Wadi Zarqa Ma\'in lleva a cascadas de aguas termales que se vierten directamente en un cañón de río frío — una de las atracciones naturales más extrañas de Jordania. Wadi Mujib (el "Gran Cañón de Jordania") ofrece caminatas por cañones y la famosa ruta de barranquismo Siq Trail. Las reservas naturales alrededor del Mar Muerto albergan poblaciones de flamencos en invierno a lo largo de los estanques de evaporación salina.',
+      'La sensación de pérdida de altitud es desorientadora y extrañamente eufórica; los oídos se tapan al descender al valle, y la diferencia de presión es suficiente para afectar la respiración de algunos senderistas hasta que se aclimatan.',
+    ],
+    includes: [
+      'Guía de sendero o notas de ruta autoguiada',
+      'Transporte al punto de inicio (bajo petición)',
+      'Entrada a las reservas naturales RSCN donde sea aplicable',
+    ],
+    weatherWarning: 'Las inundaciones repentinas son el principal peligro en invierno y primavera — las caminatas por cañones estrechos (Mujib Siq Trail) están cerradas cuando se prevé lluvia en cualquier lugar aguas arriba, incluso si el cielo sobre ti está azul. La piedra caliza resbaladiza tras la lluvia es un verdadero peligro para los tobillos. Las temperaturas estivales en el fondo del valle superan los 45 °C, mientras que la diferencia de altitud entre el fondo del valle y el borde crea cambios meteorológicos rápidos. Comprueba siempre el sitio RSCN de Jordania para el estado actual de los senderos antes de visitar.',
+  },
+  'wadi-al-mujib-canyoning': {
+    title: 'Barranquismo Wadi al-Mujib (Siq Trail)',
+    shortDescription: 'Vadea, nada y escala el "Gran Cañón" de Jordania — agua fría, paredes imponentes y una cascada al final.',
+    description: [
+      'El Siq Trail de Mujib es la caminata de aventura más popular de Jordania, y por muy buena razón: 2 km vadeando río arriba a través de un cañón encañonado que se estrecha hasta el ancho de los hombros en algunos puntos, el agua arremolinándose a la cintura, paredes de caliza elevándose 100 m a cada lado, y una cascada y una poza esperándote al final.',
+      'El sendero es solo de ida río arriba — entras vadeando, alcanzas la cascada, luego vuelves vadeando contra la misma corriente. No es técnicamente difícil pero sí físicamente exigente: agua fría, cantos rodados submarinos irregulares, secciones que requieren mano sobre mano en cuerdas fijas, y corriente que empuja durante todo el camino de entrada.',
+      'El cañón está gestionado por la Real Sociedad para la Conservación de la Naturaleza (RSCN) y solo está abierto en los meses más cálidos. La entrada requiere un chaleco salvavidas (proporcionado) y es autoguiada en la ruta marcada.',
+    ],
+    includes: [
+      'Tarifa de entrada al sendero RSCN (pagada en la entrada de la reserva)',
+      'Chaleco salvavidas (proporcionado en el inicio del sendero)',
+      'Cuerdas fijas en secciones técnicas',
+      'Mapa del sendero',
+    ],
+    weatherWarning: 'RIESGO DE INUNDACIÓN REPENTINA CRÍTICO — el sendero está cerrado cuando se prevé lluvia en cualquier parte de la cuenca hidrográfica, que se extiende mucho más allá de lo que puedes ver desde el cañón. No entres al cañón si el personal muestra alguna vacilación sobre las condiciones. La temperatura del agua es de 10–15 °C durante todo el año; el shock por frío es un riesgo real para las personas con afecciones cardíacas. Las superficies subacuáticas resbaladizas causan la mayoría de las lesiones. Funda impermeable para el teléfono esencial; todo se moja.',
+    extras: [
+      {
+        heading: 'Qué llevar',
+        items: [
+          'Zapatos acuáticos seguros con agarre (no chanclas)',
+          'Bolsa impermeable para objetos de valor',
+          'Ropa de secado rápido — no algodón',
+          'Cámara impermeable o funda impermeable para el teléfono',
+          'Botella de agua — necesitarás hidratación a pesar de estar rodeado de agua',
+        ],
+      },
+    ],
+  },
+  'wadi-karak-canyoning': {
+    title: 'Barranquismo Wadi Karak',
+    shortDescription: 'Un descenso técnico de barranquismo de día completo con toboganes naturales, saltos y un rapel final al suelo del cañón.',
+    description: [
+      'Wadi Karak es menos famoso que Mujib y significativamente más exigente — una verdadera ruta de barranquismo técnico que implica rápeles, toboganes naturales de agua, saltos a pozas y secciones de natación en aguas rápidas. Es el cañón para la gente que encontró el Siq Trail de Mujib insuficientemente mojado.',
+      'La ruta desciende a través de un complejo sistema de cañones de caliza sobre la zona de la Reserva de la Biosfera de Dana, pasando por estrechuras que requieren técnicas de diedro, travesías en repisas inclinadas y al menos una sección de rápel que requiere una cuerda instalada por el guía. El cañón ha sido explorado y documentado por operadores locales de aventura que llevan pequeños grupos guiados.',
+      'Es un día físico completo: cuenta con 4–6 horas en el cañón más el transporte. Los guías no son opcionales — la búsqueda de ruta en condiciones húmedas es genuinamente compleja, y el autorrescate en este cañón no es sencillo.',
+    ],
+    includes: [
+      'Guía de barranquismo certificado',
+      'Arnés, casco y dispositivo de descenso',
+      'Traje de neopreno (generalmente requerido)',
+      'Cuerdas fijas en secciones técnicas',
+      'Transporte al punto de inicio',
+    ],
+    weatherWarning: 'El riesgo de inundación repentina se aplica incluso en días despejados si ha llovido aguas arriba en las 48 horas anteriores. El agua está fría (8–16 °C) y la inmersión sostenida de 4–6 horas en agua fría causa una caída significativa de la temperatura central — los trajes de neopreno no son opcionales. Esta ruta es físicamente exigente: 4–6 horas de barranquismo activo requieren una buena base aeróbica. No apto para no nadadores.',
+  },
+  'zarqa-main-canyoning': {
+    title: 'Barranquismo Cascadas de Zarqa Ma\'in',
+    shortDescription: 'Rápel junto a cascadas de aguas termales que se vierten en un cañón de agua fría — una de las experiencias al aire libre más surrealistas de Jordania.',
+    description: [
+      'Zarqa Ma\'in es inusual incluso para los estándares de Jordania. Una serie de aguas termales (40–60 °C) se vierten por el borde de un acantilado directamente en un río de cañón frío, creando una experiencia surrealista de congelarse y quemarse simultáneamente dependiendo de en qué corriente entres. Es térmicamente confuso y completamente maravilloso.',
+      'La ruta de barranquismo desciende junto a la cascada principal, usando anclajes fijos y cuerdas para navegar por secciones donde el agua termal hace que el apoyo sea traicionero. El contraste entre el agua mineral caliente de arriba y el agua fría del río de abajo es lo suficientemente dramático como para que la mayoría de la gente se quede en la zona de mezcla más tiempo del que pretendía.',
+      'Las fuentes de Zarqa Ma\'in también son accesibles como visita de spa (sin barranquismo requerido) — el acceso principal al cañón lleva a pozas termales públicas usadas por familias jordanas desde generaciones. La extensión de barranquismo se adentra más en el cañón propiamente dicho.',
+    ],
+    includes: [
+      'Guía e instalación de cuerdas en secciones técnicas',
+      'Arnés y casco',
+      'Briefing de ruta e instrucción de seguridad',
+      'Entrada a la zona de Zarqa Ma\'in',
+    ],
+    weatherWarning: 'Las superficies resbaladizas alrededor del agua termal son un peligro real — el crecimiento de algas en la roca húmeda por las fuentes termales hace que el agarre sea impredecible. Las temperaturas del agua termal (40–60 °C) pueden causar quemaduras si te quedas en los canales más calientes; el guía te alejará. Los cambios de temperatura entre los flujos de aguas termales y las entradas de agua fría ocurren en cuestión de metros — la inmersión súbita en frío tras el calor es un estrés cardíaco para personas con afecciones cardíacas.',
+  },
+  'zip-lining-ajloun': {
+    title: 'Tirolesa y Canopy Tour',
+    shortDescription: 'Vuela a través de uno de los últimos bosques de robles de Jordania en una red de tirolesas sobre el dosel arbóreo.',
+    description: [
+      'La reserva forestal de Ajloun es algo raro en esta parte del mundo: un verdadero bosque templado de robles, pistachos y algarrobos que cubre las colinas al norte de Amán. La pista de tirolesas gestionada por la RSCN recorre el dosel en una serie de líneas interconectadas y puentes colgantes.',
+      'La experiencia es adecuada tanto para niños como para adultos — las líneas van desde cortas constructoras de confianza hasta una carrera principal más larga con vistas sobre los valles boscosos. El bosque es lo suficientemente denso como para que realmente estés volando entre la cubierta arbórea en lugar de sobre una ladera desnuda.',
+      'Ajloun también tiene el castillo de Ajloun de la era de las Cruzadas cerca, lo que lo convierte en una combinación natural: tirolesas por la mañana, castillo por la tarde, de vuelta a Amán para cenar.',
+    ],
+    includes: [
+      'Arnés completo y casco',
+      'Briefing de seguridad y revisión del equipo',
+      'Guía entrenado en cada sección',
+      'Tarifa de entrada a la reserva RSCN',
+    ],
+    weatherWarning: 'La lluvia cancela las operaciones de tirolesa — los cables de acero mojados y las plataformas de madera crean un riesgo de caída grave. Los vientos fuertes también son motivo de cierre. El miedo a las alturas es la razón más común por la que la gente abandona a mitad del recorrido; pregunta sobre el perfil del recorrido antes de comprometerte si no estás seguro. El camino del bosque entre plataformas es irregular: se requiere calzado adecuado.',
+  },
+  'sandboarding-wadi-rum': {
+    title: 'Sandboard',
+    shortDescription: 'Deslízate por las dunas de arena roja de Wadi Rum — sorprendentemente rápido, ocasionalmente de cara, siempre memorable.',
+    description: [
+      'El sandboard no es particularmente técnico: atas una tabla a tus pies, te pones en lo alto de una duna e intentas llegar al fondo manteniéndote de pie. La tasa de éxito es muy variable. La arena es arena roja y fina de Wadi Rum que es a la vez más suave que la nieve (las caídas no duelen mucho) y significativamente más difícil de subir caminando.',
+      'Las tablas suelen ser mazos planos de madera o fibra de vidrio encerados por debajo. El sistema de dunas de Wadi Rum tiene pendientes que van desde suaves gradientes de aprendizaje hasta bajadas más largas y empinadas que pueden generar una velocidad real — especialmente a primera hora de la mañana cuando la arena está compacta.',
+      'La actividad se combina naturalmente con un safari en jeep: los guías se detienen en el principal campo de dunas como parte del recorrido, las tablas están en la parte trasera del jeep, y veinte minutos de sandboard rompen la conducción con el máximo valor de entretenimiento.',
+    ],
+    includes: [
+      'Sandboard y cera',
+      'Asistencia del guía con la técnica',
+      'Vigilancia en secciones técnicas',
+    ],
+    weatherWarning: 'Las temperaturas de la superficie de arena en Wadi Rum superan los 70 °C en verano — el contacto con la piel desnuda causa quemaduras instantáneas; nunca toques la superficie con manos o brazos expuestos en verano. La arena es lo suficientemente fina como para entrar en todos los orificios corporales: las gafas de sol, un buff sobre la nariz y un sombrero son esenciales. La arena en los ojos es dolorosa y temporalmente cegadora; ten gafas a mano.',
+  },
+  'dead-sea-floating-mud-spa': {
+    title: 'Flotación y Spa de Barro del Mar Muerto',
+    shortDescription: 'Flota sin esfuerzo en el agua más salada de la Tierra, cúbrete con barro mineral y siéntete genuinamente orgulloso de ello.',
+    description: [
+      'La salinidad del Mar Muerto es aproximadamente del 34 % — diez veces el promedio del océano — lo que significa que el agua es tan densa que físicamente no puedes hundirte. Cada visitante por primera vez pasa por las mismas tres etapas: incredulidad, el intento de sentarse recto (imposible) y luego el acomodo resignado que es la postura correcta real para flotar en el Mar Muerto.',
+      'La experiencia se completa aplicando el barro mineral negro que recubre las secciones más poco profundas, dejándolo secar al sol y enjuagándose para descubrir que la piel ha alcanzado una suavidad normalmente asociada con tratamientos de spa caros. El barro es genuinamente rico en minerales y el efecto en la piel es real, aunque las afirmaciones médicas son ocasionalmente demasiado entusiastas.',
+      'El acceso a playas privadas es significativamente mejor que las playas públicas — instalaciones más limpias, duchas de agua dulce para eliminar la sal después de flotar (esto no es opcional; el residuo de sal es extraordinario) e infraestructura adecuada para una visita cómoda.',
+    ],
+    includes: [
+      'Entrada a la playa y sombrilla/tumbona (playa privada)',
+      'Toalla y acceso a ducha de agua dulce',
+      'Acceso al barro del Mar Muerto',
+      'Almuerzo en el restaurante de la playa (en determinados recorridos)',
+    ],
+    weatherWarning: 'La extrema salinidad irrita severamente cualquier herida abierta, arañazo o irritación del afeitado — no te afeites durante las 24 horas anteriores a la visita y evita entrar si tienes heridas abiertas. El agua salada en los ojos es extremadamente dolorosa y temporalmente incapacitante; unas gafas impermeables o extrema precaución al reclinarse hacia atrás. Se aplican límites de tiempo: 15–20 minutos en el agua es suficiente y recomendado; la inmersión más prolongada irrita la piel. El sol en el Mar Muerto es intenso: estás bajo el nivel del mar en una depresión geológica con UV reflejado en agua salada.',
+  },
+  'bungee-jumping-aqaba': {
+    title: 'Puenting',
+    shortDescription: 'Lánzate desde una plataforma sobre el mar Rojo y pasa 3 segundos preguntándote si cometiste un error.',
+    description: [
+      'El puenting requiere el tipo de valor que no tiene ninguna aplicación práctica en la vida cotidiana — estás al borde, sabes intelectualmente que el elástico te agarrará, y tu cerebro se niega a estar de acuerdo. Esta brecha entre saber y creer es el punto central del puenting, y unos 200 m de caída libre lo resuelve de manera concluyente.',
+      'Las operaciones en Aqaba suelen usar una grúa o estructura de puente sobre el agua, proporcionando un telón de fondo costero y la opción de un toque en el agua para los más comprometidos. El elástico es revisado, el operador está certificado y se te pedirá que firmes un formulario reconociendo que lo que estás a punto de hacer es voluntario.',
+      'El salto en sí dura aproximadamente 3–4 segundos. La fase de rebote continúa durante 30–60 segundos. El tiempo de recuperación varía considerablemente según la personalidad.',
+    ],
+    includes: [
+      'Arnés de cuerpo completo y fijación en el tobillo',
+      'Briefing de seguridad y revisión del equipo',
+      'Jump master entrenado',
+      'Vídeo de tu salto (generalmente disponible con coste adicional)',
+    ],
+    weatherWarning: 'CLIMA CRÍTICO — las operaciones se cancelan cuando el viento supera 18 nudos; el viento en altura es impredecible y afecta a la trayectoria. Se aplican restricciones médicas: las enfermedades cardíacas, las lesiones de espalda, las operaciones recientes, el embarazo y la epilepsia son todas contraindicaciones. Se aplican límites de peso máximo (generalmente 100–110 kg). El estrés psicológico de estar al borde es significativo y real; algunas personas descubren que no pueden continuar — esto es completamente normal y los operadores no te presionarán.',
+  },
+  'off-road-motorcycle-jordan': {
+    title: 'Rutas de moto todoterreno',
+    shortDescription: 'Recorre el desierto de basalto oriental de Jordania y Wadi Rum en motos enduro con pilotos locales que conocen cada pista.',
+    description: [
+      'El desierto oriental de Jordania es una vasta meseta de basalto que se extiende hacia las fronteras iraquí y saudí — escasamente poblada, espectacularmente llana, salpicada de roca volcánica negra y ruinas romanas y bizantinas que aparecen sin aviso. En una moto de trail, sin tráfico y sin ruido excepto el motor y el viento, es extraordinario.',
+      'Las rutas enduro organizadas por operadores jordanos suelen incluir una mezcla de terrenos: carretera desértica asfaltada, pistas de piedra rugosas entre asentamientos beduinos, secciones de arena abierta en Wadi Rum y rutas de cresta con vistas sobre el valle. Los pilotos experimentados pueden cubrir 200–400 km en un día; los recorridos más cortos se centran en el terreno de Wadi Rum durante 3–4 horas.',
+      'Las rutas de varios días incluyen alojamiento en campamento en Wadi Rum o la hospitalidad beduina en comunidades del desierto oriental — una experiencia que conecta la aventura con el paisaje y las personas de una manera que los recorridos de un día no pueden.',
+    ],
+    includes: [
+      'Moto enduro (250–450 cc, selección según habilidad)',
+      'Casco, guantes, protecciones de rodillas y codos',
+      'Piloto guía experimentado',
+      'Combustible y asistencia mecánica básica',
+      'Agua y suministros de emergencia',
+    ],
+    weatherWarning: 'Se requiere experiencia previa en moto genuinamente — no solo en moto de carretera sino capacidad todoterreno. Alto riesgo de lesiones en terreno técnico: superficies rocosas, trampas de arena y desniveles de pista. El calor extremo en verano hace que la conducción prolongada con equipo de protección sea peligrosa; la deshidratación ocurre más rápido de lo que se piensa. El desierto oriental tiene cobertura telefónica muy limitada y no hay gasolineras fuera de las ciudades principales — las averías mecánicas en el campo requieren un vehículo de apoyo.',
+  },
+  'petra-hiking-trekking': {
+    title: 'Senderismo y Trekking en Petra',
+    shortDescription: 'Recorre el Siq, sube al Monasterio y explora los senderos traseros de Petra que el 90% de los visitantes nunca encuentran.',
+    description: [
+      'La mayoría de los visitantes ven el Tesoro y dan por concluida la visita, lo que equivale aproximadamente a visitar París y mirar la Torre Eiffel solo desde el otro lado de la calle. Los senderos traseros de Petra se extienden por 264 km² de cañones, crestas, fachadas talladas y antiguas cisternas que recompensan a los senderistas que van más lejos.',
+      'La clásica excursión de un día cubre el Siq hasta el Tesoro, la Calle Columnada, las Tumbas Reales y el ascenso al Monasterio (Ad-Deir) — una subida de 850 escalones que lleva 45 minutos y te sitúa frente a una de las fachadas talladas más grandes del mundo. La mayoría no lamenta el ascenso, incluso a mitad de camino cuando dicen que sí lo lamentan.',
+      'Los senderistas avanzados pueden intentar la ruta del Lugar Alto del Sacrificio, el sendero rural a Sabra (un antiguo suburbio nabateo) o la caminata de varios días hacia Wadi Rum conocida como la sección sur del Jordan Trail.',
+    ],
+    includes: [
+      'Entrada a Petra (no incluida en las tarifas de senderismo — comprar por separado)',
+      'Guía para los senderos traseros (muy recomendado)',
+      'Planificación de la ruta e información de seguridad',
+    ],
+    weatherWarning: 'Las temperaturas veraniegas de 35–40°C+ convierten Petra en una emergencia médica para los visitantes no preparados. El fondo del cañón atrapa el calor; el ascenso al Monasterio está expuesto al sol. Lleva un mínimo de 2 litros de agua por persona y bebe antes de sentir sed. Las multitudes en temporada alta (primavera) son significativas — empieza a las 6 AM para tener el Siq para ti. Las lesiones de tobillo son el incidente más común en los senderos rocosos e irregulares; usa botas adecuadas.',
+    extras: [
+      {
+        heading: 'Opciones de senderos',
+        items: [
+          'Siq → Tesoro → Calle Columnada (2 km, llano, 1–2 h)',
+          'Tesoro → Tumbas Reales → Lugar Alto del Sacrificio (6 km, exigente, 4–5 h)',
+          'Ascenso al Monasterio (Ad-Deir) — 850 escalones, 45 min (impresionante)',
+          'Campo a Sabra — medio día con guía local únicamente',
+          'Sección sur del Jordan Trail a Wadi Rum — varios días, guía obligatorio',
+        ],
+      },
+    ],
+  },
+  'glass-dome-stargazing-wadi-rum': {
+    title: 'Observación estelar en domo de cristal',
+    shortDescription: 'Duerme bajo la Vía Láctea en una burbuja transparente — el cielo nocturno de Wadi Rum entregado en tu almohada.',
+    description: [
+      'Wadi Rum es uno de los lugares habitados más oscuros de la Tierra. No hay ciudades a kilómetros a la redonda, ni contaminación lumínica que valga la pena mencionar, y en una noche sin luna la Vía Láctea no es una tenue mancha — es un río de luz que se extiende de horizonte a horizonte. Los domos de cristal existen para que no te pierdas el espectáculo durmiendo.',
+      'Son auténticas suites burbuja de lujo: una cama de verdad, aire acondicionado o calefacción, baño privado y un techo panorámico transparente apuntando directamente al cielo. Llegas antes del atardecer, ves el desierto pasar de dorado a violeta a negro, y entonces comienza el espectáculo — estrellas fugaces incluidas sin cargo adicional, según el programa del universo.',
+      'La mayoría de los campamentos combinan la noche con los clásicos de Wadi Rum: una cena zarb cocinada bajo tierra, té beduino junto al fuego y una excursión opcional en jeep al amanecer a la mañana siguiente. Es el mayor espectáculo del desierto vivido horizontalmente, bajo un edredón. La aventura no siempre requiere cardio.',
+    ],
+    includes: [
+      'Estancia nocturna en suite domo transparente privada',
+      'Cena (normalmente zarb o mezze) y desayuno',
+      'Baño privado, calefacción/aire acondicionado',
+      'Té beduino y velada junto al fuego en el campamento',
+      'Opcionales: excursión jeep al amanecer, paseo en camello, sesión de observación astronómica guiada',
+    ],
+    weatherWarning: 'Los domos en sí están climatizados, pero consulta el calendario lunar — una luna llena borra todas las estrellas salvo las más brillantes, así que apunta a la semana alrededor de la luna nueva. Las noches de invierno fuera del domo bajan a 0–5 °C; lleva ropa de abrigo para la velada junto al fuego. Las raras tormentas de arena (principalmente en primavera) pueden reducir la visibilidad — los campamentos te informarán sobre las condiciones.',
+  },
+  'bedouin-cultural-immersion': {
+    title: 'Inmersión cultural beduina',
+    shortDescription: 'Comparte té, música e historias con las familias beduinas de Wadi Rum — hospitalidad que ha sobrevivido dos mil años de vida en el desierto.',
+    description: [
+      'Los beduinos de Wadi Rum no son una exhibición cultural. Son familias que han vivido en este desierto desde generaciones, que lo navegan sin GPS, que conocen los nombres de cada cañón y la cara de cada estrella. Pasar tiempo con ellos — de verdad, tomando varias tazas de té — es una de las cosas más conmovedoras que puedes hacer en Jordania.',
+      'Las experiencias de inmersión cultural van desde una simple visita a una tienda con té y conversación hasta programas de varios días que incluyen cocinar zarb juntos, aprender a leer la navegación del desierto por las estrellas, probar el café beduino (amargo, con cardamomo, innegociable) y participar en música nocturna alrededor del fuego.',
+      'El concepto árabe de hospitalidad — la diyafa — se toma muy en serio aquí. Te ofrecerán más té del que pensabas que podías beber, más comida de la que pensabas que podías comer, y una calidad de atención tranquila que es genuinamente rara en el turismo moderno.',
+    ],
+    includes: [
+      'Té de bienvenida y café tradicional',
+      'Presentación cultural y narración',
+      'Participación práctica en actividades beduinas diarias',
+      'Cena (zarb o mezze) en programas con pernoctación',
+      'Música y hoguera por la noche',
+    ],
+    weatherWarning: 'Las noches de invierno bajan a 0–10 °C — lleva una chaqueta abrigada aunque las temperaturas diurnas sean suaves. El polvo y la arena están presentes en todas partes en los campamentos del desierto; si tienes sensibilidades respiratorias, habla con el operador. Instalaciones básicas en la mayoría de los campamentos tradicionales: baños de cuclillas, agua caliente limitada. Abrázalo.',
+  },
+};

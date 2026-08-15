@@ -1,14 +1,31 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
+import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import { AlertTriangle, ChevronRight, Clock, MapPin } from 'lucide-react';
+import { useTranslation } from '@/hooks/useTranslation';
+import { getLocalizedPath, type TranslationKey } from '@/i18n';
 
 const seasonalTag = (a: { bestTime: string }) => a.bestTime;
 
 const isCategory = (v: string | null): v is AdventureCategory =>
   adventureCategories.some((c) => c.id === v);
 
+type TFunc = (key: TranslationKey) => string;
+
+function localizedCatLabel(id: AdventureCategory, t: TFunc): string {
+  const map: Record<AdventureCategory, string> = {
+    'water-sports':    t('adv_cat_water_sports'),
+    'desert-aerial':   t('adv_cat_desert_aerial'),
+    'climbing-hiking': t('adv_cat_climbing_hiking'),
+    'canyoning':       t('adv_cat_canyoning'),
+    'other':           t('adv_cat_other'),
+  };
+  return map[id] ?? id;
+}
+
 export default function Adventures() {
+  const { lang, t } = useTranslation();
   const [searchParams] = useSearchParams();
   const initialCategory = searchParams.get('category');
   const [active, setActive] = useState<AdventureCategory | 'all'>(
@@ -33,24 +50,22 @@ export default function Adventures() {
         />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
           <p className="text-[#e8d5a3] text-sm font-semibold tracking-widest uppercase mb-4">
-            ADVENTURES IN JORDAN
+            {t('nav_adventures')}
           </p>
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            🏜️ Thrilling Experiences<br className="hidden sm:block" /> Across Jordan
+            🏜️ {t('adv_hero_title')}
           </h1>
           <p className="text-white/80 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
-            From Red Sea dives to hot-air balloons over Wadi Rum — Jordan has an extraordinary range of
-            adventures packed into a country the size of Indiana.
+            {t('adv_hero_sub')}
           </p>
           {/* Seasonal warning */}
           <div className="inline-flex items-start gap-3 bg-amber-50/10 border border-amber-300/40 rounded-2xl px-5 py-4 text-left text-amber-100 text-sm max-w-xl mx-auto">
             <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-300" />
             <span>
-              <strong>Seasonal note:</strong> Many adventures are weather-dependent or restricted to
-              October–April. Always check current conditions before booking.
+              <strong>{t('adv_seasonal_note')}</strong> {t('adv_seasonal_body')}
             </span>
           </div>
         </div>
@@ -68,7 +83,7 @@ export default function Adventures() {
                   : 'bg-[#f5edd8] text-[#4a4535] hover:bg-[#e8d5a3]'
               }`}
             >
-              All Adventures
+              {t('adv_all_adventures')}
             </button>
             {adventureCategories.map((cat) => (
               <button
@@ -81,7 +96,7 @@ export default function Adventures() {
                 }`}
               >
                 <span>{cat.emoji}</span>
-                {cat.label}
+                {localizedCatLabel(cat.id, t)}
               </button>
             ))}
           </div>
@@ -96,9 +111,9 @@ export default function Adventures() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <p className="text-4xl mb-2">{cat.emoji}</p>
               <h2 className="text-2xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                {cat.label}
+                {localizedCatLabel(cat.id, t)}
               </h2>
-              <p className="text-[#7a7060] mt-1">{cat.description}</p>
+              <p className="text-[#7a7060] mt-1">{t((`adv_cat_${cat.id.replace(/-/g, '_')}_desc`) as TranslationKey)}</p>
             </div>
           </div>
         );
@@ -108,40 +123,41 @@ export default function Adventures() {
       <section className="py-12 bg-[#faf7f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-[#7a7060] text-sm mb-8">
-            Showing {filtered.length} adventure{filtered.length !== 1 ? 's' : ''}
+            {filtered.length} {t('adv_all_adventures').toLowerCase()}
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((adv) => {
+              const locAdv = getLocalizedAdventure(adv, lang);
               const catInfo = adventureCategories.find((c) => c.id === adv.category)!;
               return (
                 <Link
                   key={adv.id}
-                  to={`/adventures/${adv.slug}`}
+                  to={getLocalizedPath(`/adventures/${adv.slug}`, lang)}
                   className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-[#e8d5a3]/60 hover:border-[#c0622a]/30 flex flex-col"
                 >
                   {/* Image */}
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={adv.image}
-                      alt={adv.title}
+                      alt={locAdv.title}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                     {/* Category pill */}
                     <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 rounded-full text-xs font-semibold text-[#4a4535]">
-                      {catInfo.emoji} {catInfo.label}
+                      {catInfo.emoji} {localizedCatLabel(catInfo.id, t)}
                     </span>
                     {/* Popular badge */}
                     {adv.popular && (
                       <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#c0622a] rounded-full text-xs font-semibold text-white">
-                        Popular
+                        {t('adv_popular')}
                       </span>
                     )}
                     {/* Title overlay */}
                     <div className="absolute bottom-3 left-3 right-3">
                       <h3 className="text-white font-bold text-lg leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-                        {adv.emoji} {adv.title}
+                        {adv.emoji} {locAdv.title}
                       </h3>
                     </div>
                   </div>
@@ -154,7 +170,7 @@ export default function Adventures() {
                       <span className="flex items-center gap-1"><Clock size={11} /> {adv.duration}</span>
                     </div>
 
-                    <p className="text-[#4a4535] text-sm leading-relaxed flex-1">{adv.shortDescription}</p>
+                    <p className="text-[#4a4535] text-sm leading-relaxed flex-1">{locAdv.shortDescription}</p>
 
                     {/* Season */}
                     <div className="mt-3 pt-3 border-t border-[#f0e8d8] flex items-center justify-between">
@@ -162,7 +178,7 @@ export default function Adventures() {
                         📅 {seasonalTag(adv)}
                       </span>
                       <span className="text-[#c0622a] text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
-                        Details <ChevronRight size={14} />
+                        {t('adv_details')} <ChevronRight size={14} />
                       </span>
                     </div>
                   </div>
@@ -177,11 +193,10 @@ export default function Adventures() {
       <section className="py-16 bg-[#2d5016]">
         <div className="max-w-2xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Need help choosing an adventure?
+            {t('adv_help_title')}
           </h2>
           <p className="text-white/80 mb-8">
-            We know Jordan's adventure operators personally. Message us on WhatsApp and we'll
-            match you with the right experience for your fitness level, travel dates, and budget.
+            {t('adv_help_body')}
           </p>
           <a
             href="https://wa.me/962796544443?text=Hi! I'm interested in adventures in Jordan and would love some recommendations."
@@ -189,7 +204,7 @@ export default function Adventures() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#25d366] text-[#0b3d2a] font-bold rounded-full hover:bg-[#1da851] transition-colors text-lg"
           >
-            💬 Chat on WhatsApp
+            💬 {t('adv_chat_whatsapp')}
           </a>
         </div>
       </section>

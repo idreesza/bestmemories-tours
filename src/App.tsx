@@ -69,6 +69,8 @@ function App() {
               <Route path={`${prefix}/blog/:slug`} element={<BlogPost />} />
               <Route path={`${prefix}/faq`} element={<Faq />} />
               <Route path={`${prefix}/entry-fees`} element={<EntryFees />} />
+              <Route path={`${prefix}/adventures`} element={<Adventures />} />
+              <Route path={`${prefix}/adventures/:slug`} element={<AdventureDetail />} />
             </Route>
           );
         })}
