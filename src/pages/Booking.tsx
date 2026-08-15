@@ -8,6 +8,7 @@ export default function Booking() {
   const [selectedTours, setSelectedTours] = useState<string[]>([]);
   const [selectedAdventures, setSelectedAdventures] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const [emailedCopy, setEmailedCopy] = useState(false);
   const createBooking = trpc.booking.create.useMutation();
 
   const toggle = (list: string[], set: (v: string[]) => void, value: string) => {
@@ -28,9 +29,11 @@ export default function Booking() {
         tours: selectedTours,
         adventures: selectedAdventures,
         notes: String(data.get('notes') || '') || undefined,
+        website: String(data.get('website') || '') || undefined,
       },
       {
-        onSuccess: () => {
+        onSuccess: (result) => {
+          setEmailedCopy(result.customerEmailSent);
           setSubmitted(true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
@@ -52,7 +55,9 @@ export default function Booking() {
             Request received!
           </h1>
           <p className="text-[#4a4535] mb-3">
-            Thank you — your booking request is on its way to us, and a copy has been emailed to you.
+            {emailedCopy
+              ? 'Thank you — your booking request is on its way to us, and a copy has been emailed to you.'
+              : 'Thank you — we have received your booking request.'}
           </p>
           <p className="text-[#7a7060] mb-8">
             We will get back to you shortly to discuss the options, answer all your questions and
@@ -100,6 +105,15 @@ export default function Booking() {
       <section className="py-16 bg-[#faf7f0]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <form onSubmit={handleSubmit} className="space-y-10">
+            {/* Honeypot field — hidden from real users, bots tend to fill it */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+            />
             {/* Your info */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
               <h2 className="text-xl font-bold text-[#1a1a0f] mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
