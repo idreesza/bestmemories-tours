@@ -118,7 +118,7 @@ export default function Header() {
             ))}
             <Link
               to={localizePath('/booking')}
-              className="ml-3 px-4 py-2 bg-[#25d366] text-[#0b3d2a] text-sm font-semibold rounded-full hover:bg-[#1da851] transition-colors"
+              className="ml-3 px-4 py-2 bg-gradient-to-r from-[#38b6ff] to-[#a34af0] text-white text-sm font-semibold rounded-full hover:opacity-90 transition-opacity"
             >
               {t('nav_book_now')}
             </Link>
@@ -161,7 +161,7 @@ export default function Header() {
             <Link
               to={localizePath('/booking')}
               onClick={() => setMobileOpen(false)}
-              className="block mt-3 px-4 py-3 bg-[#25d366] text-[#0b3d2a] text-center font-semibold rounded-full"
+              className="block mt-3 px-4 py-3 bg-gradient-to-r from-[#38b6ff] to-[#a34af0] text-white text-center font-semibold rounded-full"
             >
               {t('nav_book_now')}
             </Link>
