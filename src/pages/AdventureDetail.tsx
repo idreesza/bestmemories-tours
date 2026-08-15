@@ -114,6 +114,22 @@ export default function AdventureDetail() {
               <p key={i} className="text-[#4a4535] leading-relaxed mb-4">{para}</p>
             ))}
 
+            {adv.secondaryImage && (
+              <figure className="my-8">
+                <img
+                  src={adv.secondaryImage.src}
+                  alt={adv.secondaryImage.alt}
+                  loading="lazy"
+                  className="w-full max-w-md mx-auto rounded-2xl border border-[#e8d5a3] shadow-md"
+                />
+                {adv.secondaryImage.caption && (
+                  <figcaption className="text-sm text-[#7a7060] text-center mt-3 italic">
+                    {adv.secondaryImage.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+
             {/* Info grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-10">
               {[

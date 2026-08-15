@@ -24,6 +24,8 @@ export interface Adventure {
   weatherSeverity: 'moderate' | 'high' | 'critical';
   /** Optional extra sections, e.g. popular routes */
   extras?: { heading: string; items: string[] }[];
+  /** Optional secondary in-page photo with caption */
+  secondaryImage?: { src: string; alt: string; caption?: string };
   image: string;
   popular?: boolean;
 }
@@ -848,6 +850,11 @@ export const adventures: Adventure[] = [
     weatherWarning: 'The domes themselves are climate-controlled, but check the lunar calendar — a full moon washes out all but the brightest stars, so aim for the week around a new moon. Winter nights outside the dome drop to 0–5°C; bring layers for the fireside evening. Rare sandstorms (mainly spring) can reduce visibility — camps will advise on conditions.',
     weatherSeverity: 'moderate',
     image: '/images/adventures/glass-dome-stargazing-wadi-rum.jpg',
+    secondaryImage: {
+      src: '/images/adventures/glass-dome-stargazing-wadi-rum-2.jpg',
+      alt: 'Transparent bubble dome suites with a private hot tub on a wooden deck in Wadi Rum',
+      caption: 'Some camps take it further — bubble suites with a lounge, deck and private hot tub in the middle of the desert.',
+    },
     popular: true,
   },
 ];
