@@ -36,6 +36,9 @@ export default function WhatsAppFloat() {
           50% { box-shadow: 0 4px 35px rgba(37,211,102,0.7); }
         }
         [dir="rtl"] .floating-booking-widgets { right: auto; left: 1.5rem; align-items: flex-start; }
+        @media (max-width: 1279px) {
+          .floating-booking-widgets { bottom: 5.5rem; }
+        }
       `}</style>
     </div>
   );

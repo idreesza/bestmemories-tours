@@ -69,7 +69,7 @@ export const tours: Tour[] = [
     durationHours: 8,
     price: 110,
     category: ['dead-sea'],
-    image: '/images/destinations/main-hot-springs/main-hot-springs-hot-pools-jordan-1.jpg',
+    image: '/images/tours/dead-sea-main-hot-springs.jpg',
     highlights: ["Ma'in thermal waterfalls", 'Dead Sea float', 'Canyon scenery'],
     includes: ['Private car with professional driver'],
     optionals: ["Ma'in Hot Springs entry: $22 per person", 'Dead Sea Private Beach with Lunch: $45 per person'],
