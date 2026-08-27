@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Mail, MapPin, MessageCircle, Send, Sparkles, Users } from 'lucide-react';
-import { tours, getWhatsAppLink, groupTotal } from '@/data/tours';
+import { tours, tourCategories, getWhatsAppLink, groupTotal } from '@/data/tours';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
 import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import { trpc } from '@/providers/trpc';
@@ -97,6 +97,8 @@ export default function Booking() {
   });
   const [selectedTrips, setSelectedTrips] = useState<string[]>([]);
   const [selectedAdventures, setSelectedAdventures] = useState<string[]>([]);
+  const [expandedTourCategories, setExpandedTourCategories] = useState<string[]>([]);
+  const [expandedAdventureCategories, setExpandedAdventureCategories] = useState<AdventureCategory[]>([]);
   const [notes, setNotes] = useState('');
   const [website, setWebsite] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -191,6 +193,18 @@ export default function Booking() {
         .find(([, tourId]) => tourId === id)?.[0];
       return [...current.filter((item) => item !== equivalentCombo), id];
     });
+  };
+
+  const toggleTourCategory = (id: string) => {
+    setExpandedTourCategories((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  };
+
+  const toggleAdventureCategory = (id: AdventureCategory) => {
+    setExpandedAdventureCategories((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
   };
 
   const handleSubmit = (event: React.FormEvent) => {
@@ -451,29 +465,60 @@ export default function Booking() {
                   </h2>
                   <p className="text-sm text-[#7a7060] mb-4">{t('booking_section2_sub')}</p>
                   <div className="space-y-2">
-                    {tours.map((tour) => {
-                      const active = selectedTrips.includes(tour.id);
+                    {tourCategories.filter((category) => category.id !== 'all').map((category) => {
+                      const categoryTours = tours.filter((tour) => tour.category[0] === category.id);
+                      if (!categoryTours.length) return null;
+                      const expanded = expandedTourCategories.includes(category.id);
+                      const selectedCount = categoryTours.filter((tour) => selectedTrips.includes(tour.id)).length;
                       return (
-                        <label
-                          key={tour.id}
-                          className={`min-h-14 flex items-center gap-3 px-3 py-2 rounded-lg border cursor-pointer ${
-                            active ? 'border-[#2d5016] bg-[#2d5016]/5' : 'border-[#e0d5c5] hover:border-[#c0622a]/60'
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={active}
-                            onChange={() => toggleTrip(tour.id)}
-                            className="accent-[#2d5016] w-4 h-4"
-                          />
-                          <span className="min-w-0 flex-1">
-                            <strong className="block text-sm text-[#1a1a0f] truncate">{tour.title}</strong>
-                            <span className="block text-xs text-[#7a7060]">{tour.duration}</span>
-                          </span>
-                          <strong className="text-sm text-[#c0622a] shrink-0">
-                            {t('tour_from')} ${tour.price}
-                          </strong>
-                        </label>
+                        <div key={category.id} className="border border-[#e0d5c5] rounded-xl overflow-hidden">
+                          <button
+                            type="button"
+                            onClick={() => toggleTourCategory(category.id)}
+                            aria-expanded={expanded}
+                            className="w-full min-h-14 flex items-center gap-3 px-4 py-3 bg-[#faf7f0] text-start hover:bg-[#f5edd8] transition-colors"
+                          >
+                            <span className="w-8 h-8 rounded-full bg-[#2d5016] text-white text-xl leading-none flex items-center justify-center shrink-0">
+                              {expanded ? '−' : '+'}
+                            </span>
+                            <strong className="flex-1 text-[#1a1a0f]">{t(category.labelKey)}</strong>
+                            {selectedCount > 0 && (
+                              <span className="min-w-7 h-7 px-2 rounded-full bg-[#c0622a] text-white text-xs font-bold flex items-center justify-center">
+                                {selectedCount}
+                              </span>
+                            )}
+                            <span className="text-xs text-[#7a7060]">{categoryTours.length}</span>
+                          </button>
+                          {expanded && (
+                            <div className="p-2 space-y-2 border-t border-[#e0d5c5]">
+                              {categoryTours.map((tour) => {
+                                const active = selectedTrips.includes(tour.id);
+                                return (
+                                  <label
+                                    key={tour.id}
+                                    className={`min-h-14 flex items-center gap-3 px-3 py-2 rounded-lg border cursor-pointer ${
+                                      active ? 'border-[#2d5016] bg-[#2d5016]/5' : 'border-[#e0d5c5] hover:border-[#c0622a]/60'
+                                    }`}
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={active}
+                                      onChange={() => toggleTrip(tour.id)}
+                                      className="accent-[#2d5016] w-4 h-4"
+                                    />
+                                    <span className="min-w-0 flex-1">
+                                      <strong className="block text-sm text-[#1a1a0f] truncate">{tour.title}</strong>
+                                      <span className="block text-xs text-[#7a7060]">{tour.duration}</span>
+                                    </span>
+                                    <strong className="text-sm text-[#c0622a] shrink-0">
+                                      {t('tour_from')} ${tour.price}
+                                    </strong>
+                                  </label>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
                   </div>
@@ -507,13 +552,34 @@ export default function Booking() {
                   {t('booking_section3_title')}
                 </h2>
                 <p className="text-sm text-[#7a7060] mb-6">{t('booking_section3_sub')}</p>
-                {adventureCategories.map((category) => (
-                  <div key={category.id} className="mb-6 last:mb-0">
-                    <h3 className="text-sm font-bold text-[#4a4535] uppercase tracking-wide mb-2">
-                      {category.emoji} {localizedCatLabel(category.id, t)}
-                    </h3>
-                    <div className="grid sm:grid-cols-2 gap-2">
-                      {adventures.filter((item) => item.category === category.id).map((adventure) => {
+                <div className="space-y-2">
+                  {adventureCategories.map((category) => {
+                    const categoryAdventures = adventures.filter((item) => item.category === category.id);
+                    const expanded = expandedAdventureCategories.includes(category.id);
+                    const selectedCount = categoryAdventures.filter((item) => selectedAdventures.includes(item.id)).length;
+                    return (
+                      <div key={category.id} className="border border-[#e0d5c5] rounded-xl overflow-hidden">
+                        <button
+                          type="button"
+                          onClick={() => toggleAdventureCategory(category.id)}
+                          aria-expanded={expanded}
+                          className="w-full min-h-14 flex items-center gap-3 px-4 py-3 bg-[#faf7f0] text-start hover:bg-[#f5edd8] transition-colors"
+                        >
+                          <span className="text-xl" aria-hidden="true">{category.emoji}</span>
+                          <strong className="flex-1 text-[#1a1a0f]">{localizedCatLabel(category.id, t)}</strong>
+                          {selectedCount > 0 && (
+                            <span className="min-w-7 h-7 px-2 rounded-full bg-[#c0622a] text-white text-xs font-bold flex items-center justify-center">
+                              {selectedCount}
+                            </span>
+                          )}
+                          <span className="text-xs text-[#7a7060]">{categoryAdventures.length}</span>
+                          <span className="w-8 h-8 rounded-full bg-[#2d5016] text-white text-xl leading-none flex items-center justify-center shrink-0">
+                            {expanded ? '−' : '+'}
+                          </span>
+                        </button>
+                        {expanded && (
+                          <div className="grid sm:grid-cols-2 gap-2 p-2 border-t border-[#e0d5c5]">
+                            {categoryAdventures.map((adventure) => {
                         const localized = getLocalizedAdventure(adventure, lang);
                         const active = selectedAdventures.includes(adventure.id);
                         return (
@@ -538,10 +604,13 @@ export default function Booking() {
                             </span>
                           </label>
                         );
-                      })}
-                    </div>
-                  </div>
-                ))}
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
                 <div className="mt-7 flex justify-between gap-3">
                   <button type="button" onClick={() => setStep(2)} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                     <ChevronLeft size={18} /> {t('booking_back')}
