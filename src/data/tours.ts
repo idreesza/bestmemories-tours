@@ -434,7 +434,7 @@ export function groupTotal(basePrice: number, guests: 1 | 2 | 3 | 4): number {
 }
 
 export function formatPrice(value: number): string {
-  return Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`;
+  return `$${Math.ceil(value)}`;
 }
 
 export function getWhatsAppLink(message: string): string {
