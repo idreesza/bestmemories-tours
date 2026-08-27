@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import Header from './Header';
 import Footer from './Footer';
 import WhatsAppFloat from './WhatsAppFloat';
+import MobileBookingFloat from './MobileBookingFloat';
 import { syncLangForPath } from '@/i18n';
 
 export default function Layout() {
@@ -26,6 +27,7 @@ export default function Layout() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <MobileBookingFloat />
     </div>
   );
 }
