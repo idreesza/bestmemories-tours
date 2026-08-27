@@ -291,10 +291,9 @@ export const tours: Tour[] = [
     image: '/images/tours/petra-wadi-rum-2day.jpg',
     stops: ['Petra', 'Wadi Rum (overnight)', 'Dead Sea'],
     highlights: ['Full day at Petra', 'Overnight in Wadi Rum camp', 'Dead Sea float'],
-    includes: ['Private car with professional driver', '1 Night Regular Tent'],
+    includes: ['Private car with professional driver', '1 Night Regular Tent', 'Jeep Tour Included'],
     optionals: [
       'Dead Sea Private Beach with Lunch: $45 per person',
-      'Jeep Tour in Wadi Rum: $30 per person',
       'Bubble Tent upgrade: $95 per person',
     ],
     whatsappMessage: "Hi! I'm interested in the Petra + Wadi Rum + Dead Sea 2-Day tour",

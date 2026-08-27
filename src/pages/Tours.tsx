@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
-import { tours, tourCategories, getWhatsAppLink, tierPrice, groupTotal, formatPrice, type Tour } from '@/data/tours';
+import { tours, tourCategories, getWhatsAppLink, groupTotal, formatPrice, type Tour } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
 import { t as translate } from '@/i18n';
@@ -9,51 +9,49 @@ import { t as translate } from '@/i18n';
 import { entranceFees, guideFees } from '@/data/entry-fees';
 
 function PricingTable({ tour }: { tour: Tour }) {
+  const [guests, setGuests] = useState<1 | 2 | 3 | 4>(4);
+  const perPerson = Math.round((groupTotal(tour.price, guests) / guests) * 100) / 100;
+  const guestLabels = [
+    translate('pt_1_guest'),
+    translate('pt_2_guests'),
+    translate('pt_3_guests'),
+    translate('pt_4_guests'),
+  ];
+
   return (
     <div className="border border-[#e8e0d0] rounded-xl overflow-hidden mb-4">
-      <div className="flex justify-between items-center px-3.5 py-2.5 bg-[#2d5016] text-white">
-        <span className="text-sm text-white/85">{translate('pt_1_guest')}</span>
-        <span className="text-lg font-bold">{formatPrice(tour.price)}</span>
-      </div>
-      <div className="flex justify-between items-center gap-2 px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
-        <span className="text-[#4a4535]">{translate('pt_2_guests')}</span>
-        <span className="font-semibold text-[#1a1a0f] text-right">
-          {formatPrice(groupTotal(tour.price, 2))} {translate('pt_total')}
-          <span className="block text-[11px] text-[#7a7060] font-normal">
-            {translate('pt_guest2_note').replace('{price}', formatPrice(tierPrice(tour.price, 2)))}
-          </span>
-        </span>
-      </div>
-      {tour.groupPricingOnRequest ? (
-        <div className="flex justify-between items-center px-3.5 py-2 text-sm">
-          <span className="text-[#4a4535]">{translate('pt_3_4_guests')}</span>
-          <span className="font-semibold text-[#1a1a0f]">
-            {translate('pt_ask_whatsapp')}
-            <span className="text-[11px] text-[#7a7060] font-normal ml-1">{translate('pt_group_rates')}</span>
+      <div className="px-3.5 py-3 bg-[#2d5016] text-white">
+        <div className="flex justify-between items-end gap-3 mb-3">
+          <span className="text-sm text-white/85">{guestLabels[guests - 1]}</span>
+          <span className="text-right">
+            <strong className="text-2xl">{formatPrice(perPerson)}</strong>
+            <span className="block text-[11px] text-white/80">{translate('tour_per_person')}</span>
           </span>
         </div>
-      ) : (
-        <>
-          <div className="flex justify-between items-center gap-2 px-3.5 py-2 border-b border-[#e8e0d0] text-sm">
-            <span className="text-[#4a4535]">{translate('pt_3_guests')}</span>
-            <span className="font-semibold text-[#1a1a0f] text-right">
-              {formatPrice(groupTotal(tour.price, 3))} {translate('pt_total')}
-              <span className="block text-[11px] text-[#7a7060] font-normal">
-                {translate('pt_guest3_note').replace('{price}', formatPrice(tierPrice(tour.price, 3)))}
-              </span>
-            </span>
-          </div>
-          <div className="flex justify-between items-center gap-2 px-3.5 py-2 text-sm">
-            <span className="text-[#4a4535]">{translate('pt_4_guests')}</span>
-            <span className="font-semibold text-[#1a1a0f] text-right">
-              {formatPrice(groupTotal(tour.price, 4))} {translate('pt_total')}
-              <span className="block text-[11px] text-[#7a7060] font-normal">
-                {translate('pt_guest4_note').replace('{price}', formatPrice(tierPrice(tour.price, 4)))}
-              </span>
-            </span>
-          </div>
-        </>
-      )}
+        <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="Number of guests">
+          {([1, 2, 3, 4] as const).map((count) => (
+            <button
+              key={count}
+              type="button"
+              onClick={() => setGuests(count)}
+              aria-pressed={guests === count}
+              className={`rounded-lg py-1.5 text-sm font-semibold transition-colors ${
+                guests === count
+                  ? 'bg-[#e8d5a3] text-[#2d5016]'
+                  : 'bg-white/15 text-white hover:bg-white/25'
+              }`}
+            >
+              {count}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-between items-center px-3.5 py-2 text-xs text-[#7a7060]">
+        <span>{guestLabels[guests - 1]}</span>
+        <span>
+          {formatPrice(groupTotal(tour.price, guests))} {translate('pt_total')}
+        </span>
+      </div>
     </div>
   );
 }
