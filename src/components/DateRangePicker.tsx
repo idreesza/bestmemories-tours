@@ -40,9 +40,10 @@ function monthMatrix(year: number, month: number): (Date | null)[] {
 interface Props {
   name: string;
   placeholder: string;
+  onChange?: (value: string) => void;
 }
 
-export default function DateRangePicker({ name, placeholder }: Props) {
+export default function DateRangePicker({ name, placeholder, onChange }: Props) {
   const { t } = useTranslation();
   const locale = langToLocale[getLang()] || 'en-US';
   const today = startOfDay(new Date());
@@ -86,21 +87,25 @@ export default function DateRangePicker({ name, placeholder }: Props) {
     if (!start || (start && end)) {
       setStart(day);
       setEnd(null);
+      onChange?.(fmt.format(day));
     } else if (day.getTime() < start.getTime()) {
       setStart(day);
+      onChange?.(fmt.format(day));
     } else if (sameDay(day, start)) {
       setEnd(day);
+      onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
       setOpen(false);
     } else {
       setEnd(day);
+      onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
       setOpen(false);
     }
   };
 
-  const clear = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const clear = () => {
     setStart(null);
     setEnd(null);
+    onChange?.('');
   };
 
   const rangeEnd = end ?? (start && hovered && hovered.getTime() > start.getTime() ? hovered : null);
@@ -155,26 +160,29 @@ export default function DateRangePicker({ name, placeholder }: Props) {
   return (
     <div ref={rootRef} className="relative">
       <input type="hidden" name={name} value={value} />
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-2 px-4 py-2.5 border border-[#e0d5c5] rounded-lg focus:outline-none focus:border-[#2d5016] bg-[#faf7f0] text-left"
-      >
-        <CalendarIcon size={16} className="text-[#2d5016] shrink-0" />
-        <span className={`flex-1 truncate ${value ? 'text-[#1a1a0f]' : 'text-[#9c937f]'}`}>
-          {value || placeholder}
-        </span>
+      <div className="w-full flex items-center border border-[#e0d5c5] rounded-lg focus-within:border-[#2d5016] bg-[#faf7f0]">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="min-w-0 flex-1 flex items-center gap-2 px-4 py-2.5 focus:outline-none text-left"
+        >
+          <CalendarIcon size={16} className="text-[#2d5016] shrink-0" />
+          <span className={`flex-1 truncate ${value ? 'text-[#1a1a0f]' : 'text-[#9c937f]'}`}>
+            {value || placeholder}
+          </span>
+        </button>
         {value && (
-          <span
-            role="button"
+          <button
+            type="button"
             aria-label={t('booking_cal_clear')}
             onClick={clear}
-            className="p-0.5 rounded-full text-[#7a7060] hover:bg-[#e8d5a3]/60"
+            className="p-2 me-2 rounded-full text-[#7a7060] hover:bg-[#e8d5a3]/60 focus:outline-none focus:ring-2 focus:ring-[#2d5016]"
           >
             <X size={14} />
-          </span>
+          </button>
         )}
-      </button>
+      </div>
 
       {open && (
         <div className="absolute z-30 mt-2 left-0 right-0 sm:right-auto sm:w-[620px] bg-white border border-[#e0d5c5] rounded-2xl shadow-xl p-4">

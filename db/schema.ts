@@ -8,6 +8,7 @@ import {
   bigint,
   integer,
   real,
+  boolean,
 } from "drizzle-orm/pg-core";
 
 export const roleEnum = pgEnum("role", ["user", "admin"]);
@@ -80,16 +81,23 @@ export const tourInquiries = pgTable("tour_inquiries", {
 
 export const bookingRequests = pgTable("booking_requests", {
   id: serial("id").primaryKey(),
-  fullName: varchar("fullName", { length: 255 }).notNull(),
-  email: varchar("email", { length: 320 }).notNull(),
+  draftToken: varchar("draftToken", { length: 64 }).unique(),
+  isDraft: boolean("isDraft").default(false).notNull(),
+  fullName: varchar("fullName", { length: 255 }),
+  email: varchar("email", { length: 320 }),
   whatsapp: varchar("whatsapp", { length: 64 }),
   numTravelers: varchar("numTravelers", { length: 32 }),
   travelDates: varchar("travelDates", { length: 128 }),
   tours: text("tours"),
   adventures: text("adventures"),
   notes: text("notes"),
+  estimatedTotal: integer("estimatedTotal"),
   status: inquiryStatusEnum("status").default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
 });
 
 export const contactMessages = pgTable("contact_messages", {

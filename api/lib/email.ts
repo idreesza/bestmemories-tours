@@ -42,6 +42,9 @@ export interface BookingEmailData {
   tours: string[];
   adventures: string[];
   notes?: string | null;
+  estimatedTotal?: number | null;
+  estimateIsMinimum?: boolean;
+  estimateRequiresQuote?: boolean;
 }
 
 const escHtml = (s: string) =>
@@ -56,6 +59,14 @@ function bookingRows(data: BookingEmailData): string {
     ["Travel Dates", data.travelDates || "—"],
     ["Tours", data.tours.length ? data.tours.join("; ") : "—"],
     ["Adventures", data.adventures.length ? data.adventures.join("; ") : "—"],
+    [
+      "Estimated Total",
+      data.estimateRequiresQuote
+        ? "Custom quote required"
+        : data.estimatedTotal != null
+          ? `${data.estimateIsMinimum ? "From " : ""}$${data.estimatedTotal} USD`
+          : "To be confirmed",
+    ],
     ["Notes / Questions", data.notes || "—"],
   ];
   return `<table border="0" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
@@ -110,7 +121,8 @@ export async function sendBookingEmails(
     cc: [CC_NOTIFY_EMAIL],
     reply_to: data.email,
     subject: `New booking request from ${data.fullName}`,
-    html: `<h2>New Booking Request — bestmemories.tours</h2>${table}`,
+    html: `<div style="font-family:sans-serif"><h2>New Booking Request — bestmemories.tours</h2>${table}
+<p><a href="https://bestmemories.tours/contact" style="display:inline-block;background:#2d5016;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Contact Customer</a></p></div>`,
   });
 
   const customer = await sendResendEmail(apiKey, {
@@ -123,6 +135,7 @@ export async function sendBookingEmails(
 <p>We received your booking request and will get back to you shortly to discuss the options, answer your questions and agree on the best setup for your trip.</p>
 <p>Here is a copy of what you sent us:</p>
 ${table}
+<p><a href="https://bestmemories.tours/contact" style="display:inline-block;background:#2d5016;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Contact Us</a></p>
 <p>Want a faster reply? Message us on <a href="https://wa.me/962796544443">WhatsApp (+962 79 654 4443)</a>.</p>
 <p>— Best Memories Tours, Amman, Jordan</p>
 </div>`,
