@@ -424,7 +424,6 @@ const destinationRoutes: SeoRoute[] = destinationDetails.flatMap((detail) => {
           url: pageUrl,
           image: `${B}${dest.image}`,
           touristType: dest.tags,
-          isAccessibleForFree: false,
           containedInPlace: { '@type': 'Country', name: BUSINESS.country },
           inLanguage: lang,
         },
@@ -633,11 +632,31 @@ const faqRoute: SeoRoute = {
 
 const entryFeesRoute: SeoRoute = {
   path: '/entry-fees',
-  title: 'Jordan Entry Ticket Prices — Petra, Jerash, Wadi Rum & More',
+  title: 'Petra Entrance Fee: Current Ticket Prices & Costs for 2026',
   description:
-    'Current entrance fees for Jordan attractions without the Jordan Pass: Petra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, Baptism Site 12 JD, Mount Nebo 3 JD and more, in one table.',
+    'How much is the Petra entrance fee? See 2026 ticket prices, Jordan Pass options, guide costs, opening hours, and practical tips before your Petra visit.',
   image: '/images/hero/petra-hero.jpg',
-  breadcrumbName: 'Entry Ticket Prices',
+  breadcrumbName: 'Petra Entrance Fee',
+  extraNodes: [
+    faqPageNode(`${B}/entry-fees`, [
+      {
+        q: 'How much is the Petra entrance fee?',
+        a: 'The current standalone price in our fee table is 50 JD per person without a Jordan Pass. Confirm the official rate for your visit date because fees can change.',
+      },
+      {
+        q: 'Does the Jordan Pass include Petra?',
+        a: 'Eligible Jordan Pass packages can include Petra, but package terms and visit entitlements differ. Verify your exact package and current conditions on the official Jordan Pass website.',
+      },
+      {
+        q: 'Is a Petra guide included in the ticket?',
+        a: 'No. Our table lists an optional Petra site guide separately at 50 JD. Confirm the current fee, route, duration, language, and group arrangements before hiring.',
+      },
+      {
+        q: 'What time does Petra open?',
+        a: 'Hours vary with season and operating conditions. Check official visitor information shortly before arrival rather than relying on a fixed year-round schedule.',
+      },
+    ]),
+  ],
 };
 
 /** English + Arabic entries for the shared top-level pages (kept for continuity). */

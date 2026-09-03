@@ -86,9 +86,19 @@ export default function DestinationDetail() {
               <ArrowLeft size={16} /> {t('dest_all_destinations')}
             </Link>
 
-            {detail.longDescription.map((p, i) => (
-              <p key={i} className="text-[#4a4535] leading-relaxed mb-4">{p}</p>
-            ))}
+            {detail.longDescription.map((p, i) =>
+              p.startsWith('## ') ? (
+                <h2
+                  key={i}
+                  className="text-2xl font-bold text-[#1a1a0f] mt-8 mb-3"
+                  style={{ fontFamily: "'Playfair Display', serif" }}
+                >
+                  {p.slice(3)}
+                </h2>
+              ) : (
+                <p key={i} className="text-[#4a4535] leading-relaxed mb-4">{p}</p>
+              ),
+            )}
 
             {/* Photo gallery */}
             {photos.length > 0 && (

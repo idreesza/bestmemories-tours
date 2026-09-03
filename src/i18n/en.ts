@@ -309,8 +309,8 @@ export const en = {
   faq_seo_desc: "Answers to the questions travelers ask most about Jordan: safety, best time to visit, entrance fees, how many days you need, and how to get to Petra, Jerash, Aqaba and the Dead Sea.",
 
   // Entry Ticket Prices page
-  ef_page_title: "Entry Ticket Prices",
-  ef_page_sub: "Official entrance fees for Jordan's most visited sites, for travelers paying at the gate without a Jordan Pass.",
+  ef_page_title: "How Much is the Petra Entrance Fee? Complete Pricing Guide",
+  ef_page_sub: "Plan your Petra budget with the current ticket price, Jordan Pass guidance, optional guide costs, opening-hour advice, and practical visitor tips.",
   ef_jp_note_1: "These are standalone entry fees paid at each site. If you hold a",
   ef_jp_note_2: ", many of these sites — including Petra, Wadi Rum, Jerash and more — are already covered, and the pass also waives your tourist visa fee.",
   ef_col_ticket_fee: "Ticket Fee (without Jordan Pass)",
@@ -321,8 +321,8 @@ export const en = {
   ef_cta_title: "Not sure if the Jordan Pass is worth it for your trip?",
   ef_cta_sub: "Tell us your itinerary on WhatsApp and we'll do the math for you — or browse our private tours with transparent pricing.",
   ef_whatsapp_msg: "Hello! I have a question about entry ticket prices and the Jordan Pass.",
-  ef_seo_title: "Jordan Entry Ticket Prices — Petra, Jerash, Wadi Rum & More",
-  ef_seo_desc: "Current entrance fees for Jordan attractions without the Jordan Pass: Petra 50 JD, Jerash 10 JD, Wadi Rum 7 JD, Baptism Site 12 JD, Mount Nebo 3 JD and more, in one table.",
+  ef_seo_title: "Petra Entrance Fee: Current Ticket Prices & Costs for 2026",
+  ef_seo_desc: "How much is the Petra entrance fee? See 2026 ticket prices, Jordan Pass options, guide costs, opening hours, and practical tips before your Petra visit.",
 
   // Jordan Pass locations
   loc_mount_nebo: "Mount Nebo",

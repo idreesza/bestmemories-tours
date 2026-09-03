@@ -48,6 +48,8 @@ export default function BlogPost() {
               <li><Link to={getLocalizedPath('/', lang)} className="hover:text-white">{t('nav_home')}</Link></li>
               <li aria-hidden="true"><ChevronRight size={14} /></li>
               <li><Link to={blogIndexPath} className="hover:text-white">{t('nav_blog')}</Link></li>
+              <li aria-hidden="true"><ChevronRight size={14} /></li>
+              <li aria-current="page" className="text-white line-clamp-1">{post.title}</li>
             </ol>
           </nav>
           <h1
