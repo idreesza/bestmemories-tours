@@ -46,6 +46,10 @@ externalPort = 3001
 localPort = 5002
 externalPort = 3003
 
+[[ports]]
+localPort = 5050
+externalPort = 4200
+
 [deployment]
 deploymentTarget = "autoscale"
 run = ["npm", "run", "start"]
@@ -54,3 +58,8 @@ build = ["npm", "run", "build"]
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 180000
+
+[userenv]
+
+[userenv.production]
+PUBLIC_APP_URL = "https://bestmemories.tours"
