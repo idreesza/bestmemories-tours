@@ -11,3 +11,11 @@ export const CANCELLATION_POLICY = {
   moreThanSeventyTwoHours: 'More than 72 hours before the tour = 50% refund',
   atOrWithinSeventyTwoHours: 'At or within 72 hours of the tour = 0% refund (non-refundable)',
 } as const;
+
+/** Payment schedule; intentionally separate from cancellation refund percentages. */
+export const PAYMENT_POLICY = {
+  upfrontDepositPercent: 60,
+  remainingBalancePercent: 40,
+  upfrontDeposit: 'Upfront deposit = 60% of the confirmed USD total',
+  remainingBalance: 'Remaining balance = 40% of the confirmed USD total',
+} as const;

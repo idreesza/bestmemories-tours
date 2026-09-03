@@ -128,7 +128,7 @@ export const en = {
   faq_9_q: "Can you arrange accommodation?",
   faq_9_a: "Yes — we can recommend and help arrange hotels, desert camps, and guesthouses at all destinations to suit your budget and preferences.",
   faq_10_q: "What is your cancellation policy?",
-  faq_10_a: "Minimum booking = 60% of tour cost (a minimum booking condition, not payment or deposit logic). More than 72 hours before the tour = 50% refund. At or within 72 hours = 0% refund. Cancellation remains pending staff and payment processing; no refund is automatic.",
+  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of tour cost. Cancellation refunds are different: more than 72 hours before the tour = 50% refund; at or within 72 hours = 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   // Contact Section
   section_contact_title: "Book Your Tour Today",

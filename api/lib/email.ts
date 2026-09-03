@@ -1,7 +1,7 @@
 const NOTIFY_EMAIL = "info@bestmemories.tours";
 const BOOKING_NOTIFY_EMAIL = "yahya_zaatreh@hotmail.com";
 const CC_NOTIFY_EMAIL = "idrees.csst@gmail.com";
-import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT } from "../../src/data/policies";
+import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT, PAYMENT_POLICY } from "../../src/data/policies";
 
 async function getResendApiKey(): Promise<string | null> {
   // Prefer an explicit secret; fall back to the Resend connector settings.
@@ -101,13 +101,13 @@ function bookingRows(data: BookingEmailData): string {
           : "To be confirmed",
     ],
     [
-      "50% Deposit Due",
+      `${PAYMENT_POLICY.upfrontDepositPercent}% Upfront Deposit Due`,
       data.depositAmountUsd == null
         ? "Not requested — staff must first supply an exact quote"
-        : `$${data.depositAmountUsd} USD (odd whole-dollar totals round the deposit up)`,
+        : `$${data.depositAmountUsd} USD (${PAYMENT_POLICY.upfrontDepositPercent}% rounded up to a whole dollar)`,
     ],
     [
-      "Remaining Balance",
+      `${PAYMENT_POLICY.remainingBalancePercent}% Remaining Balance`,
       data.remainingAmountUsd == null ? "To be confirmed" : `$${data.remainingAmountUsd} USD`,
     ],
     [
@@ -244,8 +244,8 @@ export async function sendBookingEmails(
     reply_to: data.email,
     subject: `${data.bookingNumber} — New booking request from ${data.fullName}`,
     html: `<div style="font-family:sans-serif"><h2>New Booking Request — bestmemories.tours</h2>${table}
-<p><strong>This booking remains pending and unconfirmed until the 50% USD deposit is successfully received and verified.</strong> No payment is marked paid by this request.</p>
-${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is not included in the USD total or 50% deposit. Staff will confirm its collection timing and method directly with the customer.</p>` : ""}
+<p><strong>This booking remains pending and unconfirmed until the 60% upfront USD deposit is successfully received and verified.</strong> The remaining balance is 40%. No payment is marked paid by this request.</p>
+${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is not included in the USD total or 60% deposit. Staff will confirm its collection timing and method directly with the customer.</p>` : ""}
 <p><strong>${DRIVER_STATEMENT}</strong></p>
 <p><strong>Contact hours:</strong><br>${CONTACT_HOURS.join("<br>")}</p>
 <p><strong>Cancellation policy:</strong><br>${CANCELLATION_POLICY.minimumBooking} (minimum booking condition, not payment or deposit logic)<br>${CANCELLATION_POLICY.moreThanSeventyTwoHours}<br>${CANCELLATION_POLICY.atOrWithinSeventyTwoHours}<br>Cancellation remains a request pending staff and payment processing; no refund is automatic.</p>
@@ -260,8 +260,8 @@ ${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is n
     html: `<div style="font-family:sans-serif">
 <h2>Thank you, ${escHtml(data.fullName)}!</h2>
 <p>We received your booking request and will get back to you shortly to discuss the options, answer your questions and agree on the best setup for your trip.</p>
-<p><strong>Your request is pending and is not confirmed until the 50% USD deposit is successfully received and verified.</strong> This form does not collect payment or mark a deposit paid.</p>
-${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is not included in the USD total or 50% deposit. Our staff will confirm when and how that JD charge is collected.</p>` : ""}
+<p><strong>Your request is pending and is not confirmed until the 60% upfront USD deposit is successfully received and verified.</strong> The remaining balance is 40%. This form does not collect payment or mark a deposit paid.</p>
+${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is not included in the USD total or 60% deposit. Our staff will confirm when and how that JD charge is collected.</p>` : ""}
 ${data.adventurePending ? "<p><strong>Adventure activities are pending manual availability and safety confirmation.</strong> Activities booked upon arrival to ensure optimal weather and seasonal conditions. They are not confirmed until our team contacts you.</p>" : ""}
 <p>Here is a copy of what you sent us:</p>
 ${table}

@@ -1,3 +1,5 @@
+import { PAYMENT_POLICY } from '@/data/policies';
+
 export function bookingPaymentMessages(
   bookingStatus: string,
   paymentStatus: string,
@@ -11,12 +13,12 @@ export function bookingPaymentMessages(
   if (bookingStatus === "confirmed" && paymentStatus === "deposit_pending") {
     messages.push("Deposit status is awaiting staff reconciliation; no payment instruction is issued here.");
   } else if (paymentStatus === "deposit_pending" && depositUsd != null) {
-    messages.push(`50% deposit due: $${depositUsd} USD.`);
-    messages.push(`Remaining balance: $${(totalUsd ?? depositUsd) - depositUsd} USD.`);
+    messages.push(`${PAYMENT_POLICY.upfrontDepositPercent}% deposit due: $${depositUsd} USD.`);
+    messages.push(`${PAYMENT_POLICY.remainingBalancePercent}% remaining balance: $${(totalUsd ?? depositUsd) - depositUsd} USD.`);
   } else if (paymentStatus === "deposit_paid") {
-    messages.push("Deposit received and verified.");
+    messages.push(`${PAYMENT_POLICY.upfrontDepositPercent}% upfront deposit received and verified.`);
     if (totalUsd != null && depositUsd != null) {
-      messages.push(`Remaining balance: $${totalUsd - depositUsd} USD.`);
+      messages.push(`${PAYMENT_POLICY.remainingBalancePercent}% remaining balance: $${totalUsd - depositUsd} USD.`);
     }
   } else if (paymentStatus === "paid") {
     messages.push("Payment received in full.");

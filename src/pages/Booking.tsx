@@ -8,7 +8,7 @@ import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TranslationKey } from '@/i18n';
 import DriverStatement from '@/components/DriverStatement';
-import { CANCELLATION_POLICY } from '@/data/policies';
+import { CANCELLATION_POLICY, PAYMENT_POLICY } from '@/data/policies';
 import { calculateRefund } from '@/lib/refund-calculator';
 import { calculateBookingDeposit } from '@/lib/booking-deposit';
 
@@ -325,8 +325,8 @@ export default function Booking() {
               ) : (
                 <>
                   <p><strong>Full USD total:</strong> ${submittedPricing.total}</p>
-                  <p><strong>50% due now:</strong> ${submittedPricing.deposit}</p>
-                  <p><strong>Remaining balance:</strong> ${submittedPricing.remaining}</p>
+                  <p><strong>{PAYMENT_POLICY.upfrontDepositPercent}% upfront deposit due:</strong> ${submittedPricing.deposit}</p>
+                  <p><strong>{PAYMENT_POLICY.remainingBalancePercent}% remaining balance:</strong> ${submittedPricing.remaining}</p>
                   <p className="mt-2 font-semibold text-[#a04d1c]">Pending and unconfirmed until the deposit is successfully verified.</p>
                 </>
               )}
@@ -840,8 +840,8 @@ export default function Booking() {
                         <p className="text-xs text-white/80 mt-1">No deposit due until staff supplies an exact quote.</p>
                       ) : (
                         <>
-                          <p className="text-sm text-white mt-2"><strong>50% due now:</strong> ${depositPlan.depositAmountUsd} USD</p>
-                          <p className="text-sm text-white"><strong>Remaining balance:</strong> ${depositPlan.remainingAmountUsd} USD</p>
+                          <p className="text-sm text-white mt-2"><strong>{PAYMENT_POLICY.upfrontDepositPercent}% upfront deposit due:</strong> ${depositPlan.depositAmountUsd} USD</p>
+                          <p className="text-sm text-white"><strong>{PAYMENT_POLICY.remainingBalancePercent}% remaining balance:</strong> ${depositPlan.remainingAmountUsd} USD</p>
                           <p className="text-xs text-white/80 mt-1">Request remains pending until the deposit is successfully verified.</p>
                         </>
                       )}

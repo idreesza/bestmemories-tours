@@ -130,7 +130,7 @@ export const pt: Record<keyof typeof en, string> = {
   faq_9_q: "Vocês podem organizar hospedagem?",
   faq_9_a: "Sim — podemos recomendar e ajudar a organizar hotéis, acampamentos no deserto e pousadas em todos os destinos, de acordo com o seu orçamento e as suas preferências.",
   faq_10_q: "Qual é a sua política de cancelamento?",
-  faq_10_a: "Minimum booking = 60% of tour cost (minimum booking condition, not payment or deposit logic). More than 72 hours before the tour = 50% refund. At or within 72 hours = 0% refund. Cancellation remains pending staff and payment processing; no refund is automatic.",
+  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of tour cost. Cancellation refunds are different: more than 72 hours before the tour = 50% refund; at or within 72 hours = 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   // Contact Section
   section_contact_title: "Reserve o Seu Passeio Hoje",

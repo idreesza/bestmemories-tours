@@ -1,5 +1,5 @@
 import { BUSINESS } from '@/data/business';
-import { CANCELLATION_POLICY } from '@/data/policies';
+import { CANCELLATION_POLICY, PAYMENT_POLICY } from '@/data/policies';
 
 export interface LegalSection {
   heading: string;
@@ -113,7 +113,8 @@ export const legalPages: LegalPageData[] = [
         heading: 'Bookings & Payment',
         bullets: [
           'Bookings are confirmed by WhatsApp or email once we have agreed the itinerary, date and price.',
-          `${CANCELLATION_POLICY.minimumBooking}. This is a minimum booking condition, not a payment or deposit schedule.`,
+          `${PAYMENT_POLICY.upfrontDeposit}; ${PAYMENT_POLICY.remainingBalance.toLowerCase()}. The booking is not confirmed until the deposit is received and verified.`,
+          `${CANCELLATION_POLICY.minimumBooking}. This separate minimum booking condition is distinct from the payment schedule, even though both currently use 60%.`,
           'Prices are quoted in US dollars (USD); payment can also be made in Jordanian dinars (JOD) at the prevailing rate.',
           'Payment is made in cash or by bank transfer as agreed at booking. We never ask for card details through this website.',
           'Entrance fees, meals and other items are included only where the tour page or your quote says so.',
@@ -202,7 +203,7 @@ export const legalPages: LegalPageData[] = [
         heading: 'Minimum Booking Condition',
         bullets: [
           `${CANCELLATION_POLICY.minimumBooking}.`,
-          'This is a minimum booking condition; it does not describe a payment or deposit schedule.',
+          `This is a separate minimum booking condition. The payment schedule is ${PAYMENT_POLICY.upfrontDeposit.toLowerCase()} and ${PAYMENT_POLICY.remainingBalance.toLowerCase()}.`,
           'Any eligible refund is returned by the same method it was paid, normally within 7 business days after confirmation.',
         ],
       },

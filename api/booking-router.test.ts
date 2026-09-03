@@ -9,10 +9,16 @@ import { calculateBookingDeposit } from '../src/lib/booking-deposit';
 
 describe('booking selection pricing', () => {
   it('calculates a two-traveler combo on the server', () => {
-    expect(resolveBookingSelection(['combo-best-jordan'], '2')).toMatchObject({
+    const selection = resolveBookingSelection(['combo-best-jordan'], '2');
+    expect(selection).toMatchObject({
       labels: ['Best of Jordan — 3 Days'],
       estimatedTotal: 990,
       estimateRequiresQuote: false,
+    });
+    expect(calculateBookingDeposit(selection.estimatedTotal)).toMatchObject({
+      depositAmountUsd: 594,
+      remainingAmountUsd: 396,
+      paymentStatus: 'deposit_pending',
     });
   });
 
