@@ -40,10 +40,12 @@ function monthMatrix(year: number, month: number): (Date | null)[] {
 interface Props {
   name: string;
   placeholder: string;
+  value?: string;
   onChange?: (value: string) => void;
+  onRangeDays?: (days: number) => void;
 }
 
-export default function DateRangePicker({ name, placeholder, onChange }: Props) {
+export default function DateRangePicker({ name, placeholder, value: controlledValue, onChange, onRangeDays }: Props) {
   const { t } = useTranslation();
   const locale = langToLocale[getLang()] || 'en-US';
   const today = startOfDay(new Date());
@@ -77,11 +79,12 @@ export default function DateRangePicker({ name, placeholder, onChange }: Props) 
     return Array.from({ length: 7 }, (_, i) => f.format(new Date(2023, 0, 1 + i)));
   }, [locale]);
 
-  const value = start && end
+  const internalValue = start && end
     ? `${fmt.format(start)} → ${fmt.format(end)}`
     : start
       ? fmt.format(start)
       : '';
+  const value = controlledValue ?? internalValue;
 
   const pick = (day: Date) => {
     if (!start || (start && end)) {
@@ -94,10 +97,12 @@ export default function DateRangePicker({ name, placeholder, onChange }: Props) 
     } else if (sameDay(day, start)) {
       setEnd(day);
       onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
+      onRangeDays?.(1);
       setOpen(false);
     } else {
       setEnd(day);
       onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
+      onRangeDays?.(Math.max(1, Math.round((day.getTime() - start.getTime()) / 86_400_000)));
       setOpen(false);
     }
   };

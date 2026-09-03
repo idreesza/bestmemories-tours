@@ -7,10 +7,14 @@ import { trpc } from '@/providers/trpc';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TranslationKey } from '@/i18n';
+import DriverStatement from '@/components/DriverStatement';
+import { CANCELLATION_POLICY } from '@/data/policies';
+import { calculateRefund } from '@/lib/refund-calculator';
+import { calculateBookingDeposit } from '@/lib/booking-deposit';
 
 type TFunc = (key: TranslationKey) => string;
 type Step = 1 | 2 | 3 | 4;
-type TravelerCount = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '10+';
+type TravelerCount = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '10+' | '11+';
 
 interface CustomerInfo {
   fullName: string;
@@ -105,15 +109,33 @@ export default function Booking() {
   const [emailedCopy, setEmailedCopy] = useState(false);
   const [stepError, setStepError] = useState('');
   const [draftToken] = useState(getDraftToken);
+  const [exactTravelerCount, setExactTravelerCount] = useState<number | ''>('');
+  const [guideSelected, setGuideSelected] = useState(false);
+  const [purpleTentSelected, setPurpleTentSelected] = useState(false);
+  const [stayDays, setStayDays] = useState(0);
+  const [bookingNumber, setBookingNumber] = useState('');
+  const [managementToken, setManagementToken] = useState('');
+  const [submittedPricing, setSubmittedPricing] = useState<{
+    total: number | null;
+    deposit: number | null;
+    remaining: number | null;
+    guideCostJd: number;
+  } | null>(null);
+  const [refundTourCost, setRefundTourCost] = useState('');
+  const [refundHoursBeforeStart, setRefundHoursBeforeStart] = useState('');
 
   const saveDraft = trpc.booking.saveDraft.useMutation();
   const createBooking = trpc.booking.create.useMutation();
 
-  const travelerCount = customer.numTravelers === '10+'
-    ? 10
+  const travelerCount = customer.numTravelers === '11+'
+    ? Math.max(11, Number(exactTravelerCount) || 11)
+    : customer.numTravelers === '10+'
+      ? 10
     : Math.max(1, Number(customer.numTravelers) || 1);
+  const guideRequired = travelerCount >= 8;
+  const effectiveGuideSelected = guideRequired || guideSelected;
 
-  const estimateRequiresQuote = selectedTrips.some((id) => {
+  const estimateRequiresQuote = customer.numTravelers === '11+' || selectedTrips.some((id) => {
     if (id.startsWith('combo-') && travelerCount >= 3) return true;
     const tour = tours.find((item) => item.id === id);
     return Boolean(tour?.groupPricingOnRequest && travelerCount >= 3);
@@ -122,13 +144,36 @@ export default function Booking() {
   const estimatedTotal = useMemo(
     () => {
       if (estimateRequiresQuote) return null;
-      return selectedTrips.reduce((sum, id) => {
+       const tripTotal = selectedTrips.reduce((sum, id) => {
         const combo = combos.find((item) => item.id === id);
         const tour = tours.find((item) => item.id === id);
         return sum + priceForGroup(combo?.basePrice ?? tour?.price ?? 0, travelerCount);
-      }, 0);
+       }, 0);
+       return tripTotal + (purpleTentSelected ? 95 * travelerCount : 0);
     },
-    [selectedTrips, travelerCount, estimateRequiresQuote],
+    [selectedTrips, travelerCount, estimateRequiresQuote, purpleTentSelected],
+  );
+  const estimatedPerPerson = estimatedTotal == null
+    ? null
+    : Math.ceil(estimatedTotal / travelerCount);
+  const depositPlan = calculateBookingDeposit(estimatedTotal);
+  const refundCalculation = useMemo(() => {
+    const cost = Number(refundTourCost);
+    const hours = Number(refundHoursBeforeStart);
+    return refundTourCost !== '' && refundHoursBeforeStart !== '' && Number.isFinite(cost) && Number.isFinite(hours) && cost >= 0
+      ? calculateRefund(cost, hours)
+      : null;
+  }, [refundTourCost, refundHoursBeforeStart]);
+  const recommendedCombos = stayDays
+    ? combos.filter((combo) => Number.parseInt(combo.duration, 10) <= stayDays)
+    : combos;
+  const durationFitTourIds = useMemo(
+    () => new Set(
+      stayDays
+        ? tours.filter((tour) => Math.ceil(tour.durationHours / 24) <= stayDays).map((tour) => tour.id)
+        : [],
+    ),
+    [stayDays],
   );
 
   const selectedTripLabels = selectedTrips.map((id) => {
@@ -158,6 +203,14 @@ export default function Booking() {
       email: validEmail ? next.email.trim() : undefined,
       travelDates: next.travelDates || undefined,
       numTravelers: next.numTravelers || undefined,
+      exactTravelerCount: next.numTravelers === '11+' && exactTravelerCount
+        ? exactTravelerCount
+        : undefined,
+      guideSelected: effectiveGuideSelected,
+      purpleTentSelected,
+      tours: selectedTrips,
+      adventures: selectedAdventures,
+      notes: notes.trim() || undefined,
       website: website || undefined,
     });
   };
@@ -169,6 +222,7 @@ export default function Booking() {
       !validEmail ||
       !customer.travelDates.includes('→') ||
       !customer.numTravelers
+      || (customer.numTravelers === '11+' && (!exactTravelerCount || exactTravelerCount < 11))
     ) {
       setStepError(t('booking_required_error'));
       return;
@@ -220,6 +274,9 @@ export default function Booking() {
         fullName: customer.fullName.trim(),
         email: customer.email.trim(),
         numTravelers: customer.numTravelers as TravelerCount,
+        exactTravelerCount: customer.numTravelers === '11+' ? Number(exactTravelerCount) : undefined,
+        guideSelected: effectiveGuideSelected,
+        purpleTentSelected,
         travelDates: customer.travelDates,
         tours: selectedTrips,
         adventures: selectedAdventures,
@@ -229,6 +286,14 @@ export default function Booking() {
       {
         onSuccess: (result) => {
           setEmailedCopy(result.customerEmailSent);
+          setBookingNumber(result.bookingNumber ?? '');
+          setManagementToken(result.managementToken ?? '');
+          setSubmittedPricing({
+            total: result.estimatedTotal ?? null,
+            deposit: result.depositAmountUsd ?? null,
+            remaining: result.remainingAmountUsd ?? null,
+            guideCostJd: result.guideCostJd ?? 0,
+          });
           setSubmitted(true);
           sessionStorage.removeItem('booking_draft_token');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -251,6 +316,30 @@ export default function Booking() {
             {emailedCopy ? t('booking_success_body_email') : t('booking_success_body')}
           </p>
           <p className="text-[#7a7060] mb-8">{t('booking_success_detail')}</p>
+          <DriverStatement className="text-sm font-medium text-[#1a1a0f] mb-4" />
+          {bookingNumber && <p className="font-bold text-[#2d5016] mb-6">Booking number: {bookingNumber}</p>}
+          {submittedPricing && (
+            <div className="mb-6 rounded-xl bg-[#faf7f0] p-4 text-left text-sm">
+              {submittedPricing.total == null ? (
+                <p><strong>Custom quote required.</strong> No deposit is requested until staff supplies an exact USD total.</p>
+              ) : (
+                <>
+                  <p><strong>Full USD total:</strong> ${submittedPricing.total}</p>
+                  <p><strong>50% due now:</strong> ${submittedPricing.deposit}</p>
+                  <p><strong>Remaining balance:</strong> ${submittedPricing.remaining}</p>
+                  <p className="mt-2 font-semibold text-[#a04d1c]">Pending and unconfirmed until the deposit is successfully verified.</p>
+                </>
+              )}
+              {submittedPricing.guideCostJd > 0 && (
+                <p className="mt-2">Separate guide charge: {submittedPricing.guideCostJd} JD. It is outside the USD deposit; staff will confirm collection terms.</p>
+              )}
+            </div>
+          )}
+           {bookingNumber && managementToken && (
+             <a href={`/manage-booking?booking=${encodeURIComponent(bookingNumber)}&firstName=${encodeURIComponent(customer.fullName.trim().split(/\s+/)[0] || '')}&token=${encodeURIComponent(managementToken)}`} className="inline-flex mb-5 px-5 py-2 border border-[#2d5016] text-[#2d5016] rounded-full font-semibold">
+               Manage this booking securely
+             </a>
+           )}
           <a
             href={getWhatsAppLink(t('booking_whatsapp_msg_sent'))}
             target="_blank"
@@ -378,7 +467,9 @@ export default function Booking() {
                     </span>
                     <DateRangePicker
                       name="dates"
+                      value={customer.travelDates}
                       placeholder={t('booking_dates_placeholder')}
+                      onRangeDays={setStayDays}
                       onChange={(value) => {
                         updateCustomer('travelDates', value);
                         if (value.includes('→')) persistDraft({ travelDates: value });
@@ -399,8 +490,19 @@ export default function Booking() {
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((count) => (
                         <option key={count} value={String(count)}>{count}</option>
                       ))}
-                      <option value="10+">10+</option>
+                       <option value="11+">11+</option>
                     </select>
+                    {customer.numTravelers === '11+' && (
+                      <input
+                        type="number"
+                        min={11}
+                        max={100}
+                        value={exactTravelerCount}
+                        onChange={(event) => setExactTravelerCount(event.target.value ? Number(event.target.value) : '')}
+                        placeholder="Exact guest count (11–100)"
+                        className="w-full mt-2 px-4 py-3 border border-[#e0d5c5] rounded-lg bg-[#faf7f0]"
+                      />
+                    )}
                   </label>
                 </div>
                 {saveDraft.isSuccess && (
@@ -431,7 +533,12 @@ export default function Booking() {
                     </h2>
                   </div>
                   <div className="grid md:grid-cols-3 gap-3">
-                    {combos.map((combo) => {
+                    {stayDays > 0 && (
+                      <p className="md:col-span-3 text-sm text-[#4a4535]">
+                        Recommended for your {stayDays}-day stay based on tour durations.
+                      </p>
+                    )}
+                    {recommendedCombos.map((combo) => {
                       const active = selectedTrips.includes(combo.id);
                       return (
                         <button
@@ -450,7 +557,7 @@ export default function Booking() {
                             </span>
                             <span className="block text-xs text-[#7a7060] mt-1">{t(combo.subtitleKey)}</span>
                             <span className="block text-xs font-bold text-[#c0622a] mt-2">
-                              {combo.duration} · {t('tour_from')} ${combo.basePrice}
+                               {combo.duration} · {t('tour_from')} ${combo.basePrice} {t('tour_per_person')}
                             </span>
                           </span>
                         </button>
@@ -509,9 +616,14 @@ export default function Booking() {
                                     <span className="min-w-0 flex-1">
                                       <strong className="block text-sm text-[#1a1a0f] truncate">{tour.title}</strong>
                                       <span className="block text-xs text-[#7a7060]">{tour.duration}</span>
+                                       {durationFitTourIds.has(tour.id) && (
+                                         <span className="block text-[11px] font-semibold text-[#2d5016]">
+                                           Recommended for your stay
+                                         </span>
+                                       )}
                                     </span>
                                     <strong className="text-sm text-[#c0622a] shrink-0">
-                                      {t('tour_from')} ${tour.price}
+                                       {t('tour_from')} ${tour.price} {t('tour_per_person')}
                                     </strong>
                                   </label>
                                 );
@@ -524,7 +636,7 @@ export default function Booking() {
                   </div>
                   {stepError && <p className="text-sm text-red-700 mt-4">{stepError}</p>}
                   <div className="mt-6 flex justify-between gap-3">
-                    <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
+                    <button type="button" onClick={() => { persistDraft(); setStep(1); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                       <ChevronLeft size={18} /> {t('booking_back')}
                     </button>
                     <button
@@ -535,6 +647,7 @@ export default function Booking() {
                           return;
                         }
                         setStepError('');
+                         persistDraft();
                         setStep(3);
                       }}
                       className="inline-flex items-center gap-2 px-5 py-3 bg-[#c0622a] text-white font-semibold rounded-full"
@@ -552,6 +665,9 @@ export default function Booking() {
                   {t('booking_section3_title')}
                 </h2>
                 <p className="text-sm text-[#7a7060] mb-6">{t('booking_section3_sub')}</p>
+                <p className="text-sm font-semibold text-[#a04d1c] mb-6">
+                  Activities booked upon arrival to ensure optimal weather and seasonal conditions
+                </p>
                 <div className="space-y-2">
                   {adventureCategories.map((category) => {
                     const categoryAdventures = adventures.filter((item) => item.category === category.id);
@@ -601,6 +717,7 @@ export default function Booking() {
                               <span className="flex items-center gap-1 text-[11px] text-[#7a7060] truncate">
                                 <MapPin size={10} /> {adventure.location} · {adventure.duration}
                               </span>
+                              <span className="block text-[11px] font-semibold text-[#a04d1c]">Inquiry — manual confirmation required</span>
                             </span>
                           </label>
                         );
@@ -611,11 +728,46 @@ export default function Booking() {
                     );
                   })}
                 </div>
+                <div className="mt-6 grid sm:grid-cols-2 gap-3">
+                  <label className={`flex gap-3 rounded-xl border p-4 ${
+                    effectiveGuideSelected ? 'border-[#2d5016] bg-[#2d5016]/5' : 'border-[#e0d5c5]'
+                  }`}>
+                    <input
+                      type="checkbox"
+                      checked={effectiveGuideSelected}
+                      disabled={guideRequired}
+                      onChange={(event) => setGuideSelected(event.target.checked)}
+                      className="mt-1 accent-[#2d5016]"
+                    />
+                    <span>
+                      <strong className="block text-[#1a1a0f]">Licensed tour guide — 120 JD</strong>
+                      <span className="block text-xs text-[#7a7060]">
+                        {guideRequired
+                          ? `Required for ${travelerCount} guests (${Math.ceil(12000 / travelerCount) / 100} JD per person allocated)`
+                          : 'Optional for groups of 1–7 guests'}
+                      </span>
+                    </span>
+                  </label>
+                  <label className={`flex gap-3 rounded-xl border p-4 ${
+                    purpleTentSelected ? 'border-[#2d5016] bg-[#2d5016]/5' : 'border-[#e0d5c5]'
+                  }`}>
+                    <input
+                      type="checkbox"
+                      checked={purpleTentSelected}
+                      onChange={(event) => setPurpleTentSelected(event.target.checked)}
+                      className="mt-1 accent-[#2d5016]"
+                    />
+                    <span>
+                      <strong className="block text-[#1a1a0f]">Purple Tent upgrade</strong>
+                      <span className="block text-xs text-[#7a7060]">$95 USD per person</span>
+                    </span>
+                  </label>
+                </div>
                 <div className="mt-7 flex justify-between gap-3">
-                  <button type="button" onClick={() => setStep(2)} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
+                  <button type="button" onClick={() => { persistDraft(); setStep(2); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                     <ChevronLeft size={18} /> {t('booking_back')}
                   </button>
-                  <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-2 px-5 py-3 bg-[#c0622a] text-white font-semibold rounded-full">
+                  <button type="button" onClick={() => { persistDraft(); setStep(4); }} className="inline-flex items-center gap-2 px-5 py-3 bg-[#c0622a] text-white font-semibold rounded-full">
                     {t('booking_review_booking')} <ChevronRight size={18} />
                   </button>
                 </div>
@@ -637,7 +789,7 @@ export default function Booking() {
                         <div><dt className="font-semibold inline">{t('booking_name_label')}: </dt><dd className="inline">{customer.fullName}</dd></div>
                         <div><dt className="font-semibold inline">{t('booking_email_label')}: </dt><dd className="inline">{customer.email}</dd></div>
                         <div><dt className="font-semibold inline">{t('booking_dates_label')}: </dt><dd className="inline">{customer.travelDates}</dd></div>
-                        <div><dt className="font-semibold inline">{t('booking_travelers_label')}: </dt><dd className="inline">{customer.numTravelers}</dd></div>
+                        <div><dt className="font-semibold inline">{t('booking_travelers_label')}: </dt><dd className="inline">{customer.numTravelers === '11+' ? exactTravelerCount : customer.numTravelers}</dd></div>
                       </dl>
                     </section>
                     <section className="rounded-xl bg-[#faf7f0] p-4">
@@ -653,17 +805,79 @@ export default function Booking() {
                           {selectedAdventureLabels.map((label) => <li key={label}>{label}</li>)}
                         </ul>
                       ) : <p className="text-sm text-[#7a7060]">{t('booking_no_selection')}</p>}
+                      {selectedAdventureLabels.length > 0 && (
+                        <p className="text-xs font-semibold text-[#a04d1c] mt-3">
+                          Booking Upon Arrival — manual confirmation required.
+                        </p>
+                      )}
+                      <p className="text-sm mt-3">
+                        <strong>Guide:</strong>{' '}
+                        {effectiveGuideSelected
+                          ? `120 JD${guideRequired ? ' (mandatory)' : ''}`
+                          : 'Not selected'}
+                      </p>
+                      <p className="text-sm">
+                        <strong>Purple Tent:</strong>{' '}
+                        {purpleTentSelected ? '$95 USD per person' : 'Not selected'}
+                      </p>
                     </section>
                     <section className="rounded-xl bg-[#2d5016] p-4 text-white">
                       <h3 className="font-semibold text-white/80 mb-1">{t('booking_estimated_total')}</h3>
                       <p className="text-3xl font-bold">
-                        {estimatedTotal == null
+                        {estimatedPerPerson == null
                           ? t('booking_quote_required')
-                          : `${customer.numTravelers === '10+' ? `${t('tour_from')} ` : ''}$${estimatedTotal} USD`}
+                          : `$${estimatedPerPerson} USD per person`}
                       </p>
+                      {effectiveGuideSelected && (
+                        <p className="text-sm text-white/90 mt-1">
+                          + {Math.ceil(12000 / travelerCount) / 100} JD per person allocated guide cost
+                        </p>
+                      )}
+                      <p className="text-xs text-white/80 mt-2">
+                        Full USD total: {estimatedTotal == null ? 'to be quoted' : `$${estimatedTotal} USD`}
+                      </p>
+                      {estimatedTotal == null ? (
+                        <p className="text-xs text-white/80 mt-1">No deposit due until staff supplies an exact quote.</p>
+                      ) : (
+                        <>
+                          <p className="text-sm text-white mt-2"><strong>50% due now:</strong> ${depositPlan.depositAmountUsd} USD</p>
+                          <p className="text-sm text-white"><strong>Remaining balance:</strong> ${depositPlan.remainingAmountUsd} USD</p>
+                          <p className="text-xs text-white/80 mt-1">Request remains pending until the deposit is successfully verified.</p>
+                        </>
+                      )}
+                      {effectiveGuideSelected && (
+                        <p className="text-xs text-white/80 mt-2">The separate 120 JD guide charge is outside the USD deposit. Staff will confirm collection timing and method.</p>
+                      )}
                       <p className="text-xs text-white/70 mt-2">{t('booking_estimate_note')}</p>
                     </section>
                   </div>
+                  <DriverStatement className="mt-5 rounded-xl border border-[#e8d5a3] bg-[#faf7f0] p-4 text-sm font-medium text-[#1a1a0f]" />
+                  <section className="mt-5 rounded-xl border border-[#e8d5a3] bg-[#faf7f0] p-4" aria-labelledby="refund-calculator-heading">
+                    <h3 id="refund-calculator-heading" className="font-bold text-[#1a1a0f]">Refund calculator</h3>
+                    <p className="mt-1 text-sm text-[#4a4535]">
+                      {CANCELLATION_POLICY.minimumBooking} (minimum booking condition, not payment or deposit logic).
+                    </p>
+                    <ul className="mt-2 list-disc ps-5 text-sm text-[#4a4535]">
+                      <li>{CANCELLATION_POLICY.moreThanSeventyTwoHours}</li>
+                      <li>{CANCELLATION_POLICY.atOrWithinSeventyTwoHours}</li>
+                    </ul>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      <label className="text-sm font-medium text-[#4a4535]">
+                        Tour cost (USD)
+                        <input value={refundTourCost} onChange={(event) => setRefundTourCost(event.target.value)} type="number" min="0" step="0.01" className="mt-1 w-full rounded-lg border border-[#e0d5c5] bg-white px-3 py-2" />
+                      </label>
+                      <label className="text-sm font-medium text-[#4a4535]">
+                        Hours before tour start
+                        <input value={refundHoursBeforeStart} onChange={(event) => setRefundHoursBeforeStart(event.target.value)} type="number" step="0.01" className="mt-1 w-full rounded-lg border border-[#e0d5c5] bg-white px-3 py-2" />
+                      </label>
+                    </div>
+                    {refundCalculation && (
+                      <p className="mt-4 text-sm font-semibold text-[#1a1a0f]" aria-live="polite">
+                        Refund policy quote: {refundCalculation.refundPercent}% (${refundCalculation.refundAmount.toFixed(2)} USD).
+                      </p>
+                    )}
+                    <p className="mt-2 text-xs text-[#7a7060]">Cancellation remains a request pending staff and payment processing. This quote does not mean money was refunded.</p>
+                  </section>
                   <label className="block mt-5">
                     <span className="block text-sm font-medium text-[#4a4535] mb-1">{t('booking_section4_title')}</span>
                     <textarea
@@ -678,7 +892,7 @@ export default function Booking() {
 
                 <div className="bg-white rounded-2xl shadow-sm p-5 sm:p-7">
                   <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <button type="button" onClick={() => setStep(3)} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
+                    <button type="button" onClick={() => { persistDraft(); setStep(3); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                       <ChevronLeft size={18} /> {t('booking_back')}
                     </button>
                     <button

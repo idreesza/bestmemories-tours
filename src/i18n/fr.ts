@@ -119,7 +119,7 @@ export const fr: Record<keyof typeof en, string> = {
   faq_9_q: "Pouvez-vous organiser l'hébergement?",
   faq_9_a: "Oui — nous pouvons recommander et aider à organiser des hôtels, des camps dans le désert et des maisons d'hôtes dans toutes les destinations pour correspondre à votre budget et vos préférences.",
   faq_10_q: "Quelle est votre politique d'annulation?",
-  faq_10_a: "Annulation gratuite jusqu'à 48 heures avant le circuit. Dans les 48 heures, 50% des frais de circuit s'appliquent. Écrivez-nous sur WhatsApp pour tout changement — nous sommes flexibles.",
+  faq_10_a: "Minimum booking = 60% of tour cost (minimum booking condition, not payment or deposit logic). More than 72 hours before the tour = 50% refund. At or within 72 hours = 0% refund. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   section_contact_title: "Réservez Votre Circuit Aujourd'hui",
   section_contact_sub: "Prêt à découvrir la Jordanie? Contactez-nous et nous répondrons en quelques minutes. Votre aventure commence par un simple message.",

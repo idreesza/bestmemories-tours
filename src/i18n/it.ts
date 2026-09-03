@@ -130,7 +130,7 @@ export const it: Record<keyof typeof en, string> = {
   faq_9_q: "Potete organizzare l'alloggio?",
   faq_9_a: "Sì — possiamo consigliarti e aiutarti a organizzare hotel, campi nel deserto e guesthouse in tutte le destinazioni, in base al tuo budget e alle tue preferenze.",
   faq_10_q: "Qual è la vostra politica di cancellazione?",
-  faq_10_a: "Cancellazione gratuita fino a 48 ore prima del tour. Entro le 48 ore si applica il 50% del costo del tour. Scrivici su WhatsApp per qualsiasi modifica — siamo flessibili.",
+  faq_10_a: "Minimum booking = 60% of tour cost (minimum booking condition, not payment or deposit logic). More than 72 hours before the tour = 50% refund. At or within 72 hours = 0% refund. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   // Contact Section
   section_contact_title: "Prenota il tuo tour oggi",

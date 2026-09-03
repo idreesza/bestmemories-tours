@@ -1,4 +1,5 @@
 import { BUSINESS } from '@/data/business';
+import { CANCELLATION_POLICY } from '@/data/policies';
 
 export interface LegalSection {
   heading: string;
@@ -112,6 +113,7 @@ export const legalPages: LegalPageData[] = [
         heading: 'Bookings & Payment',
         bullets: [
           'Bookings are confirmed by WhatsApp or email once we have agreed the itinerary, date and price.',
+          `${CANCELLATION_POLICY.minimumBooking}. This is a minimum booking condition, not a payment or deposit schedule.`,
           'Prices are quoted in US dollars (USD); payment can also be made in Jordanian dinars (JOD) at the prevailing rate.',
           'Payment is made in cash or by bank transfer as agreed at booking. We never ask for card details through this website.',
           'Entrance fees, meals and other items are included only where the tour page or your quote says so.',
@@ -145,6 +147,14 @@ export const legalPages: LegalPageData[] = [
         ],
       },
       {
+        heading: 'Cancellation & Refunds',
+        bullets: [
+          CANCELLATION_POLICY.moreThanSeventyTwoHours,
+          CANCELLATION_POLICY.atOrWithinSeventyTwoHours,
+          'Every cancellation remains a request pending staff and payment processing. No refund is issued automatically.',
+        ],
+      },
+      {
         heading: 'Liability',
         paragraphs: [
           'We operate with licensed guides, insured vehicles and careful attention to safety. To the extent permitted by Jordanian law, our liability is limited to the value of the services booked with us. We are not liable for losses caused by events beyond our reasonable control, including weather, government action, or the acts of third-party providers such as hotels, camps and boat operators, though we will always assist in resolving any issue.',
@@ -168,18 +178,18 @@ export const legalPages: LegalPageData[] = [
     slug: 'cancellation-policy',
     seoTitle: 'Booking & Cancellation Policy | Best Memories Tours Jordan',
     metaDescription:
-      'Our booking and cancellation terms: free cancellation up to 48 hours before your private Jordan tour, flexible rescheduling and fair refunds.',
+      'Our booking and cancellation terms, including the published refund windows and minimum booking condition for private Jordan tours.',
     h1: 'Booking & Cancellation Policy',
     lastUpdated: 'July 2, 2026',
     intro:
-      'We keep our cancellation terms simple and fair. Plans change — especially when travelling — and we would rather reschedule your tour than see you lose it.',
+      'The refund amount depends on when we receive your cancellation request. More than 72 hours before the tour receives a 50% refund; at or within 72 hours receives 0%.',
     sections: [
       {
-        heading: 'Free Cancellation',
+        heading: 'Cancellation Refunds',
         bullets: [
-          'Day tours: cancel free of charge up to 48 hours before the tour start time.',
-          'Multi-day tours: cancel free of charge up to 7 days before the tour start date.',
-          'Cancellations after these deadlines may incur costs we cannot recover (e.g. pre-paid camps or hotels); we will always minimize these and tell you the exact amount before confirming.',
+          CANCELLATION_POLICY.moreThanSeventyTwoHours,
+          CANCELLATION_POLICY.atOrWithinSeventyTwoHours,
+          'Every cancellation remains a request pending staff and payment processing. No refund is issued automatically.',
         ],
       },
       {
@@ -189,11 +199,11 @@ export const legalPages: LegalPageData[] = [
         ],
       },
       {
-        heading: 'Deposits & Refunds',
+        heading: 'Minimum Booking Condition',
         bullets: [
-          'Most day tours require no deposit — you simply confirm by WhatsApp.',
-          'Multi-day tours may require a deposit to secure camps and hotels; the amount will be agreed at booking.',
-          'Refundable amounts are returned by the same method they were paid, normally within 7 business days.',
+          `${CANCELLATION_POLICY.minimumBooking}.`,
+          'This is a minimum booking condition; it does not describe a payment or deposit schedule.',
+          'Any eligible refund is returned by the same method it was paid, normally within 7 business days after confirmation.',
         ],
       },
       {

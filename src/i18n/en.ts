@@ -116,7 +116,7 @@ export const en = {
   faq_3_q: "How do I book a tour?",
   faq_3_a: "The easiest way is WhatsApp — message us and we respond within minutes. You can also call or email. Full payment details are provided at confirmation.",
   faq_4_q: "Do you offer airport transfers?",
-  faq_4_a: "Yes — we provide comfortable private airport transfers from Queen Alia International Airport to Amman hotels and vice versa. Available 24/7.",
+  faq_4_a: "Yes — we provide comfortable private airport transfers from Queen Alia International Airport to Amman hotels and vice versa. Please contact us during our published contact hours.",
   faq_5_q: "Can I customize the itinerary?",
   faq_5_a: "Absolutely. Every tour can be adjusted — timing, pace, extra stops, dietary requirements. Just tell us what you need and we'll make it happen.",
   faq_6_q: "What languages do your guides speak?",
@@ -128,7 +128,7 @@ export const en = {
   faq_9_q: "Can you arrange accommodation?",
   faq_9_a: "Yes — we can recommend and help arrange hotels, desert camps, and guesthouses at all destinations to suit your budget and preferences.",
   faq_10_q: "What is your cancellation policy?",
-  faq_10_a: "Free cancellation up to 48 hours before the tour. Within 48 hours, 50% of the tour fee applies. WhatsApp us for any changes — we're flexible.",
+  faq_10_a: "Minimum booking = 60% of tour cost (a minimum booking condition, not payment or deposit logic). More than 72 hours before the tour = 50% refund. At or within 72 hours = 0% refund. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   // Contact Section
   section_contact_title: "Book Your Tour Today",
@@ -136,7 +136,7 @@ export const en = {
   contact_whatsapp_label: "WhatsApp",
   contact_whatsapp_note: "Fastest response — Usually within 5 minutes",
   contact_phone_label: "Phone",
-  contact_phone_note: "Available 8am–10pm Jordan time",
+  contact_phone_note: "See our published contact hours",
   contact_email_label: "Email",
   contact_email_note: "Response within 2 hours",
   contact_location_label: "Location",

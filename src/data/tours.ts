@@ -398,7 +398,7 @@ export const tours: Tour[] = [
       'Jeep Tour in Wadi Rum: $30 per person',
       'Bubble Tent upgrade: $95 per person',
       'Regular Tent: $45 per person',
-      'Optional guide (under 8 guests): 120 JD — over 8 guests: guide is mandatory',
+      'Optional guide (under 8 guests): 120 JD — for 8 or more guests, a guide is mandatory',
     ],
     whatsappMessage: "Hi! I'm interested in the Complete Jordan 4-Day tour",
     popular: true,

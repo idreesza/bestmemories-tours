@@ -15,14 +15,37 @@ const CONFIG_TTL_MS = 60 * 60 * 1000;
 
 async function getOidcConfig(): Promise<client.Configuration> {
   if (!oidcConfig || Date.now() - oidcConfigFetchedAt > CONFIG_TTL_MS) {
-    oidcConfig = await client.discovery(new URL(env.issuerUrl), env.replId);
+    oidcConfig = await client.discovery(new URL(env.issuerUrl), env.oidcClientId);
     oidcConfigFetchedAt = Date.now();
   }
   return oidcConfig;
 }
 
 function getRequestHost(c: Context): string {
-  return c.req.header("x-forwarded-host") || c.req.header("host") || "";
+  if (env.trustProxyHeaders) {
+    const forwardedHost = c.req.header("x-forwarded-host");
+    if (forwardedHost) return forwardedHost;
+  }
+  return c.req.header("host") || "";
+}
+
+function getRequestOrigin(c: Context): string {
+  if (env.publicAppOrigin) return env.publicAppOrigin;
+
+  const requestUrl = new URL(c.req.url);
+  if (!env.trustProxyHeaders) return requestUrl.origin;
+
+  const protocol = c.req.header("x-forwarded-proto")?.split(",")[0]?.trim();
+  const host = getRequestHost(c);
+  if ((protocol !== "http" && protocol !== "https") || !host) {
+    return requestUrl.origin;
+  }
+
+  try {
+    return new URL(`${protocol}://${host}`).origin;
+  } catch {
+    return requestUrl.origin;
+  }
 }
 
 const VERIFIER_COOKIE = "oidc_verifier";
@@ -31,8 +54,7 @@ const STATE_COOKIE = "oidc_state";
 export function createLoginHandler() {
   return async (c: Context) => {
     const config = await getOidcConfig();
-    const host = getRequestHost(c);
-    const redirectUri = `https://${host}${Paths.oauthCallback}`;
+    const redirectUri = `${getRequestOrigin(c)}${Paths.oauthCallback}`;
 
     const codeVerifier = client.randomPKCECodeVerifier();
     const codeChallenge =
@@ -71,10 +93,9 @@ export function createOAuthCallbackHandler() {
 
     try {
       const config = await getOidcConfig();
-      const host = getRequestHost(c);
       const url = new URL(c.req.url);
       const currentUrl = new URL(
-        `https://${host}${Paths.oauthCallback}${url.search}`,
+        `${getRequestOrigin(c)}${Paths.oauthCallback}${url.search}`,
       );
 
       const tokens = await client.authorizationCodeGrant(config, currentUrl, {
@@ -103,7 +124,7 @@ export function createOAuthCallbackHandler() {
 
       const token = await signSessionToken({
         unionId: claims.sub,
-        clientId: env.replId,
+        clientId: env.oidcClientId,
       });
 
       const cookieOpts = getSessionCookieOptions(c.req.raw.headers);

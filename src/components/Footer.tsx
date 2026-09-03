@@ -3,6 +3,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { getDestinationDetailById } from '@/data/destination-details';
+import ContactHours from '@/components/ContactHours';
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -132,6 +133,9 @@ export default function Footer() {
               <li className="flex items-start gap-2 text-[#c9b47a] text-sm">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 Amman, Jordan
+              </li>
+              <li className="text-[#c9b47a]">
+                <ContactHours />
               </li>
             </ul>
           </div>

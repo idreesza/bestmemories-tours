@@ -10,7 +10,7 @@ export const BUSINESS = {
   city: 'Amman',
   country: 'Jordan',
   countryCode: 'JO',
-  openingHours: 'Mo-Su 08:00-22:00',
+  openingHours: 'Mo-Su 01:00-14:00,17:30-22:00',
   sameAs: [
     'https://www.tripadvisor.com/Attraction_Review-g293986-d26456508-Reviews-Best_Memories_Tour_Guides_and_Drivers-Amman_Amman_Governorate.html',
     'https://maps.google.com/?cid=18175275683528544661',

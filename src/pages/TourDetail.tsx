@@ -4,6 +4,7 @@ import { tours, getWhatsAppLink } from '@/data/tours';
 import { getTourDetailBySlug, tourDetails } from '@/data/tour-details';
 import NotFound from '@/pages/NotFound';
 import { Clock, Tag, ChevronDown, ChevronRight, Check, X, ArrowLeft } from 'lucide-react';
+import DriverStatement from '@/components/DriverStatement';
 
 export default function TourDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -65,6 +66,7 @@ export default function TourDetail() {
             {detail.longDescription.map((p, i) => (
               <p key={i} className="text-[#4a4535] leading-relaxed mb-4">{p}</p>
             ))}
+            <DriverStatement className="rounded-lg border-s-4 border-[#2d5016] bg-white px-4 py-3 text-sm font-medium text-[#1a1a0f] mb-6" />
 
             {/* Highlights / Itinerary */}
             <h2 className="text-2xl font-bold text-[#1a1a0f] mt-10 mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -162,7 +164,7 @@ export default function TourDetail() {
                 Book on WhatsApp
               </a>
               <p className="text-xs text-[#7a7060] text-center mt-3">
-                Instant reply · Free cancellation up to 48h
+                Contact us during published contact hours
               </p>
             </div>
           </aside>

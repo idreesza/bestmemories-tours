@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, getWhatsAppLink } from '@/data/tours';
 import { trpc } from '@/providers/trpc';
-import { MessageCircle, Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
+import { MessageCircle, Phone, Mail, MapPin, Send } from 'lucide-react';
+import ContactHoursWithIcon from '@/components/ContactHours';
+import DriverStatement from '@/components/DriverStatement';
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -132,17 +134,10 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm">
-                  <div className="w-12 h-12 rounded-full bg-[#2d5016] flex items-center justify-center shrink-0">
-                    <Clock size={22} className="text-[#e8d5a3]" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-[#1a1a0f]">Office Hours</p>
-                    <p className="text-[#4a4535]">Sunday — Saturday</p>
-                    <p className="text-[#7a7060] text-sm">8:00 AM — 10:00 PM (Jordan Time)</p>
-                    <p className="text-[#25d366] text-sm font-medium mt-1">WhatsApp available 24/7</p>
-                  </div>
+                <div className="p-5 bg-white rounded-xl shadow-sm text-[#4a4535]">
+                  <ContactHoursWithIcon />
                 </div>
+                <DriverStatement className="text-sm text-[#4a4535] px-1" />
               </div>
             </div>
 

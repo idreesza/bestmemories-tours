@@ -130,7 +130,7 @@ export const zh: Record<keyof typeof en, string> = {
   faq_9_q: "你们能安排住宿吗？",
   faq_9_a: "可以——我们可以在所有目的地为您推荐并协助安排酒店、沙漠营地和家庭旅馆，以满足您的预算和偏好。",
   faq_10_q: "你们的取消政策是怎样的？",
-  faq_10_a: "行程开始前 48 小时以上可免费取消。48 小时以内取消需收取行程费用的 50%。如需任何变更，请通过 WhatsApp 联系我们——我们很灵活。",
+  faq_10_a: "Minimum booking = 60% of tour cost (minimum booking condition, not payment or deposit logic). More than 72 hours before the tour = 50% refund. At or within 72 hours = 0% refund. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   // Contact Section
   section_contact_title: "立即预订您的行程",

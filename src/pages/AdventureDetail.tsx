@@ -244,6 +244,9 @@ export default function AdventureDetail() {
                 <p className="text-[#7a7060] text-sm mb-4">
                   {t('adv_interested_body')}
                 </p>
+                <p className="text-[#7a7060] text-xs mb-4">
+                  Activities booked upon arrival to ensure optimal weather and seasonal conditions
+                </p>
                 <a
                   href={`https://wa.me/962796544443?text=Hi! I'm interested in ${encodeURIComponent(adv.title)} in Jordan. Can you recommend a good operator?`}
                   target="_blank"

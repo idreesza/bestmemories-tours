@@ -5,57 +5,20 @@ import { trpc } from '@/providers/trpc';
 import { getWhatsAppLink } from '@/data/tours';
 import { tours } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
-import { Filter, Star, MapPin, X, UtensilsCrossed } from 'lucide-react';
-import type { CulinaryExperience } from '@db/schema';
-import { culinarySeedData } from '@db/culinary-seed';
-
-function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
-  return (
-    <span className="inline-flex items-center gap-0.5">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star
-          key={i}
-          size={size}
-          className={
-            rating >= i - 0.25
-              ? 'fill-[#c0622a] text-[#c0622a]'
-              : rating >= i - 0.75
-                ? 'fill-[#c0622a]/50 text-[#c0622a]'
-                : 'text-[#e0d5c5]'
-          }
-        />
-      ))}
-    </span>
-  );
+import { Filter, MapPin, X, UtensilsCrossed } from 'lucide-react';
+interface PublicCulinaryExperience {
+  id: number;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  city: string;
+  dishName: string;
+  dishCategory: string;
+  originCountry: string;
+  priceRange: string;
+  relatedTourId: string | null;
 }
-
-/**
- * Static fallback mirroring the database seed. It lets build-time prerendering
- * emit real, indexable experience cards instead of a loading skeleton, and it
- * doubles as instant first-paint content until the live query resolves.
- */
-const seedFallback: CulinaryExperience[] = culinarySeedData
-  .map((d, i) => ({
-    id: i + 1,
-    slug: d.slug,
-    name: d.name,
-    description: d.description,
-    image: d.image,
-    city: d.city,
-    dishName: d.dishName,
-    dishCategory: d.dishCategory,
-    originCountry: d.originCountry,
-    restaurantName: d.restaurantName,
-    restaurantRating: d.restaurantRating,
-    reviewCount: d.reviewCount ?? 0,
-    priceRange: d.priceRange,
-    address: d.address,
-    latitude: d.latitude ?? null,
-    longitude: d.longitude ?? null,
-    relatedTourId: d.relatedTourId ?? null,
-    createdAt: new Date(0),
-  }))
-  .sort((a, b) => b.restaurantRating - a.restaurantRating);
 
 export default function CulinaryExperiences() {
   const { t } = useTranslation();
@@ -64,8 +27,7 @@ export default function CulinaryExperiences() {
   const [city, setCity] = useState('all');
   const [dish, setDish] = useState('all');
   const [origin, setOrigin] = useState('all');
-  const [minRating, setMinRating] = useState(0);
-  const [selected, setSelected] = useState<CulinaryExperience | null>(null);
+  const [selected, setSelected] = useState<PublicCulinaryExperience | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = selected ? 'hidden' : '';
@@ -84,7 +46,7 @@ export default function CulinaryExperiences() {
   }, [selected]);
 
   const all = useMemo(
-    () => (experiences as CulinaryExperience[] | undefined) ?? seedFallback,
+    () => (experiences as PublicCulinaryExperience[] | undefined) ?? [],
     [experiences],
   );
 
@@ -98,18 +60,16 @@ export default function CulinaryExperiences() {
         (e) =>
           (city === 'all' || e.city === city) &&
           (dish === 'all' || e.dishName === dish) &&
-          (origin === 'all' || e.originCountry === origin) &&
-          e.restaurantRating >= minRating,
+          (origin === 'all' || e.originCountry === origin),
       ),
-    [all, city, dish, origin, minRating],
+    [all, city, dish, origin],
   );
 
-  const hasFilters = city !== 'all' || dish !== 'all' || origin !== 'all' || minRating > 0;
+  const hasFilters = city !== 'all' || dish !== 'all' || origin !== 'all';
   const clearFilters = () => {
     setCity('all');
     setDish('all');
     setOrigin('all');
-    setMinRating(0);
   };
 
   const selectClass =
@@ -175,27 +135,6 @@ export default function CulinaryExperiences() {
               ))}
             </select>
 
-            <div className="flex items-center gap-1.5">
-              <span className="text-[#7a7060] text-sm">{t('culinary_filter_rating')}:</span>
-              {[
-                { v: 0, label: t('culinary_any') },
-                { v: 4, label: '4+ ★' },
-                { v: 4.5, label: '4.5+ ★' },
-              ].map((r) => (
-                <button
-                  key={r.v}
-                  onClick={() => setMinRating(r.v)}
-                  className={`px-3 py-1.5 text-sm font-medium rounded-full transition-colors ${
-                    minRating === r.v
-                      ? 'bg-[#2d5016] text-white'
-                      : 'bg-[#faf7f0] text-[#7a7060] hover:bg-[#e8d5a3]'
-                  }`}
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-
             {hasFilters && (
               <button
                 onClick={clearFilters}
@@ -234,7 +173,7 @@ export default function CulinaryExperiences() {
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src={exp.image}
-                    alt={exp.name}
+                    alt={`${exp.dishName} culinary experience in ${exp.city}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -257,12 +196,7 @@ export default function CulinaryExperiences() {
                   </h3>
                   <p className="text-[#7a7060] text-sm mb-4 line-clamp-2">{exp.description}</p>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-[#e8d5a3]">
-                    <div className="flex items-center gap-2">
-                      <Stars rating={exp.restaurantRating} />
-                      <span className="text-sm font-bold text-[#1a1a0f]">{exp.restaurantRating.toFixed(1)}</span>
-                      <span className="text-xs text-[#7a7060]">({exp.reviewCount.toLocaleString()})</span>
-                    </div>
+                  <div className="flex items-center justify-end pt-3 border-t border-[#e8d5a3]">
                     <span className="text-sm font-semibold text-[#2d5016]">{exp.priceRange}</span>
                   </div>
 
@@ -302,7 +236,7 @@ export default function CulinaryExperiences() {
             aria-label={selected.name}
           >
             <div className="relative h-64 sm:h-72">
-              <img src={selected.image} alt={selected.name} className="w-full h-full object-cover" />
+              <img src={selected.image} alt={`${selected.dishName} culinary experience in ${selected.city}`} className="w-full h-full object-cover" />
               <button
                 onClick={() => setSelected(null)}
                 className="absolute top-3 right-3 p-2 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors"
@@ -334,37 +268,13 @@ export default function CulinaryExperiences() {
               >
                 {selected.name}
               </h2>
-              <p className="text-[#a04d1c] font-semibold text-sm mb-4">{selected.restaurantName}</p>
-
-              {/* Rating breakdown */}
-              <div className="flex items-center gap-3 p-4 bg-[#faf7f0] rounded-xl mb-4">
-                <span className="text-3xl font-bold text-[#1a1a0f]">
-                  {selected.restaurantRating.toFixed(1)}
-                </span>
-                <div>
-                  <Stars rating={selected.restaurantRating} size={18} />
-                  <p className="text-xs text-[#7a7060] mt-0.5">
-                    {selected.reviewCount.toLocaleString()} {t('culinary_reviews')} · {selected.priceRange}
-                  </p>
-                </div>
-              </div>
+              <p className="text-[#a04d1c] font-semibold text-sm mb-4">Local specialty venue · {selected.priceRange}</p>
 
               <p className="text-[#4a4535] text-sm leading-relaxed mb-4">{selected.description}</p>
 
               <div className="flex items-start gap-2 text-sm text-[#7a7060] mb-4">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-[#2d5016]" />
-                {selected.latitude && selected.longitude ? (
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${selected.latitude},${selected.longitude}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#c0622a] underline underline-offset-2"
-                  >
-                    {selected.address}
-                  </a>
-                ) : (
-                  <span>{selected.address}</span>
-                )}
+                <span>Selected local venue in {selected.city}; exact venue details are shared after inquiry.</span>
               </div>
 
               {relatedTour && (
@@ -387,13 +297,13 @@ export default function CulinaryExperiences() {
 
               <a
                 href={getWhatsAppLink(
-                  `Hi! I would like to book the culinary experience "${selected.name}" (${selected.restaurantName}, ${selected.city}). Can you help me arrange it?`,
+                  `Hi! I would like to inquire about the ${selected.dishName} culinary experience in ${selected.city}. Can you help me arrange it?`,
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full py-3 bg-[#25d366] text-[#0b3d2a] text-center font-semibold rounded-full hover:bg-[#1da851] transition-colors"
               >
-                {t('culinary_book')}
+                  Inquire about this experience
               </a>
             </div>
           </div>

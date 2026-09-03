@@ -3,6 +3,7 @@ import { createRouter, publicQuery } from "./middleware";
 import { getDb } from "./queries/connection";
 import { culinaryExperiences } from "@db/schema";
 import { culinarySeedData } from "@db/culinary-seed";
+import { toPublicCulinaryExperience } from "./culinary-public";
 
 let seeded = false;
 
@@ -26,9 +27,10 @@ export const culinaryRouter = createRouter({
   list: publicQuery.query(async () => {
     await ensureSeeded();
     const db = getDb();
-    return db
+    const experiences = await db
       .select()
       .from(culinaryExperiences)
       .orderBy(desc(culinaryExperiences.restaurantRating));
+    return experiences.map(toPublicCulinaryExperience);
   }),
 });

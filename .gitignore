@@ -14,6 +14,9 @@ node_modules/
 *.sqlite
 *.sqlite3
 db/migrations/*.sql
+!db/migrations/0001_phase1_booking_foundation.sql
+!db/migrations/0000_baseline.sql
+!db/migrations/0002_manage_booking_safety.sql
 
 # TypeScript cache
 *.tsbuildinfo

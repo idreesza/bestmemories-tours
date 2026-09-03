@@ -4,6 +4,7 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 import { getFaqCategories } from '@/data/faqs';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getLocalizedPath } from '@/i18n';
+import ContactHours from '@/components/ContactHours';
 
 export default function Faq() {
   const { t, lang } = useTranslation();
@@ -50,6 +51,12 @@ export default function Faq() {
       {/* FAQ sections */}
       <div className="bg-[#faf7f0] py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <section className="rounded-xl border border-[#e8d5a3] bg-white p-5 sm:p-6">
+            <h2 className="text-2xl font-bold text-[#1a1a0f] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Contact hours
+            </h2>
+            <ContactHours className="text-[#4a4535]" />
+          </section>
           {faqCategories.map((cat) => (
             <section key={cat.id} id={cat.id} className="scroll-mt-36">
               <h2

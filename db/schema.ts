@@ -21,11 +21,38 @@ export const inquiryStatusEnum = pgEnum("inquiry_status", [
   "pending",
   "responded",
   "confirmed",
+  "cancellation_requested",
   "cancelled",
 ]);
 export const contactStatusEnum = pgEnum("contact_status", [
   "pending",
   "responded",
+]);
+export const paymentStatusEnum = pgEnum("payment_status", [
+  "not_requested",
+  "deposit_pending",
+  "deposit_paid",
+  "paid",
+  "refunded",
+  "partially_refunded",
+]);
+export const adventureConfirmationStatusEnum = pgEnum("adventure_confirmation_status", [
+  "not_applicable",
+  "pending_manual_confirmation",
+  "confirmed",
+  "unavailable",
+]);
+export const amendmentStatusEnum = pgEnum("amendment_status", [
+  "none",
+  "requested",
+  "under_review",
+  "approved",
+  "rejected",
+]);
+export const cancellationStatusEnum = pgEnum("cancellation_status", [
+  "none",
+  "cancellation_requested",
+  "cancelled",
 ]);
 
 export const users = pgTable("users", {
@@ -92,6 +119,31 @@ export const bookingRequests = pgTable("booking_requests", {
   adventures: text("adventures"),
   notes: text("notes"),
   estimatedTotal: integer("estimatedTotal"),
+  bookingNumber: varchar("bookingNumber", { length: 32 }).unique(),
+  exactTravelerCount: integer("exactTravelerCount"),
+  guideSelected: boolean("guideSelected").default(false).notNull(),
+  guideRequired: boolean("guideRequired").default(false).notNull(),
+  guideCostJd: integer("guideCostJd").default(0).notNull(),
+  purpleTentSelected: boolean("purpleTentSelected").default(false).notNull(),
+  purpleTentCostUsd: integer("purpleTentCostUsd").default(0).notNull(),
+  toursTotalUsd: integer("toursTotalUsd"),
+  depositAmountUsd: integer("depositAmountUsd"),
+  paymentStatus: paymentStatusEnum("paymentStatus").default("not_requested").notNull(),
+  paymentReference: varchar("paymentReference", { length: 255 }),
+  adventureConfirmationStatus: adventureConfirmationStatusEnum("adventureConfirmationStatus")
+    .default("not_applicable")
+    .notNull(),
+  cancelledAt: timestamp("cancelledAt"),
+  cancellationReason: text("cancellationReason"),
+  refundAmountUsd: integer("refundAmountUsd"),
+  refundedAt: timestamp("refundedAt"),
+  managementTokenHash: varchar("managementTokenHash", { length: 64 }).unique(),
+  amendmentStatus: amendmentStatusEnum("amendmentStatus").default("none").notNull(),
+  amendmentRequestedAt: timestamp("amendmentRequestedAt"),
+  amendmentRequest: text("amendmentRequest"),
+  amendmentReviewNote: text("amendmentReviewNote"),
+  cancellationStatus: cancellationStatusEnum("cancellationStatus").default("none").notNull(),
+  cancellationRequestedAt: timestamp("cancellationRequestedAt"),
   status: inquiryStatusEnum("status").default("pending").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt")
