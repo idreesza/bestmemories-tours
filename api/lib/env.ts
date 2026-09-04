@@ -63,9 +63,10 @@ export const env = {
   sessionSecret: required("SESSION_SECRET"),
   publicAppOrigin: getPublicAppOrigin(),
   trustProxyHeaders: process.env.TRUST_PROXY_HEADERS === "true",
+  authEnabled: Boolean(process.env.OIDC_CLIENT_ID || process.env.REPL_ID),
   // OIDC_* makes the deployment portable; the REPL_* names preserve the
   // existing Replit Auth configuration while the app remains hosted there.
-  oidcClientId: process.env.OIDC_CLIENT_ID ?? required("REPL_ID"),
+  oidcClientId: process.env.OIDC_CLIENT_ID ?? process.env.REPL_ID ?? "",
   issuerUrl:
     process.env.OIDC_ISSUER_URL ??
     process.env.ISSUER_URL ??

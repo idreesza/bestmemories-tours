@@ -14,6 +14,9 @@ let oidcConfigFetchedAt = 0;
 const CONFIG_TTL_MS = 60 * 60 * 1000;
 
 async function getOidcConfig(): Promise<client.Configuration> {
+  if (!env.authEnabled || !env.oidcClientId) {
+    throw Errors.forbidden("Authentication is disabled.");
+  }
   if (!oidcConfig || Date.now() - oidcConfigFetchedAt > CONFIG_TTL_MS) {
     oidcConfig = await client.discovery(new URL(env.issuerUrl), env.oidcClientId);
     oidcConfigFetchedAt = Date.now();
@@ -53,6 +56,9 @@ const STATE_COOKIE = "oidc_state";
 
 export function createLoginHandler() {
   return async (c: Context) => {
+    if (!env.authEnabled) {
+      return c.json({ error: "Authentication is disabled." }, 404);
+    }
     const config = await getOidcConfig();
     const redirectUri = `${getRequestOrigin(c)}${Paths.oauthCallback}`;
 
@@ -80,6 +86,9 @@ export function createLoginHandler() {
 
 export function createOAuthCallbackHandler() {
   return async (c: Context) => {
+    if (!env.authEnabled) {
+      return c.json({ error: "Authentication is disabled." }, 404);
+    }
     const error = c.req.query("error");
     if (error) {
       return c.redirect("/", 302);
@@ -144,6 +153,7 @@ export function createOAuthCallbackHandler() {
 }
 
 export async function authenticateRequest(headers: Headers) {
+  if (!env.authEnabled) return undefined;
   const cookies = cookie.parse(headers.get("cookie") || "");
   const token = cookies[Session.cookieName];
   if (!token) {

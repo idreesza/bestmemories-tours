@@ -3,7 +3,7 @@
 ## Hosting decision and prerequisites
 
 This is a Node.js server application, not a static site: the Hono/tRPC API,
-PostgreSQL access, session signing, OIDC authentication, and Resend calls run
+PostgreSQL access, session signing, optional OIDC authentication, and Resend calls run
 at request time. **Hostinger static hosting or shared hosting that only serves
 files cannot run it.** Select a Hostinger plan with managed Node.js support
 that can run a persistent process and configure environment variables, or a
@@ -19,10 +19,11 @@ Before migration, obtain:
 - A managed PostgreSQL instance (Hostinger if available, or external) with a
   dedicated least-privilege application role, database, TLS enabled, backups,
   connection host/port, and IP/network access from the app.
-- An OIDC provider usable from Hostinger. Replit Auth settings are retained for
-  the current deployment, but Replit connector credentials are not portable.
-  Register `https://YOUR_DOMAIN/api/oauth/callback` (and staging equivalent)
-  at the chosen provider.
+- If account sign-in is needed, an OIDC provider usable from Hostinger. Replit
+  Auth settings are retained for the current deployment, but Replit connector
+  credentials are not portable. To disable sign-in, omit `OIDC_CLIENT_ID` and
+  `REPL_ID`. To enable it, register `https://YOUR_DOMAIN/api/oauth/callback`
+  (and the staging equivalent) at the chosen provider.
 - A Resend account/API key and verified `bestmemories.tours` sending domain.
   Add the Resend DNS records exactly as Resend shows (typically SPF/DKIM; do
   not invent or replace existing SPF records).
@@ -50,6 +51,10 @@ The supplied Dockerfile is portable Node 20 Alpine, contains no Replit
 proxy/mirror setting or `.env`, and runs the final process as the unprivileged
 `node` user with root-owned read-only application files. It exposes 3000.
 
+For Hostinger's managed Node.js deployment form, use `scripts/start-production.mjs`
+as the entry file. Do not use `dist/index.js`; the production server bundle is
+generated as `dist/boot.js` and the startup script imports it after the build.
+
 ## Environment inventory
 
 Set values in the host's secret/environment manager, never in committed files
@@ -64,8 +69,8 @@ or build arguments.
 | `TRUST_PROXY_HEADERS` | no (default false) | Set `true` only for an explicitly trusted proxy; production callbacks still use `PUBLIC_APP_URL`. |
 | `DATABASE_URL` | yes | TLS PostgreSQL connection URL. |
 | `SESSION_SECRET` | yes | Long, random private JWT signing secret; preserve it during cutover to retain sessions. |
-| `OIDC_ISSUER_URL` | Hostinger | OIDC issuer/discovery URL. |
-| `OIDC_CLIENT_ID` | Hostinger | Registered OIDC client ID. |
+| `OIDC_ISSUER_URL` | optional | OIDC issuer/discovery URL when sign-in is enabled. |
+| `OIDC_CLIENT_ID` | optional | Registered OIDC client ID; omit to disable sign-in. |
 | `OWNER_UNION_ID` | optional | OIDC subject that is an administrator. |
 | `RESEND_API_KEY` | yes for email | Resend API credential. |
 | `REPL_ID`, `ISSUER_URL` | Replit only | Existing Replit Auth compatibility fallback. |
@@ -113,12 +118,12 @@ development, not a production endpoint. No `/home/runner/workspace` paths or
 Replit development domains are used in application runtime paths.
 
 The Replit-specific OIDC file and Resend connector fallback remain to avoid
-breaking the active Replit deployment. Portable `OIDC_*` values and
-`RESEND_API_KEY` take precedence for Hostinger; configuring them is required
-before moving. The Dockerfile no longer has Replit network proxy, registry, or
-environment-file assumptions. OIDC callback construction now requires the
-validated configured production origin and only considers forwarded headers
-when `TRUST_PROXY_HEADERS=true`.
+breaking the active Replit deployment. Portable `OIDC_*` values take precedence
+when sign-in is enabled; omitting both client ID variables disables sign-in.
+`RESEND_API_KEY` is required for Hostinger email delivery. The Dockerfile no
+longer has Replit network proxy, registry, or environment-file assumptions.
+OIDC callback construction requires the validated configured production origin
+and only considers forwarded headers when `TRUST_PROXY_HEADERS=true`.
 
 ## Database export and restore
 
