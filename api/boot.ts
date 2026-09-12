@@ -28,13 +28,19 @@ app.use("*", async (c, next) => {
 
 app.use("*", async (c, next) => {
   await next();
-  c.res.headers.set("X-Content-Type-Options", "nosniff");
-  c.res.headers.set("X-Frame-Options", "SAMEORIGIN");
-  c.res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  c.res.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  const headers = new Headers(c.res.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   if (env.isProduction) {
-    c.res.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   }
+  c.res = new Response(c.res.body, {
+    status: c.res.status,
+    statusText: c.res.statusText,
+    headers,
+  });
 });
 app.use("*", clerkProxyMiddleware);
 app.use(bodyLimit({ maxSize: 50 * 1024 * 1024 }));

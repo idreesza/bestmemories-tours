@@ -5,6 +5,7 @@ import { trpc } from '@/providers/trpc';
 import { getWhatsAppLink } from '@/data/tours';
 import { tours } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
+import { pageIntroductions } from '@/data/page-introductions';
 import { Filter, MapPin, X, UtensilsCrossed } from 'lucide-react';
 interface PublicCulinaryExperience {
   id: number;
@@ -21,7 +22,7 @@ interface PublicCulinaryExperience {
 }
 
 export default function CulinaryExperiences() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const { data: experiences } = trpc.culinary.list.useQuery();
 
   const [city, setCity] = useState('all');
@@ -102,6 +103,12 @@ export default function CulinaryExperiences() {
             {t('culinary_hero_title')}
           </h1>
           <p className="text-white/80 mt-4 max-w-2xl mx-auto">{t('culinary_hero_sub')}</p>
+        </div>
+      </section>
+
+      <section className="bg-white border-b border-[#e8d5a3]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <p className="text-[#4a4535] leading-7">{pageIntroductions[lang].culinary}</p>
         </div>
       </section>
 

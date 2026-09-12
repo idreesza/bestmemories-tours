@@ -3,3 +3,4 @@
 - [SEO / prerender architecture](seo-prerender-architecture.md) — no client-side meta system; every new page needs an SeoRoute entry; verify crawler HTML in dist/, not the dev server.
 - [RTL-safe honeypots](rtl-safe-honeypots.md) — far-left hidden fields can shift the initial RTL viewport into blank space; hide them in-place instead.
 - [Clerk on Hono](clerk-hono-auth.md) — adapt Clerk request verification with @clerk/backend; Express middleware is not a Hono drop-in.
+- [Immutable proxy response headers](immutable-proxy-response-headers.md) — clone response headers before adding middleware headers to fetch-proxied responses.

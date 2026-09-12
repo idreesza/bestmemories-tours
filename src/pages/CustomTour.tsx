@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { destinations } from '@/data/destinations';
 import { getWhatsAppLink } from '@/data/tours';
+import { pageIntroductions } from '@/data/page-introductions';
 import { Check, Send, MessageCircle, MapPin, Users, Calendar, DollarSign, Compass } from 'lucide-react';
 
 const tourStyles = [
@@ -19,7 +20,7 @@ const budgetRanges = [
 ];
 
 export default function CustomTour() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [selectedDests, setSelectedDests] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
@@ -101,6 +102,9 @@ export default function CustomTour() {
       {/* Form */}
       <section className="py-16 bg-[#faf7f0]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="mb-10 rounded-2xl border border-[#e8d5a3] bg-white p-5 sm:p-6 text-[#4a4535] leading-7">
+            {pageIntroductions[lang].custom}
+          </p>
           <form onSubmit={handleSubmit} className="space-y-10">
             {/* Personal Info */}
             <div className="bg-white rounded-2xl p-6 sm:p-8">

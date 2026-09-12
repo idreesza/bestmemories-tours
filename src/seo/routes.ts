@@ -364,10 +364,7 @@ const tourRoutes: SeoRoute[] = tourDetails.flatMap((detail) => {
             url: pageUrl,
           },
           provider: {
-            '@type': 'TouristInformationCenter',
             '@id': `${B}/#business`,
-            name: BUSINESS.name,
-            url: `${B}/`,
           },
           aggregateRating: AGGREGATE_RATING,
         },

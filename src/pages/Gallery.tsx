@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { galleryImages } from '@/data/gallery';
+import { pageIntroductions } from '@/data/page-introductions';
 import { X, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 
 const categories = [
@@ -13,7 +14,7 @@ const categories = [
 ];
 
 export default function Gallery() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [activeCategory, setActiveCategory] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -63,6 +64,12 @@ export default function Gallery() {
           <p className="text-white/80 mt-4 max-w-2xl mx-auto">
             {t('page_gallery_sub')}
           </p>
+        </div>
+      </section>
+
+      <section className="bg-white border-b border-[#e8d5a3]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <p className="text-[#4a4535] leading-7">{pageIntroductions[lang].gallery}</p>
         </div>
       </section>
 

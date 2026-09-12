@@ -6,6 +6,7 @@ import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import { trpc } from '@/providers/trpc';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
+import { pageIntroductions } from '@/data/page-introductions';
 import type { TranslationKey } from '@/i18n';
 import DriverStatement from '@/components/DriverStatement';
 import { CANCELLATION_POLICY, PAYMENT_POLICY } from '@/data/policies';
@@ -380,6 +381,9 @@ export default function Booking() {
 
       <section className="py-8 sm:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <p className="mb-8 rounded-2xl border border-[#e8d5a3] bg-white p-5 sm:p-6 text-[#4a4535] leading-7">
+            {pageIntroductions[lang].booking}
+          </p>
           <div className="mb-8" aria-label="Booking progress">
             <div className="flex items-center">
               {stepNames.map((name, index) => {
