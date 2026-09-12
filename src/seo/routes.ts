@@ -62,9 +62,7 @@ const businessNode = {
   hasMap: 'https://maps.google.com/?cid=18175275683528544661',
   currenciesAccepted: 'USD, JOD',
   paymentAccepted: 'Cash, Bank Transfer, WhatsApp Booking',
-  touristType: ['Family', 'Couples', 'Solo Traveler', 'Groups'],
   areaServed: { '@type': 'Country', name: BUSINESS.country },
-  availableLanguage: BUSINESS.languagesSpoken,
   openingHours: BUSINESS.openingHours,
   priceRange: '$$',
   image: `${B}/images/hero/petra-hero.jpg`,
@@ -350,7 +348,6 @@ const tourRoutes: SeoRoute[] = tourDetails.flatMap((detail) => {
           description: detail.metaDescription,
           url: pageUrl,
           image: `${B}${tour.image}`,
-          touristType: detail.tourType,
           itinerary: {
             '@type': 'ItemList',
             itemListElement: tour.highlights.map((h, i) => ({
@@ -423,7 +420,6 @@ const destinationRoutes: SeoRoute[] = destinationDetails.flatMap((detail) => {
           description: localized.metaDescription,
           url: pageUrl,
           image: `${B}${dest.image}`,
-          touristType: dest.tags,
           containedInPlace: { '@type': 'Country', name: BUSINESS.country },
           inLanguage: lang,
         },
