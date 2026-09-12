@@ -6,8 +6,25 @@ import { appRouter } from "./router";
 import { createContext } from "./context";
 import { env } from "./lib/env";
 import { clerkProxyMiddleware } from "./clerk-proxy";
+import { getCanonicalHostRedirect } from "./lib/canonical-host";
 
 const app = new Hono<{ Bindings: HttpBindings }>();
+
+app.use("*", async (c, next) => {
+  if (env.isProduction) {
+    const redirectUrl = getCanonicalHostRedirect({
+      requestUrl: c.req.url,
+      method: c.req.method,
+      canonicalOrigin: env.publicAppOrigin,
+      hostHeader: c.req.header("host"),
+      forwardedHostHeader: c.req.header("x-forwarded-host"),
+    });
+    if (redirectUrl) {
+      return c.redirect(redirectUrl, 308);
+    }
+  }
+  await next();
+});
 
 app.use("*", async (c, next) => {
   await next();
