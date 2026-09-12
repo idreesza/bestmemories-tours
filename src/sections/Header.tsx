@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAuth } from '@/hooks/useAuth'
+import { useClerk, useUser } from '@clerk/react'
 
 interface HeaderProps {
   scrollRef: React.MutableRefObject<{ y: number; speed: number }>
@@ -8,10 +8,6 @@ interface HeaderProps {
 
 const navItems = ['Rooms', 'Experiences', 'Contact']
 const sectionIds = ['#works', '#capabilities', '#footer']
-
-function getOAuthUrl() {
-  return '/api/login'
-}
 
 export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
   const [isCompact, setIsCompact] = useState(false)
@@ -30,7 +26,9 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
   }, [scrollRef])
 
   const overHero = overHeroRaw && !forceLight
-  const { user, isAuthenticated, logout } = useAuth({ redirectPath: '/' })
+  const { user, isLoaded } = useUser()
+  const { signOut } = useClerk()
+  const isAuthenticated = isLoaded && !!user
 
   const handleNavClick = (index: number) => {
     const target = document.querySelector(sectionIds[index])
@@ -89,13 +87,13 @@ export default function Header({ scrollRef, forceLight = false }: HeaderProps) {
           <NavItem
             label="Sign Out"
             overHero={overHero}
-            onClick={logout}
+            onClick={() => signOut({ redirectUrl: '/' })}
           />
         ) : (
           <NavItem
             label="Sign In"
             overHero={overHero}
-            onClick={() => { window.location.href = getOAuthUrl() }}
+            onClick={() => { window.location.href = '/sign-in' }}
           />
         )}
       </nav>

@@ -607,6 +607,17 @@ const homeOverrides: Partial<Record<Language, { title: string; description: stri
   },
 };
 
+const localizedPageOverrides: Partial<
+  Record<Language, Partial<Record<string, { title: string; description: string }>>>
+> = {
+  fr: {
+    '/tours': {
+      title: 'Circuits privés Jordanie — Pétra & Wadi Rum | Best Memories',
+      description:
+        'Circuits privés en Jordanie avec chauffeur : Pétra, Wadi Rum, mer Morte et Jerash. Prix clairs, itinéraires flexibles et voyage sur mesure.',
+    },
+  },
+};
 function buildHreflang(base: string): Partial<Record<Language, string>> {
   const map: Partial<Record<Language, string>> = {};
   for (const lang of Object.keys(localePrefixes) as Language[]) {
@@ -701,10 +712,11 @@ const otherLocaleRoutes: SeoRoute[] = localizedPages.flatMap((page) => {
     const prefix = localePrefixes[lang];
     const path = `${prefix}${page.base}`;
     const pageUrl = `${B}${path}`;
+    const override = localizedPageOverrides[lang]?.[page.base];
     return {
       path,
-      title: `${page.titleFor(tr, lang)} | Best Memories`,
-      description: page.descriptionFor(tr),
+      title: override?.title ?? `${page.titleFor(tr, lang)} | Best Memories`,
+      description: override?.description ?? page.descriptionFor(tr),
       image: page.image,
       lang,
       breadcrumbName: page.breadcrumbNameKey ? tr[page.breadcrumbNameKey] : undefined,

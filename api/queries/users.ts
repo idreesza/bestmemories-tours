@@ -13,24 +13,31 @@ export async function findUserByUnionId(unionId: string) {
   return rows.at(0);
 }
 
-export async function upsertUser(data: InsertUser) {
-  const values = { ...data };
-  const updateSet: Partial<InsertUser> = {
-    lastSignInAt: new Date(),
-    ...data,
+export async function findOrCreateUserFromClerkClaims(data: {
+  unionId: string;
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+}) {
+  const existing = await findUserByUnionId(data.unionId);
+  if (existing) return existing;
+
+  const name =
+    [data.firstName, data.lastName].filter(Boolean).join(" ") ||
+    data.email ||
+    null;
+  const values: InsertUser = {
+    unionId: data.unionId,
+    name,
+    email: data.email,
+    ...(data.unionId === env.ownerUnionId ? { role: "admin" } : {}),
   };
 
-  if (
-    values.role === undefined &&
-    values.unionId &&
-    values.unionId === env.ownerUnionId
-  ) {
-    values.role = "admin";
-    updateSet.role = "admin";
-  }
-
-  await getDb()
+  const inserted = await getDb()
     .insert(schema.users)
     .values(values)
-    .onConflictDoUpdate({ target: schema.users.unionId, set: updateSet });
+    .onConflictDoNothing({ target: schema.users.unionId })
+    .returning();
+
+  return inserted[0] ?? (await findUserByUnionId(data.unionId));
 }

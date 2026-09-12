@@ -10,10 +10,10 @@ A multilingual (EN/AR/FR/ES) tourism website for private tour guides and drivers
 - Tailwind CSS + Radix UI components
 
 ## Authentication
-- Replit Auth (OIDC) — visitors sign in with Google, Apple, GitHub, or email
-- Backend flow in `api/auth/replit.ts`: `/api/login` starts the flow, `/api/oauth/callback` completes it
-- Session is a JWT cookie signed with `SESSION_SECRET` (`api/auth/session.ts`)
-- Originally used Kimi OAuth + MySQL (imported project); migrated 2026-07 to Replit Auth + Postgres
+- Clerk Auth — visitors sign in with Google, Apple, GitHub, or email
+- Clerk owns browser sessions; the Hono backend verifies Clerk cookies with `@clerk/backend`
+- The local `users.unionId` column remains the bridge for app authorization and user-scoped data
+- New authenticated requests use just-in-time local-user provisioning from Clerk session claims
 
 ## Business Facts (single source of truth: `src/data/business.ts`)
 - Name: Best Memories Tour Guides & Drivers — Amman, Jordan

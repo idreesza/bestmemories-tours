@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { trpc } from '@/providers/trpc'
-import { useAuth } from '@/hooks/useAuth'
+import { useUser } from '@clerk/react'
 
 const vertexShader = `
 varying vec2 vUv;
@@ -69,15 +69,19 @@ export default function Hero() {
     message: '',
   })
 
-  const { user } = useAuth()
+  const { user, isLoaded } = useUser()
+  const { data: localUser } = trpc.auth.me.useQuery(undefined, {
+    enabled: isLoaded && !!user,
+    retry: false,
+  })
 
   // Pre-fill name and email from authenticated user
   useEffect(() => {
     if (user) {
       setFormData((prev) => ({
         ...prev,
-        name: user.name || prev.name,
-        email: user.email || prev.email,
+        name: user.fullName || prev.name,
+        email: user.primaryEmailAddress?.emailAddress || prev.email,
       }))
     }
   }, [user])
@@ -169,7 +173,7 @@ export default function Hero() {
       fullName: formData.name,
       email: formData.email,
       message: formData.message || undefined,
-      userId: user?.id,
+       userId: localUser?.id,
     })
   }
 

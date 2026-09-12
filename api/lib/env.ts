@@ -60,16 +60,9 @@ function getPublicAppOrigin(): string {
 export const env = {
   isProduction: process.env.NODE_ENV === "production",
   databaseUrl: required("DATABASE_URL"),
-  sessionSecret: required("SESSION_SECRET"),
+  clerkSecretKey: required("CLERK_SECRET_KEY"),
+  clerkPublishableKey: required("CLERK_PUBLISHABLE_KEY"),
   publicAppOrigin: getPublicAppOrigin(),
   trustProxyHeaders: process.env.TRUST_PROXY_HEADERS === "true",
-  authEnabled: Boolean(process.env.OIDC_CLIENT_ID || process.env.REPL_ID),
-  // OIDC_* makes the deployment portable; the REPL_* names preserve the
-  // existing Replit Auth configuration while the app remains hosted there.
-  oidcClientId: process.env.OIDC_CLIENT_ID ?? process.env.REPL_ID ?? "",
-  issuerUrl:
-    process.env.OIDC_ISSUER_URL ??
-    process.env.ISSUER_URL ??
-    "https://replit.com/oidc",
   ownerUnionId: process.env.OWNER_UNION_ID ?? "",
 };

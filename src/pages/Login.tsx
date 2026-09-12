@@ -1,28 +1,16 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
+import { useNavigate } from "react-router";
 
 export default function Login() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    navigate("/sign-in", { replace: true });
+  }, [navigate]);
+
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-          <CardTitle>Welcome</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Button
-            className="w-full"
-            size="lg"
-            onClick={() => {
-              window.location.href = "/api/login";
-            }}
-          >
-            Sign in
-          </Button>
-          <p className="mt-3 text-center text-sm text-muted-foreground">
-            Continue with Google, Apple, GitHub, or email
-          </p>
-        </CardContent>
-      </Card>
+    <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+      Loading sign-in…
     </div>
   );
 }

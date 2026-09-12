@@ -23,6 +23,16 @@ export interface Tour {
   popular?: boolean;
 }
 
+type TourTitleLanguage = 'en' | 'ar' | 'fr' | 'es' | 'zh' | 'it' | 'pt';
+
+/** Returns a translated tour name where the catalog has one, otherwise English. */
+export function getLocalizedTourTitle(tour: Tour, lang: TourTitleLanguage): string {
+  if (lang === 'ar') return tour.titleAr;
+  if (lang === 'fr') return tour.titleFr;
+  if (lang === 'es') return tour.titleEs;
+  return tour.title;
+}
+
 export const tours: Tour[] = [
   // ── DEAD SEA ──────────────────────────────────────────────
   {

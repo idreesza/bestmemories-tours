@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router';
+import { SignIn, SignUp } from '@clerk/react';
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
 import Tours from '@/pages/Tours';
@@ -29,9 +30,37 @@ const localizedLangs = (Object.keys(localePrefixes) as Language[]).filter(
   (lang) => localePrefixes[lang] !== ''
 );
 
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function ClerkSignInPage() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <SignIn
+        routing="path"
+        path={`${basePath}/sign-in`}
+        signUpUrl={`${basePath}/sign-up`}
+      />
+    </div>
+  );
+}
+
+function ClerkSignUpPage() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <SignUp
+        routing="path"
+        path={`${basePath}/sign-up`}
+        signInUrl={`${basePath}/sign-in`}
+      />
+    </div>
+  );
+}
+
 function App() {
   return (
     <Routes>
+      <Route path="/sign-in/*?" element={<ClerkSignInPage />} />
+      <Route path="/sign-up/*?" element={<ClerkSignUpPage />} />
       <Route path="/login" element={<Login />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />

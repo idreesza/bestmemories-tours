@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'react'
 import { rooms } from '../data/rooms'
 import { trpc } from '@/providers/trpc'
-import { useAuth } from '@/hooks/useAuth'
+import { useAuth, useUser } from '@clerk/react'
 
 interface RoomDetailProps {
   roomId: string
   onBack: () => void
 }
 
-function getOAuthUrl() {
-  return '/api/login'
-}
-
 export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
   const room = rooms.find((r) => r.id === roomId)
   const [hovered, setHovered] = useState(false)
   const [reserveStatus, setReserveStatus] = useState<'idle' | 'reserved'>('idle')
-  const { user, isLoading: authLoading } = useAuth()
+  const { isLoaded, isSignedIn } = useAuth()
+  const { user } = useUser()
+  const { data: localUser, isLoading: localUserLoading } = trpc.auth.me.useQuery(undefined, {
+    enabled: isLoaded && !!isSignedIn,
+    retry: false,
+  })
+  const authLoading = !isLoaded || localUserLoading
 
   const createReservation = trpc.reservation.create.useMutation({
     onSuccess: () => {
@@ -26,11 +28,11 @@ export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
 
   const handleReserve = () => {
     if (!room) return
-    if (!user) {
+    if (!isSignedIn || !user) {
       // Store intended reservation in sessionStorage, redirect to login
       sessionStorage.setItem('pending_reservation_room_id', room.id)
       sessionStorage.setItem('pending_reservation_room_title', room.title)
-      window.location.href = getOAuthUrl()
+      window.location.href = '/sign-in'
       return
     }
     createReservation.mutate({
@@ -39,8 +41,9 @@ export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
       guests: '2',
       roomType: room.title,
       roomId: room.id,
-      fullName: user.name || '',
-      email: user.email || '',
+      fullName: user.fullName || '',
+      email: user.primaryEmailAddress?.emailAddress || '',
+      userId: localUser?.id,
     })
   }
 
@@ -57,11 +60,12 @@ export default function RoomDetail({ roomId, onBack }: RoomDetailProps) {
         guests: '2',
         roomType: pendingRoomTitle,
         roomId: pendingRoomId,
-        fullName: user.name || '',
-        email: user.email || '',
+        fullName: user.fullName || '',
+        email: user.primaryEmailAddress?.emailAddress || '',
+        userId: localUser?.id,
       })
     }
-  }, [user, roomId])
+  }, [user, localUser, isSignedIn, roomId])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })

@@ -1,7 +1,15 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
-import { tours, tourCategories, getWhatsAppLink, groupTotal, formatPrice, type Tour } from '@/data/tours';
+import {
+  tours,
+  tourCategories,
+  getWhatsAppLink,
+  groupTotal,
+  formatPrice,
+  getLocalizedTourTitle,
+  type Tour,
+} from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
 import { t as translate } from '@/i18n';
@@ -57,7 +65,7 @@ function PricingTable({ tour }: { tour: Tour }) {
 }
 
 export default function Tours() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [activeFilter, setActiveFilter] = useState('all');
 
   const filtered = useMemo(() => {
@@ -141,6 +149,7 @@ export default function Tours() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filtered.map((tour) => {
               const detail = getTourDetailByTourId(tour.id);
+              const localizedTitle = getLocalizedTourTitle(tour, lang);
               return (
                 <div
                   key={tour.id}
@@ -149,7 +158,7 @@ export default function Tours() {
                   <div className="relative h-52 overflow-hidden shrink-0">
                     <img
                       src={tour.image}
-                      alt={`${tour.title} — Best Memories Jordan`}
+                      alt={`${localizedTitle} — Best Memories Jordan`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
@@ -163,7 +172,7 @@ export default function Tours() {
 
                   <div className="p-5 flex flex-col flex-1">
                     <h3 className="font-bold text-[#1a1a0f] text-lg mb-1.5 leading-snug" style={{ fontFamily: "'Playfair Display', serif" }}>
-                      {tour.title}
+                      {localizedTitle}
                     </h3>
 
                     {tour.stops && (

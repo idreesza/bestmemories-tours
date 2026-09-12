@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-labelledby="title">
+  <title>Best Memories</title>
+  <rect width="320" height="80" rx="4" fill="#2d5016"/>
+  <path d="M28 55 42 25l14 30h-7l-3-7H38l-3 7h-7Zm12-13h4l-2-5-2 5Zm23 13V25h7v30h-7Zm15 0V25h7l8 17 8-17h7v30h-7V38l-6 14h-5l-5-14v17h-7Zm44 0V25h22v6h-15v6h13v6h-13v6h15v6h-22Zm30 0V25h7l12 17V25h7v30h-7l-12-17v17h-7Z" fill="#fff"/>
+  <text x="190" y="50" fill="#e8d5a3" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">JORDAN</text>
+</svg>
