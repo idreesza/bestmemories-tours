@@ -216,6 +216,11 @@ export const blogCardsPt: BlogCardTranslations = {
     excerpt:
       'Amã, Mar Morto, Petra, Wadi Rum, Aqaba — feito como um circuito em vez de idas e vindas. Aqui está o trajeto dia a dia que evita percorrer a mesma estrada duas vezes.',
   },
+  'madaba-jordan-guide': {
+    title: 'Guia de Madaba, Jordânia: Mosaicos, Igrejas e Planejamento Prático',
+    excerpt:
+      'Madaba é a cidade dos mosaicos da Jordânia: passe meio dia conhecendo o famoso mapa, igrejas em funcionamento e o Monte Nebo, antes de seguir naturalmente para o Mar Morto ou Amã.',
+  },
   'jordan-food-guide': {
     title: 'O que Comer na Jordânia: O Guia Completo de um Local Faminto',
     excerpt:

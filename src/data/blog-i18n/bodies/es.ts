@@ -38,22 +38,22 @@ export const blogBodiesEs: BlogBodyTranslations = {
     ],
   },
   'petra-visitor-guide': {
-    seoTitle: 'Guía del visitante de Petra — Entradas, senderos y consejos de un local | Best Memories',
-    metaDescription: 'Todo lo que los que visitan por primera vez necesitan saber sobre Petra: entradas y el Jordan Pass, los mejores senderos, cuánto tiempo dedicarle, qué ponerse y consejos locales.',
+    seoTitle: 'Ciudad de Petra: guía para visitar esta maravilla del mundo | Best Memories',
+    metaDescription: '¿Dónde queda Petra y cómo se visita la ciudad de Petra? Guía local sobre entradas, senderos, horarios, tiempo necesario y consejos para conocer esta maravilla del mundo.',
     sections: [
       {
         paragraphs: [
-          'Petra es enorme — más de 60 kilómetros cuadrados de montañas talladas — y la mayoría de los visitantes de un día ven apenas una décima parte. Con un poco de planificación, puedes ver las partes que más importan, a las horas en que son más hermosas. Así es como la guiamos nosotros.',
+          'La ciudad de Petra es enorme — más de 60 kilómetros cuadrados de montañas talladas — y la mayoría de los visitantes de un día ven apenas una décima parte. Esta maravilla del mundo merece algo de planificación: así puedes conocer las zonas que más importan a las horas en que son más hermosas. Así es como la guiamos nosotros.',
         ],
       },
       {
-        heading: 'Entradas y el Jordan Pass',
+        heading: 'Entradas para la ciudad de Petra y el Jordan Pass',
         paragraphs: [
           'Una entrada de un día cuesta 50 JOD, dos días 55 JOD. La mayoría de los viajeros deberían comprar en su lugar el Jordan Pass por internet antes de llegar: desde 70 JOD reúne Petra, Wadi Rum, Jerash y más de 30 sitios más, y exime tu tasa de visado si te quedas al menos tres noches. Se amortiza solo con Petra.',
         ],
       },
       {
-        heading: 'La ruta clásica — y cuándo recorrerla',
+        heading: 'La ruta clásica por Petra y cuándo recorrerla',
         paragraphs: [
           'Entra entre las 6 y las 7 de la mañana si puedes. El Siq está fresco y resonante a esa hora, y puedes llegar al Tesoro antes que las multitudes. Desde allí sigue por la Calle de las Fachadas hasta el Teatro y las Tumbas Reales, y luego a lo largo de la Calle de las Columnas hasta el Gran Templo. Reserva la subida al Monasterio (800 escalones, 40–60 minutos de subida) para el final de la mañana, cuando su plaza está en sombra — el café de arriba sirve la limonada con menta más merecida de Jordania.',
           'Para la famosa foto del Tesoro desde arriba, el sendero de Al-Khubtha desde las Tumbas Reales es la ruta segura y legal con un mirador espectacular.',
@@ -2633,6 +2633,172 @@ export const blogBodiesEs: BlogBodyTranslations = {
       { q: '¿Dónde se come en el mar Muerto?', a: 'Comer en el mar Muerto es casi enteramente en resorts, con bufés internacionales y restaurantes de hotel a lo largo de la franja de resorts. Hay poca escena gastronómica independiente, así que la mayoría de los visitantes comen donde se alojan o compran un pase de uso diurno. Los precios son de prima, reflejando la ubicación, pero el entorno sobre el mar es espectacular.' },
       { q: '¿Qué es el sayadieh?', a: 'El sayadieh es un plato de pescado tradicional popular en Áqaba, hecho con pescado servido sobre arroz especiado cocinado con cebollas caramelizadas y una salsa cálida con aroma a comino. Es contundente y sabroso, y uno de los platos de marisco emblemáticos que probar al comer en la costa del mar Rojo de Jordania.' },
       { q: '¿Debería llevar tentempiés al recorrer el sur de Jordania?', a: 'Sí, llevar tentempiés y mucha agua es sensato en el sur de Jordania porque la buena comida está concentrada en los pueblos y los hoteles mientras que los largos trayectos y los grandes recintos no. Abastecerse de frutos secos, dátiles y fruta en Amán o en un supermercado, y llevar agua de más con el calor del verano, evita depender de la cara comida de la puerta del recinto.' },
+    ],
+  },
+  'jordan-private-tours-guide': {
+    seoTitle: 'Tour por Jordania privado: guía para viajar a medida | Best Memories',
+    metaDescription: 'Compara opciones para un tour Jordania privado: conductor, guía titulado, rutas a medida, ritmo, servicios incluidos y preguntas antes de reservar.',
+    sections: [
+      {
+        paragraphs: [
+          'Los tours privados por Jordania son ideales si buscas una ruta flexible, transporte puerta a puerta y ayuda para organizar los días largos y los terrenos tan variados del país. La primera distinción importante es entre conductor privado y guía titulado. El conductor transporta al grupo y se ocupa de la carretera; el guía titulado explica un lugar y dirige la interpretación cuando corresponde o cuando se solicita. Una misma persona no ofrece automáticamente ambos servicios, así que conviene confirmar el acuerdo antes de reservar.',
+          'Privado no tiene por qué significar formal ni rígido. Puedes pedir un circuito de lugares imprescindibles, una ruta adaptada al ritmo de una familia, un viaje centrado en la gastronomía o solo algunos traslados reservados con tiempo libre entre ellos. La ventaja es el control: tu grupo puede ajustar horarios de salida y paradas dentro de un plan realista, en vez de seguir el calendario desconocido de un grupo.',
+        ],
+      },
+      {
+        heading: '¿Qué suele resolver un tour privado por Jordania?',
+        paragraphs: [
+          'La mayor ventaja es la logística. Los lugares más conocidos de Jordania se reparten entre las colinas del norte, las tierras altas centrales y el desierto del sur. Un vehículo privado evita coordinar varios autobuses o negociar cada traslado largo, mientras que un equipo local puede sugerir paradas sensatas y explicar cuánto tiempo merece cada lugar. Es especialmente útil cuando los horarios de tus vuelos, los niños, las necesidades de movilidad o los pocos días disponibles hacen que perder tiempo resulte caro.',
+          'La privacidad también cambia el ritmo. Puedes parar en un mirador, alargar la comida, volver al hotel después de una caminata exigente por Petra o marcharte de un lugar cuando el calor resulte incómodo. Esa flexibilidad no significa que todas las peticiones sean posibles: las carreteras, el acceso, el tiempo y los alojamientos reservados siguen condicionando el día.',
+        ],
+      },
+      {
+        heading: '¿Cuál es la diferencia entre un conductor y un guía titulado?',
+        paragraphs: [
+          'La responsabilidad principal de un conductor privado es ofrecer un transporte seguro y fiable. Puede ayudar con los horarios, el equipaje, las indicaciones y las sugerencias locales, pero el servicio de conducción no debería presentarse como una visita guiada formal si la persona no tiene la licencia correspondiente y ese servicio no se ha contratado. Un guía titulado está preparado para interpretar la historia y la cultura en lugares como Petra, Jerash o Amán, y puede reunirse contigo en un sitio concreto en vez de acompañarte durante toda la ruta.',
+          'Pregunta si el precio incluye solo un conductor, un guía titulado para algunos lugares o un guía durante todo el viaje. Pregunta también por el idioma, los puntos de encuentro y la duración de la visita guiada. Expresarlo con claridad protege tanto al viajero como al proveedor y te permite comparar servicios equivalentes, en lugar de elegir una promesa vaga de «guía» que quizá solo signifique acompañamiento del conductor.',
+        ],
+      },
+      {
+        heading: '¿Qué estilo de itinerario encaja con un viaje privado?',
+        paragraphs: [
+          'La ruta clásica enlaza Amán, Petra y Wadi Rum, a menudo con Jerash, Madaba o el mar Muerto. Una versión centrada en la comodidad reduce los cambios de hotel y reserva un día más tranquilo entre las caminatas principales. Las familias pueden preferir visitas más cortas, descansos frecuentes y un vehículo privado con espacio adecuado para el equipaje y sillas infantiles. Los fotógrafos pueden organizar el recorrido según la luz, mientras que los senderistas deberían proteger el tiempo de recuperación en vez de añadir todos los miradores.',
+          'Una ruta a medida resulta útil si ya has visitado Petra o quieres conocer el norte de Jordania, la zona de Dana, Áqaba o lugares religiosos. Da al planificador tus aeropuertos de llegada y salida, preferencias de alojamiento, límites de caminata y lugares imprescindibles. La respuesta honesta puede ser que la combinación que pides necesita una noche más o una salida temprana.',
+        ],
+      },
+      {
+        heading: '¿Cómo comparar presupuestos de tours privados por Jordania?',
+        paragraphs: [
+          'Pide un esquema día a día con los puntos de recogida, tiempos aproximados de conducción, tipo de vehículo, tamaño del grupo y lo previsto en cada parada. Después pregunta qué costes están incluidos: combustible, aparcamiento, alojamiento del conductor, entradas, comidas, guía titulado, organización del campamento y traslados al aeropuerto. Un presupuesto que excluya las entradas puede ser justo, pero la exclusión debe quedar clara y no descubrirse en mitad del viaje.',
+          'Comprueba las condiciones de cancelación, el calendario de pagos, la capacidad para el equipaje y el sistema de comunicación. No des por hecho que un hotel, campamento o restaurante está asociado al proveedor solo porque alguien lo recomiende: confirma el nombre exacto de la reserva y quién se responsabiliza de ella. La disponibilidad, el vehículo asignado y los detalles sujetos a cambios deben confirmarse por escrito para tus fechas.',
+        ],
+      },
+      {
+        heading: '¿Cuándo es mejor conducir por tu cuenta?',
+        paragraphs: [
+          'Conducir por tu cuenta puede encajar con viajeros seguros al volante, que valoran la independencia, disfrutan orientándose y tienen tiempo suficiente para asumir errores o desvíos. Las carreteras principales son utilizables, pero el tráfico de Amán, las calles empinadas, las carreteras del desierto, la visibilidad nocturna y los hábitos de conducción locales desconocidos merecen respeto. Con un coche de alquiler también serás responsable del aparcamiento, el combustible, el seguro y de encontrar la entrada correcta a los lugares más concurridos.',
+          'Muchos viajeros eligen una fórmula híbrida: contratar un traslado privado para un tramo interurbano largo, reservar un guía titulado en Petra o Jerash y recorrer Amán en taxi o a pie. No existe un formato universalmente mejor. La opción adecuada depende del presupuesto, la confianza al volante, las necesidades del grupo y de si tu prioridad es la libertad de conducir o llegar con menos carga mental.',
+        ],
+      },
+      {
+        heading: '¿Cómo mantener el respeto local en un tour privado?',
+        paragraphs: [
+          'Elige ropa discreta para los pueblos y los lugares religiosos, pide permiso antes de fotografiar a otras personas y compra en los negocios locales con criterio. Un vehículo privado no debería convertir las comunidades en un decorado: acordad las paradas para hacer fotos, no bloqueéis calles residenciales y seguid las indicaciones de las zonas protegidas. En Petra y Wadi Rum, trata con cuidado los senderos, los animales y las estructuras arqueológicas.',
+          'Planificar bien también significa no prometer un acceso que depende de terceros. El tiempo, las normas de conservación, el personal de los lugares y la disponibilidad estacional pueden cambiar el día. Un operador responsable explica las alternativas en vez de garantizar cada parada solicitada, y tú deberías confirmar el programa definitivo poco antes de salir.',
+        ],
+      },
+      {
+        heading: '¿Qué debes preguntar antes de reservar?',
+        paragraphs: [
+          'Pregunta quién conducirá, quién hará de guía, qué licencia o acuerdo respalda cada función y si puedes reunirte con el guía en un lugar concreto. Confirma la recogida y la devolución, la capacidad del vehículo, el aire acondicionado, el espacio para el equipaje, las sillas infantiles, el nivel de caminata, las entradas y las comidas. Comparte pronto cualquier necesidad alimentaria, médica o de movilidad, sobre todo si visitarás Petra o harás actividades en el desierto.',
+          'Por último, pregunta cómo se gestionan los cambios si se retrasa un vuelo o el tiempo afecta a la ruta. Un viaje privado debe sentirse personal sin fingir que las carreteras y los lugares de Jordania son completamente previsibles. Cuando se hayan acordado los detalles, conserva la confirmación y el contacto de emergencia a mano durante todo el viaje.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Merece la pena pagar un tour privado por Jordania?',
+        a: 'Puede merecer la pena si valoras el transporte puerta a puerta, los horarios flexibles y no tener que planificar toda la ruta, especialmente en un viaje corto o con niños. Compara todos los servicios incluidos, no solo el precio anunciado, porque las entradas, el guía titulado, las comidas y el alojamiento pueden cobrarse aparte.',
+      },
+      {
+        q: '¿Un conductor privado es lo mismo que un guía titulado?',
+        a: 'No. El conductor se ocupa del transporte seguro y de la logística, mientras que el guía titulado ofrece una interpretación formal de los lugares. Algunos acuerdos incluyen a ambas personas o a una persona cualificada para desempeñar las dos funciones, pero conviene confirmarlo y no darlo por hecho.',
+      },
+      {
+        q: '¿Puedo personalizar un tour privado por Jordania?',
+        a: 'Normalmente, un itinerario privado puede adaptarse a tus fechas, intereses, ritmo de caminata y plan de alojamiento. Las carreteras, el acceso a los lugares, el tiempo y la disponibilidad siguen limitando lo que resulta práctico. Pide una ruta escrita día a día y confirma los detalles finales antes de viajar.',
+      },
+      {
+        q: '¿Los tours privados incluyen las entradas en Jordania?',
+        a: 'No siempre. Las entradas, los acuerdos relacionados con el Jordan Pass, los guías titulados opcionales, las comidas, las mejoras de campamento y las actividades pueden cobrarse aparte. Solicita un presupuesto desglosado y revisa las condiciones oficiales vigentes, ya que los precios y las inclusiones pueden cambiar.',
+      },
+      {
+        q: '¿Un tour privado puede recogerme en el aeropuerto?',
+        a: 'A menudo se puede organizar la recogida en el aeropuerto, pero depende del proveedor, de los datos del vuelo y de la disponibilidad. Comparte la terminal, la hora de llegada y el hotel, y obtén confirmación escrita del vehículo, el punto de encuentro y si el traslado está incluido.',
+      },
+    ],
+  },
+  'jordan-map-itinerary-planner': {
+    seoTitle: '¿Dónde queda Jordania? Mapa, capital y rutas para planificar el viaje | Best Memories',
+    metaDescription: 'Descubre dónde queda Jordania con un mapa práctico: ubica la capital de Jordania, Petra, Wadi Rum y el mar Muerto, y ordena la ruta sin rodeos innecesarios.',
+    sections: [
+      {
+        paragraphs: [
+          'El mapa de Jordania más sencillo para un primer viaje dibuja una línea de norte a sur: Amán y Jerash al norte, Madaba y el mar Muerto en el centro, Petra más al sur y después Wadi Rum y Áqaba en el extremo meridional. Empieza por los aeropuertos de llegada y salida, coloca los traslados más largos en días razonables y evita recorrer varias veces el mismo tramo. Este planificador de rutas por Jordania explica la secuencia con palabras sencillas para convertir un mapa en un viaje que funcione en la práctica.',
+          'Las carreteras jordanas conectan los lugares principales, pero la distancia del mapa no equivale al tiempo de visita. Una parada para ver un mirador, comer, repostar o entrar en un lugar puede convertir un traslado nominal en casi todo un día. Usa los tiempos aproximados de conducción solo para orientarte y confirma las condiciones actuales de la carretera, el tiempo, los cierres y el acceso antes de salir.',
+        ],
+      },
+      {
+        heading: '¿Cuál es la ruta básica de norte a sur por Jordania?',
+        paragraphs: [
+          'Amán suele ser el punto de partida porque es la capital de Jordania y está cerca del Aeropuerto Internacional Queen Alia. Jerash es un desvío hacia el norte, mientras que Madaba y el monte Nebo quedan al suroeste de Amán. El mar Muerto se encuentra más al oeste, en el valle del Jordán. Petra está en las tierras altas del sur; Wadi Rum continúa hacia el sur por el desierto y Áqaba es la ciudad del mar Rojo situada más al sur.',
+          'Una secuencia sencilla es Amán, Jerash, Madaba o el mar Muerto, Petra, Wadi Rum y Áqaba. No tienes que incluir todas las paradas. El orden importa porque mantiene el recorrido avanzando generalmente hacia el sur, en vez de llevarte de Amán a Petra, devolverte al norte hasta el mar Muerto y hacerte bajar otra vez. Elige la versión que encaje con tus vuelos y prioridades.',
+        ],
+      },
+      {
+        heading: '¿Cómo debe cambiar el mapa de Jordania en un viaje corto?',
+        paragraphs: [
+          'Con tres días, elige una columna vertebral compacta: Amán o la zona del aeropuerto, Petra y Wadi Rum o el mar Muerto. Intentar incluir Jerash, Madaba, Petra, Wadi Rum, Áqaba y el mar Muerto suele producir visitas apresuradas. Con cinco días puedes añadir Jerash y una parada central. Con siete o más, la ruta respira y permite incluir Áqaba, Dana o más tiempo en Amán.',
+          'La regla de secuencia más importante es proteger Petra. Colócala después de un traslado asumible y, siempre que sea posible, reserva un día entero. Evita llegar después de cruzar el país con cansancio y esperar subir de inmediato al Monasterio. Un traslado privado puede ahorrar tiempo de navegación, pero no elimina la distancia física ni las caminatas de Petra.',
+        ],
+      },
+      {
+        heading: '¿Qué carreteras conectan los principales lugares?',
+        paragraphs: [
+          'La Desert Highway es la conexión interior directa entre Amán y el sur. La King’s Highway es más lenta y pintoresca, con posibles paradas alrededor de Madaba, el monte Nebo, Kerak y los valles, pero necesita más tiempo y un ritmo cuidadoso. La carretera del mar Muerto desciende bruscamente desde las tierras altas, y el acceso a Wadi Rum atraviesa un paisaje desértico abierto antes de llegar a la zona protegida.',
+          'No trates una carretera panorámica como un atajo garantizado. El tiempo, las obras, el tráfico y las paradas que elijas pueden cambiar el cálculo. La luz del día ayuda en carreteras desconocidas, sobre todo fuera de las ciudades. Confirma la entrada exacta del alojamiento y el punto de recogida, porque el acceso a los campamentos y los desvíos rurales no siempre aparecen con claridad en todas las aplicaciones de navegación.',
+        ],
+      },
+      {
+        heading: '¿Dónde conviene colocar el mar Muerto?',
+        paragraphs: [
+          'El mar Muerto funciona bien entre Amán y Petra si buscas una parada reparadora, especialmente después de visitar Amán o antes de un traslado largo hacia el sur. También puede ser la última noche cerca de la capital antes de un vuelo de salida, pero deja un margen generoso para llegar al aeropuerto. Flotar es una actividad relajada, aunque el calor y la sal pueden cansar; no lo combines con demasiadas paradas.',
+          'Madaba y el monte Nebo encajan de forma natural en la parte central, mientras que Betania al otro lado del Jordán requiere comprobar por separado el acceso y los horarios. Confirma qué instalación de la orilla o qué lugar vas a visitar, qué estará disponible en tu fecha y si tu transporte o servicio de guía lo incluye.',
+        ],
+      },
+      {
+        heading: '¿Cómo encajan Wadi Rum y Áqaba en la secuencia?',
+        paragraphs: [
+          'Para muchos viajeros, Wadi Rum sigue de forma natural a Petra: Petra es un sitio arqueológico de las tierras altas y Wadi Rum un paisaje desértico más al sur. Una excursión en jeep de medio día puede encajar entre traslados, mientras que pasar la noche exige salir más tarde o añadir una noche. Áqaba queda después de Wadi Rum y es el final lógico si buscas playa, buceo o unos días tranquilos en la costa.',
+          'Si tu vuelo de vuelta sale de Amán, llegar hasta Áqaba añade un trayecto de regreso o exige un plan de vuelo separado. Si el mar es una prioridad, acepta que tendrás que acortar otras paradas. La disponibilidad de los campamentos, los horarios de actividades, las condiciones de las carreteras y los alojamientos cambian, así que confírmalos en vez de confiar en una secuencia genérica.',
+        ],
+      },
+      {
+        heading: '¿Debes conducir la ruta o contratar transporte?',
+        paragraphs: [
+          'Conducir por tu cuenta te da control sobre las paradas y puede funcionar para conductores con experiencia que se sienten cómodos en carreteras desconocidas. Reserva tiempo para repostar, aparcar, orientarte y corregir errores de navegación. No des por hecho que una ruta del teléfono es adecuada después de anochecer o para cualquier vehículo de alquiler. El tráfico y las colinas de Amán suelen exigir más que los largos tramos de autopista.',
+          'Un conductor privado se ocupa de la ruta y de la logística del vehículo, pero eso no significa automáticamente que sea un guía titulado. Si quieres una interpretación detallada en Petra, Jerash o Amán, contrata un guía titulado por separado. Pregunta por el tiempo de espera, los cambios de ruta, el equipaje y qué ocurre si el tiempo o el acceso modifican el plan.',
+        ],
+      },
+      {
+        heading: '¿Cómo crear un itinerario a partir de un mapa?',
+        paragraphs: [
+          'Marca el aeropuerto, cada alojamiento nocturno, los lugares principales y el punto de salida final. Dibuja la ruta antes de reservar los hoteles y cuenta tanto las horas de conducción como las de caminata. Mantén más ligeros el primer y el último día, coloca un gran lugar al aire libre por día cuando sea posible y conserva un bloque libre para los retrasos. Compara el borrador con la información oficial vigente y con la confirmación del alojamiento.',
+          'Este método es más fiable que copiar un mapa de Jordania lleno de pines de las redes sociales. Tener menos bases suele dejar más tiempo para explorar. Cuando pidas un itinerario privado, comparte la lógica del mapa y pide al proveedor que señale los traslados poco realistas, las limitaciones estacionales y las exclusiones. La disponibilidad y los detalles sujetos a cambios deben reconfirmarse cerca de la salida.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Cuál es la mejor secuencia para conducir por Jordania?',
+        a: 'Una secuencia habitual para un primer viaje es Amán, Jerash, Madaba o el mar Muerto, Petra, Wadi Rum y, opcionalmente, Áqaba. Adáptala a tus aeropuertos y al tiempo disponible. La idea es avanzar generalmente de norte a sur y evitar rodeos innecesarios.',
+      },
+      {
+        q: '¿La King’s Highway es más rápida que la Desert Highway?',
+        a: 'Normalmente no. La King’s Highway es pintoresca y ofrece muchas paradas posibles, pero es más lenta y sinuosa. La Desert Highway suele ser el corredor directo más práctico. Las condiciones actuales y tus paradas pueden cambiar el tiempo real de viaje.',
+      },
+      {
+        q: '¿Cuántos días necesito para recorrer Jordania por carretera?',
+        a: 'Tres días permiten una ruta comprimida por los lugares principales, cinco días ofrecen un ritmo más equilibrado y siete o más dejan espacio para los sitios del norte, el mar Muerto, Áqaba o un viaje más pausado. Siempre que sea posible, reserva un día entero para Petra.',
+      },
+      {
+        q: '¿Puedo ir de Petra a Wadi Rum en un día?',
+        a: 'Sí, ambos destinos suelen enlazarse y muchos viajeros visitan Wadi Rum después de Petra. Ten en cuenta las caminatas de Petra, el traslado, el horario de la actividad en el desierto y la entrada al campamento. Confirma las condiciones actuales de la carretera y de la actividad antes de viajar.',
+      },
+      {
+        q: '¿Basta un mapa de Jordania para planificar la ruta?',
+        a: 'Un mapa es el punto de partida, no un plan completo. Añade las condiciones de conducción, los horarios de los lugares, el tiempo de caminata, el acceso al alojamiento, el tiempo meteorológico, el combustible y los márgenes para llegar al aeropuerto. Confirma la información sujeta a cambios con fuentes oficiales y con tu proveedor de transporte o tour.',
+      },
     ],
   },
 };

@@ -1,6 +1,89 @@
 import type { BlogBodyTranslations } from '../index';
 
 export const blogBodiesFr: BlogBodyTranslations = {
+  'jordan-travel-guide': {
+    seoTitle: 'Guide de voyage en Jordanie : préparer son séjour | Best Memories',
+    metaDescription: 'Un guide pratique pour voyager en Jordanie : choisir son itinéraire, organiser les transports, préparer Petra et le Wadi Rum, et bâtir un séjour réaliste autour d’Amman et de la mer Morte.',
+    sections: [
+      {
+        paragraphs: [
+          'Pour bien préparer un voyage en Jordanie, le plus simple est de construire un itinéraire du nord vers le sud autour de Petra, puis d’ajouter Amman, le Wadi Rum et, selon le temps disponible, la mer Morte ou Aqaba. Voyager en Jordanie est assez simple si vous prévoyez des journées de route réalistes, commencez les visites en plein air tôt et distinguez bien le transport de l’accompagnement guidé. Ce guide de voyage en Jordanie propose un cadre pratique plutôt qu’un programme figé : choisissez les expériences qui comptent le plus pour vous, vérifiez les informations susceptibles de changer avant le départ et gardez une marge pour les reliefs, la chaleur et l’hospitalité généreuse du pays.',
+          'La Jordanie convient aussi bien à une courte escapade qu’à un circuit plus long. En cinq à sept nuits, une première découverte peut couvrir le triangle essentiel formé par Amman, Petra et le Wadi Rum sans transformer chaque journée en transfert. Un séjour plus long laisse de la place à Jerash, Madaba, au mont Nébo, à la mer Morte, à Aqaba ou à Dana. Sur une carte, les distances semblent parfois courtes, mais les routes de montagne, les arrêts et la marche sur les sites allongent le temps de trajet porte à porte bien au-delà de ce que laisse supposer le nombre de kilomètres.',
+        ],
+      },
+      {
+        heading: 'Que faut-il inclure dans un premier itinéraire en Jordanie ?',
+        paragraphs: [
+          'Pour la plupart des voyageurs qui visitent la Jordanie pour la première fois, Amman offre une entrée culturelle, Petra constitue l’expérience archéologique majeure et le Wadi Rum apporte un paysage désertique radicalement différent. Jerash est une excellente extension vers le nord, tandis que la mer Morte forme une étape reposante et pratique entre Amman et le sud. Aqaba convient à ceux qui souhaitent profiter de la mer Rouge, mais l’ajouter à un itinéraire très court peut donner une impression de course.',
+          'Si possible, consacrez une journée entière à Petra. Le Siq, le Trésor, les Tombeaux royaux et le Monastère demandent beaucoup de marche sur un terrain irrégulier : traiter Petra comme un simple arrêt photo laisse généralement les visiteurs sur leur faim. Le Wadi Rum peut se visiter en une demi-journée ou avec une nuit sur place, selon que vous souhaitez une excursion en jeep, un coucher de soleil et l’observation des étoiles plutôt qu’un simple aperçu depuis la route.',
+        ],
+      },
+      {
+        heading: 'Quelle est la période la plus agréable pour voyager en Jordanie ?',
+        paragraphs: [
+          'Le printemps et l’automne sont souvent les saisons les plus faciles pour marcher et visiter les sites, mais chaque période de l’année a ses atouts. En été, Petra, la vallée du Jourdain et le Wadi Rum peuvent être très chauds : il faut alors partir tôt et rechercher l’ombre. L’hiver apporte des soirées plus fraîches et parfois de la pluie, tandis que les régions d’altitude peuvent être étonnamment froides. Les destinations au niveau de la mer, comme Aqaba et la mer Morte, connaissent souvent une météo très différente de celle d’Amman le même jour.',
+          'Il n’existe pas de mois idéal pour tous les voyageurs. Consultez les prévisions pour chaque région, emportez des vêtements superposables et vérifiez les horaires des sites, les conditions d’accès locales et les activités saisonnières avant de partir. Les horaires d’ouverture, l’état des routes et les disponibilités des prestataires peuvent changer : les informations officielles les plus récentes doivent toujours primer sur un guide généraliste.',
+        ],
+      },
+      {
+        heading: 'Comment se déplacer en Jordanie ?',
+        paragraphs: [
+          'Conduire soi-même est possible, notamment entre les principales villes, mais la circulation d’Amman, les routes urbaines en pente, les changements de file parfois affirmés, les portions non éclairées et une signalisation peu familière peuvent rendre l’expérience stressante. Un taxi ou une application de VTC est pratique à Amman ; les transports en commun peuvent convenir aux voyageurs autonomes et attentifs à leur budget, mais ils ne s’accordent pas toujours facilement avec un itinéraire comprenant plusieurs sites. Pour les voyageurs indépendants, la voiture de location offre de la souplesse, à condition de vérifier soigneusement l’assurance, le carburant et la conduite de nuit.',
+          'Un chauffeur privé prend en charge les trajets interurbains tout en vous laissant la main sur l’itinéraire. Un chauffeur n’est pas automatiquement un guide agréé : il se concentre sur la sécurité du transport et la logistique locale, tandis qu’un guide agréé assure les explications officielles et l’accompagnement sur les sites lorsqu’il est prévu. Demandez précisément quel rôle est inclus, si les droits d’entrée sont séparés et quel véhicule, quelles modalités de prise en charge et quel temps d’attente sont prévus.',
+        ],
+      },
+      {
+        heading: 'Quelles préparations pratiques facilitent un voyage en Jordanie ?',
+        paragraphs: [
+          'Prévoyez de l’eau, une protection solaire, des chaussures fermées confortables et une couche légère pour le soir. Une tenue modeste est respectueuse dans les lieux religieux et ruraux ; un pantalon ou une jupe longue et respirante ainsi que des épaules couvertes sont utiles dès que vous sortez des zones balnéaires. Gardez quelques petites coupures pour les cafés et les taxis, sans réunir tous vos objets de valeur au même endroit. Téléchargez des cartes hors ligne, enregistrez l’adresse de votre hébergement en arabe et gardez un peu de souplesse pour les repas, les points de vue et les recommandations locales.',
+          'Vérifiez les conditions d’entrée, la validité de votre passeport, l’assurance et les dernières consignes officielles pour les voyageurs de votre nationalité. Le Jordan Pass peut être intéressant pour les visiteurs éligibles, mais ses conditions et ses modalités actuelles doivent être consultées directement avant l’achat. La couverture mobile varie dans les zones isolées : ne faites donc pas de votre téléphone votre seul moyen de vous orienter ou de communiquer.',
+        ],
+      },
+      {
+        heading: 'Comment bien répartir les grands sites ?',
+        paragraphs: [
+          'Considérez chaque site en plein air comme une activité physique, et pas seulement comme une étape sur une liste. Petra demande plusieurs heures de marche ; Jerash présente des colonnes exposées au soleil et de larges chemins ; le Wadi Rum combine soleil, vent et pistes désertiques accidentées. Placez les plus longues marches en début de journée, prévoyez ensuite un repas tranquille ou une pause à l’hôtel et évitez d’enchaîner une randonnée exigeante juste avant un long transfert.',
+          'La mer Morte se prête parfaitement à une journée de récupération, mais flotter n’est pas sans risque pour les coupures, les yeux ou les personnes ayant des problèmes de santé. Au Wadi Rum, les campements et les excursions varient : confirmez donc ce qui est réellement prévu. Sur tous les sites, suivez les consignes locales et soyez prudent avec les animaux, les sentiers escarpés et les bords non balisés.',
+        ],
+      },
+      {
+        heading: 'Comment établir un budget sans se fier à des estimations dépassées ?',
+        paragraphs: [
+          'Répartissez votre budget par catégories : hébergement, transports interurbains, entrées des sites, repas, activités et pourboires. Les prix, les taux de change, les règles de billetterie et les disponibilités hôtelières évoluent ; utilisez donc des informations officielles ou celles des prestataires à jour plutôt qu’un ancien chiffre trouvé sur un blog. Un prix d’appel très bas pour un circuit peut exclure les droits d’entrée, un guide agréé, les repas, une catégorie supérieure de campement ou les transferts aéroport : demandez une proposition détaillée avant de payer.',
+          'La Jordanie se visite avec plusieurs niveaux de confort. Les restaurants locaux et les hôtels simples permettent de maîtriser les dépenses, tandis qu’un véhicule privé et des hébergements bien choisis font gagner du temps et de la tranquillité. La comparaison la plus utile ne porte pas seulement sur le prix total, mais aussi sur la quantité de conduite, d’attente et de planification que la formule vous évite.',
+        ],
+      },
+      {
+        heading: 'Que faut-il confirmer avant le départ ?',
+        paragraphs: [
+          'Quelques jours avant le voyage, vérifiez à nouveau les vols, les adresses des hébergements, les horaires de prise en charge, l’accès aux attractions, les conditions d’entrée et la météo. Confirmez si votre réservation comprend un chauffeur, un guide agréé, le carburant, le stationnement, les repas, les billets et suffisamment de place pour les bagages. Signalez tôt vos besoins alimentaires, de mobilité ou de siège enfant ; un itinéraire adapté à un randonneur en bonne condition devra peut-être être ajusté pour une famille ou une personne à mobilité réduite.',
+          'La Jordanie récompense davantage la curiosité que la précipitation. Gardez du temps pour boire un thé, poser des questions et modifier l’ordre des étapes si la météo ou votre énergie le suggère. Pour un programme sur mesure, comparez l’itinéraire avec nos pages consacrées aux circuits et aux destinations, puis demandez une confirmation pour vos dates : les disponibilités et les autres éléments susceptibles de changer ne peuvent pas être garantis dans un article général.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Combien de jours faut-il prévoir pour un voyage en Jordanie ?',
+        a: 'Cinq à sept nuits constituent une bonne durée pour une première découverte d’Amman, Petra et du Wadi Rum, en ajoutant la mer Morte ou Jerash selon vos priorités. Trois jours permettent de voir les incontournables, mais à un rythme plus soutenu. Un séjour plus long laisse le temps d’ajouter Aqaba, Dana, Madaba ou de voyager plus lentement.',
+      },
+      {
+        q: 'Est-il facile de voyager seul en Jordanie ?',
+        a: 'Oui, de nombreux visiteurs voyagent de manière autonome, mais la conduite et les transports en commun demandent davantage de préparation que ne le laisse penser une carte compacte. Un chauffeur privé peut simplifier la logistique entre les villes. Gardez à l’esprit qu’un chauffeur assure le transport, tandis qu’un guide agréé fournit les explications officielles sur les sites : ce sont deux rôles différents.',
+      },
+      {
+        q: 'Comment s’habiller lors d’un voyage en Jordanie ?',
+        a: 'Prévoyez des vêtements respirants couvrant les épaules et les genoux pour les lieux religieux, ruraux et traditionnels, ainsi que des chaussures solides pour Petra et les autres sites archéologiques. Emportez des couches pour les soirées fraîches et les régions d’altitude. Les zones balnéaires sont parfois plus décontractées, mais les usages locaux restent importants.',
+      },
+      {
+        q: 'Faut-il acheter un Jordan Pass ?',
+        a: 'Il peut être avantageux pour les visiteurs éligibles qui comptent visiter plusieurs sites inclus, mais l’éligibilité, les conditions de visa et les tarifs peuvent changer. Consultez les conditions officielles actuelles et calculez le coût correspondant à votre propre itinéraire avant de l’acheter, plutôt que de supposer qu’il constitue toujours la meilleure option.',
+      },
+      {
+        q: 'Faut-il reconfirmer son itinéraire en Jordanie avant le départ ?',
+        a: 'Oui. Reconfirmez les vols, les informations des hôtels, l’accès aux sites, l’état des routes, la disponibilité des prestataires et les éléments inclus susceptibles de changer avant le départ. Les sources officielles et les conditions confirmées par votre prestataire doivent primer sur les informations générales d’un guide de voyage.',
+      },
+    ],
+  },
   'best-time-to-visit-jordan': {
     seoTitle: 'Quand visiter la Jordanie — guide mois par mois | Best Memories',
     metaDescription: 'Quand devriez-vous visiter la Jordanie ? Un guide local décompose la météo jordanienne par saison — Petra, Wadi Rum, mer Morte et Aqaba — mois par mois.',

@@ -2140,6 +2140,89 @@ export const blogBodiesPt: BlogBodyTranslations = {
       { q: 'Vale a pena um motorista privado para esta rota?', a: 'Para a maioria dos visitantes, sim. O circuito envolve longos transferes, estradas de montanha e arranques cedo que são muito mais fáceis com um motorista a tratar da navegação e do estacionamento. Os nossos tours privados de vários dias incluem o carro, o motorista profissional e a recolha, embora as taxas de entrada e os guias no local sejam à parte ou cobertos por um Jordan Pass.' },
     ],
   },
+  'madaba-jordan-guide': {
+    seoTitle: 'Guia de Madaba, Jordânia — Mosaicos, Monte Nebo e o que ver | Best Memories',
+    metaDescription: 'Este guia completo de Madaba, Jordânia, explica o famoso mapa de mosaico, as igrejas, o Monte Nebo, transporte, duração da visita, etiqueta e como combinar Madaba com o Mar Morto.',
+    sections: [
+      {
+        paragraphs: [
+          'Madaba merece de meio dia a um dia inteiro por seus mosaicos bizantinos e omíadas, suas igrejas e sua localização conveniente perto do Monte Nebo e do Mar Morto. A cidade é compacta o suficiente para ser explorada a pé, enquanto um carro particular facilita a inclusão dos mirantes nas colinas e a continuação até Amã ou o vale do Jordão.',
+          'Este guia completo de Madaba, Jordânia, foi escrito para funcionar por conta própria: o que ver, quanto tempo ficar, como planejar uma visita respeitosa e como conectar a cidade ao restante do seu roteiro. Horários de funcionamento, acesso, celebrações e outros detalhes podem mudar; confirme as informações atuais localmente antes de sair.',
+        ],
+      },
+      {
+        heading: 'Por que Madaba é famosa?',
+        paragraphs: [
+          'Madaba é famosa por sua tradição em mosaicos e, sobretudo, pelo Mapa de Madaba, um mosaico de piso do século VI que representa a Terra Santa e a região ao redor. O mapa é valioso não apenas como arte religiosa, mas também como representação histórica dos lugares, rotas e paisagens conhecidos por seus criadores. Ele está preservado na Igreja Ortodoxa Grega de São Jorge, onde continua fazendo parte de um espaço religioso em atividade.',
+          'O encanto da cidade vai muito além de um único piso. Oficinas, igrejas e vestígios arqueológicos mostram como as comunidades decoraram espaços sagrados e civis ao longo dos séculos. Os mosaicos recompensam um olhar atento: observe as tesselas, as bordas, as plantas, os animais e os padrões geométricos em vez de entrar correndo para tirar uma única foto. Um guia local credenciado pode acrescentar contexto, enquanto a função do motorista é levar você entre os lugares com segurança e conforto.',
+        ],
+      },
+      {
+        heading: 'O que ver em Madaba?',
+        paragraphs: [
+          'Comece pela Igreja de São Jorge e pelo Mapa de Madaba; depois, explore outras igrejas centrais e áreas arqueológicas abertas durante a sua visita. A lista exata de locais acessíveis pode variar por causa de obras de conservação, celebrações e horários locais. Pergunte antes de fotografar e lembre-se de que uma igreja pode ser ao mesmo tempo um patrimônio histórico e um lugar de oração em atividade.',
+          'Reserve tempo para caminhar pelas ruas entre uma visita e outra. A escala pequena de Madaba faz da pausa em um café ou da visita a uma oficina de mosaicos parte da experiência, não um desvio. Se quiser uma leitura histórica mais aprofundada, contrate um guia credenciado; se precisar principalmente de transporte e organização do tempo, um motorista profissional pode ser suficiente. São serviços diferentes e devem ser descritos com clareza no momento da contratação.',
+        ],
+      },
+      {
+        heading: 'Como combinar o Monte Nebo e o Mar Morto',
+        paragraphs: [
+          'O Monte Nebo é o complemento natural de Madaba. A cordilheira tem importância religiosa e, em dias claros, oferece vistas amplas do vale do Jordão, além de uma basílica, elementos memoriais e trabalhos em mosaico para conhecer. O tempo pode encobrir a paisagem, portanto considere o panorama um bônus, não o único motivo para ir. Proteja-se do sol e do vento e use calçados adequados para superfícies irregulares.',
+          'O Mar Morto pode vir depois de Madaba e do Monte Nebo no mesmo dia, embora o horário dependa do seu hotel, dos seus planos de banho e dos locais disponíveis naquele dia. Um roteiro particular é útil porque o transporte público não oferece a mesma flexibilidade para várias paradas. Se visitar uma estrutura de banho, confirme as condições de entrada e leve sapatilhas aquáticas ou sandálias, conforme for apropriado.',
+        ],
+      },
+      {
+        heading: 'Quanto tempo você precisa em Madaba?',
+        paragraphs: [
+          'Meio dia bem planejado cobre a principal igreja, alguns locais centrais e uma caminhada tranquila. Escolha um dia inteiro se os mosaicos forem uma prioridade, se quiser conhecer o Monte Nebo sem pressa ou se planejar incluir o Mar Morto. Pernoitar não é essencial em todo roteiro, mas pode fazer sentido no começo ou no fim de uma viagem pela Jordânia, quando você quer dirigir menos.',
+          'Madaba fica a uma curta distância de carro de Amã, embora o trânsito e o bairro de onde você sair afetem o tempo real. A cidade também está perto do Mar Morto e convenientemente situada nas rotas para o sul. Organize o dia em torno das visitas, e não de um relógio rígido: celebrações religiosas, conservação, trânsito e clima podem mudar a ordem dos planos.',
+        ],
+      },
+      {
+        heading: 'Etiqueta e o que levar',
+        paragraphs: [
+          'Use roupas que cubram os ombros e os joelhos ao entrar em igrejas e outros locais religiosos, e leve uma camada leve que possa ser vestida com facilidade. Fale baixo, respeite as placas sobre fotografia e peça permissão antes de fotografar pessoas ou celebrações. Pisos de mosaico e vestígios arqueológicos são frágeis: permaneça nos caminhos sinalizados e nunca toque nas tesselas nem se apoie em paredes antigas.',
+          'Calçados confortáveis para caminhar, água, proteção solar e uma bolsa pequena são úteis. Deixe alguma margem no horário para visitar uma oficina ou parar em um café e leve um documento de identificação caso ele seja necessário para um ingresso ou para o hotel. Se alguém do grupo tiver alguma dificuldade de mobilidade, avise antes da reserva para que o motorista e o guia possam sugerir paradas realistas. Confirme os detalhes de disponibilidade e acesso perto da data da viagem.',
+        ],
+      },
+      {
+        heading: 'Transporte em Madaba: guia, motorista ou visita independente?',
+        paragraphs: [
+          'Quem viaja por conta própria consegue caminhar entre muitos dos pontos centrais de Madaba, mas um motorista ajuda no deslocamento até o Monte Nebo, o Mar Morto e nas transferências com bagagem. Motorista não é automaticamente um guia credenciado: peça um guia credenciado se quiser uma explicação do mapa, da história das igrejas e do contexto arqueológico mais amplo. Um carro particular também permite mudar a sequência caso algum local esteja temporariamente indisponível.',
+          'Ao comparar um roteiro organizado, pergunte se o transporte, as condições de entrada, o serviço de guia e as refeições estão incluídos. Não presuma que um “tour por Madaba” inclua o Monte Nebo ou o Mar Morto. Confirme embarque, desembarque, tempo em cada parada, acessibilidade e condições de cancelamento, pois a disponibilidade atual e os detalhes operacionais podem mudar.',
+        ],
+      },
+      {
+        heading: 'Roteiros fáceis para incluir Madaba nas principais rotas da Jordânia',
+        paragraphs: [
+          'Saindo de Amã, Madaba e o Monte Nebo formam um passeio de um dia administrável, com a opção de continuar até o Mar Morto. Vindo do sul, a cidade pode ser uma parada ao norte depois de Petra ou Wadi Rum, desde que você reserve tempo suficiente para a estrada e não transforme cada local em uma foto apressada. Ela também combina bem com um roteiro mais longo pela Jordânia que inclua Petra, o deserto e Aqaba.',
+          'Explore a página do destino Madaba, considere um tour por Madaba e pelo Monte Nebo ou pergunte sobre um roteiro particular pela Jordânia. Para uma rota que inclua os grandes destaques do sul do país, veja o tour de Petra e Wadi Rum e use a página de reservas depois de confirmar as datas e os detalhes atuais dos locais.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Pelo que Madaba é famosa?',
+        a: 'Madaba é famosa por seus mosaicos bizantinos e omíadas, especialmente pelo Mapa de Madaba, do século VI, na Igreja Ortodoxa Grega de São Jorge. A cidade também tem igrejas, vestígios arqueológicos e oficinas que mostram a continuidade da tradição dos mosaicos.',
+      },
+      {
+        q: 'Quanto tempo devo passar em Madaba?',
+        a: 'Meio dia bem planejado cobre a principal igreja e os pontos centrais. Reserve um dia inteiro se quiser incluir o Monte Nebo, o Mar Morto ou mais tempo para conhecer mosaicos e oficinas. Pernoitar pode ser útil quando Madaba fica entre Amã e o sul do país.',
+      },
+      {
+        q: 'É possível visitar Madaba e o Monte Nebo juntos?',
+        a: 'Sim. Madaba e o Monte Nebo costumam ser combinados, com a inclusão do Mar Morto quando o tempo e as condições de acesso permitem. Um carro particular facilita a sequência, enquanto um guia credenciado pode explicar o contexto religioso e arqueológico.',
+      },
+      {
+        q: 'Preciso de um guia credenciado em Madaba?',
+        a: 'Não para uma simples caminhada independente pela cidade, mas um guia credenciado é valioso se você quiser entender a história do mapa, das igrejas e dos mosaicos. O motorista cuida do transporte e não é automaticamente um guia credenciado; por isso, solicite o serviço de que realmente precisa.',
+      },
+      {
+        q: 'O que vestir nas igrejas de Madaba?',
+        a: 'Use roupas respeitosas que cubram os ombros e os joelhos, mantenha a voz baixa e siga as instruções de cada igreja sobre fotografia. As exigências e os horários de celebração podem variar, portanto confirme a orientação local ao chegar.',
+      },
+    ],
+  },
   'jordan-food-guide': {
     seoTitle: 'Guia da Comida da Jordânia — O Que Comer e Onde | Best Memories',
     metaDescription: 'Um guia local da comida jordana: mansaf, maqluba, mezze, falafel, knafeh, zarb e rituais de café — o que comer, como funcionam as refeições e onde encontrar as coisas boas.',

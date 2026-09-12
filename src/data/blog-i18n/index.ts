@@ -1,4 +1,5 @@
 import type { Language } from '@/i18n';
+import { getLocalizedPath } from '@/i18n';
 import type { BlogPost, BlogSection, BlogFaq } from '../blog';
 import { blogCardsAr } from './ar';
 import { blogCardsFr } from './fr';
@@ -71,6 +72,14 @@ const blogBodiesByLang: Partial<Record<Language, BlogBodyTranslations>> = {
 /** Whether a full body translation exists for this slug + language. */
 export function hasLocalizedBlogBody(slug: string, lang: Language): boolean {
   return Boolean(blogBodiesByLang[lang]?.[slug]);
+}
+
+/** Returns a real prerendered blog URL, falling back to the English canonical. */
+export function getBlogPostPath(slug: string, lang: Language): string {
+  if (lang !== 'en' && hasLocalizedBlogBody(slug, lang)) {
+    return `${getLocalizedPath('/blog', lang)}/${slug}`;
+  }
+  return `/blog/${slug}`;
 }
 
 /**

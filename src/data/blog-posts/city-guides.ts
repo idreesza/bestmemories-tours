@@ -180,10 +180,10 @@ export const cityGuidePosts: BlogPost[] = [
   },
   {
     slug: 'things-to-do-in-jerash',
-    title: 'Things to Do in Jerash: Rome\'s Best-Kept City in Jordan',
-    seoTitle: 'Things to Do in Jerash — Roman Ruins Guide | Best Memories',
+    title: 'Gerasa Jordan: Things to Do in the Roman City of Jerash',
+    seoTitle: 'Gerasa Jordan & Jerash Roman Ruins Guide | Best Memories',
     metaDescription:
-      'What to do in Jerash, Jordan: the Oval Plaza, Cardo, Temple of Artemis, South Theatre, the August festival, pairing with Ajloun Castle, entry fee and timing.',
+      'Explore Gerasa Jordan, now Jerash: the Oval Plaza, Cardo, Temple of Artemis, South Theatre, festival, visit timing and private day trips from Amman.',
     excerpt:
       'Colonnaded streets, a soaring temple and a theatre with pipers in Roman dress — here is exactly what to see in Jerash and how long to give it.',
     date: '2025-06-11',
@@ -194,7 +194,7 @@ export const cityGuidePosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          'Jerash surprises almost everyone. People expect a few broken columns and instead find an entire Roman city — paved streets you can still walk, an oval forum, temples, theatres and fountains, remarkably intact after nearly two thousand years.',
+          'Gerasa Jordan — the ancient city now known as Jerash — surprises almost everyone. People expect a few broken columns and instead find an entire Roman city: paved streets you can still walk, an oval forum, temples, theatres and fountains, remarkably intact after nearly two thousand years.',
           'It sits about 50 km north of Amman, a 45–60 minute drive, which makes it the easiest big day trip from the capital. Give it a proper half day and you will understand why we rate it among the best-preserved Roman sites anywhere outside Italy. Here is how to spend your time inside the ruins.',
         ],
       },

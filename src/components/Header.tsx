@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getBasePath, getLocalizedPath, isLocalizedBasePath, type Language } from '@/i18n';
+import { hasLocalizedBlogBody } from '@/data/blog-i18n';
 import { Menu, X } from 'lucide-react';
 
 export default function Header() {
@@ -11,6 +12,7 @@ export default function Header() {
   const location = useLocation();
 
   const basePath = getBasePath(location.pathname);
+  const currentBlogSlug = basePath.match(/^\/blog\/([^/]+)$/)?.[1];
   const canLocalizeCurrentPage = isLocalizedBasePath(basePath);
   const isHome = basePath === '/';
 
@@ -41,7 +43,12 @@ export default function Header() {
   // language navigates there so search engines and users land on a crawlable
   // page. Otherwise (e.g. tour/destination/blog detail pages, which only exist
   // in English today) the switch only updates the UI chrome language in place.
-  const langHref = (code: Language) => (canLocalizeCurrentPage ? getLocalizedPath(basePath, code) : undefined);
+  const langHref = (code: Language) => {
+    if (currentBlogSlug && code !== 'en' && !hasLocalizedBlogBody(currentBlogSlug, code)) {
+      return undefined;
+    }
+    return canLocalizeCurrentPage ? getLocalizedPath(basePath, code) : undefined;
+  };
 
   const navItems = [
     { label: t('nav_home'), path: '/' },
@@ -63,12 +70,27 @@ export default function Header() {
 
   const LangButton = ({ code, label, className }: { code: Language; label: string; className: string }) => {
     const href = langHref(code);
+    const unavailable = Boolean(currentBlogSlug) && code !== 'en' && !hasLocalizedBlogBody(currentBlogSlug!, code);
     const activeClass = lang === code ? 'bg-[#a04d1c] text-white' : className;
     if (href) {
       return (
         <Link key={code} to={href} className={activeClass} onClick={() => setLang(code)}>
           {label}
         </Link>
+      );
+    }
+    if (unavailable) {
+      return (
+        <button
+          key={code}
+          type="button"
+          disabled
+          aria-disabled="true"
+          title="Translation unavailable"
+          className={`${className} cursor-not-allowed opacity-40`}
+        >
+          {label}
+        </button>
       );
     }
     return (

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
-import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, Facebook, Instagram } from 'lucide-react';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { getDestinationDetailById } from '@/data/destination-details';
 import ContactHours from '@/components/ContactHours';
@@ -53,6 +53,24 @@ export default function Footer() {
                 className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors"
               >
                 <Mail size={16} className="text-white" />
+              </a>
+              <a
+                href="https://www.facebook.com/share/19WHgd9qNQ/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Facebook"
+                className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors"
+              >
+                <Facebook size={16} className="text-white" />
+              </a>
+              <a
+                href="https://www.instagram.com/bestmemoriesjo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Instagram"
+                className="w-9 h-9 rounded-full bg-[#2d5016] flex items-center justify-center hover:bg-[#3d6b1f] transition-colors"
+              >
+                <Instagram size={16} className="text-white" />
               </a>
             </div>
           </div>

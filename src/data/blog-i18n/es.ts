@@ -6,8 +6,8 @@ export const blogCardsEs: BlogCardTranslations = {
     excerpt: 'Rosales primaverales en Petra, cielos estrellados en verano en Wadi Rum y el calor invernal del mar Muerto: un guía local te explica exactamente cuándo venir y por qué.',
   },
   'petra-visitor-guide': {
-    title: 'Visitar Petra: guía completa para primerizos, contada por un local',
-    excerpt: 'Entradas, senderos, horarios y los errores que comete todo el mundo: un guía titulado de Petra comparte todo lo que necesita saber quien la visita por primera vez.',
+    title: 'Ciudad de Petra: guía para visitantes y una maravilla del mundo',
+    excerpt: '¿Dónde queda Petra y cómo se visita la ciudad de Petra? Un guía titulado explica entradas, senderos, horarios y consejos para disfrutar esta maravilla del mundo.',
   },
   'wadi-rum-camping-guide': {
     title: 'Dormir en Wadi Rum: campamentos beduinos frente a tiendas burbuja',
@@ -212,5 +212,13 @@ export const blogCardsEs: BlogCardTranslations = {
   'what-to-eat-petra-aqaba-dead-sea': {
     title: 'Qué comer en Petra, Áqaba y el mar Muerto (sin perder la esperanza)',
     excerpt: 'La comida al sur de Amán requiere gestionar un poco las expectativas, pero los bufés beduinos de Wadi Musa, el pescado fresco de Áqaba y una buena bolsa de picoteo te mantendrán muy feliz.',
+  },
+  'jordan-private-tours-guide': {
+    title: 'Tour por Jordania privado: cómo funciona un viaje a medida',
+    excerpt: 'Todo lo que debes saber antes de reservar un tour Jordania: conductor privado, guía titulado, rutas personalizadas, ritmo, inclusiones y preguntas clave.',
+  },
+  'jordan-map-itinerary-planner': {
+    title: '¿Dónde queda Jordania? Mapa, capital y rutas para viajar',
+    excerpt: 'Descubre dónde queda Jordania, consulta el mapa de Jordania y ordena una ruta realista entre la capital de Jordania, Petra, Wadi Rum y el mar Muerto.',
   },
 };

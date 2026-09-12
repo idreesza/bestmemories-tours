@@ -302,6 +302,9 @@ import { regionalDeepDivePosts } from './blog-posts/regional-deep-dives';
 import { deadSeaDeepDivePosts } from './blog-posts/dead-sea-deep-dives';
 import { foodGuidePostsA } from './blog-posts/food-guides-a';
 import { foodGuidePostsB } from './blog-posts/food-guides-b';
+import { seoPlanningPosts } from './blog-posts/seo-planning-cluster';
+import { seoNorthNaturePosts } from './blog-posts/seo-north-nature-cluster';
+import { seoSouthPosts } from './blog-posts/seo-south-cluster';
 
 export const blogPosts: BlogPost[] = [
   ...originalPosts,
@@ -315,6 +318,9 @@ export const blogPosts: BlogPost[] = [
   ...deadSeaDeepDivePosts,
   ...foodGuidePostsA,
   ...foodGuidePostsB,
+  ...seoPlanningPosts,
+  ...seoNorthNaturePosts,
+  ...seoSouthPosts,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

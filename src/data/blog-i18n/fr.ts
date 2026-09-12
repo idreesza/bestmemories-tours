@@ -1,6 +1,10 @@
 import type { BlogCardTranslations } from './index';
 
 export const blogCardsFr: BlogCardTranslations = {
+  'jordan-travel-guide': {
+    title: 'Guide de voyage en Jordanie : préparer son premier séjour',
+    excerpt: 'Notre guide de voyage en Jordanie vous aide à préparer une première découverte, du choix de l’itinéraire et des transports au bon rythme pour Petra, le Wadi Rum, Amman et la mer Morte.',
+  },
   'best-time-to-visit-jordan': {
     title: 'Quand partir en Jordanie : le guide mois par mois',
     excerpt: 'Les roses du printemps à Petra, les nuits étoilées d\'été dans le Wadi Rum, la douceur hivernale de la mer Morte — un guide local vous explique précisément quand venir, et pourquoi.',

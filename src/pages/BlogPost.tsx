@@ -1,6 +1,11 @@
 import { Link, useParams } from 'react-router';
 import { getBlogPostBySlug, blogPosts } from '@/data/blog';
-import { getLocalizedBlogPost, getLocalizedBlogCard } from '@/data/blog-i18n';
+import {
+  getBlogPostPath,
+  getLocalizedBlogPost,
+  getLocalizedBlogCard,
+  hasLocalizedBlogBody,
+} from '@/data/blog-i18n';
 import { getWhatsAppLink } from '@/data/tours';
 import NotFound from '@/pages/NotFound';
 import { Calendar, ChevronRight, ArrowLeft } from 'lucide-react';
@@ -26,6 +31,9 @@ export default function BlogPost() {
   const sourcePost = slug ? getBlogPostBySlug(slug) : undefined;
 
   if (!sourcePost) return <NotFound />;
+  if (lang !== 'en' && !hasLocalizedBlogBody(sourcePost.slug, lang)) {
+    return <NotFound />;
+  }
 
   const post = getLocalizedBlogPost(sourcePost, lang);
 
@@ -165,7 +173,7 @@ export default function BlogPost() {
                 return (
                 <Link
                   key={p.slug}
-                  to={`${getLocalizedPath('/blog', lang)}/${p.slug}`}
+                  to={getBlogPostPath(p.slug, lang)}
                   className="group bg-[#faf7f0] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
                   <div className="h-40 overflow-hidden">
