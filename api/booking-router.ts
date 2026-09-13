@@ -13,6 +13,7 @@ import { generateBookingNumber } from "./booking-number";
 import { calculateRefund } from "../src/lib/refund-calculator";
 import { cancellationRequestState, requiresAmendmentReview } from "./manage-booking-policy";
 import { calculateBookingDeposit } from "../src/lib/booking-deposit";
+import { clientIp } from "./lib/client-ip";
 
 // Simple in-memory abuse controls for this public endpoint: per-email
 // throttle plus a global cap per window. Resets on process restart, which
@@ -81,14 +82,6 @@ function isRateLimited(email: string): boolean {
   emailHits.set(email, hits);
   globalHits.push(now);
   return false;
-}
-
-function clientIp(req: Request): string {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown"
-  );
 }
 
 function isDraftRateLimited(key: string, limit: number): boolean {
@@ -176,11 +169,12 @@ export const bookingRouter = createRouter({
         website: z.string().max(255).optional(),
       })
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       // Bots fill the honeypot; pretend success without doing anything.
       if (input.website) {
         return { id: 0, success: true, emailSent: false, customerEmailSent: false };
       }
+      const ipAddress = clientIp(ctx.req);
       if (isRateLimited(input.email.toLowerCase())) {
         throw new Error("Too many requests. Please try again later or contact us on WhatsApp.");
       }
@@ -205,6 +199,7 @@ export const bookingRouter = createRouter({
           : selection.estimatedTotal,
       );
       const values = {
+          ipAddress,
           fullName: input.fullName,
           email: input.email,
           whatsapp: input.whatsapp ?? null,
@@ -293,6 +288,7 @@ export const bookingRouter = createRouter({
         purpleTentCostUsd: selection.purpleTentCostUsd,
         perPersonUsd: selection.perPersonUsd,
         adventurePending: adventureLabels.length > 0,
+        ipAddress,
       });
       if (!emailResult.businessSent || !emailResult.customerSent) {
         console.warn("Booking saved but email issue:", emailResult);

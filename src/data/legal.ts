@@ -24,7 +24,7 @@ export const legalPages: LegalPageData[] = [
     metaDescription:
       'How Best Memories Tour Guides & Drivers collects, uses and protects your personal information when you browse our site, contact us or book a tour.',
     h1: 'Privacy Policy',
-    lastUpdated: 'July 2, 2026',
+    lastUpdated: 'September 13, 2026',
     intro:
       `Best Memories Tour Guides & Drivers ("we", "us") respects your privacy. This policy explains what personal information we collect through bestmemories.tours, how we use it, and the choices you have.`,
     sections: [
@@ -36,6 +36,7 @@ export const legalPages: LegalPageData[] = [
           'Booking details — trip dates, group size, tour preferences and any special requirements you mention.',
           'Account details — if you sign in, we receive your name and email address from your chosen sign-in provider (Google, Apple, GitHub or email).',
           'Messages — the content of messages you send us via the contact form, email or WhatsApp.',
+          'Request metadata — the IP address associated with a submitted quote or contact form, used to identify the request source and help prevent abuse.',
         ],
       },
       {

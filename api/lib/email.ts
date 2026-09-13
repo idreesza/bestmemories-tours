@@ -65,12 +65,11 @@ export interface BookingEmailData {
 const escHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function bookingRows(data: BookingEmailData): string {
+function bookingRows(data: BookingEmailData, includeIpAddress = false): string {
   const rows: [string, string][] = [
     ["Booking Number", data.bookingNumber],
     ["Name", data.fullName],
     ["Email", data.email],
-    ["Client IP Address", data.ipAddress],
     ["WhatsApp / Phone", data.whatsapp || "—"],
     ["Travelers", data.numTravelers || "—"],
     ["Travel Dates", data.travelDates || "—"],
@@ -120,6 +119,9 @@ function bookingRows(data: BookingEmailData): string {
     ],
     ["Notes / Questions", data.notes || "—"],
   ];
+  if (includeIpAddress) {
+    rows.splice(3, 0, ["Client IP Address", data.ipAddress]);
+  }
   return `<table border="0" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
 ${rows
     .map(
@@ -237,15 +239,16 @@ export async function sendBookingEmails(
     return { businessSent: false, customerSent: false, error: "Resend connection not configured" };
   }
 
-  const table = bookingRows(data);
+  const businessTable = bookingRows(data, true);
+  const customerTable = bookingRows(data);
 
   const business = await sendResendEmail(apiKey, {
     from: "Best Memories Tours <bookings@bestmemories.tours>",
     to: [BOOKING_NOTIFY_EMAIL],
-    cc: [CC_NOTIFY_EMAIL],
+    cc: CC_NOTIFY_EMAILS,
     reply_to: data.email,
     subject: `${data.bookingNumber} — New booking request from ${data.fullName}`,
-    html: `<div style="font-family:sans-serif"><h2>New Booking Request — bestmemories.tours</h2>${table}
+    html: `<div style="font-family:sans-serif"><h2>New Booking Request — bestmemories.tours</h2>${businessTable}
 <p><strong>This booking remains pending and unconfirmed until the 60% upfront USD deposit is successfully received and verified.</strong> The remaining balance is 40%. No payment is marked paid by this request.</p>
 ${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is not included in the USD total or 60% deposit. Staff will confirm its collection timing and method directly with the customer.</p>` : ""}
 <p><strong>${DRIVER_STATEMENT}</strong></p>
@@ -266,7 +269,7 @@ ${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is n
 ${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is not included in the USD total or 60% deposit. Our staff will confirm when and how that JD charge is collected.</p>` : ""}
 ${data.adventurePending ? "<p><strong>Adventure activities are pending manual availability and safety confirmation.</strong> Activities booked upon arrival to ensure optimal weather and seasonal conditions. They are not confirmed until our team contacts you.</p>" : ""}
 <p>Here is a copy of what you sent us:</p>
-${table}
+${customerTable}
 <p>Keep your booking number private. Secure booking management access also requires the first name on the request and your unguessable access token: <code>${escHtml(data.managementToken)}</code></p>
 <p><a href="https://bestmemories.tours/manage-booking?booking=${encodeURIComponent(data.bookingNumber)}&amp;firstName=${encodeURIComponent(data.fullName.trim().split(/\s+/)[0] || "")}&amp;token=${encodeURIComponent(data.managementToken)}" style="display:inline-block;background:#2d5016;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Manage Booking Securely</a></p>
 <p>${DRIVER_STATEMENT}</p>
