@@ -26,13 +26,30 @@ const heroSlides = [
   { image: '/images/hero/jerash-hero.jpg', alt: 'Jerash' },
 ];
 
+function webpPath(path: string): string {
+  return path.replace(/\.(jpe?g|png)$/i, '.webp');
+}
+
+function heroWebpPath(path: string): string {
+  return webpPath(path).replace('/images/hero/', '/images/home/hero/');
+}
+
+function mobileHeroWebpPath(path: string): string {
+  return heroWebpPath(path).replace(/\.webp$/i, '-mobile.webp');
+}
+
 function HeroSection() {
   const { t } = useTranslation();
   const [current, setCurrent] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<Set<number>>(() => new Set([0]));
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % heroSlides.length);
+      setCurrent((prev) => {
+        const next = (prev + 1) % heroSlides.length;
+        setLoadedSlides((loaded) => loaded.has(next) ? loaded : new Set([...loaded, next]));
+        return next;
+      });
     }, 5000);
     return () => clearInterval(timer);
   }, []);
@@ -40,19 +57,26 @@ function HeroSection() {
   return (
     <section className="relative h-[100dvh] min-h-[600px] flex items-center overflow-hidden pt-16 lg:pt-20">
       {/* Slides */}
-      {heroSlides.map((slide, i) => (
+      {heroSlides.map((slide, i) => loadedSlides.has(i) && (
         <div
           key={i}
           className="absolute inset-0 transition-opacity duration-1000"
           style={{ opacity: i === current ? 1 : 0 }}
         >
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            fetchPriority={i === 0 ? 'high' : 'low'}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            className="w-full h-full object-cover"
-          />
+          <picture className="block w-full h-full">
+            <source media="(max-width: 767px)" srcSet={mobileHeroWebpPath(slide.image)} type="image/webp" />
+            <source srcSet={heroWebpPath(slide.image)} type="image/webp" />
+            <img
+              src={slide.image}
+              alt={slide.alt}
+              width={1344}
+              height={768}
+              fetchPriority={i === 0 ? 'high' : 'low'}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding={i === 0 ? 'sync' : 'async'}
+              className="w-full h-full object-cover"
+            />
+          </picture>
         </div>
       ))}
 
@@ -198,12 +222,19 @@ function FeaturedTours() {
                 className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
                 <Link to={tourHref} className="relative h-52 overflow-hidden block">
-                  <img
-                    src={tour.image}
-                    alt={tour.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
+                  <picture className="block w-full h-full">
+                    <source srcSet={webpPath(tour.image)} type="image/webp" />
+                    <img
+                      src={tour.image}
+                      alt={tour.title}
+                      width={1248}
+                      height={832}
+                      sizes="(max-width: 767px) calc(100vw - 32px), 33vw"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                   <span className="absolute top-3 left-3 px-3 py-1 bg-[#2d5016] text-white text-xs font-semibold rounded-full">
                     {t('tour_private')}
                   </span>

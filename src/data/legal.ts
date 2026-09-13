@@ -183,7 +183,7 @@ export const legalPages: LegalPageData[] = [
     h1: 'Booking & Cancellation Policy',
     lastUpdated: 'July 2, 2026',
     intro:
-      'The refund amount depends on when we receive your cancellation request. More than 72 hours before the tour receives a 50% refund; at or within 72 hours receives 0%.',
+      'The refund amount depends on when we receive your cancellation request. More than 72 hours before the tour receives 50% of the upfront deposit, and because the deposit is 60% of the total tour price, that equals 30% of the total; at or within 72 hours receives 0%.',
     sections: [
       {
         heading: 'Cancellation Refunds',

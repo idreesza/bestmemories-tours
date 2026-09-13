@@ -858,8 +858,8 @@ export default function Booking() {
                   <DriverStatement className="mt-5 rounded-xl border border-[#e8d5a3] bg-[#faf7f0] p-4 text-sm font-medium text-[#1a1a0f]" />
                   <section className="mt-5 rounded-xl border border-[#e8d5a3] bg-[#faf7f0] p-4" aria-labelledby="refund-calculator-heading">
                     <h3 id="refund-calculator-heading" className="font-bold text-[#1a1a0f]">Refund calculator</h3>
-                    <p className="mt-1 text-sm text-[#4a4535]">
-                      {CANCELLATION_POLICY.minimumBooking} (minimum booking condition, not payment or deposit logic).
+                      <p className="mt-1 text-sm text-[#4a4535]">
+                       {CANCELLATION_POLICY.minimumBooking}. The eligible refund is 50% of that deposit, not 50% of the full trip price.
                     </p>
                     <ul className="mt-2 list-disc ps-5 text-sm text-[#4a4535]">
                       <li>{CANCELLATION_POLICY.moreThanSeventyTwoHours}</li>
@@ -877,7 +877,7 @@ export default function Booking() {
                     </div>
                     {refundCalculation && (
                       <p className="mt-4 text-sm font-semibold text-[#1a1a0f]" aria-live="polite">
-                        Refund policy quote: {refundCalculation.refundPercent}% (${refundCalculation.refundAmount.toFixed(2)} USD).
+                         Refund policy quote: {refundCalculation.refundPercent}% of the deposit (${refundCalculation.refundAmount.toFixed(2)} USD), equivalent to {refundCalculation.refundOfTourPercent}% of the full tour price. The calculated deposit is ${refundCalculation.depositAmount.toFixed(2)} USD.
                       </p>
                     )}
                     <p className="mt-2 text-xs text-[#7a7060]">Cancellation remains a request pending staff and payment processing. This quote does not mean money was refunded.</p>

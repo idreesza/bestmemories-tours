@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getBasePath, getLocalizedPath, isLocalizedBasePath, type Language } from '@/i18n';
-import { hasLocalizedBlogBody } from '@/data/blog-i18n';
+import { hasLocalizedBlogBodySlug } from '@/data/blog-i18n/availability';
 import { Menu, X } from 'lucide-react';
 
 export default function Header() {
@@ -44,7 +44,7 @@ export default function Header() {
   // page. Otherwise (e.g. tour/destination/blog detail pages, which only exist
   // in English today) the switch only updates the UI chrome language in place.
   const langHref = (code: Language) => {
-    if (currentBlogSlug && code !== 'en' && !hasLocalizedBlogBody(currentBlogSlug, code)) {
+    if (currentBlogSlug && code !== 'en' && !hasLocalizedBlogBodySlug(currentBlogSlug, code)) {
       return undefined;
     }
     return canLocalizeCurrentPage ? getLocalizedPath(basePath, code) : undefined;
@@ -70,7 +70,7 @@ export default function Header() {
 
   const LangButton = ({ code, label, className }: { code: Language; label: string; className: string }) => {
     const href = langHref(code);
-    const unavailable = Boolean(currentBlogSlug) && code !== 'en' && !hasLocalizedBlogBody(currentBlogSlug!, code);
+    const unavailable = Boolean(currentBlogSlug) && code !== 'en' && !hasLocalizedBlogBodySlug(currentBlogSlug!, code);
     const activeClass = lang === code ? 'bg-[#a04d1c] text-white' : className;
     if (href) {
       return (

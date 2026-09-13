@@ -119,7 +119,7 @@ export const fr: Record<keyof typeof en, string> = {
   faq_9_q: "Pouvez-vous organiser l'hébergement?",
   faq_9_a: "Oui — nous pouvons recommander et aider à organiser des hôtels, des camps dans le désert et des maisons d'hôtes dans toutes les destinations pour correspondre à votre budget et vos préférences.",
   faq_10_q: "Quelle est votre politique d'annulation?",
-  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of tour cost. Cancellation refunds are different: more than 72 hours before the tour = 50% refund; at or within 72 hours = 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
+  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of the total tour price. More than 72 hours before the tour, the refund is 50% of the upfront deposit, which equals 30% of the total tour price; at or within 72 hours, the refund is 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   section_contact_title: "Réservez Votre Circuit Aujourd'hui",
   section_contact_sub: "Prêt à découvrir la Jordanie? Contactez-nous et nous répondrons en quelques minutes. Votre aventure commence par un simple message.",

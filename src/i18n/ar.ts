@@ -119,7 +119,7 @@ export const ar: Record<keyof typeof en, string> = {
   faq_9_q: "هل يمكنكم ترتيب الإقامة؟",
   faq_9_a: "نعم — يمكننا التوصية والمساعدة في ترتيب الفنادق والمخيمات الصحراوية وبيوت الضيافة في جميع الوجهات لتناسب ميزانيتك وتفضيلاتك.",
   faq_10_q: "ما هي سياسة الإلغاء؟",
-  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of tour cost. Cancellation refunds are different: more than 72 hours before the tour = 50% refund; at or within 72 hours = 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
+  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of the total tour price. More than 72 hours before the tour, the refund is 50% of the upfront deposit, which equals 30% of the total tour price; at or within 72 hours, the refund is 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   section_contact_title: "احجز جولتك اليوم",
   section_contact_sub: "مستعد لاكتشاف الأردن؟ تواصل معنا وسنرد في غضون دقائق. مغامرتك تبدأ برسالة بسيطة.",

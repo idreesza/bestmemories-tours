@@ -7,8 +7,8 @@ export const CONTACT_HOURS = [
 ] as const;
 
 export const CANCELLATION_POLICY = {
-  minimumBooking: 'Minimum booking = 60% of tour cost',
-  moreThanSeventyTwoHours: 'More than 72 hours before the tour = 50% refund',
+  minimumBooking: 'Upfront deposit / minimum booking = 60% of the total tour cost',
+  moreThanSeventyTwoHours: 'More than 72 hours before the tour = refund of 50% of the upfront deposit (the deposit is 60% of the total tour price, so the refund equals 30% of the total)',
   atOrWithinSeventyTwoHours: 'At or within 72 hours of the tour = 0% refund (non-refundable)',
 } as const;
 

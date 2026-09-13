@@ -94,7 +94,7 @@ export default function ManageBooking() {
             </section>}
             {booking.status !== 'cancelled' && booking.cancellationStatus !== 'cancellation_requested' && <section className="bg-white rounded-2xl p-6 shadow-sm">
               <h2 className="font-serif text-xl font-bold">Request cancellation</h2>
-              {quote.data && <p className="mt-2 text-sm">Policy result: {quote.data.refundPercent}% (${quote.data.refundAmount} USD). Cancellation remains pending staff/payment processing; this is not an automatic provider refund.</p>}
+              {quote.data && <p className="mt-2 text-sm">Policy result: {quote.data.refundPercent}% of the deposit (${quote.data.refundAmount} USD), equivalent to {quote.data.refundOfTourPercent}% of the full tour price. The deposit is 60% of the total. Cancellation remains pending staff/payment processing; this is not an automatic provider refund.</p>}
               <textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for cancellation" className="mt-4 w-full rounded border p-3" rows={3} />
               <button disabled={!reason.trim() || cancel.isPending} onClick={() => cancel.mutate({ ...access!, reason })} className="mt-3 rounded-full border border-[#c0622a] text-[#a04d1c] px-6 py-3 font-semibold">Confirm cancellation request</button>
               {cancel.data && <p className="mt-3 text-sm text-[#2d5016]">Cancellation request recorded. No refund has been sent automatically.</p>}

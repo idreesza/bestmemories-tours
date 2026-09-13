@@ -6,7 +6,7 @@ import { TRPCProvider } from '@/providers/trpc'
 import { ClerkQueryClientCacheInvalidator } from '@/components/ClerkQueryClientCacheInvalidator'
 import { initLang } from '@/i18n'
 import './index.css'
-import App from './App.tsx'
+import ClientApp from './ClientApp.tsx'
 
 // Set language before hydration so server and client markup match (esp. /ar pages)
 initLang()
@@ -30,7 +30,7 @@ const app = (
     <ClerkProviderWithRouter>
       <TRPCProvider>
         <ClerkQueryClientCacheInvalidator />
-        <App />
+        <ClientApp />
       </TRPCProvider>
     </ClerkProviderWithRouter>
   </BrowserRouter>

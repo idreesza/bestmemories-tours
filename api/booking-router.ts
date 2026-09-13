@@ -519,7 +519,7 @@ export const bookingRouter = createRouter({
           message: "This cancellation request was already processed. Please contact staff.",
         });
       }
-      const refundResult = `${calculation.refundPercent}% policy quote ($${calculation.refundAmount} USD); no refund has been issued`;
+       const refundResult = `${calculation.refundPercent}% of the deposit policy quote ($${calculation.refundAmount} USD; deposit is 60% of total, equivalent to ${calculation.refundOfTourPercent}% of total); no refund has been issued`;
       const notification = await sendManagedBookingRequestNotifications({
         kind: "cancellation",
         bookingNumber: input.bookingNumber,

@@ -130,7 +130,7 @@ export const zh: Record<keyof typeof en, string> = {
   faq_9_q: "你们能安排住宿吗？",
   faq_9_a: "可以——我们可以在所有目的地为您推荐并协助安排酒店、沙漠营地和家庭旅馆，以满足您的预算和偏好。",
   faq_10_q: "你们的取消政策是怎样的？",
-  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of tour cost. Cancellation refunds are different: more than 72 hours before the tour = 50% refund; at or within 72 hours = 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
+  faq_10_a: "Payment is a 60% upfront deposit with 40% remaining. Separately, minimum booking = 60% of the total tour price. More than 72 hours before the tour, the refund is 50% of the upfront deposit, which equals 30% of the total tour price; at or within 72 hours, the refund is 0%. Cancellation remains pending staff and payment processing; no refund is automatic.",
 
   // Contact Section
   section_contact_title: "立即预订您的行程",

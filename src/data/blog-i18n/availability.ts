@@ -1,0 +1,68 @@
+import type { Language } from '@/i18n';
+
+const sharedLocalizedBlogSlugs = new Set([
+  'where-is-amman-located',
+  'amman-citadel-guide',
+  'rainbow-street-guide',
+  'best-neighborhoods-in-amman',
+  'amman-at-night',
+  'is-amman-worth-visiting',
+  'things-to-do-in-amman',
+  'things-to-do-in-jerash',
+  'is-aqaba-worth-visiting',
+  'things-to-do-at-the-dead-sea',
+  'is-it-safe-to-swim-in-the-dead-sea',
+  'dead-sea-day-trip-from-amman',
+  'best-time-to-visit-dead-sea',
+  'amman-dead-sea-petra-route',
+  'jordan-food-guide',
+  'mansaf-jordan-national-dish',
+  'maqluba-explained',
+  'best-falafel-hummus-amman',
+  'knafeh-guide',
+  'shawarma-in-jordan',
+  'zarb-bedouin-barbecue',
+  'jordanian-mezze-guide',
+  'arabic-coffee-tea-jordan',
+  'what-to-eat-petra-aqaba-dead-sea',
+  'jordan-3-day-itinerary',
+  'jordan-5-day-itinerary',
+  'jordan-10-day-itinerary',
+  'amman-to-petra-transfer-guide',
+  'how-many-days-in-petra',
+  'petra-entry-fees-explained',
+  'petra-by-night-guide',
+  'petra-monastery-hike',
+  'petra-one-day-itinerary',
+  'is-jordan-safe-to-visit',
+  'is-petra-worth-visiting',
+  'is-jerash-worth-visiting',
+  'is-the-dead-sea-worth-visiting',
+  'how-many-days-in-jordan',
+  'what-to-pack-petra-dead-sea',
+  'best-time-to-visit-amman',
+  'best-time-to-visit-aqaba',
+  'how-to-get-from-amman-to-aqaba',
+  'getting-to-jerash-from-amman',
+  'jerash-festival-guide',
+  'aqaba-diving-snorkeling',
+  'combining-petra-wadi-rum-aqaba',
+  'private-driver-vs-self-driving-jordan',
+  'best-time-to-visit-jordan',
+  'petra-visitor-guide',
+  'wadi-rum-camping-guide',
+  'jordan-7-day-itinerary',
+  'dead-sea-tips',
+  'jordan-pass-guide',
+]);
+
+const additionalLocalizedBlogSlugs: Partial<Record<Language, Set<string>>> = {
+  fr: new Set(['jordan-travel-guide']),
+  es: new Set(['jordan-private-tours-guide', 'jordan-map-itinerary-planner']),
+  pt: new Set(['madaba-jordan-guide']),
+};
+
+/** Lightweight translation availability for shared chrome. Full bodies stay out of the initial client bundle. */
+export function hasLocalizedBlogBodySlug(slug: string, lang: Language): boolean {
+  return sharedLocalizedBlogSlugs.has(slug) || Boolean(additionalLocalizedBlogSlugs[lang]?.has(slug));
+}
