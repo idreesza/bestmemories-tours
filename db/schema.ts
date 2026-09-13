@@ -110,6 +110,7 @@ export const bookingRequests = pgTable("booking_requests", {
   id: serial("id").primaryKey(),
   draftToken: varchar("draftToken", { length: 64 }).unique(),
   isDraft: boolean("isDraft").default(false).notNull(),
+  ipAddress: varchar("ipAddress", { length: 128 }),
   fullName: varchar("fullName", { length: 255 }),
   email: varchar("email", { length: 320 }),
   whatsapp: varchar("whatsapp", { length: 64 }),
@@ -154,6 +155,7 @@ export const bookingRequests = pgTable("booking_requests", {
 
 export const contactMessages = pgTable("contact_messages", {
   id: serial("id").primaryKey(),
+  ipAddress: varchar("ipAddress", { length: 128 }),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   contact: varchar("contact", { length: 320 }).notNull(),
   phone: varchar("phone", { length: 32 }),

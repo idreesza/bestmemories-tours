@@ -3,6 +3,7 @@ import { createRouter, publicQuery } from "./middleware";
 import { getDb } from "./queries/connection";
 import { contactMessages } from "@db/schema";
 import { sendContactNotification } from "./lib/email";
+import { clientIp } from "./lib/client-ip";
 
 export const contactRouter = createRouter({
   create: publicQuery
@@ -17,11 +18,13 @@ export const contactRouter = createRouter({
         message: z.string().optional(),
       })
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      const ipAddress = clientIp(ctx.req);
       const db = getDb();
       const result = await db
         .insert(contactMessages)
         .values({
+          ipAddress,
           fullName: input.fullName,
           contact: input.contact,
           phone: input.phone ?? null,
@@ -32,7 +35,7 @@ export const contactRouter = createRouter({
         })
         .returning({ id: contactMessages.id });
 
-      const emailResult = await sendContactNotification(input);
+      const emailResult = await sendContactNotification({ ...input, ipAddress });
       if (!emailResult.sent) {
         console.warn("Contact saved but email not sent:", emailResult.error);
       }

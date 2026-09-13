@@ -1,6 +1,6 @@
 const NOTIFY_EMAIL = "info@bestmemories.tours";
 const BOOKING_NOTIFY_EMAIL = "yahya_zaatreh@hotmail.com";
-const CC_NOTIFY_EMAIL = "idrees.csst@gmail.com";
+const CC_NOTIFY_EMAILS = ["idrees.csst@gmail.com", "j.zaatreh@gmail.com"];
 import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT, PAYMENT_POLICY } from "../../src/data/policies";
 
 async function getResendApiKey(): Promise<string | null> {
@@ -59,6 +59,7 @@ export interface BookingEmailData {
   purpleTentCostUsd: number;
   perPersonUsd?: number | null;
   adventurePending: boolean;
+  ipAddress: string;
 }
 
 const escHtml = (s: string) =>
@@ -69,6 +70,7 @@ function bookingRows(data: BookingEmailData): string {
     ["Booking Number", data.bookingNumber],
     ["Name", data.fullName],
     ["Email", data.email],
+    ["Client IP Address", data.ipAddress],
     ["WhatsApp / Phone", data.whatsapp || "—"],
     ["Travelers", data.numTravelers || "—"],
     ["Travel Dates", data.travelDates || "—"],
@@ -203,7 +205,7 @@ export async function sendManagedBookingRequestNotifications(
   const business = await sendResendEmail(apiKey, {
     from: "Best Memories Tours <bookings@bestmemories.tours>",
     to: [BOOKING_NOTIFY_EMAIL],
-    cc: [CC_NOTIFY_EMAIL],
+    cc: CC_NOTIFY_EMAILS,
     reply_to: data.customerEmail || undefined,
     subject: `${data.bookingNumber} — ${title}`,
     html: `<div style="font-family:sans-serif"><h2>${escHtml(title)}</h2>${table}<p><strong>Staff review required.</strong> The saved booking terms and any refund remain unchanged until approved and processed.</p></div>`,
@@ -292,6 +294,7 @@ export interface ContactEmailData {
   travelDate?: string | null;
   groupSize?: string | null;
   message?: string | null;
+  ipAddress: string;
 }
 
 export async function sendContactNotification(
@@ -305,6 +308,7 @@ export async function sendContactNotification(
   const rows: [string, string][] = [
     ["Name", data.fullName],
     ["Email / WhatsApp", data.contact],
+    ["Client IP Address", data.ipAddress],
     ["Phone", data.phone || "—"],
     ["Tour Interest", data.tourInterest || "—"],
     ["Travel Date", data.travelDate || "—"],
@@ -335,7 +339,7 @@ ${rows
       body: JSON.stringify({
         from: "Best Memories Tours <hello@bestmemories.tours>",
         to: [NOTIFY_EMAIL],
-        cc: [CC_NOTIFY_EMAIL],
+        cc: CC_NOTIFY_EMAILS,
         reply_to: data.contact.includes("@") ? data.contact : undefined,
         subject: `New tour inquiry from ${data.fullName}`,
         html,
