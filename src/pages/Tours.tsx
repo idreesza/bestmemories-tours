@@ -11,54 +11,47 @@ import {
   type Tour,
 } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
-import { MessageCircle, Users, Baby, BadgePercent } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { t as translate } from '@/i18n';
+import JordanDestinationMap from '@/components/JordanDestinationMap';
 
 import { entranceFees, guideFees } from '@/data/entry-fees';
 
 function PricingTable({ tour }: { tour: Tour }) {
-  const [guests, setGuests] = useState<1 | 2 | 3 | 4>(4);
-  const perPerson = Math.round((groupTotal(tour.price, guests) / guests) * 100) / 100;
-  const guestLabels = [
-    translate('pt_1_guest'),
-    translate('pt_2_guests'),
-    translate('pt_3_guests'),
-    translate('pt_4_guests'),
-  ];
+  const [guests, setGuests] = useState(4);
+  const pricedGuests = Math.min(guests, 20);
+  const groupTotalForGuests =
+    pricedGuests <= 4
+      ? groupTotal(tour.price, pricedGuests as 1 | 2 | 3 | 4)
+      : groupTotal(tour.price, 4) + (pricedGuests - 4) * tour.price * 0.6;
+  const perPerson = Math.round((groupTotalForGuests / pricedGuests) * 100) / 100;
 
   return (
     <div className="border border-[#e8e0d0] rounded-xl overflow-hidden mb-4">
       <div className="px-3.5 py-3 bg-[#2d5016] text-white">
         <div className="flex justify-between items-end gap-3 mb-3">
-          <span className="text-sm text-white/85">{guestLabels[guests - 1]}</span>
+          <label htmlFor={`guests-${tour.id}`} className="text-sm text-white/85">
+            Guests
+          </label>
           <span className="text-right">
             <strong className="text-2xl">{formatPrice(perPerson)}</strong>
             <span className="block text-[11px] text-white/80">{translate('tour_per_person')}</span>
           </span>
         </div>
-        <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="Number of guests">
-          {([1, 2, 3, 4] as const).map((count) => (
-            <button
-              key={count}
-              type="button"
-              onClick={() => setGuests(count)}
-              aria-pressed={guests === count}
-              className={`rounded-lg py-1.5 text-sm font-semibold transition-colors ${
-                guests === count
-                  ? 'bg-[#e8d5a3] text-[#2d5016]'
-                  : 'bg-white/15 text-white hover:bg-white/25'
-              }`}
-            >
-              {count}
-            </button>
+        <select
+          id={`guests-${tour.id}`}
+          value={guests}
+          onChange={(event) => setGuests(Number(event.target.value))}
+          aria-label="Number of guests"
+          className="w-full rounded-lg border border-white/25 bg-white/15 px-3 py-2 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3] [&>option]:text-[#1a1a0f]"
+        >
+          {Array.from({ length: 20 }, (_, index) => index + 1).map((count) => (
+            <option key={count} value={count}>
+              {count} {count === 1 ? 'guest' : 'guests'}
+            </option>
           ))}
-        </div>
-      </div>
-      <div className="flex justify-between items-center px-3.5 py-2 text-xs text-[#7a7060]">
-        <span>{guestLabels[guests - 1]}</span>
-        <span>
-          {formatPrice(groupTotal(tour.price, guests))} {translate('pt_total')}
-        </span>
+          <option value={20}>20+ guests</option>
+        </select>
       </div>
     </div>
   );
@@ -76,66 +69,44 @@ export default function Tours() {
   return (
     <div className="pt-20">
       {/* Hero */}
-      <section className="relative py-16 lg:py-20 bg-gradient-to-br from-[#2d5016] via-[#3d6b1f] to-[#8a4318] overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-[#e8d5a3] text-xs sm:text-sm font-semibold tracking-[0.2em] mb-3">
-            {t('tours_hero_eyebrow')}
-          </p>
-          <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            {t('page_tours_title')}
-          </h1>
-          <p className="text-white/85 mt-4 max-w-xl mx-auto text-lg">
-            {t('tours_hero_sub')}
-          </p>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#182e10] via-[#2d5016] to-[#8a4318] py-12 sm:py-16 lg:py-20">
+        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_80%_20%,#e8d5a3_0,transparent_34%),radial-gradient(circle_at_10%_90%,#c0622a_0,transparent_30%)]" />
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+          <div className="text-center lg:text-left">
+            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#e8d5a3] sm:text-sm">
+              {t('tours_hero_eyebrow')}
+            </p>
+            <h1
+              className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+            >
+              {t('page_tours_title')}
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85 lg:mx-0">
+              {t('tours_hero_sub')}
+            </p>
 
-          {/* Filter tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mt-8">
-            {tourCategories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveFilter(cat.id)}
-                className={`px-4 py-2 text-sm font-medium rounded-full border transition-colors ${
-                  activeFilter === cat.id
-                    ? 'bg-[#c0622a] border-[#c0622a] text-white'
-                    : 'bg-white/15 border-white/35 text-white hover:bg-[#c0622a] hover:border-[#c0622a]'
-                }`}
-              >
-                {t(cat.labelKey)}
-              </button>
-            ))}
+            <div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {tourCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveFilter(cat.id)}
+                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                    activeFilter === cat.id
+                      ? 'border-[#c0622a] bg-[#c0622a] text-white'
+                      : 'border-white/35 bg-white/15 text-white hover:border-[#c0622a] hover:bg-[#c0622a]'
+                  }`}
+                >
+                  {t(cat.labelKey)}
+                </button>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-white/60">
+              Hover or tap a destination to preview the places your private tour can reach.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Pricing explanation bar */}
-      <section className="bg-[#2d5016] border-t border-white/10 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center sm:items-stretch divide-y sm:divide-y-0 sm:divide-x divide-white/20">
-            {[
-              { icon: <Users size={22} />, label: t('pricing_guest_1'), desc: t('pricing_guest_1_desc') },
-              { icon: <BadgePercent size={22} />, label: t('pricing_guest_2'), desc: t('pricing_guest_2_desc') },
-              { icon: <BadgePercent size={22} />, label: t('pricing_guest_3'), desc: t('pricing_guest_3_desc') },
-              { icon: <BadgePercent size={22} />, label: t('pricing_guest_4'), desc: t('pricing_guest_4_desc') },
-              { icon: <Baby size={22} />, label: t('pricing_children'), desc: t('pricing_children_desc') },
-            ].map((rule) => (
-              <div key={rule.label} className="flex items-center gap-3 px-6 py-3 text-white w-full sm:w-auto justify-center">
-                <span className="text-[#e8d5a3]">{rule.icon}</span>
-                <div>
-                  <p className="font-semibold text-sm leading-tight">{rule.label}</p>
-                  <p className="text-xs text-white/75">{rule.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-white/85 text-sm mt-4">
-            <strong>{t('pricing_jp_bold')}</strong> {t('pricing_jp_text')}{' '}
-            <a href="#jordan-pass" className="text-[#e8d5a3] underline underline-offset-2">
-              {t('pricing_jp_link')}
-            </a>.
-          </p>
+          <JordanDestinationMap />
         </div>
       </section>
 
