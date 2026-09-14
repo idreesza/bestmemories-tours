@@ -15,7 +15,7 @@ const destinations: Destination[] = [
     id: 'umm-qais',
     name: 'Umm Qais',
     icon: '🏛️',
-    top: 50,
+    top: 52,
     left: 52,
     images: [
       '/images/destinations/umm-qais/umm-qais-basalt-theater-jordan-1.jpg',
@@ -28,7 +28,7 @@ const destinations: Destination[] = [
     name: 'Ajloun',
     icon: '🏰',
     top: 40,
-    left: 25,
+    left: 28,
     images: [
       '/images/destinations/ajloun/ajloun-castle-towers-jordan-1.jpg',
       '/images/destinations/ajloun/ajloun-castle-interior-jordan-2.jpg',
@@ -51,8 +51,8 @@ const destinations: Destination[] = [
     id: 'amman',
     name: 'Amman',
     icon: '🎭',
-    top: 47,
-    left: 32,
+    top: 46,
+    left: 34,
     images: [
       '/images/destinations/amman/amman-citadel-hercules-jordan-1.jpg',
       '/images/destinations/amman/amman-roman-theater-jordan-2.jpg',
@@ -64,7 +64,7 @@ const destinations: Destination[] = [
     name: 'Baptism Site',
     icon: '🕊️',
     top: 44,
-    left: 20,
+    left: 22,
     images: [
       '/images/destinations/baptism-site/baptism-site-jordan-river-jordan-1.jpg',
       '/images/destinations/baptism-site/baptism-site-pilgrimage-church-jordan-2.jpg',
@@ -147,7 +147,7 @@ const destinations: Destination[] = [
     id: 'petra',
     name: 'Petra',
     icon: '🏛️',
-    top: 71,
+    top: 73,
     left: 20,
     images: [
       '/images/destinations/petra/petra-treasury-al-khazneh-jordan-1.jpg',
