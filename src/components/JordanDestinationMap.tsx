@@ -63,8 +63,8 @@ const destinations: Destination[] = [
     id: 'baptism-site',
     name: 'Baptism Site',
     icon: '🕊️',
-    top: 45,
-    left: 17,
+    top: 44,
+    left: 20,
     images: [
       '/images/destinations/baptism-site/baptism-site-jordan-river-jordan-1.jpg',
       '/images/destinations/baptism-site/baptism-site-pilgrimage-church-jordan-2.jpg',
@@ -171,8 +171,8 @@ const destinations: Destination[] = [
     id: 'aqaba',
     name: 'Aqaba',
     icon: '🐬',
-    top: 89,
-    left: 14,
+    top: 92,
+    left: 11,
     images: [
       '/images/destinations/aqaba/aqaba-beach-marina-jordan-1.jpg',
       '/images/destinations/aqaba/aqaba-coral-reef-diving-jordan-2.jpg',
@@ -297,6 +297,13 @@ function DestinationLightbox({
     }
   };
 
+  const closeViewer = async () => {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => undefined);
+    }
+    onClose();
+  };
+
   return (
     <div
       ref={lightboxRef}
@@ -304,8 +311,11 @@ function DestinationLightbox({
       aria-modal="true"
       aria-label={`${destination.name} photo gallery`}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 sm:p-8"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) closeViewer();
+      }}
     >
-      <div className="absolute right-4 top-4 flex items-center gap-2">
+      <div className="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-6 sm:top-6">
         <button
           type="button"
           onClick={toggleFullscreen}
@@ -316,11 +326,11 @@ function DestinationLightbox({
         </button>
         <button
           type="button"
-          onClick={onClose}
+          onClick={closeViewer}
           aria-label="Close photo viewer"
-          className="rounded-full bg-white/15 p-2.5 text-white transition-colors hover:bg-[#c0622a]"
+          className="rounded-full bg-black/60 p-3 text-white shadow-lg ring-1 ring-white/30 transition-colors hover:bg-[#c0622a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          <X size={22} />
+          <X size={24} strokeWidth={2.5} />
         </button>
       </div>
 
@@ -402,14 +412,14 @@ export default function JordanDestinationMap({ className = '' }: { className?: s
                 onClick={() => showDestination(destination.id)}
                 aria-label={`Preview ${destination.name}`}
                 className={`group absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
-                  isActive ? 'scale-125' : 'hover:scale-125'
+                  isActive ? 'scale-110' : 'hover:scale-110'
                 }`}
                 style={{ top: `${destination.top}%`, left: `${destination.left}%` }}
               >
                 <span
-                  className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm shadow-lg transition-colors sm:h-8 sm:w-8 sm:text-base ${
+                  className={`flex h-4 w-4 items-center justify-center rounded-full border text-[8px] leading-none shadow-lg transition-colors ${
                     isActive
-                      ? 'border-[#c0622a] bg-[#fff8f0] ring-4 ring-[#c0622a]/25'
+                      ? 'border-[#c0622a] bg-[#fff8f0] ring-2 ring-[#c0622a]/25'
                       : 'border-white bg-[#2d5016] group-hover:bg-[#c0622a]'
                   }`}
                 >
@@ -425,8 +435,8 @@ export default function JordanDestinationMap({ className = '' }: { className?: s
                   {destination.name}
                 </span>
                 <MapPin
-                  size={12}
-                  className={`absolute -bottom-2 left-1/2 -translate-x-1/2 ${
+                  size={7}
+                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 ${
                     isActive ? 'text-[#c0622a]' : 'text-[#2d5016]'
                   }`}
                   fill="currentColor"
