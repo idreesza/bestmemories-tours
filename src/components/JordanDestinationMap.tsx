@@ -197,7 +197,7 @@ function DestinationPreview({
   onNext: () => void;
 }) {
   return (
-    <div className="absolute bottom-4 left-4 z-20 w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-white/30 bg-[#1a1a0f]/95 shadow-2xl backdrop-blur-sm sm:w-[280px] lg:left-[46%]">
+    <div className="absolute bottom-4 left-4 z-20 w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-white/30 bg-[#1a1a0f]/95 shadow-2xl backdrop-blur-sm sm:w-[280px] lg:bottom-auto lg:left-[46%] lg:top-[54%]">
       <div className="relative h-36">
         <button
           type="button"
