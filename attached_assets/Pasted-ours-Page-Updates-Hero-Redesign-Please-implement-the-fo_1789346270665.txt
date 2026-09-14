@@ -1,0 +1,66 @@
+ours Page Updates & Hero Redesign
+Please implement the following four sets of changes to the Tours Page:
+
+1. Remove Discount Pricing Block
+Delete the guest discount breakdown block completely from the page:
+
+"1st Guest: Full price as listed"
+
+"2nd Guest: 20% discount"
+
+"3rd Guest: 30% discount"
+
+"4th Guest: 40% discount"
+
+"Children Under 3: FREE · Ages 3–12: 40% discount"
+
+2. Dynamic Guest Selector Dropdown
+On every tour card, replace the static guest selector buttons with a clean Dropdown Select menu allowing customers to choose any custom number of guests (e.g., 1 to 20+).
+
+3. Pricing Display (Per Person Only)
+Remove the total price calculation display ("4 Guests $496 total").
+
+Only show the per-person price (e.g., "$124 per person") on each tour card.
+
+4. Hero Section Redesign & Interactive Jordan Map
+Layout: Restructure the hero section into a two-column layout:
+
+Left Side (under the logo): Move all text content ("Our Tour Packages" header, main tagline/description, and filter buttons).
+
+Right Side: Place an interactive map of Jordan pinpointing all tour destinations.
+
+Custom Location Pins / Icons: Use descriptive icons or styled emoji pins for each location on the map:
+
+🏛️ Petra: Treasury / Ancient temple icon
+
+🏛️ Jerash: Roman colosseum / colonnade icon
+
+🏛️ Umm Qais: Greco-Roman ruins icon
+
+🎭 Amman: Roman Theater icon
+
+🏰 Ajloun: Medieval Castle icon
+
+🏰 Kerak: Crusader Castle icon
+
+🏰 Al-Shobak: Shobak Castle icon
+
+⛪ Madaba: Church / Mosaic icon
+
+🏔️ Mount Nebo: Memorial church / view point icon
+
+🕊️ Baptism Site (Bethany Beyond the Jordan): Holy River / Dove icon
+
+♨️ Ma'in Hot Springs: Thermal waterfall / hot springs icon
+
+🌊 Dead Sea: Water waves icon
+
+🐬 Aqaba: Aqua / jumping fish icon
+
+⛺ Wadi Rum: Desert camping / bubble tent icon
+
+Hover & Image Carousel Effect:
+
+When a user hovers over any location pin on the map, magnify/highlight that marker.
+
+Display a pop-up preview card or drawer with an auto-rotating carousel/slideshow of 3–5 high-quality images specific to that destination.
