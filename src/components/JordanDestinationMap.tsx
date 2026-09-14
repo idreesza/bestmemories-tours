@@ -270,9 +270,16 @@ function DestinationLightbox({
   const lightboxRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
+  const closeViewer = async () => {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => undefined);
+    }
+    onClose();
+  };
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') closeViewer();
       if (event.key === 'ArrowLeft') onPrevious();
       if (event.key === 'ArrowRight') onNext();
     };
@@ -285,7 +292,7 @@ function DestinationLightbox({
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.body.style.overflow = '';
     };
-  }, [onClose, onNext, onPrevious]);
+  }, [closeViewer, onNext, onPrevious]);
 
   const toggleFullscreen = async () => {
     if (document.fullscreenElement) {
@@ -295,13 +302,6 @@ function DestinationLightbox({
     if (lightboxRef.current?.requestFullscreen) {
       await lightboxRef.current.requestFullscreen();
     }
-  };
-
-  const closeViewer = async () => {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen().catch(() => undefined);
-    }
-    onClose();
   };
 
   return (
