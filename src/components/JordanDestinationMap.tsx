@@ -100,7 +100,7 @@ const destinations: Destination[] = [
     name: 'Dead Sea',
     icon: '🌊',
     top: 51,
-    left: 30,
+    left: 25,
     images: [
       '/images/destinations/dead-sea/dead-sea-floating-jordan-1.jpg',
       '/images/destinations/dead-sea/dead-sea-salt-formations-jordan-2.jpg',

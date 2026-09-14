@@ -74,41 +74,42 @@ export default function Tours() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#182e10] via-[#2d5016] to-[#8a4318] py-0">
         <div className="relative z-10 mx-auto max-w-7xl px-0 sm:px-6 lg:px-8">
-          <div className="relative">
-            <div className="relative z-20 px-4 py-12 text-center sm:py-16 lg:absolute lg:left-8 lg:top-14 lg:w-[42%] lg:px-0 lg:py-0 lg:text-left">
-            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#e8d5a3] sm:text-sm lg:text-[#8a4318]">
-              {t('tours_hero_eyebrow')}
-            </p>
-            <h1
-              className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl lg:text-[#24170f]"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {t('page_tours_title')}
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85 lg:mx-0 lg:text-[#4a3525]">
-              {t('tours_hero_sub')}
-            </p>
+          <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+            <div className="relative z-20 px-4 py-12 text-center sm:py-16 lg:px-0 lg:py-20 lg:text-left">
+              <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#e8d5a3] sm:text-sm">
+                {t('tours_hero_eyebrow')}
+              </p>
+              <h1
+                className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                {t('page_tours_title')}
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85 lg:mx-0">
+                {t('tours_hero_sub')}
+              </p>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
-              {tourCategories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveFilter(cat.id)}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                    activeFilter === cat.id
-                      ? 'border-[#c0622a] bg-[#c0622a] text-white'
-                      : 'border-white/35 bg-white/15 text-white hover:border-[#c0622a] hover:bg-[#c0622a] lg:border-[#2d5016]/30 lg:bg-[#2d5016]/10 lg:text-[#2d5016]'
-                  }`}
-                >
-                  {t(cat.labelKey)}
-                </button>
-              ))}
+              <div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
+                {tourCategories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveFilter(cat.id)}
+                    className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                      activeFilter === cat.id
+                        ? 'border-[#c0622a] bg-[#c0622a] text-white'
+                        : 'border-white/35 bg-white/15 text-white hover:border-[#c0622a] hover:bg-[#c0622a]'
+                    }`}
+                  >
+                    {t(cat.labelKey)}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-5 text-sm text-white/60">
+                Hover or tap a destination to preview the places your private tour can reach.
+              </p>
             </div>
-            <p className="mt-5 text-sm text-white/60 lg:text-[#4a3525]/75">
-              Hover or tap a destination to preview the places your private tour can reach.
-            </p>
-            </div>
-            <JordanDestinationMap className="lg:aspect-auto lg:h-[720px] lg:min-h-0" />
+
+            <JordanDestinationMap className="lg:aspect-auto lg:h-[720px] lg:min-h-0 lg:w-[440px] lg:justify-self-end" />
           </div>
         </div>
       </section>
