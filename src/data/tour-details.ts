@@ -535,7 +535,7 @@ export const tourDetails: TourDetail[] = [
       },
       {
         q: 'Can we extend it into a full day?',
-        a: 'Easily — add Rainbow Street, the downtown souks and a museum of your choice with lunch included by upgrading to the Amman Full-Day tour, or bolt on Jerash for the classic combination.',
+        a: 'Easily — add Rainbow Street, the downtown souks and a museum of your choice by upgrading to the Amman Full-Day tour, or bolt on Jerash for the classic combination.',
       },
     ],
     relatedTours: ['amman-full-day', 'jerash-amman', 'amman-dead-sea'],
@@ -543,27 +543,27 @@ export const tourDetails: TourDetail[] = [
   {
     tourId: 'amman-full-day',
     slug: 'amman-city-full-day-tour',
-    seoTitle: 'Amman City Full-Day Private Tour with Lunch | Best Memories Jordan',
+    seoTitle: 'Amman City Full-Day Private Tour | Best Memories Jordan',
     metaDescription:
-      'Amman in depth: Blue Mosque, Citadel, Roman Theater, Rainbow Street, downtown souks and a museum of your choice — lunch included. From $70.',
+      'Amman in depth: Blue Mosque, Citadel, Roman Theater, Rainbow Street, downtown souks and a museum of your choice. From $70.',
     h1: 'Amman City Tour — Full Day',
     durationLabel: '8 hours',
     priceLabel: 'From $70 (1st guest, 2nd guest 20% off)',
     tourType: 'Private Tour',
     categoryLabel: 'City, Cultural',
     longDescription: [
-      "One of the Middle East's most underrated capitals deserves a full day — and this tour delivers Amman in depth, ancient and modern, with lunch included. The historical circuit covers the King Abdullah I 'Blue' Mosque with its striking blue-tiled dome, the Citadel with the Temple of Hercules and Umayyad Palace commanding views over nineteen hills, and the 6,000-seat Roman Theatre carved into the downtown hillside. Then the city comes alive: a walk through the gold souk and spice market of the old downtown, a taste of hot knafeh from Habibah — an Amman institution since 1951 — and the cafés and galleries of Rainbow Street in the elegant Jabal Amman district.",
-      "The afternoon is yours to shape with a choice of one signature museum: the Royal Automobile Museum, with the late King Hussein's remarkable collection of cars and motorcycles; the Royal Tank Museum, the largest of its kind in the Middle East; or the Jordan Museum, home to some of the Dead Sea Scrolls and the 9,000-year-old Ain Ghazal statues — among the oldest human statues ever found. Lunch at a well-loved local restaurant is included, and with a private driver threading you through the city, you cover in one day what most visitors need three to find.",
+      "One of the Middle East's most underrated capitals deserves a full day — and this tour delivers Amman in depth, ancient and modern. The historical circuit covers the King Abdullah I 'Blue' Mosque with its striking blue-tiled dome, the Citadel with the Temple of Hercules and Umayyad Palace commanding views over nineteen hills, and the 6,000-seat Roman Theatre carved into the downtown hillside. Then the city comes alive: a walk through the gold souk and spice market of the old downtown, a taste of hot knafeh from Habibah — an Amman institution since 1951 — and the cafés and galleries of Rainbow Street in the elegant Jabal Amman district.",
+      "The afternoon is yours to shape with a choice of one signature museum: the Royal Automobile Museum, with the late King Hussein's remarkable collection of cars and motorcycles; the Royal Tank Museum, the largest of its kind in the Middle East; or the Jordan Museum, home to some of the Dead Sea Scrolls and the 9,000-year-old Ain Ghazal statues — among the oldest human statues ever found. With a private driver threading you through the city, you cover in one day what most visitors need three to find.",
     ],
-    notIncluded: ['Entrance fees (Citadel 3 JD, Roman Theater 2 JD, chosen museum — or Jordan Pass)', 'Any extra museum (10 JD/person, optional)', 'Licensed site guides (optional)', 'Travel insurance', 'Gratuities (optional)'],
+    notIncluded: ['Entrance fees (Citadel 3 JD, Roman Theater 2 JD, chosen museum — or Jordan Pass)', 'Any extra museum (10 JD/person, optional)', 'Licensed site guides (optional)', 'Lunch', 'Travel insurance', 'Gratuities (optional)'],
     faqs: [
       {
         q: 'Which museum should we choose?',
         a: 'Car lovers pick the Royal Automobile Museum, military history fans the Tank Museum, and archaeology enthusiasts the Jordan Museum with its Dead Sea Scrolls and Ain Ghazal statues. Want more than one? Extra museums are just 10 JD per person.',
       },
       {
-        q: 'Is lunch really included?',
-        a: 'Yes — lunch at a quality local restaurant is included in the price, along with your private car, professional driver and hotel pickup. Entrance fees are paid at the gates or covered by the Jordan Pass.',
+        q: 'Is lunch included?',
+        a: 'No — lunch is not included in the tour price. You are welcome to choose a restaurant during the day, and your private driver can recommend local options.',
       },
       {
         q: 'How does pricing work for groups of 3 or more?',
@@ -571,7 +571,7 @@ export const tourDetails: TourDetail[] = [
       },
       {
         q: 'Is this tour good for foodies?',
-        a: "Very — between the knafeh tasting, the spice souk and lunch at a local favorite, you'll sample the real flavors of Amman. Tell us your interests and we can weight the day further toward street food.",
+        a: "Very — between the knafeh tasting, the spice souk and Amman's local cafés, you'll sample the real flavors of the city. Tell us your interests and we can weight the day further toward street food.",
       },
       {
         q: 'What should I wear?',
