@@ -18,13 +18,14 @@ import JordanDestinationMap from '@/components/JordanDestinationMap';
 import { entranceFees, guideFees } from '@/data/entry-fees';
 
 function PricingTable({ tour }: { tour: Tour }) {
-  const [guests, setGuests] = useState(4);
-  const pricedGuests = Math.min(guests, 20);
-  const groupTotalForGuests =
-    pricedGuests <= 4
-      ? groupTotal(tour.price, pricedGuests as 1 | 2 | 3 | 4)
-      : groupTotal(tour.price, 4) + (pricedGuests - 4) * tour.price * 0.6;
-  const perPerson = Math.round((groupTotalForGuests / pricedGuests) * 100) / 100;
+  const [guests, setGuests] = useState<number | '20+'>(4);
+  const pricedGuests = guests === '20+' ? 20 : guests;
+  const fourGuestRate = groupTotal(tour.price, 4) / 4;
+  const selectedRate =
+    pricedGuests >= 4
+      ? fourGuestRate
+      : groupTotal(tour.price, pricedGuests as 1 | 2 | 3) / pricedGuests;
+  const perPerson = Math.round(selectedRate * 100) / 100;
 
   return (
     <div className="border border-[#e8e0d0] rounded-xl overflow-hidden mb-4">
@@ -41,16 +42,18 @@ function PricingTable({ tour }: { tour: Tour }) {
         <select
           id={`guests-${tour.id}`}
           value={guests}
-          onChange={(event) => setGuests(Number(event.target.value))}
+          onChange={(event) =>
+            setGuests(event.target.value === '20+' ? '20+' : Number(event.target.value))
+          }
           aria-label="Number of guests"
           className="w-full rounded-lg border border-white/25 bg-white/15 px-3 py-2 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3] [&>option]:text-[#1a1a0f]"
         >
-          {Array.from({ length: 20 }, (_, index) => index + 1).map((count) => (
+          {Array.from({ length: 19 }, (_, index) => index + 1).map((count) => (
             <option key={count} value={count}>
               {count} {count === 1 ? 'guest' : 'guests'}
             </option>
           ))}
-          <option value={20}>20+ guests</option>
+          <option value="20+">20+ guests</option>
         </select>
       </div>
     </div>
@@ -69,20 +72,20 @@ export default function Tours() {
   return (
     <div className="pt-20">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#182e10] via-[#2d5016] to-[#8a4318] py-12 sm:py-16 lg:py-20">
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_80%_20%,#e8d5a3_0,transparent_34%),radial-gradient(circle_at_10%_90%,#c0622a_0,transparent_30%)]" />
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-          <div className="text-center lg:text-left">
-            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#e8d5a3] sm:text-sm">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#182e10] via-[#2d5016] to-[#8a4318] py-0">
+        <div className="relative z-10 mx-auto max-w-7xl px-0 sm:px-6 lg:px-8">
+          <div className="relative">
+            <div className="relative z-20 px-4 py-12 text-center sm:py-16 lg:absolute lg:left-8 lg:top-14 lg:w-[42%] lg:px-0 lg:py-0 lg:text-left">
+            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-[#e8d5a3] sm:text-sm lg:text-[#8a4318]">
               {t('tours_hero_eyebrow')}
             </p>
             <h1
-              className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+              className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl lg:text-[#24170f]"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
               {t('page_tours_title')}
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85 lg:mx-0">
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85 lg:mx-0 lg:text-[#4a3525]">
               {t('tours_hero_sub')}
             </p>
 
@@ -94,19 +97,19 @@ export default function Tours() {
                   className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                     activeFilter === cat.id
                       ? 'border-[#c0622a] bg-[#c0622a] text-white'
-                      : 'border-white/35 bg-white/15 text-white hover:border-[#c0622a] hover:bg-[#c0622a]'
+                      : 'border-white/35 bg-white/15 text-white hover:border-[#c0622a] hover:bg-[#c0622a] lg:border-[#2d5016]/30 lg:bg-[#2d5016]/10 lg:text-[#2d5016]'
                   }`}
                 >
                   {t(cat.labelKey)}
                 </button>
               ))}
             </div>
-            <p className="mt-5 text-sm text-white/60">
+            <p className="mt-5 text-sm text-white/60 lg:text-[#4a3525]/75">
               Hover or tap a destination to preview the places your private tour can reach.
             </p>
+            </div>
+            <JordanDestinationMap className="lg:aspect-[16/9] lg:min-h-0" />
           </div>
-
-          <JordanDestinationMap />
         </div>
       </section>
 

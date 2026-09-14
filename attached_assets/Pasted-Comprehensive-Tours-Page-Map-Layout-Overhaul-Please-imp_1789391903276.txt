@@ -1,0 +1,70 @@
+Comprehensive Tours Page & Map Layout Overhaul
+Please implement the following updates to the Tours Page:
+
+1. Pricing Structure & Guest Selector Updates
+Remove Pricing Breakdown Block: Delete the guest discount breakdown block completely from the page:
+
+"1st Guest: Full price as listed"
+
+"2nd Guest: 20% discount"
+
+"3rd Guest: 30% discount"
+
+"4th Guest: 40% discount"
+
+"Children Under 3: FREE · Ages 3–12: 40% discount"
+
+Dynamic Guest Dropdown: Replace static guest buttons on tour cards with a clean Dropdown Select menu (allowing choices from 1 up to 20+ guests).
+
+Per-Person Pricing Rule (Flat 4-Guest Rate):
+
+Remove all total price displays ("4 Guests $496 total"). Only display the per-person price (e.g., "$124 per person").
+
+Price Floor Rule: The per-person price must not decrease below the standard 4-person rate. The per-person cost remains fixed at that exact rate whether the user selects 4 guests, 10 guests, or 20 guests.
+
+2. Hero Section Redesign & Text Integration
+Vertical Expansion: Expand the illustrated Jordan map height vertically so it fills out more vertical space alongside the hero section.
+
+Integrate Hero Text into Left Side of Map: Move the entire hero content block—including the title ("Our Tour Packages"), main tagline/description, and category filter buttons—into the open/empty space on the left side of the map graphic (underneath the main logo area) instead of sitting on top of it.
+
+3. Geographic Marker Positions & Custom Emoji Pins
+Dead Sea Marker Fix: Ensure the Dead Sea pin is positioned accurately on the Jordanian shore (east side of the Dead Sea), strictly kept off the Palestine/West Bank side.
+
+Baptism Site Marker Fix: Position the Baptism Site (Bethany Beyond the Jordan) pin strictly on the Jordanian side of the Jordan River (east bank).
+
+Custom Location Pins / Emoji Icons: Ensure all tour destinations use their designated icons:
+
+🏛️ Petra: Treasury / Ancient temple icon
+
+🏛️ Jerash: Roman colosseum / colonnade icon
+
+🏛️ Umm Qais: Greco-Roman ruins icon
+
+🎭 Amman: Roman Theater icon
+
+🏰 Ajloun: Medieval Castle icon
+
+🏰 Kerak: Crusader Castle icon
+
+🏰 Al-Shobak: Shobak Castle icon
+
+⛪ Madaba: Church / Mosaic icon
+
+🏔️ Mount Nebo: Memorial church / view point icon
+
+🕊️ Baptism Site (Bethany Beyond the Jordan): Holy River / Dove icon
+
+♨️ Ma'in Hot Springs: Thermal waterfall / hot springs icon
+
+🌊 Dead Sea: Water waves icon
+
+🐬 Aqaba: Aqua / jumping fish icon
+
+⛺ Wadi Rum: Desert camping / bubble tent icon
+
+4. Interactive Destination Photos & Lightbox Viewer
+Hover Preview: Hovering over a location pin shows an auto-rotating preview card featuring 3–5 high-quality images.
+
+Fullscreen Lightbox Viewer: Clicking any photo opens it in a Fullscreen Lightbox Modal with high-resolution view.
+
+Lightbox Controls: Include clear UI controls: an Expand / Fullscreen toggle, a Minimize option, and a prominent Close (X) button.

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, MapPin, Maximize2, Minimize2, X } from 'lucide-react';
 
 type Destination = {
   id: string;
@@ -185,24 +185,36 @@ function DestinationPreview({
   destination,
   imageIndex,
   onClose,
+  onOpenLightbox,
   onPrevious,
   onNext,
 }: {
   destination: Destination;
   imageIndex: number;
   onClose: () => void;
+  onOpenLightbox: () => void;
   onPrevious: () => void;
   onNext: () => void;
 }) {
   return (
-    <div className="absolute bottom-4 left-4 z-20 w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-white/30 bg-[#1a1a0f]/95 shadow-2xl backdrop-blur-sm sm:w-[280px]">
+    <div className="absolute bottom-4 left-4 z-20 w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-white/30 bg-[#1a1a0f]/95 shadow-2xl backdrop-blur-sm sm:w-[280px] lg:left-[46%]">
       <div className="relative h-36">
-        <img
-          src={destination.images[imageIndex]}
-          alt={`${destination.name} in Jordan`}
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+        <button
+          type="button"
+          onClick={onOpenLightbox}
+          className="group block h-full w-full text-left"
+          aria-label={`Open full-size ${destination.name} photo`}
+        >
+          <img
+            src={destination.images[imageIndex]}
+            alt={`${destination.name} in Jordan`}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+          <span className="absolute bottom-2 right-2 rounded-full bg-black/45 px-2 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
+            View full size
+          </span>
+        </button>
         <button
           type="button"
           onClick={onClose}
@@ -211,7 +223,7 @@ function DestinationPreview({
         >
           <X size={15} />
         </button>
-        <p className="absolute bottom-3 left-3 right-3 text-sm font-bold text-white">
+        <p className="pointer-events-none absolute bottom-3 left-3 right-3 text-sm font-bold text-white">
           {destination.icon} {destination.name}
         </p>
       </div>
@@ -242,9 +254,112 @@ function DestinationPreview({
   );
 }
 
-export default function JordanDestinationMap() {
+function DestinationLightbox({
+  destination,
+  imageIndex,
+  onClose,
+  onPrevious,
+  onNext,
+}: {
+  destination: Destination;
+  imageIndex: number;
+  onClose: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+}) {
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+      if (event.key === 'ArrowLeft') onPrevious();
+      if (event.key === 'ArrowRight') onNext();
+    };
+    const handleFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.body.style.overflow = '';
+    };
+  }, [onClose, onNext, onPrevious]);
+
+  const toggleFullscreen = async () => {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      return;
+    }
+    if (lightboxRef.current?.requestFullscreen) {
+      await lightboxRef.current.requestFullscreen();
+    }
+  };
+
+  return (
+    <div
+      ref={lightboxRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${destination.name} photo gallery`}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 sm:p-8"
+    >
+      <div className="absolute right-4 top-4 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? 'Minimize photo viewer' : 'Expand photo viewer'}
+          className="rounded-full bg-white/15 p-2.5 text-white transition-colors hover:bg-white/25"
+        >
+          {isFullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close photo viewer"
+          className="rounded-full bg-white/15 p-2.5 text-white transition-colors hover:bg-[#c0622a]"
+        >
+          <X size={22} />
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onClick={onPrevious}
+        aria-label={`Previous ${destination.name} image`}
+        className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 sm:left-8"
+      >
+        <ChevronLeft size={28} />
+      </button>
+      <button
+        type="button"
+        onClick={onNext}
+        aria-label={`Next ${destination.name} image`}
+        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 sm:right-8"
+      >
+        <ChevronRight size={28} />
+      </button>
+
+      <figure className="flex max-h-full max-w-6xl flex-col items-center gap-4">
+        <img
+          src={destination.images[imageIndex]}
+          alt={`${destination.name} in Jordan`}
+          className="max-h-[calc(100vh-8rem)] max-w-[88vw] object-contain"
+        />
+        <figcaption className="text-center text-sm text-white/80">
+          <strong className="text-white">{destination.icon} {destination.name}</strong>
+          <span className="ml-2">{imageIndex + 1} / {destination.images.length}</span>
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
+export default function JordanDestinationMap({ className = '' }: { className?: string }) {
   const [activeId, setActiveId] = useState<string | null>('petra');
   const [imageIndex, setImageIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const activeDestination = destinations.find((destination) => destination.id === activeId);
 
   useEffect(() => {
@@ -263,7 +378,7 @@ export default function JordanDestinationMap() {
   const showDestination = (id: string) => setActiveId(id);
 
   return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#e8d5a3]/45 bg-[#f3d39a] shadow-2xl">
+    <div className={`relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#e8d5a3]/45 bg-[#f3d39a] shadow-2xl ${className}`}>
       <img
         src="/images/maps/jordan-illustrated-map.png"
         alt="Illustrated map of Jordan with tour destinations"
@@ -323,6 +438,19 @@ export default function JordanDestinationMap() {
           destination={activeDestination}
           imageIndex={imageIndex}
           onClose={() => setActiveId(null)}
+          onOpenLightbox={() => setLightboxOpen(true)}
+          onPrevious={() =>
+            setImageIndex((current) => (current - 1 + activeDestination.images.length) % activeDestination.images.length)
+          }
+          onNext={() => setImageIndex((current) => (current + 1) % activeDestination.images.length)}
+        />
+      )}
+
+      {activeDestination && lightboxOpen && (
+        <DestinationLightbox
+          destination={activeDestination}
+          imageIndex={imageIndex}
+          onClose={() => setLightboxOpen(false)}
           onPrevious={() =>
             setImageIndex((current) => (current - 1 + activeDestination.images.length) % activeDestination.images.length)
           }
