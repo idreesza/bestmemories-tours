@@ -108,7 +108,7 @@ export default function Tours() {
               Hover or tap a destination to preview the places your private tour can reach.
             </p>
             </div>
-            <JordanDestinationMap className="lg:aspect-[16/9] lg:min-h-0" />
+            <JordanDestinationMap className="lg:aspect-auto lg:h-[720px] lg:min-h-0" />
           </div>
         </div>
       </section>

@@ -15,8 +15,8 @@ const destinations: Destination[] = [
     id: 'umm-qais',
     name: 'Umm Qais',
     icon: '🏛️',
-    top: 47,
-    left: 75,
+    top: 50,
+    left: 52,
     images: [
       '/images/destinations/umm-qais/umm-qais-basalt-theater-jordan-1.jpg',
       '/images/destinations/umm-qais/umm-qais-gadara-ruins-jordan-2.jpg',
@@ -27,8 +27,8 @@ const destinations: Destination[] = [
     id: 'ajloun',
     name: 'Ajloun',
     icon: '🏰',
-    top: 36,
-    left: 63,
+    top: 40,
+    left: 25,
     images: [
       '/images/destinations/ajloun/ajloun-castle-towers-jordan-1.jpg',
       '/images/destinations/ajloun/ajloun-castle-interior-jordan-2.jpg',
@@ -39,8 +39,8 @@ const destinations: Destination[] = [
     id: 'jerash',
     name: 'Jerash',
     icon: '🏛️',
-    top: 39,
-    left: 68,
+    top: 43,
+    left: 31,
     images: [
       '/images/destinations/jerash/jerash-arch-theater-jordan-1.jpg',
       '/images/destinations/jerash/jerash-colonnaded-street-jordan-2.jpg',
@@ -51,8 +51,8 @@ const destinations: Destination[] = [
     id: 'amman',
     name: 'Amman',
     icon: '🎭',
-    top: 46,
-    left: 64,
+    top: 47,
+    left: 32,
     images: [
       '/images/destinations/amman/amman-citadel-hercules-jordan-1.jpg',
       '/images/destinations/amman/amman-roman-theater-jordan-2.jpg',
@@ -63,8 +63,8 @@ const destinations: Destination[] = [
     id: 'baptism-site',
     name: 'Baptism Site',
     icon: '🕊️',
-    top: 43,
-    left: 59,
+    top: 45,
+    left: 17,
     images: [
       '/images/destinations/baptism-site/baptism-site-jordan-river-jordan-1.jpg',
       '/images/destinations/baptism-site/baptism-site-pilgrimage-church-jordan-2.jpg',
@@ -75,8 +75,8 @@ const destinations: Destination[] = [
     id: 'madaba',
     name: 'Madaba',
     icon: '⛪',
-    top: 49,
-    left: 64,
+    top: 51,
+    left: 29,
     images: [
       '/images/destinations/madaba/madaba-mosaic-map-jordan-1.jpg',
       '/images/destinations/madaba/madaba-byzantine-mosaics-jordan-2.jpg',
@@ -87,8 +87,8 @@ const destinations: Destination[] = [
     id: 'mount-nebo',
     name: 'Mount Nebo',
     icon: '🏔️',
-    top: 51,
-    left: 62,
+    top: 50,
+    left: 34,
     images: [
       '/images/destinations/mount-nebo/mount-nebo-promised-land-view-jordan-1.jpg',
       '/images/destinations/mount-nebo/mount-nebo-byzantine-church-jordan-2.jpg',
@@ -99,8 +99,8 @@ const destinations: Destination[] = [
     id: 'dead-sea',
     name: 'Dead Sea',
     icon: '🌊',
-    top: 53,
-    left: 59,
+    top: 51,
+    left: 30,
     images: [
       '/images/destinations/dead-sea/dead-sea-floating-jordan-1.jpg',
       '/images/destinations/dead-sea/dead-sea-salt-formations-jordan-2.jpg',
@@ -111,8 +111,8 @@ const destinations: Destination[] = [
     id: 'main-hot-springs',
     name: "Ma'in Hot Springs",
     icon: '♨️',
-    top: 55,
-    left: 65,
+    top: 54,
+    left: 28,
     images: [
       '/images/destinations/main-hot-springs/main-hot-springs-thermal-waterfall-jordan-1.jpg',
       '/images/destinations/main-hot-springs/main-hot-springs-hot-pools-jordan-2.jpg',
@@ -123,8 +123,8 @@ const destinations: Destination[] = [
     id: 'kerak',
     name: 'Kerak',
     icon: '🏰',
-    top: 52,
-    left: 65,
+    top: 59,
+    left: 27,
     images: [
       '/images/destinations/kerak/kerak-crusader-castle-jordan-1.jpg',
       '/images/destinations/kerak/kerak-castle-walls-jordan-2.jpg',
@@ -135,8 +135,8 @@ const destinations: Destination[] = [
     id: 'al-shobak',
     name: 'Al-Shobak',
     icon: '🏰',
-    top: 58,
-    left: 63,
+    top: 67,
+    left: 25,
     images: [
       '/images/destinations/shobak/shobak-castle-jordan-1.jpg',
       '/images/destinations/shobak/shobak-castle-jordan-2.jpg',
@@ -147,8 +147,8 @@ const destinations: Destination[] = [
     id: 'petra',
     name: 'Petra',
     icon: '🏛️',
-    top: 68,
-    left: 59,
+    top: 71,
+    left: 20,
     images: [
       '/images/destinations/petra/petra-treasury-al-khazneh-jordan-1.jpg',
       '/images/destinations/petra/petra-siq-canyon-jordan-2.jpg',
@@ -159,8 +159,8 @@ const destinations: Destination[] = [
     id: 'wadi-rum',
     name: 'Wadi Rum',
     icon: '⛺',
-    top: 74,
-    left: 61,
+    top: 81,
+    left: 26,
     images: [
       '/images/destinations/wadi-rum/wadi-rum-jeep-camel-safari-jordan-1.jpg',
       '/images/destinations/wadi-rum/wadi-rum-red-dunes-jordan-2.jpg',
@@ -171,8 +171,8 @@ const destinations: Destination[] = [
     id: 'aqaba',
     name: 'Aqaba',
     icon: '🐬',
-    top: 86,
-    left: 56,
+    top: 89,
+    left: 14,
     images: [
       '/images/destinations/aqaba/aqaba-beach-marina-jordan-1.jpg',
       '/images/destinations/aqaba/aqaba-coral-reef-diving-jordan-2.jpg',
@@ -197,7 +197,7 @@ function DestinationPreview({
   onNext: () => void;
 }) {
   return (
-    <div className="absolute bottom-4 left-4 z-20 w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-white/30 bg-[#1a1a0f]/95 shadow-2xl backdrop-blur-sm sm:w-[280px] lg:bottom-auto lg:left-[46%] lg:top-[54%]">
+    <div className="absolute right-4 top-4 z-20 w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-white/30 bg-[#1a1a0f]/95 shadow-2xl backdrop-blur-sm sm:w-[280px]">
       <div className="relative h-36">
         <button
           type="button"
@@ -378,60 +378,64 @@ export default function JordanDestinationMap({ className = '' }: { className?: s
   const showDestination = (id: string) => setActiveId(id);
 
   return (
-    <div className={`relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#e8d5a3]/45 bg-[#f3d39a] shadow-2xl ${className}`}>
-      <img
-        src="/images/maps/jordan-illustrated-map.png"
-        alt="Illustrated map of Jordan with tour destinations"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+    <div className={`relative aspect-[9/16] w-full overflow-hidden rounded-[2rem] border border-[#e8d5a3]/45 bg-[#f3d39a] shadow-2xl ${className}`}>
+      <div className="absolute inset-0">
+        <div className="relative h-full w-full lg:ml-auto lg:aspect-[9/16] lg:h-full lg:w-auto">
+          <img
+            src="/images/maps/jordan-illustrated-map-mobile.jpg"
+            alt="Illustrated map of Jordan with tour destinations"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
 
-      <div className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#2d5016] shadow-sm backdrop-blur-sm">
-        Explore Jordan
+          <div className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#2d5016] shadow-sm backdrop-blur-sm">
+            Explore Jordan
+          </div>
+
+          {destinations.map((destination) => {
+            const isActive = destination.id === activeId;
+            return (
+              <button
+                key={destination.id}
+                type="button"
+                onMouseEnter={() => showDestination(destination.id)}
+                onFocus={() => showDestination(destination.id)}
+                onClick={() => showDestination(destination.id)}
+                aria-label={`Preview ${destination.name}`}
+                className={`group absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
+                  isActive ? 'scale-125' : 'hover:scale-125'
+                }`}
+                style={{ top: `${destination.top}%`, left: `${destination.left}%` }}
+              >
+                <span
+                  className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm shadow-lg transition-colors sm:h-8 sm:w-8 sm:text-base ${
+                    isActive
+                      ? 'border-[#c0622a] bg-[#fff8f0] ring-4 ring-[#c0622a]/25'
+                      : 'border-white bg-[#2d5016] group-hover:bg-[#c0622a]'
+                  }`}
+                >
+                  {destination.icon}
+                </span>
+                <span
+                  className={`pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold shadow-sm transition-opacity ${
+                    isActive
+                      ? 'bg-[#2d5016] text-white opacity-100'
+                      : 'bg-white/90 text-[#2d5016] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                  }`}
+                >
+                  {destination.name}
+                </span>
+                <MapPin
+                  size={12}
+                  className={`absolute -bottom-2 left-1/2 -translate-x-1/2 ${
+                    isActive ? 'text-[#c0622a]' : 'text-[#2d5016]'
+                  }`}
+                  fill="currentColor"
+                />
+              </button>
+            );
+          })}
+        </div>
       </div>
-
-      {destinations.map((destination) => {
-        const isActive = destination.id === activeId;
-        return (
-          <button
-            key={destination.id}
-            type="button"
-            onMouseEnter={() => showDestination(destination.id)}
-            onFocus={() => showDestination(destination.id)}
-            onClick={() => showDestination(destination.id)}
-            aria-label={`Preview ${destination.name}`}
-            className={`group absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
-              isActive ? 'scale-125' : 'hover:scale-125'
-            }`}
-            style={{ top: `${destination.top}%`, left: `${destination.left}%` }}
-          >
-            <span
-              className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm shadow-lg transition-colors sm:h-8 sm:w-8 sm:text-base ${
-                isActive
-                  ? 'border-[#c0622a] bg-[#fff8f0] ring-4 ring-[#c0622a]/25'
-                  : 'border-white bg-[#2d5016] group-hover:bg-[#c0622a]'
-              }`}
-            >
-              {destination.icon}
-            </span>
-            <span
-              className={`pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold shadow-sm transition-opacity ${
-                isActive
-                  ? 'bg-[#2d5016] text-white opacity-100'
-                  : 'bg-white/90 text-[#2d5016] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
-              }`}
-            >
-              {destination.name}
-            </span>
-            <MapPin
-              size={12}
-              className={`absolute -bottom-2 left-1/2 -translate-x-1/2 ${
-                isActive ? 'text-[#c0622a]' : 'text-[#2d5016]'
-              }`}
-              fill="currentColor"
-            />
-          </button>
-        );
-      })}
 
       {activeDestination && (
         <DestinationPreview
