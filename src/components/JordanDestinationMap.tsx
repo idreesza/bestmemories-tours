@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, Maximize2, Minimize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X } from 'lucide-react';
 
 type Destination = {
   id: string;
@@ -411,16 +411,18 @@ export default function JordanDestinationMap({ className = '' }: { className?: s
                 onFocus={() => showDestination(destination.id)}
                 onClick={() => showDestination(destination.id)}
                 aria-label={`Preview ${destination.name}`}
-                className={`group absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
-                  isActive ? 'scale-110' : 'hover:scale-110'
-                }`}
-                style={{ top: `${destination.top}%`, left: `${destination.left}%` }}
+                className="group absolute z-10 m-0 appearance-none border-0 bg-transparent p-0 leading-none"
+                style={{
+                  top: `${destination.top}%`,
+                  left: `${destination.left}%`,
+                  transform: 'translate(-50%, -50%)',
+                }}
               >
                 <span
-                  className={`flex h-4 w-4 items-center justify-center rounded-full border text-[8px] leading-none shadow-lg transition-colors ${
+                  className={`flex h-4 w-4 items-center justify-center rounded-full border text-[8px] leading-none shadow-lg transition-transform transition-colors ${
                     isActive
-                      ? 'border-[#c0622a] bg-[#fff8f0] ring-2 ring-[#c0622a]/25'
-                      : 'border-white bg-[#2d5016] group-hover:bg-[#c0622a]'
+                      ? 'scale-110 border-[#c0622a] bg-[#fff8f0] ring-2 ring-[#c0622a]/25'
+                      : 'border-white bg-[#2d5016] group-hover:scale-110 group-hover:bg-[#c0622a]'
                   }`}
                 >
                   {destination.icon}
@@ -434,13 +436,6 @@ export default function JordanDestinationMap({ className = '' }: { className?: s
                 >
                   {destination.name}
                 </span>
-                <MapPin
-                  size={7}
-                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 ${
-                    isActive ? 'text-[#c0622a]' : 'text-[#2d5016]'
-                  }`}
-                  fill="currentColor"
-                />
               </button>
             );
           })}
