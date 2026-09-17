@@ -391,6 +391,29 @@ export const destinationDetails: DestinationDetail[] = [
       'Ajloun is 90 minutes from Amman. Our private half-day Ajloun Castle & Forest Tour includes the castle, a guided reserve walk and the village cooperatives, and combines seamlessly with Jerash for the complete northern Jordan day. Spring is the season of wildflowers.',
   },
   {
+    destinationId: 'irbid',
+    slug: 'irbid',
+    seoTitle: 'Irbid Jordan Travel Guide — Green North, Valleys & Day Trips | Best Memories',
+    metaDescription:
+      'Explore Irbid, Jordan and the green northern highlands: rolling valleys, olive groves, spring wildflowers, rural landscapes and day trips to Ajloun, Jerash and Umm Qais.',
+    h1: 'Irbid Jordan — Green Northern Highlands & Countryside',
+    longDescription: [
+      'Irbid is Jordan’s northern agricultural heartland and one of the best bases for seeing the country’s greener side. Around the city, cultivated hills, olive groves, seasonal flowers and broad valleys create a landscape that feels very different from the desert scenery of southern Jordan. These northern views are especially vivid in spring, when the hills turn green and rural roads wind between fields, villages and wooded slopes.',
+      'The city itself is a lively university and market center, but the wider Irbid Governorate is the real draw for landscape-focused travelers. Viewpoints across the northern highlands reveal river valleys, reservoirs, orchards and long ridges stretching toward Ajloun and the Yarmouk region. A private driver makes it easy to pause for photographs, local food and short walks without trying to fit the countryside into a rigid bus schedule.',
+      'Irbid works particularly well as part of a northern Jordan circuit. Combine its green landscapes with the Crusader-era Ajloun Castle and forest reserve, the Roman colonnades of Jerash, or the black-basalt ruins and valley views at Umm Qais. Travelers who want a slower itinerary can use Irbid as a northern base rather than returning to Amman after every excursion.',
+    ],
+    facts: [
+      'Jordan’s second-largest city and a major university center',
+      'Gateway to the green northern Jordan highlands',
+      'Olive groves, farms and spring wildflowers surround the city',
+      'Close to Ajloun, Jerash, Umm Qais and the Yarmouk Valley',
+      'Best countryside colors usually appear in spring',
+      'A private driver is useful for rural viewpoints and flexible stops',
+    ],
+    howToVisit:
+      'Irbid is about 1.5 hours north of Amman by road. Visit it on a private northern Jordan tour with Jerash, Ajloun Castle and Umm Qais, or stay overnight to explore the countryside at a slower pace. A local driver can adapt the route around weather, road conditions, viewpoints and seasonal flowers.',
+  },
+  {
     destinationId: 'dana',
     slug: 'dana-biosphere',
     seoTitle: 'Dana Biosphere Reserve Jordan — Nature & Hiking | Best Memories',
