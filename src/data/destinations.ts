@@ -29,7 +29,7 @@ export const destinations: Destination[] = [
     tagline: "The Valley of the Moon — Jordan's Desert Wilderness",
     taglineAr: 'وادي القمر — برية الأردن الصحراوية',
     description: "Also known as the Valley of the Moon, Wadi Rum is a protected desert wilderness in southern Jordan. This dramatic landscape features towering sandstone mountains, natural arches, and ancient rock inscriptions. Experience Bedouin hospitality at a desert camp, ride a camel across golden dunes, take a thrilling 4x4 jeep safari, and watch one of the most spectacular sunsets on Earth. Wadi Rum was famously featured in Lawrence of Arabia.",
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     tags: ['UNESCO Heritage', 'Desert', 'Adventure'],
     relatedTours: ['petra-wadi-rum-2day', 'kings-road-3day', 'classical-jordan-3day'],
   },

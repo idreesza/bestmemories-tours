@@ -162,9 +162,9 @@ const destinations: Destination[] = [
     top: 81,
     left: 26,
     images: [
-      '/images/destinations/wadi-rum/wadi-rum-jeep-camel-safari-jordan-1.jpg',
-      '/images/destinations/wadi-rum/wadi-rum-red-dunes-jordan-2.jpg',
-      '/images/destinations/wadi-rum/wadi-rum-sunset-camp-jordan-3.jpg',
+      '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
+      '/images/wadi-rum-branded/wadi-rum-camel-arch.jpg',
+      '/images/wadi-rum-branded/wadi-rum-milky-way-desert.jpg',
     ],
   },
   {
