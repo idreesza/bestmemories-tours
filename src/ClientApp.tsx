@@ -10,6 +10,7 @@ import { localePrefixes, type Language } from '@/i18n';
 const Tours = lazy(() => import('@/pages/Tours'));
 const TourDetail = lazy(() => import('@/pages/TourDetail'));
 const Destinations = lazy(() => import('@/pages/Destinations'));
+const JordanMap = lazy(() => import('@/pages/JordanMap'));
 const DestinationDetail = lazy(() => import('@/pages/DestinationDetail'));
 const Guides = lazy(() => import('@/pages/Guides'));
 const Gallery = lazy(() => import('@/pages/Gallery'));
@@ -74,6 +75,7 @@ export default function ClientApp() {
           <Route path="/tours" element={<Tours />} />
           <Route path="/tours/:slug" element={<TourDetail />} />
           <Route path="/destinations" element={<Destinations />} />
+          <Route path="/jordan-map" element={<JordanMap />} />
           <Route path="/destinations/:slug" element={<DestinationDetail />} />
           <Route path="/guides" element={<Guides />} />
           <Route path="/gallery" element={<Gallery />} />

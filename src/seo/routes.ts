@@ -18,6 +18,7 @@ import { galleryImages } from '@/data/gallery';
 import { allFaqs, getAllFaqs } from '@/data/faqs';
 import { en } from '@/i18n/en';
 import { ar } from '@/i18n/ar';
+import { jordanMapFaqs } from '@/data/jordan-map';
 
 const B = BUSINESS.domain;
 
@@ -214,6 +215,14 @@ const staticRoutes: SeoRoute[] = [
         },
       },
     ],
+  },
+  {
+    path: '/jordan-map',
+    title: 'Jordan Map & Travel Planner — Distances, Cities and FAQs',
+    description: 'Explore an interactive Jordan map, compare driving distances between Amman, Petra, Wadi Rum, Aqaba and the Dead Sea, and get answers to common Jordan travel questions.',
+    image: '/images/maps/jordan-tourist-map.jpg',
+    breadcrumbName: 'Jordan Map',
+    extraNodes: [faqPageNode(`${B}/jordan-map`, jordanMapFaqs)],
   },
   {
     path: '/guides',

@@ -54,6 +54,7 @@ export default function Header() {
     { label: t('nav_home'), path: '/' },
     { label: t('nav_tours'), path: '/tours' },
     { label: t('nav_destinations'), path: '/destinations' },
+    { label: t('nav_map'), path: '/jordan-map' },
     { label: t('nav_guides'), path: '/guides' },
     { label: t('nav_gallery'), path: '/gallery' },
     { label: t('nav_culinary'), path: '/culinary-experiences' },

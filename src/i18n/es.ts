@@ -4,6 +4,7 @@ export const es: Record<keyof typeof en, string> = {
   nav_home: "Inicio",
   nav_tours: "Tours",
   nav_destinations: "Destinos",
+  nav_map: "Mapa de Jordania",
   nav_guides: "Nuestros Guías",
   nav_custom: "Personalizado",
   nav_gallery: "Galería",

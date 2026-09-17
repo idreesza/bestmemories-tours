@@ -3,6 +3,7 @@ export const en = {
   nav_home: "Home",
   nav_tours: "Tours",
   nav_destinations: "Destinations",
+  nav_map: "Jordan Map",
   nav_guides: "Our Guides & Drivers",
   nav_custom: "Custom Tours",
   nav_gallery: "Gallery",

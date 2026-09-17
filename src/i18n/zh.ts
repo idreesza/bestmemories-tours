@@ -5,6 +5,7 @@ export const zh: Record<keyof typeof en, string> = {
   nav_home: "首页",
   nav_tours: "行程",
   nav_destinations: "目的地",
+  nav_map: "约旦地图",
   nav_guides: "向导与司机",
   nav_custom: "定制行程",
   nav_gallery: "相册",

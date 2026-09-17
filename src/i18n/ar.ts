@@ -4,6 +4,7 @@ export const ar: Record<keyof typeof en, string> = {
   nav_home: "الرئيسية",
   nav_tours: "الجولات",
   nav_destinations: "الوجهات",
+  nav_map: "خريطة الأردن",
   nav_guides: "المرشدون والسائقون",
   nav_custom: "جولات مخصصة",
   nav_gallery: "معرض الصور",
