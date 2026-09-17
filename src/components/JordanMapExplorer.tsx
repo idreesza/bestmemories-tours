@@ -30,14 +30,14 @@ function PlaceButton({
       aria-label={`Show ${place.name} on the Jordan map`}
       aria-pressed={active}
       onClick={() => onSelect(place)}
-      className="group absolute z-10 m-0 -translate-x-1/2 -translate-y-1/2 appearance-none border-0 bg-transparent p-0 leading-none"
+      className="group absolute z-10 m-0 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center appearance-none border-0 bg-transparent p-0 leading-none"
       style={{ top: `${place.top}%`, left: `${place.left}%` }}
     >
       <span
-        className={`flex h-8 w-8 items-center justify-center rounded-full border-2 text-base shadow-lg transition-all duration-200 sm:h-9 sm:w-9 ${
+        className={`flex h-3 w-3 items-center justify-center rounded-full border text-[7px] shadow-md transition-all duration-200 sm:h-3.5 sm:w-3.5 sm:text-[8px] ${
           active
-            ? 'scale-125 border-[#c0622a] bg-white ring-4 ring-[#c0622a]/30'
-            : 'border-white/90 bg-[#2d5016] group-hover:scale-125 group-hover:bg-[#c0622a]'
+            ? 'scale-[2.8] border-[#c0622a] bg-white text-base brightness-125 ring-2 ring-[#c0622a]/40 sm:text-lg'
+            : 'border-white/90 bg-[#2d5016] group-hover:scale-[1.8] group-hover:bg-[#c0622a]'
         }`}
       >
         {place.emoji}
@@ -59,28 +59,32 @@ function PlaceList({
   places,
   activeId,
   onSelect,
+  compact = false,
 }: {
   places: JordanMapPlace[];
   activeId: string;
   onSelect: (place: JordanMapPlace) => void;
+  compact?: boolean;
 }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-2">
+    <div className={`grid gap-2 ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
       {places.map((place) => (
         <button
           key={place.id}
           type="button"
           onClick={() => onSelect(place)}
-          className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors ${
+          className={`flex items-center gap-3 rounded-xl border text-left transition-colors ${
+            compact ? 'px-2.5 py-2' : 'px-3 py-3'
+          } ${
             activeId === place.id
               ? 'border-[#c0622a] bg-[#fff5e8] text-[#2d5016]'
               : 'border-[#e8d5a3] bg-white hover:border-[#c0622a]/60 hover:bg-[#fffaf1]'
           }`}
         >
-          <span className="text-lg" aria-hidden="true">{place.emoji}</span>
+          <span className={compact ? 'text-sm' : 'text-lg'} aria-hidden="true">{place.emoji}</span>
           <span className="min-w-0">
-            <span className="block truncate text-sm font-bold">{place.name}</span>
-            <span className="block truncate text-xs text-[#7a7060]">{place.region}</span>
+            <span className={`block truncate font-bold ${compact ? 'text-xs' : 'text-sm'}`}>{place.name}</span>
+            <span className={`block truncate text-[#7a7060] ${compact ? 'text-[10px]' : 'text-xs'}`}>{place.region}</span>
           </span>
         </button>
       ))}
@@ -180,125 +184,115 @@ export default function JordanMapExplorer() {
   };
 
   return (
-    <div className="space-y-10">
-      <section className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="relative overflow-hidden rounded-[2rem] border border-[#d4bd87] bg-[#f2d196] p-2 shadow-2xl sm:p-3">
-          <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
-            <img
-              src="/images/maps/jordan-tourist-map.jpg"
-              alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
-              className="absolute inset-0 h-full w-full object-cover"
+    <div>
+      <section className="relative overflow-hidden border-y border-[#d4bd87] bg-[#f2d196] shadow-2xl">
+        <div className="relative aspect-square w-full overflow-hidden">
+          <img
+            src="/images/maps/jordan-tourist-map.jpg"
+            alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/25 via-transparent to-transparent" />
+          {jordanMapPlaces.map((place) => (
+            <PlaceButton
+              key={place.id}
+              place={place}
+              active={activePlace.id === place.id}
+              onSelect={selectPlace}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a0f]/15 via-transparent to-white/10" />
-            {jordanMapPlaces.map((place) => (
-              <PlaceButton
-                key={place.id}
-                place={place}
-                active={activePlace.id === place.id}
-                onSelect={selectPlace}
-              />
-            ))}
-            <div className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2d5016] shadow-lg sm:bottom-5 sm:left-5">
-              Click a pin to explore
+          ))}
+          <aside className="absolute left-3 top-3 z-20 flex w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/60 bg-white/90 p-3 shadow-2xl backdrop-blur-md sm:left-5 sm:top-5 sm:w-72 sm:p-4">
+            <div className="flex items-start justify-between gap-2 border-b border-[#e8d5a3] pb-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
+                <h1 className="mt-1 text-lg font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Places on the map
+                </h1>
+              </div>
+              <MapPin size={18} className="mt-1 shrink-0 text-[#2d5016]" />
             </div>
+            <label className="relative mt-3 block">
+              <span className="sr-only">Search Jordan destinations</span>
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7a7060]" size={15} />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search locations..."
+                className="w-full rounded-lg border border-[#e8d5a3] bg-white py-2 pl-9 pr-2 text-xs text-[#1a1a0f] outline-none placeholder:text-[#9d927e] focus:border-[#c0622a]"
+              />
+            </label>
+            <div className="mt-3 min-h-0 overflow-y-auto pr-1">
+              {filteredPlaces.length ? (
+                <PlaceList places={filteredPlaces} activeId={activePlace.id} onSelect={selectPlace} compact />
+              ) : (
+                <p className="rounded-lg bg-[#faf7f0] p-3 text-xs text-[#7a7060]">No location matched.</p>
+              )}
+            </div>
+          </aside>
+          <div className="absolute bottom-3 right-3 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2d5016] shadow-lg sm:bottom-5 sm:right-5">
+            Click a pin or place
           </div>
         </div>
+      </section>
 
-        <div id="map-place-details" className="flex flex-col rounded-[2rem] bg-white p-6 shadow-xl ring-1 ring-[#e8d5a3] sm:p-8">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        <section id="map-place-details" className="rounded-[2rem] bg-white p-6 shadow-xl ring-1 ring-[#e8d5a3] sm:p-8 lg:p-10">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c0622a]">
             <Navigation size={16} />
-            Where is it?
+            Selected location
           </div>
-          <div className="mt-6 flex items-start gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f5edd8] text-3xl">
+          <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-center">
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#f5edd8] text-5xl shadow-inner">
               {activePlace.emoji}
             </span>
-            <div>
+            <div className="max-w-3xl">
               <h2 className="text-3xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
                 {activePlace.name}
               </h2>
               <p className="mt-1 text-sm font-semibold text-[#7a7060]">{activePlace.region}</p>
+              <p className="mt-3 text-base leading-7 text-[#4a4535]">{activePlace.summary}</p>
             </div>
           </div>
-          <p className="mt-6 text-base leading-7 text-[#4a4535]">{activePlace.summary}</p>
-          <div className="mt-auto grid grid-cols-2 gap-3 border-t border-[#eee5d3] pt-6">
-            <div className="rounded-xl bg-[#faf7f0] p-3">
-              <p className="text-xs text-[#7a7060]">Map position</p>
-              <p className="mt-1 text-sm font-bold text-[#2d5016]">Interactive pin</p>
-            </div>
-            <div className="rounded-xl bg-[#faf7f0] p-3">
-              <p className="text-xs text-[#7a7060]">Best for</p>
-              <p className="mt-1 text-sm font-bold text-[#2d5016]">{activePlace.region}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-        <DistanceCalculator />
-        <div className="rounded-[1.75rem] bg-[#fffaf1] p-5 ring-1 ring-[#e8d5a3] sm:p-7">
-          <div className="flex items-center gap-3">
-            <span className="rounded-full bg-[#e8d5a3] p-2 text-[#2d5016]"><MapPin size={19} /></span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#c0622a]">Find a destination</p>
-              <h3 className="mt-1 text-2xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Where is that place in Jordan?
-              </h3>
-            </div>
-          </div>
-          <label className="relative mt-5 block">
-            <span className="sr-only">Search Jordan destinations</span>
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7a7060]" size={18} />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search Amman, Petra, Aqaba..."
-              className="w-full rounded-xl border border-[#e8d5a3] bg-white py-3 pl-11 pr-4 text-sm text-[#1a1a0f] outline-none placeholder:text-[#9d927e] focus:border-[#c0622a]"
-            />
-          </label>
-          <div className="mt-4 max-h-[310px] overflow-y-auto pr-1">
-            {filteredPlaces.length ? (
-              <PlaceList places={filteredPlaces} activeId={activePlace.id} onSelect={selectPlace} />
-            ) : (
-              <p className="rounded-xl bg-white p-5 text-sm text-[#7a7060]">No destination matched that search.</p>
-            )}
-          </div>
-        </div>
-      </section>
+        <section>
+          <DistanceCalculator />
+        </section>
 
-      <section id="jordan-map-faqs" className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-[#e8d5a3] sm:p-8 lg:p-10">
-        <div className="max-w-3xl">
-          <div className="flex items-center gap-3 text-[#c0622a]">
-            <CircleHelp size={22} />
-            <p className="text-xs font-bold uppercase tracking-[0.18em]">Jordan travel questions</p>
+        <section id="jordan-map-faqs" className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-[#e8d5a3] sm:p-8 lg:p-10">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 text-[#c0622a]">
+              <CircleHelp size={22} />
+              <p className="text-xs font-bold uppercase tracking-[0.18em]">Jordan travel questions</p>
+            </div>
+            <h2 className="mt-3 text-3xl font-bold text-[#1a1a0f] sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+              The practical answers travelers search for most
+            </h2>
+            <p className="mt-4 text-base leading-7 text-[#5e5548]">
+              Use the map for locations and driving routes, then browse the answers below for the planning details that shape a Jordan itinerary.
+            </p>
           </div>
-          <h2 className="mt-3 text-3xl font-bold text-[#1a1a0f] sm:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-            The practical answers travelers search for most
-          </h2>
-          <p className="mt-4 text-base leading-7 text-[#5e5548]">
-            Use the map for locations and driving routes, then browse the answers below for the planning details that shape a Jordan itinerary.
-          </p>
-        </div>
-        <div className="mt-8 divide-y divide-[#eee5d3] border-y border-[#eee5d3]">
-          {jordanMapFaqs.map((faq, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <div key={faq.q}>
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-5 py-5 text-left"
-                >
-                  <span className="font-bold text-[#1a1a0f]">{faq.q}</span>
-                  <ChevronDown className={`shrink-0 text-[#c0622a] transition-transform ${isOpen ? 'rotate-180' : ''}`} size={20} />
-                </button>
-                {isOpen && <p className="max-w-4xl pb-5 pr-8 text-sm leading-7 text-[#5e5548]">{faq.a}</p>}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+          <div className="mt-8 divide-y divide-[#eee5d3] border-y border-[#eee5d3]">
+            {jordanMapFaqs.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div key={faq.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-5 py-5 text-left"
+                  >
+                    <span className="font-bold text-[#1a1a0f]">{faq.q}</span>
+                    <ChevronDown className={`shrink-0 text-[#c0622a] transition-transform ${isOpen ? 'rotate-180' : ''}`} size={20} />
+                  </button>
+                  {isOpen && <p className="max-w-4xl pb-5 pr-8 text-sm leading-7 text-[#5e5548]">{faq.a}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
