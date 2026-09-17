@@ -15,7 +15,7 @@ export const destinationDetails: DestinationDetail[] = [
     slug: 'petra',
     seoTitle: 'Petra Jordan: The Rose Red City | UNESCO World Heritage Site Guide',
     metaDescription:
-      "Discover Petra, Jordan's iconic rose red city. Explore its UNESCO-listed Nabataean history, hiking trails, sandstone monuments, and essential visitor tips.",
+      "Plan a Petra, Jordan visit from Wadi Musa: explore the UNESCO-listed Nabataean city, Siq, Treasury, Royal Tombs and Monastery, with Petra by Night tips and practical visitor guidance.",
     h1: 'Petra: The Rose Red City of Jordan - Complete Visitor Guide',
     longDescription: [
       '## Petra Jordan: an essential introduction',
