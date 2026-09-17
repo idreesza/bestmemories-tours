@@ -115,7 +115,7 @@ export const tours: Tour[] = [
     durationHours: 8,
     price: 100,
     category: ['madaba'],
-    image: '/images/destinations/mount-nebo/mount-nebo-promised-land-view-jordan-1.jpg',
+    image: '/images/mount-nebo-branded/mount-nebo-memorial-church-exterior.jpg',
     stops: ['Madaba Churches', 'Mount Nebo', 'Baptism Site'],
     highlights: ['Madaba Mosaic Map', 'Promised Land views', 'Baptism Site of Jesus'],
     includes: ['Private car with professional driver'],

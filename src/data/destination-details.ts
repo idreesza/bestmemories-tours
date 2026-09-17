@@ -326,7 +326,7 @@ export const destinationDetails: DestinationDetail[] = [
     slug: 'mount-nebo',
     seoTitle: "Mount Nebo Jordan — Moses' Viewpoint & Biblical Site | Best Memories",
     metaDescription:
-      'Mount Nebo, where Moses viewed the Promised Land. Stunning panoramic views across the Jordan Valley, Dead Sea and Jerusalem. A sacred biblical site.',
+      'Plan a Mount Nebo, Jordan visit from Madaba: see the Moses Memorial, Serpentine Cross, Byzantine church mosaics and the Promised Land viewpoint over the Jordan Valley and Dead Sea.',
     h1: "Mount Nebo — Moses' Viewpoint",
     longDescription: [
       "'And Moses went up from the plains of Moab unto the mountain of Nebo... and the Lord shewed him all the land.' For three thousand years, pilgrims have climbed this windswept ridge above the Jordan Valley to stand where Deuteronomy places the final scene of Moses' life — gazing across the Promised Land he was never to enter. The view remains Scripture made visible: the Dead Sea glinting 1,200 meters below, the green ribbon of the Jordan River, the oasis of Jericho, and on clear days the towers of Jerusalem on the far horizon.",

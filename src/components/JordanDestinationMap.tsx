@@ -90,9 +90,9 @@ const destinations: Destination[] = [
     top: 50,
     left: 34,
     images: [
-      '/images/destinations/mount-nebo/mount-nebo-promised-land-view-jordan-1.jpg',
-      '/images/destinations/mount-nebo/mount-nebo-byzantine-church-jordan-2.jpg',
-      '/images/destinations/mount-nebo/mount-nebo-serpentine-cross-jordan-3.jpg',
+      '/images/mount-nebo-branded/mount-nebo-memorial-church-exterior.jpg',
+      '/images/mount-nebo-branded/mount-nebo-basilica-mosaic-hunting-scene.jpg',
+      '/images/mount-nebo-branded/mount-nebo-serpentine-cross-memorial.jpg',
     ],
   },
   {
