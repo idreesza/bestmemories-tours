@@ -63,6 +63,8 @@ function PlaceButton({
   active: boolean;
   onSelect: (place: JordanMapPlace) => void;
 }) {
+  const isAirport = place.id === 'queen-alia-airport';
+
   return (
     <button
       type="button"
@@ -73,7 +75,11 @@ function PlaceButton({
       style={{ top: `${place.top}%`, left: `${place.left}%` }}
     >
       <span
-        className={`flex h-3 w-3 items-center justify-center rounded-full border text-[7px] shadow-md transition-all duration-200 sm:h-3.5 sm:w-3.5 sm:text-[8px] ${
+        className={`flex items-center justify-center rounded-full border shadow-md transition-all duration-200 ${
+          isAirport
+            ? 'h-7 w-7 text-lg sm:h-8 sm:w-8 sm:text-xl'
+            : 'h-3 w-3 text-[7px] sm:h-3.5 sm:w-3.5 sm:text-[8px]'
+        } ${
           active
             ? 'scale-[2.8] border-[#c0622a] bg-white text-base brightness-125 ring-2 ring-[#c0622a]/40 sm:text-lg'
             : 'border-white/90 bg-[#2d5016] group-hover:scale-[1.8] group-hover:bg-[#c0622a]'
