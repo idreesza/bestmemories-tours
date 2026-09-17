@@ -318,7 +318,7 @@ export default function JordanMapExplorer() {
               onSelect={selectPlace}
             />
           ))}
-          <aside className="absolute left-3 top-3 z-20 flex w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/45 bg-white/25 p-3 shadow-2xl backdrop-blur-md sm:left-5 sm:top-5 sm:w-72 sm:p-4">
+          <aside className="absolute left-3 top-3 z-20 hidden w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/45 bg-white/25 p-3 shadow-2xl backdrop-blur-md lg:flex sm:left-5 sm:top-5 sm:w-72 sm:p-4">
             <div className="flex items-start justify-between gap-2 border-b border-[#e8d5a3] pb-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
@@ -361,6 +361,37 @@ export default function JordanMapExplorer() {
               top: {mousePosition.top}% · left: {mousePosition.left}%
             </div>
           )}
+        </div>
+        <div className="border-t border-[#d4bd87] bg-[#f5edd8] p-4 lg:hidden">
+          <div className="flex items-start justify-between gap-3 border-b border-[#d4bd87] pb-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
+              <h1 className="mt-1 text-xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Places on the map
+              </h1>
+            </div>
+            <MapPin size={18} className="mt-1 shrink-0 text-[#2d5016]" />
+          </div>
+          <label className="relative mt-3 block">
+            <span className="sr-only">Search Jordan destinations</span>
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7a7060]" size={15} />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search locations..."
+              className="w-full rounded-lg border border-white/70 bg-white px-4 py-2.5 pl-9 text-sm text-[#1a1a0f] outline-none placeholder:text-[#6f6759] focus:border-[#c0622a]"
+            />
+          </label>
+          <div className="mt-3 max-h-[148px] overflow-y-auto overscroll-contain pr-1">
+            {filteredPlaces.length ? (
+              <PlaceList places={filteredPlaces} activeId={activePlace.id} onSelect={selectPlace} compact />
+            ) : (
+              <p className="rounded-lg bg-white p-3 text-xs text-[#7a7060]">No location matched.</p>
+            )}
+          </div>
+          <p className="mt-2 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a7060]">
+            Scroll for more locations
+          </p>
         </div>
       </section>
 
