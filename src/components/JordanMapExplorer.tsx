@@ -234,6 +234,7 @@ function DistanceCalculator() {
   const [destinationId, setDestinationId] = useState('petra');
   const [selectedPlaceIds, setSelectedPlaceIds] = useState(['amman', 'petra']);
   const [extraDestinationId, setExtraDestinationId] = useState('jerash');
+  const [showExtraDestination, setShowExtraDestination] = useState(false);
   const [suggestionIndex, setSuggestionIndex] = useState(0);
   const estimate = getJordanRouteEstimate(originId, destinationId);
   const origin = jordanMapPlaces.find((place) => place.id === originId);
@@ -333,32 +334,45 @@ function DistanceCalculator() {
         </label>
       </div>
       <div className="mt-6 border-t border-white/15 pt-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <label className="block flex-1">
-            <span className="mb-2 block text-xs font-semibold text-white/70">Add another destination</span>
-            <span className="relative block">
-              <select
-                value={extraDestinationId}
-                onChange={(event) => setExtraDestinationId(event.target.value)}
-                className="w-full appearance-none rounded-xl border border-white/20 bg-white/10 px-4 py-3 pr-10 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3]"
-              >
-                {jordanMapPlaces
-                  .filter((place) => !selectedPlaceIds.includes(place.id))
-                  .map((place) => (
-                    <option key={place.id} value={place.id} className="text-[#1a1a0f]">{place.name}</option>
-                  ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#e8d5a3]" size={17} />
-            </span>
-          </label>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-white/70">Want to add another destination?</span>
           <button
             type="button"
-            onClick={addDestination}
-            className="rounded-xl border border-[#e8d5a3] px-5 py-3 text-sm font-bold text-[#e8d5a3] transition-colors hover:bg-[#e8d5a3] hover:text-[#2d5016]"
+            onClick={() => setShowExtraDestination((current) => !current)}
+            aria-expanded={showExtraDestination}
+            className="rounded-xl border border-[#e8d5a3] px-4 py-2.5 text-sm font-bold text-[#e8d5a3] transition-colors hover:bg-[#e8d5a3] hover:text-[#2d5016]"
           >
-            Add stop
+            {showExtraDestination ? 'Hide add stop' : '+ Add stop'}
           </button>
         </div>
+        {showExtraDestination && (
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <label className="block flex-1">
+              <span className="mb-2 block text-xs font-semibold text-white/70">Choose another destination</span>
+              <span className="relative block">
+                <select
+                  value={extraDestinationId}
+                  onChange={(event) => setExtraDestinationId(event.target.value)}
+                  className="w-full appearance-none rounded-xl border border-white/20 bg-white/10 px-4 py-3 pr-10 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3]"
+                >
+                  {jordanMapPlaces
+                    .filter((place) => !selectedPlaceIds.includes(place.id))
+                    .map((place) => (
+                      <option key={place.id} value={place.id} className="text-[#1a1a0f]">{place.name}</option>
+                    ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#e8d5a3]" size={17} />
+              </span>
+            </label>
+            <button
+              type="button"
+              onClick={addDestination}
+              className="rounded-xl border border-[#e8d5a3] px-5 py-3 text-sm font-bold text-[#e8d5a3] transition-colors hover:bg-[#e8d5a3] hover:text-[#2d5016]"
+            >
+              Add selected stop
+            </button>
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           {selectedPlaces.map((place, index) => (
             <span key={place.id} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90">
