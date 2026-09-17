@@ -216,8 +216,6 @@ export default function JordanMapExplorer() {
   const [query, setQuery] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [mousePosition, setMousePosition] = useState<{ top: number; left: number } | null>(null);
-  const calibrationSteps = Array.from({ length: 11 }, (_, index) => index * 10);
 
   const filteredPlaces = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -267,49 +265,13 @@ export default function JordanMapExplorer() {
   return (
     <div>
       <section className="relative overflow-hidden border-y border-[#d4bd87] bg-[#f2d196] shadow-2xl">
-        <div
-          className="relative aspect-square w-full overflow-hidden"
-          onMouseMove={(event) => {
-            const bounds = event.currentTarget.getBoundingClientRect();
-            const left = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
-            const top = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100));
-            setMousePosition({ top: Math.round(top * 10) / 10, left: Math.round(left * 10) / 10 });
-          }}
-          onMouseLeave={() => setMousePosition(null)}
-        >
+        <div className="relative aspect-square w-full overflow-hidden">
           <img
             src="/images/maps/jordan-tourist-map.jpg"
             alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/25 via-transparent to-transparent" />
-          <div className="pointer-events-none absolute inset-0 z-[5]" aria-hidden="true">
-            <div className="absolute right-3 top-3 rounded-md bg-[#1a1a0f]/75 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-sm sm:right-5 sm:top-5">
-              Position guide: top / left %
-            </div>
-            {calibrationSteps.map((step) => (
-              <div
-                key={`vertical-${step}`}
-                className="absolute bottom-0 top-0 border-l border-white/35"
-                style={{ left: `${step}%` }}
-              >
-                <span className="absolute left-1 top-1 rounded bg-[#1a1a0f]/70 px-1 py-0.5 text-[9px] font-bold text-white">
-                  {step}%
-                </span>
-              </div>
-            ))}
-            {calibrationSteps.map((step) => (
-              <div
-                key={`horizontal-${step}`}
-                className="absolute left-0 right-0 border-t border-white/35"
-                style={{ top: `${step}%` }}
-              >
-                <span className="absolute left-1 top-1 rounded bg-[#1a1a0f]/70 px-1 py-0.5 text-[9px] font-bold text-white">
-                  {step}%
-                </span>
-              </div>
-            ))}
-          </div>
           {jordanMapPlaces.map((place) => (
             <PlaceButton
               key={place.id}
@@ -349,18 +311,6 @@ export default function JordanMapExplorer() {
           <div className="absolute bottom-3 right-3 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2d5016] shadow-lg sm:bottom-5 sm:right-5">
             Click a pin or place
           </div>
-          {mousePosition && (
-            <div
-              className="pointer-events-none absolute z-30 rounded-md bg-[#1a1a0f]/90 px-2 py-1 text-[10px] font-bold tabular-nums text-white shadow-lg ring-1 ring-white/30"
-              style={{
-                top: `${mousePosition.top}%`,
-                left: `${mousePosition.left}%`,
-                transform: 'translate(10px, 10px)',
-              }}
-            >
-              top: {mousePosition.top}% · left: {mousePosition.left}%
-            </div>
-          )}
         </div>
         <div className="border-t border-[#d4bd87] bg-[#f5edd8] p-4 lg:hidden">
           <div className="flex items-start justify-between gap-3 border-b border-[#d4bd87] pb-3">
