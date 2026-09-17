@@ -117,7 +117,7 @@ export const destinations: Destination[] = [
     tagline: 'Medieval Castle & Lush Forest Reserve',
     taglineAr: 'قلعة العصور الوسطى ومحمية الغابات الخضراء',
     description: "Ajloun Castle is a remarkable 12th-century fortress built by one of Saladin's generals to defend against Crusader attacks. The castle's impressive architecture includes massive towers, arched halls, and a commanding view of the Jordan Valley. Nearby, the Ajloun Forest Reserve is a rare green oasis of oak, pistachio, and strawberry trees, offering hiking trails through one of Jordan's most beautiful natural landscapes.",
-    image: '/images/tours/ajloun-castle.jpg',
+    image: '/images/ajloun-branded/ajloun-castle-walls.jpg',
     tags: ['Castle', 'Hiking', 'Nature'],
     relatedTours: ['jerash-ajloun', 'jerash-ajloun-umm-qais'],
   },

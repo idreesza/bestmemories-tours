@@ -30,9 +30,9 @@ const destinations: Destination[] = [
     top: 40,
     left: 28,
     images: [
-      '/images/destinations/ajloun/ajloun-castle-towers-jordan-1.jpg',
-      '/images/destinations/ajloun/ajloun-castle-interior-jordan-2.jpg',
-      '/images/destinations/ajloun/ajloun-forest-hills-jordan-3.jpg',
+      '/images/ajloun-branded/ajloun-castle-walls.jpg',
+      '/images/ajloun-branded/ajloun-castle-corridor.jpg',
+      '/images/ajloun-branded/ajloun-castle-aerial-valley.jpg',
     ],
   },
   {

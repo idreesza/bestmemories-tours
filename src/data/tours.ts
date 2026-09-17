@@ -167,7 +167,7 @@ export const tours: Tour[] = [
     durationHours: 7,
     price: 110,
     category: ['jerash'],
-    image: '/images/destinations/ajloun/ajloun-castle-towers-jordan-1.jpg',
+    image: '/images/ajloun-branded/ajloun-castle-walls.jpg',
     stops: ['Jerash', 'Ajloun Castle'],
     highlights: ['Roman ruins of Jerash', 'Ajloun Castle', 'Jordan Valley views'],
     includes: ['Private car with professional driver'],
