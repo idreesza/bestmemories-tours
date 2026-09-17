@@ -6,10 +6,10 @@ export interface DestinationPhoto {
 
 export const destinationPhotos: Record<string, DestinationPhoto[]> = {
   'petra': [
-    { src: '/images/hero/petra-hero.jpg', thumb: '/images/destinations/petra/thumbs/petra-hero.jpg', alt: 'Petra, Jordan — private guided tour' },
-    { src: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-1.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-1.jpg', alt: 'Treasury Al-Khazneh carved facade, Petra, Jordan (photo 1)' },
-    { src: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-2.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-2.jpg', alt: 'Treasury Al-Khazneh carved facade, Petra, Jordan (photo 2)' },
-    { src: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-3.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-3.jpg', alt: 'Treasury Al-Khazneh carved facade, Petra, Jordan (photo 3)' },
+    { src: '/images/hero/petra-hero.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-1.jpg', alt: 'Petra Treasury Al-Khazneh, Jordan — private guided tour' },
+    { src: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-1.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-1.jpg', alt: 'Close view of the Treasury Al-Khazneh facade in Petra, Jordan' },
+    { src: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-2.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-2.jpg', alt: 'Aerial view of Petra Monastery Ad-Deir, Jordan' },
+    { src: '/images/destinations/petra/petra-treasury-al-khazneh-jordan-3.jpg', thumb: '/images/destinations/petra/thumbs/petra-treasury-al-khazneh-jordan-3.jpg', alt: 'Petra Monastery Ad-Deir and Jordanian flag viewpoint' },
     { src: '/images/destinations/petra/petra-siq-canyon-jordan-1.jpg', thumb: '/images/destinations/petra/thumbs/petra-siq-canyon-jordan-1.jpg', alt: 'The Siq canyon entrance walk, Petra, Jordan (photo 1)' },
     { src: '/images/destinations/petra/petra-siq-canyon-jordan-2.jpg', thumb: '/images/destinations/petra/thumbs/petra-siq-canyon-jordan-2.jpg', alt: 'The Siq canyon entrance walk, Petra, Jordan (photo 2)' },
     { src: '/images/destinations/petra/petra-siq-canyon-jordan-3.jpg', thumb: '/images/destinations/petra/thumbs/petra-siq-canyon-jordan-3.jpg', alt: 'The Siq canyon entrance walk, Petra, Jordan (photo 3)' },

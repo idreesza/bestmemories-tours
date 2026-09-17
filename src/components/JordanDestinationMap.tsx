@@ -150,9 +150,9 @@ const destinations: Destination[] = [
     top: 73,
     left: 20,
     images: [
-      '/images/destinations/petra/petra-treasury-al-khazneh-jordan-1.jpg',
-      '/images/destinations/petra/petra-siq-canyon-jordan-2.jpg',
-      '/images/destinations/petra/petra-monastery-royal-tombs-jordan-3.jpg',
+      '/images/petra-branded/petra-treasury-close.jpg',
+      '/images/petra-branded/petra-monastery-aerial.jpg',
+      '/images/petra-branded/petra-ad-deir-viewpoint.jpg',
     ],
   },
   {
