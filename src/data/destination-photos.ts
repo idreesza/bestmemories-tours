@@ -174,15 +174,8 @@ export const destinationPhotos: Record<string, DestinationPhoto[]> = {
     { src: '/images/destinations/kerak/kerak-hilltop-fortress-jordan-3.jpg', thumb: '/images/destinations/kerak/thumbs/kerak-hilltop-fortress-jordan-3.jpg', alt: 'Hilltop fortress on the King\'s Highway, Kerak, Jordan (photo 3)' },
   ],
   'umm-qais': [
-    { src: '/images/tours/biblical-jordan.jpg', thumb: '/images/destinations/umm-qais/thumbs/biblical-jordan.jpg', alt: 'Umm Qais, Jordan — private guided tour' },
-    { src: '/images/destinations/umm-qais/umm-qais-gadara-ruins-jordan-1.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-gadara-ruins-jordan-1.jpg', alt: 'Black basalt ruins of ancient Gadara, Umm Qais, Jordan (photo 1)' },
-    { src: '/images/destinations/umm-qais/umm-qais-gadara-ruins-jordan-2.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-gadara-ruins-jordan-2.jpg', alt: 'Black basalt ruins of ancient Gadara, Umm Qais, Jordan (photo 2)' },
-    { src: '/images/destinations/umm-qais/umm-qais-gadara-ruins-jordan-3.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-gadara-ruins-jordan-3.jpg', alt: 'Black basalt ruins of ancient Gadara, Umm Qais, Jordan (photo 3)' },
-    { src: '/images/destinations/umm-qais/umm-qais-basalt-theater-jordan-1.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-basalt-theater-jordan-1.jpg', alt: 'Black basalt Roman theater, Umm Qais, Jordan (photo 1)' },
-    { src: '/images/destinations/umm-qais/umm-qais-basalt-theater-jordan-2.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-basalt-theater-jordan-2.jpg', alt: 'Black basalt Roman theater, Umm Qais, Jordan (photo 2)' },
-    { src: '/images/destinations/umm-qais/umm-qais-basalt-theater-jordan-3.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-basalt-theater-jordan-3.jpg', alt: 'Black basalt Roman theater, Umm Qais, Jordan (photo 3)' },
-    { src: '/images/destinations/umm-qais/umm-qais-galilee-view-jordan-1.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-galilee-view-jordan-1.jpg', alt: 'View over the Sea of Galilee from Umm Qais, Jordan (photo 1)' },
-    { src: '/images/destinations/umm-qais/umm-qais-galilee-view-jordan-2.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-galilee-view-jordan-2.jpg', alt: 'View over the Sea of Galilee from Umm Qais, Jordan (photo 2)' },
-    { src: '/images/destinations/umm-qais/umm-qais-galilee-view-jordan-3.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-galilee-view-jordan-3.jpg', alt: 'View over the Sea of Galilee from Umm Qais, Jordan (photo 3)' },
+    { src: '/images/destinations/umm-qais/umm-qais-west-theatre-jordan.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-west-theatre-jordan.jpg', alt: 'West Theatre and black basalt seating at Umm Qais, ancient Gadara, Jordan' },
+    { src: '/images/destinations/umm-qais/umm-qais-gadara-ruins-aerial-jordan.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-gadara-ruins-aerial-jordan.jpg', alt: 'Aerial view of the ancient Gadara ruins at Umm Qais, northern Jordan' },
+    { src: '/images/destinations/umm-qais/umm-qais-black-basalt-ruins-jordan.jpg', thumb: '/images/destinations/umm-qais/thumbs/umm-qais-black-basalt-ruins-jordan.jpg', alt: 'Black basalt Roman ruins and historic stone terraces at Umm Qais, Jordan' },
   ],
 };
