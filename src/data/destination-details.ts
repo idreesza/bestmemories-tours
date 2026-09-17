@@ -250,9 +250,9 @@ export const destinationDetails: DestinationDetail[] = [
   {
     destinationId: 'aqaba',
     slug: 'aqaba',
-    seoTitle: 'Aqaba Jordan Snorkeling Guide | Best Memories Tours',
+    seoTitle: 'Aqaba Jordan Travel Guide: Red Sea Beaches, Snorkeling & Diving | Best Memories Tours',
     metaDescription:
-      'Discover the best snorkeling spots in Aqaba, Jordan. Explore Red Sea coral reefs, boat tours, diving, water activities, and memorable Aqaba beach experiences.',
+      'Plan an Aqaba, Jordan holiday with a local guide. Discover Red Sea beaches, snorkeling, scuba diving, coral reefs, boat tours, Ayla Marina, Aqaba Fort and South Beach.',
     h1: 'Discover Aqaba Jordan: Premier Snorkeling & Beach Destination',
     longDescription: [
       '## Aqaba Jordan: the Red Sea side of the country',

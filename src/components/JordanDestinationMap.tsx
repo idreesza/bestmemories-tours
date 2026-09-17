@@ -174,9 +174,9 @@ const destinations: Destination[] = [
     top: 92,
     left: 11,
     images: [
-      '/images/destinations/aqaba/aqaba-beach-marina-jordan-1.jpg',
-      '/images/destinations/aqaba/aqaba-coral-reef-diving-jordan-2.jpg',
-      '/images/destinations/aqaba/aqaba-fort-sunset-jordan-3.jpg',
+      '/images/aqaba-branded/aqaba-ayla-marina-aerial-red-sea.jpg',
+      '/images/aqaba-branded/aqaba-coral-reef-diving-red-sea.jpg',
+      '/images/aqaba-branded/aqaba-port-cruise-ships-sunset.jpg',
     ],
   },
 ];
