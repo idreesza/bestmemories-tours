@@ -210,6 +210,7 @@ export default function JordanMapExplorer() {
   const [query, setQuery] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const calibrationSteps = Array.from({ length: 11 }, (_, index) => index * 10);
 
   const filteredPlaces = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -266,6 +267,33 @@ export default function JordanMapExplorer() {
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/25 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-[5]" aria-hidden="true">
+            <div className="absolute right-3 top-3 rounded-md bg-[#1a1a0f]/75 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white shadow-sm sm:right-5 sm:top-5">
+              Position guide: top / left %
+            </div>
+            {calibrationSteps.map((step) => (
+              <div
+                key={`vertical-${step}`}
+                className="absolute bottom-0 top-0 border-l border-white/35"
+                style={{ left: `${step}%` }}
+              >
+                <span className="absolute left-1 top-1 rounded bg-[#1a1a0f]/70 px-1 py-0.5 text-[9px] font-bold text-white">
+                  {step}%
+                </span>
+              </div>
+            ))}
+            {calibrationSteps.map((step) => (
+              <div
+                key={`horizontal-${step}`}
+                className="absolute left-0 right-0 border-t border-white/35"
+                style={{ top: `${step}%` }}
+              >
+                <span className="absolute left-1 top-1 rounded bg-[#1a1a0f]/70 px-1 py-0.5 text-[9px] font-bold text-white">
+                  {step}%
+                </span>
+              </div>
+            ))}
+          </div>
           {jordanMapPlaces.map((place) => (
             <PlaceButton
               key={place.id}
