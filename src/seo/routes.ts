@@ -244,7 +244,7 @@ const staticRoutes: SeoRoute[] = [
   {
     path: '/gallery',
     title: 'Jordan Travel Photo Gallery — Petra, Wadi Rum, Dead Sea',
-    description: 'Photos from our private tours across Jordan: Petra Treasury, Wadi Rum desert camps, Dead Sea shores, Jerash ruins, Amman Citadel, Aqaba reefs and more.',
+    description: 'Jordan travel photos from private tours and airport arrivals: Petra, Wadi Rum, Dead Sea shores, Jerash, Amman, Aqaba, Queen Alia International Airport and more.',
     image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     breadcrumbName: 'Gallery',
     extraNodes: [
