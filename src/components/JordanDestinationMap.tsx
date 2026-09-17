@@ -126,9 +126,9 @@ const destinations: Destination[] = [
     top: 59,
     left: 27,
     images: [
-      '/images/destinations/kerak/kerak-crusader-castle-jordan-1.jpg',
-      '/images/destinations/kerak/kerak-castle-walls-jordan-2.jpg',
-      '/images/destinations/kerak/kerak-hilltop-fortress-jordan-3.jpg',
+      '/images/al-karak-branded/al-karak-crusader-castle-tower-jordan.jpg',
+      '/images/al-karak-branded/al-karak-castle-panorama-jordan.jpg',
+      '/images/al-karak-branded/al-karak-castle-courtyard-jordan.jpg',
     ],
   },
   {

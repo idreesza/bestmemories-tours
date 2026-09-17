@@ -161,7 +161,7 @@ export const destinations: Destination[] = [
     tagline: 'Mighty Crusader Castle on a Mountain Peak',
     taglineAr: 'قلعة صليبية ضخمة على قمة جبل',
     description: "Karak Castle is one of the largest and best-preserved Crusader castles in the Middle East. Built in the 12th century by the Crusaders and later expanded by the Mamluks and Ottomans, this massive fortress sits on a mountain peak overlooking the Dead Sea and the surrounding plains. Explore its underground passages, vast halls, and dungeons while learning about the dramatic siege that changed the course of regional history.",
-    image: '/images/tours/classical-jordan.jpg',
+    image: '/images/al-karak-branded/al-karak-crusader-castle-tower-jordan.jpg',
     tags: ['Crusader Castle', 'Medieval', 'History'],
     relatedTours: ['classical-jordan-3day'],
   },

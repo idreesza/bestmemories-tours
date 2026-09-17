@@ -346,7 +346,7 @@ export const tours: Tour[] = [
     price: 500,
     groupPricingOnRequest: true,
     category: ['multi-day', 'petra'],
-    image: '/images/destinations/kerak/kerak-crusader-castle-jordan-1.jpg',
+    image: '/images/al-karak-branded/al-karak-crusader-castle-tower-jordan.jpg',
     stops: ['Madaba', 'Kerak', 'Al-Shobak', 'Petra (overnight)', 'Wadi Rum (overnight)', 'Dead Sea'],
     highlights: ['Kerak & Al-Shobak castles', 'Full day at Petra', 'Wadi Rum overnight', 'Dead Sea float'],
     includes: ['Private car with professional driver'],
