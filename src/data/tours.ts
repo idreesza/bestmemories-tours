@@ -46,7 +46,7 @@ export const tours: Tour[] = [
     durationHours: 8,
     price: 135,
     category: ['dead-sea'],
-    image: '/images/tours/dead-sea-baptism.jpg',
+    image: '/images/bethany-beyond-jordan-branded/bethany-beyond-the-jordan-baptism-site-aerial.jpg',
     highlights: ['Float in the Dead Sea', 'Private beach access', 'Baptism Site of Jesus', 'Natural mud bath'],
     includes: ['Lunch', 'Private Beach', 'Private car with professional driver'],
     whatsappMessage: "Hi! I'm interested in the Dead Sea + Baptism Site tour",

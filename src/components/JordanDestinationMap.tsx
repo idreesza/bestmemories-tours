@@ -66,9 +66,9 @@ const destinations: Destination[] = [
     top: 44,
     left: 22,
     images: [
-      '/images/destinations/baptism-site/baptism-site-jordan-river-jordan-1.jpg',
-      '/images/destinations/baptism-site/baptism-site-pilgrimage-church-jordan-2.jpg',
-      '/images/destinations/baptism-site/baptism-site-river-banks-jordan-3.jpg',
+      '/images/bethany-beyond-jordan-branded/bethany-beyond-the-jordan-baptism-site-aerial.jpg',
+      '/images/bethany-beyond-jordan-branded/baptism-site-jordan-memorial-church.jpg',
+      '/images/bethany-beyond-jordan-branded/bethany-beyond-the-jordan-jordan-river-path.jpg',
     ],
   },
   {

@@ -349,7 +349,7 @@ export const destinationDetails: DestinationDetail[] = [
     slug: 'baptism-site',
     seoTitle: 'Baptism Site Jordan (Bethany Beyond the Jordan) | Best Memories',
     metaDescription:
-      'The Baptism Site of Jesus at Bethany Beyond the Jordan — a UNESCO World Heritage Site and one of the holiest Christian pilgrimage destinations in the world.',
+      'Plan a Bethany Beyond the Jordan visit: explore the UNESCO Baptism Site of Jesus, Jordan River pilgrimage paths, ancient churches, baptism pools and archaeological ruins near the Dead Sea.',
     h1: 'Baptism Site — Bethany Beyond the Jordan',
     longDescription: [
       "'These things were done in Bethany beyond Jordan, where John was baptizing' (John 1:28). On the east bank of the Jordan River, in a hushed landscape of tamarisk and reeds, archaeology and scripture meet at the place where Christian tradition holds that John the Baptist baptized Jesus of Nazareth. Excavations begun in 1996 uncovered exactly what ancient pilgrim accounts described: churches, chapels, baptismal pools and hermit caves clustered around Elijah's Hill and the river spring, built from the earliest centuries of Christianity onward.",
