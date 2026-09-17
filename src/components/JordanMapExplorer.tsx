@@ -78,7 +78,7 @@ function PlaceButton({
         className={`flex items-center justify-center rounded-full border shadow-md transition-all duration-200 ${
           isAirport
             ? 'h-7 w-7 text-lg sm:h-8 sm:w-8 sm:text-xl'
-            : 'h-3 w-3 text-[7px] sm:h-3.5 sm:w-3.5 sm:text-[8px]'
+            : 'h-5 w-5 text-[10px] sm:h-3.5 sm:w-3.5 sm:text-[8px] lg:h-3 lg:w-3 lg:text-[7px]'
         } ${
           active
             ? 'scale-[2.8] border-[#c0622a] bg-white text-base brightness-125 ring-2 ring-[#c0622a]/40 sm:text-lg'
@@ -506,22 +506,23 @@ export default function JordanMapExplorer() {
   return (
     <div>
       <section className="relative overflow-hidden border-y border-[#d4bd87] bg-[#f2d196] shadow-2xl">
-        <div className="relative aspect-square w-full overflow-hidden">
-          <img
-            src="/images/maps/jordan-tourist-map.jpg"
-            alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/25 via-transparent to-transparent" />
-          {jordanMapPlaces.map((place) => (
-            <PlaceButton
-              key={place.id}
-              place={place}
-              active={activePlace.id === place.id}
-              onSelect={selectPlace}
+        <div className="relative h-[78svh] min-h-[28rem] max-h-[40rem] w-full overflow-x-auto overflow-y-hidden lg:aspect-square lg:h-auto lg:max-h-none lg:min-h-0 lg:overflow-hidden">
+          <div className="relative h-full aspect-square shrink-0 lg:h-full lg:w-full lg:aspect-auto">
+            <img
+              src="/images/maps/jordan-tourist-map.jpg"
+              alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
+              className="absolute inset-0 h-full w-full object-cover"
             />
-          ))}
-          <aside className="absolute left-3 top-3 z-20 hidden w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/45 bg-white/25 p-3 shadow-2xl backdrop-blur-md lg:flex sm:left-5 sm:top-5 sm:w-72 sm:p-4">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/25 via-transparent to-transparent" />
+            {jordanMapPlaces.map((place) => (
+              <PlaceButton
+                key={place.id}
+                place={place}
+                active={activePlace.id === place.id}
+                onSelect={selectPlace}
+              />
+            ))}
+            <aside className="absolute left-3 top-3 z-20 hidden w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/45 bg-white/25 p-3 shadow-2xl backdrop-blur-md lg:flex sm:left-5 sm:top-5 sm:w-72 sm:p-4">
             <div className="flex items-start justify-between gap-2 border-b border-[#e8d5a3] pb-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
@@ -548,11 +549,15 @@ export default function JordanMapExplorer() {
                 <p className="rounded-lg bg-[#faf7f0] p-3 text-xs text-[#7a7060]">No location matched.</p>
               )}
             </div>
-          </aside>
-          <div className="absolute bottom-3 right-3 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2d5016] shadow-lg sm:bottom-5 sm:right-5">
-            Click a pin or place
+            </aside>
+            <div className="absolute bottom-3 right-3 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2d5016] shadow-lg sm:bottom-5 sm:right-5">
+              Click a pin or place
+            </div>
           </div>
         </div>
+        <p className="border-t border-[#d4bd87] bg-[#f5edd8] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a7060] lg:hidden">
+          Swipe sideways to explore the full map
+        </p>
         <div className="border-t border-[#d4bd87] bg-[#f5edd8] p-4 lg:hidden">
           <div className="flex items-start justify-between gap-3 border-b border-[#d4bd87] pb-3">
             <div>
