@@ -10,7 +10,7 @@ export const seoSouthPosts: BlogPost[] = [
     excerpt:
       'The best tours to Wadi Rum match your time and interests: choose a private driver for the route, then add the local desert experience and a licensed guide when you want deeper context.',
     date: '2026-09-12',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     imageAlt: 'A red sandstone valley and mountain in Wadi Rum',
     sections: [
       {

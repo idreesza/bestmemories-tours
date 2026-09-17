@@ -191,7 +191,7 @@ const staticRoutes: SeoRoute[] = [
     path: '/destinations',
     title: 'Jordan Destinations — Petra, Wadi Rum, Dead Sea & More',
     description: 'Explore 15+ destinations across Jordan with a private guide: Petra, Wadi Rum, the Dead Sea, Jerash, Amman, Aqaba, Madaba, Mount Nebo, Dana and beyond.',
-    image: '/images/destinations/wadi-rum.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     breadcrumbName: 'Destinations',
     extraNodes: [
       {
@@ -245,7 +245,7 @@ const staticRoutes: SeoRoute[] = [
     path: '/gallery',
     title: 'Jordan Travel Photo Gallery — Petra, Wadi Rum, Dead Sea',
     description: 'Photos from our private tours across Jordan: Petra Treasury, Wadi Rum desert camps, Dead Sea shores, Jerash ruins, Amman Citadel, Aqaba reefs and more.',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     breadcrumbName: 'Gallery',
     extraNodes: [
       {
@@ -278,7 +278,7 @@ const staticRoutes: SeoRoute[] = [
     path: '/booking',
     title: 'Book Your Jordan Trip — Tours & Adventures | Best Memories',
     description: 'Pick the private tours and adventures you want, send your details, and we\'ll email you back to plan the perfect Jordan itinerary together — no payment required.',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     breadcrumbName: 'Booking',
   },
   {
@@ -545,7 +545,7 @@ const localizedPages: LocalizedPageDef[] = [
     breadcrumbNameKey: 'nav_destinations',
     titleFor: (t) => t.page_destinations_title,
     descriptionFor: (t) => t.page_destinations_sub,
-    image: '/images/destinations/wadi-rum.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
   },
   {
     base: '/guides',
@@ -559,7 +559,7 @@ const localizedPages: LocalizedPageDef[] = [
     breadcrumbNameKey: 'nav_gallery',
     titleFor: (t) => t.page_gallery_title,
     descriptionFor: (t) => t.page_gallery_sub,
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
   },
   {
     base: '/contact',
@@ -580,7 +580,7 @@ const localizedPages: LocalizedPageDef[] = [
     breadcrumbNameKey: 'nav_book_now',
     titleFor: (t) => t.page_booking_title,
     descriptionFor: (t) => t.page_booking_sub,
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
   },
   {
     base: '/blog',
@@ -813,7 +813,7 @@ const adventuresHubRoutes: SeoRoute[] = (Object.keys(localePrefixes) as Language
     path,
     title: 'Adventures in Jordan — Diving, Hiking, Canyoning, Balloons & More | Best Memories',
     description: 'Explore adventures across Jordan: scuba diving in Aqaba, hot air balloons over Wadi Rum, canyoning in Wadi Mujib, rock climbing, camel trekking and more. Seasonal tips included.',
-    image: '/images/hero/wadi-rum-hero.jpg',
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     breadcrumbName: tr.nav_adventures ?? 'Adventures',
     breadcrumbs: [{ name: tr.nav_adventures ?? 'Adventures', path }],
     hreflang: adventuresHubHreflang,

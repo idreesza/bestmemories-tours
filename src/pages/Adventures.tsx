@@ -43,7 +43,7 @@ export default function Adventures() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `url('/images/hero/wadi-rum-hero.jpg')`,
+            backgroundImage: `url('/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}

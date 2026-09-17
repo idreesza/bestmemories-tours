@@ -366,7 +366,7 @@ export default function Booking() {
       <section className="relative py-12 sm:py-16 bg-[#2d5016] overflow-hidden">
         <div
           className="absolute inset-0 opacity-20 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/images/hero/wadi-rum-hero.jpg)' }}
+          style={{ backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)' }}
         />
         <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
           <p className="text-[#e8d5a3] font-semibold tracking-[.18em] text-xs uppercase mb-3">

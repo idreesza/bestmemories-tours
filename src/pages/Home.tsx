@@ -21,7 +21,7 @@ import {
 /* ─── HERO SLIDESHOW ─── */
 const heroSlides = [
   { image: '/images/hero/petra-hero.jpg', alt: 'Petra' },
-  { image: '/images/hero/wadi-rum-hero.jpg', alt: 'Wadi Rum' },
+  { image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg', alt: 'Wadi Rum' },
   { image: '/images/hero/dead-sea-hero.jpg', alt: 'Dead Sea' },
   { image: '/images/hero/jerash-hero.jpg', alt: 'Jerash' },
 ];
@@ -424,7 +424,7 @@ function CustomTourCTA() {
     <section
       className="relative py-24 overflow-hidden"
       style={{
-        backgroundImage: 'url(/images/hero/wadi-rum-hero.jpg)',
+        backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

@@ -13,7 +13,7 @@ export default function Guides() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/destinations/wadi-rum.jpg)',
+            backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
