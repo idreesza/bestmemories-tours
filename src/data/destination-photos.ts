@@ -135,6 +135,17 @@ export const destinationPhotos: Record<string, DestinationPhoto[]> = {
     { src: '/images/ajloun-branded/ajloun-castle-bridge.jpg', thumb: '/images/ajloun-branded/thumbs/ajloun-castle-bridge.jpg', alt: 'Ajloun Castle bridge and stone towers, Jordan' },
     { src: '/images/ajloun-branded/ajloun-castle-aerial-valley.jpg', thumb: '/images/ajloun-branded/thumbs/ajloun-castle-aerial-valley.jpg', alt: 'Aerial view of Ajloun Castle and the green Jordan Valley' },
   ],
+  'irbid': [
+    { src: '/images/irbid-branded/irbid-northern-jordan-valley-view.jpg', thumb: '/images/irbid-branded/thumbs/irbid-northern-jordan-valley-view.jpg', alt: 'Green valley and rolling hills near Irbid in northern Jordan' },
+    { src: '/images/irbid-branded/irbid-green-hills-river-valley.jpg', thumb: '/images/irbid-branded/thumbs/irbid-green-hills-river-valley.jpg', alt: 'River valley and green hills in the Irbid region of northern Jordan' },
+    { src: '/images/irbid-branded/irbid-northern-jordan-hills-panorama.jpg', thumb: '/images/irbid-branded/thumbs/irbid-northern-jordan-hills-panorama.jpg', alt: 'Panoramic northern Jordan countryside near Irbid under a bright sky' },
+    { src: '/images/irbid-branded/irbid-countryside-cypress-valley.jpg', thumb: '/images/irbid-branded/thumbs/irbid-countryside-cypress-valley.jpg', alt: 'Cypress trees and green valley countryside near Irbid, Jordan' },
+    { src: '/images/irbid-branded/irbid-forest-wildflowers-jordan.jpg', thumb: '/images/irbid-branded/thumbs/irbid-forest-wildflowers-jordan.jpg', alt: 'Spring wildflowers and woodland in northern Jordan near Irbid' },
+    { src: '/images/irbid-branded/irbid-lake-hillside-landscape.jpg', thumb: '/images/irbid-branded/thumbs/irbid-lake-hillside-landscape.jpg', alt: 'Lake, olive trees and green hillside landscape near Irbid, Jordan' },
+    { src: '/images/irbid-branded/irbid-green-valley-spring-landscape.jpg', thumb: '/images/irbid-branded/thumbs/irbid-green-valley-spring-landscape.jpg', alt: 'Green spring valley and cultivated hills in the Irbid region of Jordan' },
+    { src: '/images/irbid-branded/irbid-northern-jordan-rural-road-panorama.jpg', thumb: '/images/irbid-branded/thumbs/irbid-northern-jordan-rural-road-panorama.jpg', alt: 'Rural roads crossing the green northern Jordan landscape near Irbid' },
+    { src: '/images/irbid-branded/irbid-olive-groves-countryside-panorama.jpg', thumb: '/images/irbid-branded/thumbs/irbid-olive-groves-countryside-panorama.jpg', alt: 'Olive groves and farmland in the countryside around Irbid, northern Jordan' },
+  ],
   'dana': [
     { src: '/images/tours/dana-biosphere.jpg', thumb: '/images/destinations/dana/thumbs/dana-biosphere.jpg', alt: 'Dana Biosphere, Jordan — private guided tour' },
     { src: '/images/destinations/dana/dana-canyon-village-jordan-1.jpg', thumb: '/images/destinations/dana/thumbs/dana-canyon-village-jordan-1.jpg', alt: 'Dana village overlooking the canyon, Jordan (photo 1)' },

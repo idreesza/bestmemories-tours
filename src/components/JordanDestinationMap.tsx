@@ -36,6 +36,18 @@ const destinations: Destination[] = [
     ],
   },
   {
+    id: 'irbid',
+    name: 'Irbid',
+    icon: '🌿',
+    top: 34,
+    left: 43,
+    images: [
+      '/images/irbid-branded/irbid-northern-jordan-valley-view.jpg',
+      '/images/irbid-branded/irbid-lake-hillside-landscape.jpg',
+      '/images/irbid-branded/irbid-olive-groves-countryside-panorama.jpg',
+    ],
+  },
+  {
     id: 'jerash',
     name: 'Jerash',
     icon: '🏛️',

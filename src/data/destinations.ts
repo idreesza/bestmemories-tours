@@ -122,6 +122,17 @@ export const destinations: Destination[] = [
     relatedTours: ['jerash-ajloun', 'jerash-ajloun-umm-qais'],
   },
   {
+    id: 'irbid',
+    name: 'Irbid',
+    nameAr: 'إربد',
+    tagline: 'Jordan’s Green North — Valleys, Farms & Countryside',
+    taglineAr: 'شمال الأردن الأخضر — الوديان والمزارع والريف',
+    description: "Irbid is Jordan's gateway to the fertile north, where rolling hills, olive groves, spring wildflowers and green valleys replace the desert landscapes farther south. Explore Irbid as a relaxed base for northern Jordan scenery, then continue to Ajloun Forest Reserve, Jerash, Umm Qais and the Yarmouk Valley on a private day tour.",
+    image: '/images/irbid-branded/irbid-northern-jordan-valley-view.jpg',
+    tags: ['Nature', 'Countryside', 'Northern Jordan'],
+    relatedTours: ['jerash-ajloun', 'jerash-ajloun-umm-qais'],
+  },
+  {
     id: 'dana',
     name: 'Dana Biosphere',
     nameAr: 'محمية ضانا',
