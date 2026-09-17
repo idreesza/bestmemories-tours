@@ -75,7 +75,7 @@ export const jordanMapPlaces: JordanMapPlace[] = [
   {
     id: 'queen-alia-airport',
     name: 'Queen Alia Airport',
-    emoji: '✈️',
+    emoji: '✈',
     region: 'South of Amman',
     summary: 'Queen Alia International Airport (AMM), Jordan’s main gateway, about 35 km south of Amman with private airport transfers to Amman, Petra and the Dead Sea.',
     top: 49,
