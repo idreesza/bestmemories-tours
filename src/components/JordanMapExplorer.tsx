@@ -77,8 +77,8 @@ function PlaceList({
             compact ? 'px-2.5 py-2' : 'px-3 py-3'
           } ${
             activeId === place.id
-              ? 'border-[#c0622a] bg-[#fff5e8] text-[#2d5016]'
-              : 'border-[#e8d5a3] bg-white hover:border-[#c0622a]/60 hover:bg-[#fffaf1]'
+              ? 'border-[#c0622a] bg-[#fff5e8]/75 text-[#2d5016]'
+              : 'border-white/70 bg-white/40 hover:border-[#c0622a]/60 hover:bg-white/65'
           }`}
         >
           <span className={compact ? 'text-sm' : 'text-lg'} aria-hidden="true">{place.emoji}</span>
@@ -201,7 +201,7 @@ export default function JordanMapExplorer() {
               onSelect={selectPlace}
             />
           ))}
-          <aside className="absolute left-3 top-3 z-20 flex w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/60 bg-white/90 p-3 shadow-2xl backdrop-blur-md sm:left-5 sm:top-5 sm:w-72 sm:p-4">
+          <aside className="absolute left-3 top-3 z-20 flex w-[min(18rem,calc(100%-1.5rem))] max-h-[calc(100%-1.5rem)] flex-col rounded-2xl border border-white/45 bg-white/25 p-3 shadow-2xl backdrop-blur-md sm:left-5 sm:top-5 sm:w-72 sm:p-4">
             <div className="flex items-start justify-between gap-2 border-b border-[#e8d5a3] pb-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
@@ -218,7 +218,7 @@ export default function JordanMapExplorer() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search locations..."
-                className="w-full rounded-lg border border-[#e8d5a3] bg-white py-2 pl-9 pr-2 text-xs text-[#1a1a0f] outline-none placeholder:text-[#9d927e] focus:border-[#c0622a]"
+                className="w-full rounded-lg border border-white/70 bg-white/45 py-2 pl-9 pr-2 text-xs text-[#1a1a0f] outline-none placeholder:text-[#6f6759] focus:border-[#c0622a]"
               />
             </label>
             <div className="mt-3 min-h-0 overflow-y-auto pr-1">
