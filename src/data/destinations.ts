@@ -62,7 +62,7 @@ export const destinations: Destination[] = [
     tagline: "Jordan's Vibrant Capital — Ancient Meets Modern",
     taglineAr: 'عاصمة الأردن النابضة بالحياة — القديم يلتقي بالحديث',
     description: "Built on seven hills, Amman is a captivating blend of ancient history and modern cosmopolitan life. Visit the 6,000-year-old Citadel with its Temple of Hercules, explore the remarkably preserved Roman Theatre, stroll through the vibrant Rainbow Street with its cafes and galleries, and discover the bustling downtown souks. Amman's warm hospitality and world-class dining scene make it the perfect gateway to Jordan.",
-    image: '/images/destinations/amman.jpg',
+    image: '/images/amman-branded/amman-citadel-dome-skyline.jpg',
     tags: ['Capital City', 'Culture', 'Food'],
     relatedTours: ['jerash-amman', 'classical-jordan-3day'],
   },

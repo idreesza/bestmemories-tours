@@ -43,7 +43,7 @@ export default function Contact() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/destinations/amman.jpg)',
+            backgroundImage: 'url(/images/amman-branded/amman-citadel-dome-skyline.jpg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}

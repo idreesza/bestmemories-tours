@@ -54,9 +54,9 @@ const destinations: Destination[] = [
     top: 46,
     left: 34,
     images: [
-      '/images/destinations/amman/amman-citadel-hercules-jordan-1.jpg',
-      '/images/destinations/amman/amman-roman-theater-jordan-2.jpg',
-      '/images/destinations/amman/amman-city-skyline-jordan-3.jpg',
+      '/images/amman-branded/amman-citadel-dome-skyline.jpg',
+      '/images/amman-branded/amman-roman-theater-overlook.jpg',
+      '/images/amman-branded/amman-rainbow-street.jpg',
     ],
   },
   {
