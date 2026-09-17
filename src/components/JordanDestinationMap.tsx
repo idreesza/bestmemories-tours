@@ -78,9 +78,9 @@ const destinations: Destination[] = [
     top: 51,
     left: 29,
     images: [
-      '/images/destinations/madaba/madaba-mosaic-map-jordan-1.jpg',
-      '/images/destinations/madaba/madaba-byzantine-mosaics-jordan-2.jpg',
-      '/images/destinations/madaba/madaba-old-city-jordan-3.jpg',
+      '/images/madaba-branded/madaba-st-george-church-mosaic-map.jpg',
+      '/images/madaba-branded/madaba-roman-mosaic-detail.jpg',
+      '/images/madaba-branded/madaba-church-sunset.jpg',
     ],
   },
   {
