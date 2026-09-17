@@ -1,19 +1,58 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CircleHelp,
   MapPin,
   Navigation,
   Route,
   Search,
+  X,
 } from 'lucide-react';
+import { Link } from 'react-router';
 import {
   getJordanRouteEstimate,
   jordanMapFaqs,
   jordanMapPlaces,
   type JordanMapPlace,
 } from '@/data/jordan-map';
+import { destinationPhotos } from '@/data/destination-photos';
+import { galleryImages } from '@/data/gallery';
+import { getDestinationDetailById } from '@/data/destination-details';
+import { getLocalizedPath } from '@/i18n';
+import { useTranslation } from '@/hooks/useTranslation';
+
+type MapPhoto = {
+  src: string;
+  thumb: string;
+  alt: string;
+};
+
+const galleryLocationAliases: Record<string, string> = {
+  'queen-alia-airport': 'Queen Alia International Airport',
+};
+
+function getPlacePhotos(place: JordanMapPlace): MapPhoto[] {
+  const destinationImages = destinationPhotos[place.id];
+  if (destinationImages?.length) {
+    return destinationImages.map((photo) => ({
+      src: photo.src,
+      thumb: photo.thumb,
+      alt: photo.alt,
+    }));
+  }
+
+  const galleryLocation = galleryLocationAliases[place.id] ?? place.name;
+  return galleryImages
+    .filter((photo) => photo.location === galleryLocation)
+    .map((photo) => ({
+      src: photo.src,
+      thumb: photo.src,
+      alt: photo.alt,
+    }));
+}
 
 function PlaceButton({
   place,
@@ -166,9 +205,11 @@ function DistanceCalculator() {
 }
 
 export default function JordanMapExplorer() {
+  const { lang } = useTranslation();
   const [activePlace, setActivePlace] = useState<JordanMapPlace>(jordanMapPlaces[0]);
   const [query, setQuery] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredPlaces = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -180,8 +221,40 @@ export default function JordanMapExplorer() {
 
   const selectPlace = (place: JordanMapPlace) => {
     setActivePlace(place);
-    document.getElementById('map-place-details')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setLightboxIndex(null);
   };
+
+  const activePhotos = getPlacePhotos(activePlace);
+  const activeDetail = getDestinationDetailById(activePlace.id);
+  const activeGuidePath = activeDetail
+    ? getLocalizedPath(`/destinations/${activeDetail.slug}`, lang)
+    : getLocalizedPath('/destinations', lang);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxIndex(null);
+      if (event.key === 'ArrowLeft') {
+        setLightboxIndex((current) =>
+          current === null ? current : (current - 1 + activePhotos.length) % activePhotos.length,
+        );
+      }
+      if (event.key === 'ArrowRight') {
+        setLightboxIndex((current) =>
+          current === null ? current : (current + 1) % activePhotos.length,
+        );
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activePhotos.length, lightboxIndex]);
 
   return (
     <div>
@@ -251,8 +324,50 @@ export default function JordanMapExplorer() {
               </h2>
               <p className="mt-1 text-sm font-semibold text-[#7a7060]">{activePlace.region}</p>
               <p className="mt-3 text-base leading-7 text-[#4a4535]">{activePlace.summary}</p>
+              <Link
+                to={activeGuidePath}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#2d5016] underline decoration-[#c0622a] decoration-2 underline-offset-4 hover:text-[#c0622a]"
+              >
+                {activeDetail ? `Read more about ${activePlace.name}` : `Explore ${activePlace.name} guides`}
+                <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
+
+          {activePhotos.length > 0 && (
+            <div className="mt-8 border-t border-[#eee5d3] pt-6">
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#c0622a]">Selected location</p>
+                  <h3 className="mt-1 text-xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    Photos from {activePlace.name}
+                  </h3>
+                </div>
+                <p className="hidden text-xs text-[#7a7060] sm:block">Click any photo to expand</p>
+              </div>
+              <div className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
+                {activePhotos.map((photo, index) => (
+                  <button
+                    key={`${photo.src}-${index}`}
+                    type="button"
+                    onClick={() => setLightboxIndex(index)}
+                    className="group relative h-36 w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-1 ring-[#e8d5a3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c0622a] sm:h-44 sm:w-60"
+                    aria-label={`Expand photo ${index + 1} of ${activePhotos.length}: ${photo.alt}`}
+                  >
+                    <img
+                      src={photo.thumb}
+                      alt={photo.alt}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-8 text-xs font-semibold text-white">
+                      {index + 1} / {activePhotos.length}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <section>
@@ -293,6 +408,62 @@ export default function JordanMapExplorer() {
           </div>
         </section>
       </div>
+
+      {lightboxIndex !== null && activePhotos[lightboxIndex] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activePlace.name} photo viewer`}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 sm:p-8"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setLightboxIndex(null);
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close photo viewer"
+            className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-3 text-white shadow-lg ring-1 ring-white/30 transition-colors hover:bg-[#c0622a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6 sm:top-6"
+          >
+            <X size={24} strokeWidth={2.5} />
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setLightboxIndex((current) =>
+                current === null ? current : (current - 1 + activePhotos.length) % activePhotos.length,
+              )
+            }
+            aria-label={`Previous ${activePlace.name} photo`}
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 sm:left-8"
+          >
+            <ChevronLeft size={28} />
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setLightboxIndex((current) =>
+                current === null ? current : (current + 1) % activePhotos.length,
+              )
+            }
+            aria-label={`Next ${activePlace.name} photo`}
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white transition-colors hover:bg-white/25 sm:right-8"
+          >
+            <ChevronRight size={28} />
+          </button>
+          <figure className="flex max-h-full max-w-6xl flex-col items-center gap-4">
+            <img
+              src={activePhotos[lightboxIndex].src}
+              alt={activePhotos[lightboxIndex].alt}
+              className="max-h-[calc(100vh-8rem)] max-w-[88vw] object-contain"
+            />
+            <figcaption className="text-center text-sm text-white/80">
+              <strong className="text-white">{activePlace.name}</strong>
+              <span className="ml-2">{lightboxIndex + 1} / {activePhotos.length}</span>
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </div>
   );
 }
