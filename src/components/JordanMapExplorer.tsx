@@ -137,12 +137,157 @@ function PlaceList({
   );
 }
 
+type TripSuggestion = {
+  title: string;
+  description: string;
+  duration: string;
+  path: string;
+  action: string;
+  isCustom?: boolean;
+};
+
+function getTripSuggestions(selectedPlaceIds: string[]): TripSuggestion[] {
+  const selected = new Set(selectedPlaceIds);
+  const suggestions: TripSuggestion[] = [];
+
+  if (selected.has('jerash') && selected.has('ajloun') && selected.has('umm-qais')) {
+    suggestions.push({
+      title: 'Jerash + Ajloun + Umm Qais',
+      description: 'The full northern Jordan day: Roman ruins, a hilltop castle and wide views across the Yarmouk Valley.',
+      duration: '1 day · about 9 hours',
+      path: '/tours/jerash-ajloun-umm-qais-tour',
+      action: 'View northern itinerary',
+    });
+  } else if (selected.has('jerash') && selected.has('ajloun')) {
+    suggestions.push({
+      title: 'Jerash + Ajloun Castle',
+      description: 'Pair Jordan’s best-preserved Roman city with the green hills and medieval fortress of Ajloun.',
+      duration: '1 day · about 7 hours',
+      path: '/tours/jerash-ajloun-castle-tour',
+      action: 'View northern itinerary',
+    });
+  }
+
+  if (selected.has('mount-nebo') && selected.has('baptism-site')) {
+    suggestions.push({
+      title: 'Madaba + Mount Nebo + Baptism Site',
+      description: 'A biblical Jordan day connecting the mosaic map, Moses’ viewpoint and Bethany Beyond the Jordan.',
+      duration: '1 day · about 8 hours',
+      path: '/tours/madaba-mount-nebo-baptism-site-tour',
+      action: 'View biblical itinerary',
+    });
+  } else if (selected.has('dead-sea') && selected.has('baptism-site')) {
+    suggestions.push({
+      title: 'Madaba + Dead Sea + Baptism Site',
+      description: 'Combine Byzantine mosaics, a Jordan River pilgrimage and time to float at the lowest point on Earth.',
+      duration: '1 day · about 9 hours',
+      path: '/tours/madaba-dead-sea-baptism-site-tour',
+      action: 'View biblical itinerary',
+    });
+  }
+
+  if (selected.has('dead-sea') && selected.has('main-hot-springs')) {
+    suggestions.push({
+      title: "Dead Sea + Ma'in Hot Springs",
+      description: 'A relaxed water-and-wellness day with thermal waterfalls, canyon scenery and a Dead Sea float.',
+      duration: '1 day · about 8 hours',
+      path: '/tours/dead-sea-main-hot-springs-tour',
+      action: 'View wellness itinerary',
+    });
+  }
+
+  if (selected.has('petra') && selected.has('wadi-rum') && selected.has('aqaba')) {
+    suggestions.push({
+      title: 'Petra + Wadi Rum + Aqaba',
+      description: 'Jordan’s southern grand slam: Nabataean history, a desert camp and the Red Sea coast.',
+      duration: '2 days · 1 night',
+      path: '/tours/petra-wadi-rum-aqaba-2-day-tour',
+      action: 'View southern itinerary',
+    });
+  } else if (selected.has('petra') && selected.has('wadi-rum')) {
+    suggestions.push({
+      title: 'Petra + Wadi Rum',
+      description: 'Spend a full day in Petra, then continue to a Bedouin camp beneath the stars in Wadi Rum.',
+      duration: '2 days · 1 night',
+      path: '/tours/petra-wadi-rum-2-day-tour',
+      action: 'View southern itinerary',
+    });
+  }
+
+  if (suggestions.length === 0 || selectedPlaceIds.length > 3) {
+    suggestions.push({
+      title: 'Your private Jordan route',
+      description: 'These locations need a route built around your timing, interests and hotel stops. Send the list to our team and we will shape the day or multi-day trip for you.',
+      duration: 'Flexible · quoted to your needs',
+      path: '/booking',
+      action: 'Fill in the booking form',
+      isCustom: true,
+    });
+  }
+
+  return suggestions;
+}
+
 function DistanceCalculator() {
+  const { lang } = useTranslation();
   const [originId, setOriginId] = useState('amman');
   const [destinationId, setDestinationId] = useState('petra');
+  const [selectedPlaceIds, setSelectedPlaceIds] = useState(['amman', 'petra']);
+  const [extraDestinationId, setExtraDestinationId] = useState('jerash');
+  const [suggestionIndex, setSuggestionIndex] = useState(0);
   const estimate = getJordanRouteEstimate(originId, destinationId);
   const origin = jordanMapPlaces.find((place) => place.id === originId);
   const destination = jordanMapPlaces.find((place) => place.id === destinationId);
+  const selectedPlaces = selectedPlaceIds
+    .map((id) => jordanMapPlaces.find((place) => place.id === id))
+    .filter((place): place is JordanMapPlace => Boolean(place));
+  const selectedRoute = selectedPlaces.map((place) => place.name).join(' → ');
+  const selectedDistanceKm = selectedPlaces.length > 1
+    ? selectedPlaces.slice(0, -1).reduce(
+        (total, place, index) => total + getJordanRouteEstimate(place.id, selectedPlaces[index + 1].id).distanceKm,
+        0,
+      )
+    : 0;
+  const selectedDriveHours = selectedDistanceKm ? selectedDistanceKm / 72 : 0;
+  const selectedDriveTime = selectedDriveHours >= 1
+    ? `about ${selectedDriveHours.toFixed(1)} hours on the road`
+    : `about ${Math.max(20, Math.round(selectedDriveHours * 60))} minutes on the road`;
+  const tripSuggestions = useMemo(() => getTripSuggestions(selectedPlaceIds), [selectedPlaceIds]);
+  const activeSuggestion = tripSuggestions[suggestionIndex] ?? tripSuggestions[0];
+
+  useEffect(() => {
+    setSuggestionIndex(0);
+  }, [selectedPlaceIds]);
+
+  const setOrigin = (id: string) => {
+    setOriginId(id);
+    setSelectedPlaceIds((current) => {
+      const remaining = current.filter((placeId) => placeId !== id && placeId !== destinationId);
+      return id === destinationId ? [id] : [id, ...remaining, destinationId];
+    });
+  };
+
+  const setDestination = (id: string) => {
+    setDestinationId(id);
+    setSelectedPlaceIds((current) => {
+      const remaining = current.filter((placeId) => placeId !== originId && placeId !== id);
+      return originId === id ? [id] : [originId, ...remaining, id];
+    });
+  };
+
+  const addDestination = () => {
+    if (!extraDestinationId || selectedPlaceIds.includes(extraDestinationId)) return;
+    setSelectedPlaceIds((current) => [...current, extraDestinationId]);
+    const nextOption = jordanMapPlaces.find(
+      (place) => !selectedPlaceIds.includes(place.id) && place.id !== extraDestinationId,
+    );
+    if (nextOption) setExtraDestinationId(nextOption.id);
+  };
+
+  const removeExtraDestination = (id: string) => {
+    if (id === originId || id === destinationId) return;
+    setSelectedPlaceIds((current) => current.filter((placeId) => placeId !== id));
+  };
 
   return (
     <div className="rounded-[1.75rem] bg-[#2d5016] p-5 text-white shadow-xl sm:p-7">
@@ -164,7 +309,7 @@ function DistanceCalculator() {
           <span className="relative block">
             <select
               value={originId}
-              onChange={(event) => setOriginId(event.target.value)}
+               onChange={(event) => setOrigin(event.target.value)}
               className="w-full appearance-none rounded-xl border border-white/20 bg-white/10 px-4 py-3 pr-10 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3]"
             >
               {jordanMapPlaces.map((place) => <option key={place.id} value={place.id} className="text-[#1a1a0f]">{place.name}</option>)}
@@ -178,7 +323,7 @@ function DistanceCalculator() {
           <span className="relative block">
             <select
               value={destinationId}
-              onChange={(event) => setDestinationId(event.target.value)}
+               onChange={(event) => setDestination(event.target.value)}
               className="w-full appearance-none rounded-xl border border-white/20 bg-white/10 px-4 py-3 pr-10 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3]"
             >
               {jordanMapPlaces.map((place) => <option key={place.id} value={place.id} className="text-[#1a1a0f]">{place.name}</option>)}
@@ -186,6 +331,51 @@ function DistanceCalculator() {
             <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#e8d5a3]" size={17} />
           </span>
         </label>
+      </div>
+      <div className="mt-6 border-t border-white/15 pt-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <label className="block flex-1">
+            <span className="mb-2 block text-xs font-semibold text-white/70">Add another destination</span>
+            <span className="relative block">
+              <select
+                value={extraDestinationId}
+                onChange={(event) => setExtraDestinationId(event.target.value)}
+                className="w-full appearance-none rounded-xl border border-white/20 bg-white/10 px-4 py-3 pr-10 text-sm font-semibold text-white outline-none focus:border-[#e8d5a3]"
+              >
+                {jordanMapPlaces
+                  .filter((place) => !selectedPlaceIds.includes(place.id))
+                  .map((place) => (
+                    <option key={place.id} value={place.id} className="text-[#1a1a0f]">{place.name}</option>
+                  ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#e8d5a3]" size={17} />
+            </span>
+          </label>
+          <button
+            type="button"
+            onClick={addDestination}
+            className="rounded-xl border border-[#e8d5a3] px-5 py-3 text-sm font-bold text-[#e8d5a3] transition-colors hover:bg-[#e8d5a3] hover:text-[#2d5016]"
+          >
+            Add stop
+          </button>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {selectedPlaces.map((place, index) => (
+            <span key={place.id} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90">
+              <span className="text-[#e8d5a3]">{index + 1}.</span> {place.name}
+              {place.id !== originId && place.id !== destinationId && (
+                <button
+                  type="button"
+                  onClick={() => removeExtraDestination(place.id)}
+                  aria-label={`Remove ${place.name} from route`}
+                  className="text-white/60 hover:text-white"
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/15 pt-5 sm:grid-cols-3">
@@ -202,6 +392,57 @@ function DistanceCalculator() {
           <p className="mt-1 text-sm font-semibold">{estimate.route}</p>
         </div>
       </div>
+      {selectedPlaces.length > 1 && (
+        <div className="mt-5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e8d5a3]">Your selected route</p>
+            <p className="text-xs font-semibold text-white/70">{selectedDistanceKm} km · {selectedDriveTime}</p>
+          </div>
+          <p className="mt-2 text-sm font-semibold text-white">{selectedRoute}</p>
+        </div>
+      )}
+      {activeSuggestion && (
+        <div className="mt-5 rounded-2xl bg-[#f5edd8] p-4 text-[#1a1a0f]">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#c0622a]">Suggested trip {tripSuggestions.length > 1 ? `${suggestionIndex + 1} of ${tripSuggestions.length}` : ''}</p>
+              <h4 className="mt-1 text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>{activeSuggestion.title}</h4>
+            </div>
+            {tripSuggestions.length > 1 && (
+              <div className="flex gap-1">
+                <button
+                  type="button"
+                  onClick={() => setSuggestionIndex((current) => (current - 1 + tripSuggestions.length) % tripSuggestions.length)}
+                  aria-label="Previous suggested trip"
+                  className="rounded-full border border-[#c0622a]/30 p-2 text-[#2d5016] hover:bg-white"
+                >
+                  <ChevronLeft size={17} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSuggestionIndex((current) => (current + 1) % tripSuggestions.length)}
+                  aria-label="Next suggested trip"
+                  className="rounded-full border border-[#c0622a]/30 p-2 text-[#2d5016] hover:bg-white"
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            )}
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[#7a7060]">{activeSuggestion.duration}</p>
+          <p className="mt-3 text-sm leading-6 text-[#4a4535]">{activeSuggestion.description}</p>
+          <Link
+            to={getLocalizedPath(activeSuggestion.path, lang)}
+            className={`mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${
+              activeSuggestion.isCustom
+                ? 'bg-[#c0622a] text-white hover:bg-[#a04d1c]'
+                : 'bg-[#2d5016] text-white hover:bg-[#3d6b1f]'
+            }`}
+          >
+            {activeSuggestion.action} <ArrowRight size={16} />
+          </Link>
+        </div>
+      )}
       <p className="mt-5 text-xs leading-relaxed text-white/55">
         Estimates are for normal road conditions and can change with your exact hotel, route, traffic and border controls.
         {origin && destination && origin.id === destination.id ? ' Choose two different places for a route estimate.' : ''}
