@@ -114,9 +114,9 @@ const destinations: Destination[] = [
     top: 54,
     left: 28,
     images: [
-      '/images/destinations/main-hot-springs/main-hot-springs-thermal-waterfall-jordan-1.jpg',
-      '/images/destinations/main-hot-springs/main-hot-springs-hot-pools-jordan-2.jpg',
-      '/images/destinations/main-hot-springs/main-hot-springs-oasis-spa-jordan-3.jpg',
+      '/images/main-hot-springs-branded/main-hot-springs-waterfall-pool-overlook.jpg',
+      '/images/main-hot-springs-branded/main-hot-springs-thermal-waterfall-pool.jpg',
+      '/images/main-hot-springs-branded/main-hot-springs-resort-waterfall-aerial.jpg',
     ],
   },
   {

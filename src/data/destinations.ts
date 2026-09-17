@@ -150,7 +150,7 @@ export const destinations: Destination[] = [
     tagline: 'Natural Thermal Waterfalls — Desert Oasis Spa',
     taglineAr: 'شلالات حرارية طبيعية — سبا واحة الصحراء',
     description: "Nestled in a valley near the Dead Sea, Ma'in Hot Springs (Hammamat Ma'in) features naturally heated waterfalls cascading down from a height of over 100 meters into pools below. The mineral-rich waters, heated to temperatures up to 63°C by underground volcanic activity, have been renowned for their therapeutic properties since Roman times. The modern spa resort offers treatments in this spectacular natural setting.",
-    image: '/images/tours/petra-wadi-rum-2day.jpg',
+    image: '/images/main-hot-springs-branded/main-hot-springs-waterfall-pool-overlook.jpg',
     tags: ['Wellness', 'Waterfalls', 'Spa'],
     relatedTours: ['dead-sea-baptism'],
   },
