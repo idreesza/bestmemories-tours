@@ -20,23 +20,31 @@ import {
 
 /* ─── HERO SLIDESHOW ─── */
 const heroSlides = [
-  { image: '/images/hero/petra-hero.jpg', alt: 'Petra' },
-  { image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg', alt: 'Wadi Rum' },
-  { image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg', alt: 'Dead Sea, Jordan' },
-  { image: '/images/jerash-branded/jerash-colonnaded-street.jpg', alt: 'Jerash' },
+  {
+    image: '/images/hero/petra-hero.jpg',
+    webp: '/images/home/hero/petra-hero.webp',
+    mobileWebp: '/images/home/hero/petra-hero-mobile.webp',
+    alt: 'Petra',
+  },
+  {
+    image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
+    webp: '/images/home/hero/wadi-rum-hero.webp',
+    mobileWebp: '/images/home/hero/wadi-rum-hero-mobile.webp',
+    alt: 'Wadi Rum',
+  },
+  {
+    image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg',
+    webp: '/images/home/hero/dead-sea-hero.webp',
+    mobileWebp: '/images/home/hero/dead-sea-hero-mobile.webp',
+    alt: 'Dead Sea, Jordan',
+  },
+  {
+    image: '/images/jerash-branded/jerash-colonnaded-street.jpg',
+    webp: '/images/home/hero/jerash-hero.webp',
+    mobileWebp: '/images/home/hero/jerash-hero-mobile.webp',
+    alt: 'Jerash',
+  },
 ];
-
-function webpPath(path: string): string {
-  return path.replace(/\.(jpe?g|png)$/i, '.webp');
-}
-
-function heroWebpPath(path: string): string {
-  return webpPath(path).replace('/images/hero/', '/images/home/hero/');
-}
-
-function mobileHeroWebpPath(path: string): string {
-  return heroWebpPath(path).replace(/\.webp$/i, '-mobile.webp');
-}
 
 function HeroSection() {
   const { t } = useTranslation();
@@ -64,8 +72,8 @@ function HeroSection() {
           style={{ opacity: i === current ? 1 : 0 }}
         >
           <picture className="block w-full h-full">
-            <source media="(max-width: 767px)" srcSet={mobileHeroWebpPath(slide.image)} type="image/webp" />
-            <source srcSet={heroWebpPath(slide.image)} type="image/webp" />
+            <source media="(max-width: 767px)" srcSet={slide.mobileWebp} type="image/webp" />
+            <source srcSet={slide.webp} type="image/webp" />
             <img
               src={slide.image}
               alt={slide.alt}
@@ -223,7 +231,6 @@ function FeaturedTours() {
               >
                 <Link to={tourHref} className="relative h-52 overflow-hidden block">
                   <picture className="block w-full h-full">
-                    <source srcSet={webpPath(tour.image)} type="image/webp" />
                     <img
                       src={tour.image}
                       alt={tour.title}
