@@ -51,7 +51,7 @@ export const destinations: Destination[] = [
     tagline: 'The Pompeii of the East — Best Preserved Roman City',
     taglineAr: 'بومبي الشرق — أفضل مدينة رومانية محفوظة',
     description: "Jerash is considered one of the best-preserved Roman provincial towns in the world. Often called the 'Pompeii of the East,' this ancient city features a colonnaded street, two theaters, temples, baths, and plazas. Walk along the Cardo Maximus with its original stone paving, visit the stunning South Theater that still hosts performances, and imagine life in this thriving metropolis 2,000 years ago.",
-    image: '/images/hero/jerash-hero.jpg',
+    image: '/images/jerash-branded/jerash-colonnaded-street.jpg',
     tags: ['Roman Ruins', 'Historical', 'Architecture'],
     relatedTours: ['jerash-amman', 'classical-jordan-3day'],
   },

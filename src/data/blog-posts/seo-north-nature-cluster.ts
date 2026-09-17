@@ -220,7 +220,7 @@ export const seoNorthNaturePosts: BlogPost[] = [
     date: '2026-09-12',
     updated: '2026-09-12',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/jerash-hero.jpg',
+    image: '/images/jerash-branded/jerash-colonnaded-street.jpg',
     imageAlt: 'Ancient columns and stone ruins in northern Jordan',
     sections: [
       {

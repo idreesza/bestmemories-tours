@@ -42,9 +42,9 @@ const destinations: Destination[] = [
     top: 43,
     left: 31,
     images: [
-      '/images/destinations/jerash/jerash-arch-theater-jordan-1.jpg',
-      '/images/destinations/jerash/jerash-colonnaded-street-jordan-2.jpg',
-      '/images/destinations/jerash/jerash-oval-plaza-jordan-3.jpg',
+      '/images/jerash-branded/jerash-colonnaded-street.jpg',
+      '/images/jerash-branded/jerash-archway-cardo.jpg',
+      '/images/jerash-branded/jerash-oval-plaza.jpg',
     ],
   },
   {
