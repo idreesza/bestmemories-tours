@@ -546,7 +546,7 @@ export const seoNorthNaturePosts: BlogPost[] = [
     date: '2026-09-12',
     updated: '2026-09-12',
     author: 'Written by our Amman-based guides',
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/dead-sea-branded/dead-sea-desert-coastline-jordan.jpg',
     imageAlt: 'The warm-toned Dead Sea valley landscape in Jordan',
     sections: [
       {

@@ -22,7 +22,7 @@ import {
 const heroSlides = [
   { image: '/images/hero/petra-hero.jpg', alt: 'Petra' },
   { image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg', alt: 'Wadi Rum' },
-  { image: '/images/hero/dead-sea-hero.jpg', alt: 'Dead Sea' },
+  { image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg', alt: 'Dead Sea, Jordan' },
   { image: '/images/jerash-branded/jerash-colonnaded-street.jpg', alt: 'Jerash' },
 ];
 

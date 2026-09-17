@@ -285,7 +285,7 @@ const staticRoutes: SeoRoute[] = [
     path: '/custom-tour',
     title: 'Build a Custom Jordan Tour Itinerary | Best Memories',
     description: 'Design your own private Jordan itinerary — choose destinations, dates and pace, and get a personalized quote from a local guide within minutes on WhatsApp.',
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg',
     breadcrumbName: 'Custom Tour',
   },
   {
@@ -573,7 +573,7 @@ const localizedPages: LocalizedPageDef[] = [
     breadcrumbNameKey: 'nav_custom',
     titleFor: (t) => t.page_custom_title,
     descriptionFor: (t) => t.page_custom_sub,
-    image: '/images/hero/dead-sea-hero.jpg',
+    image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg',
   },
   {
     base: '/booking',

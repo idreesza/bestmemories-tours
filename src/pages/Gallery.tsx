@@ -49,7 +49,7 @@ export default function Gallery() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/hero/dead-sea-hero.jpg)',
+            backgroundImage: 'url(/images/dead-sea-branded/dead-sea-salt-crystal-shore-jordan.jpg)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
