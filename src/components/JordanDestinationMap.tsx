@@ -102,9 +102,9 @@ const destinations: Destination[] = [
     top: 51,
     left: 25,
     images: [
-      '/images/destinations/dead-sea/dead-sea-floating-jordan-1.jpg',
-      '/images/destinations/dead-sea/dead-sea-salt-formations-jordan-2.jpg',
-      '/images/destinations/dead-sea/dead-sea-mud-sunset-jordan-3.jpg',
+      '/images/dead-sea-branded/dead-sea-salt-crystal-shore-jordan.jpg',
+      '/images/dead-sea-branded/dead-sea-salt-pillars-sunset-jordan.jpg',
+      '/images/dead-sea-branded/dead-sea-pink-pool-salt-formation-jordan.jpg',
     ],
   },
   {

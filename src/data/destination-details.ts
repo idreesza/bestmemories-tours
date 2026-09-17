@@ -96,9 +96,9 @@ export const destinationDetails: DestinationDetail[] = [
   {
     destinationId: 'dead-sea',
     slug: 'dead-sea',
-    seoTitle: 'Dead Sea Jordan — Float, Mud Bath & Wellness | Best Memories',
+    seoTitle: 'Dead Sea Jordan Travel Guide: Float, Salt Beach, Mud Bath & Wellness | Best Memories',
     metaDescription:
-      "The Dead Sea — the lowest point on Earth. Float effortlessly, enjoy mineral mud baths, and experience the unique healing waters of Jordan's natural wonder.",
+      "Plan a Dead Sea, Jordan visit: float in mineral-rich water, explore salt beaches and pink pools, enjoy mud baths and resorts, and combine the lowest point on Earth with Amman or Petra.",
     h1: 'Dead Sea — The Lowest Point on Earth',
     longDescription: [
       "At 430 meters below sea level, the shore of the Dead Sea is the lowest dry land on Earth — and stepping into its water is one of travel's strangest and most delightful sensations. With salinity near 34%, almost ten times that of the ocean, the water simply refuses to let you sink: you bob on the surface like a cork, able to read a newspaper while floating on your back. No swimming skill is required; the sea does all the work.",
