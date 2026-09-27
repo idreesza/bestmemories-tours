@@ -346,4 +346,27 @@ export const destinationDetailsIt: DestinationDetailTranslations = {
     howToVisit:
       'Umm Qais è a circa 2 ore a nord di Amman e si combina naturalmente con Jerash e Ajloun in un’intera giornata nel nord, oppure figura nei nostri itinerari della Giordania Biblica. Programma la visita per il pranzo sulla terrazza — la vista sul Lago di Tiberiade è indimenticabile.',
   },
+  irbid: {
+    tagline: 'Il verde nord della Giordania e la sua tranquilla campagna',
+    tags: ['Altopiani verdi', 'Ulivi', 'Escursioni nel nord'],
+    seoTitle: 'Irbid in Giordania — altopiani verdi, valli e gite | Best Memories',
+    metaDescription:
+      'Scopri Irbid e gli altopiani verdi della Giordania settentrionale: valli, uliveti, fiori primaverili e paesaggi rurali, con escursioni ad Ajloun, Jerash e Umm Qais.',
+    h1: 'Irbid in Giordania — altopiani verdi e campagna del nord',
+    longDescription: [
+      'Irbid è il cuore agricolo della Giordania settentrionale e una delle basi migliori per scoprire il lato più verde del Paese. Le colline coltivate, gli uliveti, i fiori stagionali e le ampie vallate intorno alla città creano un paesaggio molto diverso dai deserti del sud. In primavera le colline diventano verdi e le strade di campagna si snodano tra campi, villaggi e pendii alberati.',
+      'La città è un vivace centro universitario e commerciale, ma l’intero governatorato di Irbid è la vera attrazione per chi ama i paesaggi. Dai punti panoramici degli altopiani settentrionali si vedono valli fluviali, bacini, frutteti e lunghe creste verso Ajloun e la regione dello Yarmuk. Con un autista privato puoi fermarti per scattare foto, assaggiare la cucina locale e fare brevi passeggiate, senza dipendere dagli orari rigidi degli autobus.',
+      'Irbid si inserisce particolarmente bene in un itinerario nel nord della Giordania. Abbina i paesaggi verdi al castello di Ajloun, risalente all’epoca crociata, e alla sua riserva forestale, ai colonnati romani di Jerash oppure alle rovine di basalto nero e ai panorami sulla valle di Umm Qais. Per un viaggio più lento, puoi usare Irbid come base settentrionale invece di tornare ad Amman dopo ogni escursione.',
+    ],
+    facts: [
+      'Seconda città più grande della Giordania e importante centro universitario',
+      'Porta d’accesso agli altopiani verdi della Giordania settentrionale',
+      'Uliveti, fattorie e fiori primaverili circondano la città',
+      'Vicino ad Ajloun, Jerash, Umm Qais e alla valle dello Yarmuk',
+      'La campagna offre in genere i colori più belli in primavera',
+      'Un autista privato è utile per raggiungere i punti panoramici rurali e fare soste flessibili',
+    ],
+    howToVisit:
+      'Irbid si trova a circa un’ora e mezza di auto a nord di Amman. Visitala con un tour privato nel nord della Giordania che includa Jerash, il castello di Ajloun e Umm Qais, oppure fermati una notte per esplorare la campagna con più calma. Un autista locale può adattare il percorso al meteo, alle condizioni stradali, ai panorami e ai fiori stagionali.',
+  },
 };

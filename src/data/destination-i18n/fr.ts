@@ -346,4 +346,27 @@ export const destinationDetailsFr: DestinationDetailTranslations = {
     howToVisit:
       "Umm Qais est à environ 2 heures au nord d'Amman et s'associe naturellement à Jerash et Ajloun pour une journée complète dans le nord, ou figure sur nos itinéraires Jordanie biblique. Prévoyez votre visite pour le déjeuner sur la terrasse — la vue sur le lac de Tibériade est inoubliable.",
   },
+  irbid: {
+    tagline: 'Le nord verdoyant de la Jordanie et sa campagne paisible',
+    tags: ['Hauts plateaux verdoyants', 'Oliveraies', 'Escapades dans le nord'],
+    seoTitle: 'Irbid en Jordanie — hauts plateaux, vallées et excursions | Best Memories',
+    metaDescription:
+      'Découvrez Irbid et les hauts plateaux verdoyants du nord de la Jordanie : vallées, oliveraies, fleurs printanières et paysages ruraux, avec des excursions à Ajloun, Jerash et Umm Qais.',
+    h1: 'Irbid en Jordanie — hauts plateaux verdoyants et campagne du nord',
+    longDescription: [
+      "Irbid est le cœur agricole du nord de la Jordanie et l'un des meilleurs points de départ pour découvrir le visage le plus verdoyant du pays. Autour de la ville, collines cultivées, oliveraies, fleurs de saison et larges vallées composent un paysage très différent des déserts du sud. Au printemps, les collines se parent de vert et les routes de campagne serpentent entre champs, villages et versants boisés.",
+      "La ville est un centre universitaire et commercial animé, mais c'est l'ensemble du gouvernorat d'Irbid qui attire les voyageurs en quête de paysages. Depuis les belvédères des hauts plateaux du nord, on aperçoit des vallées fluviales, des réservoirs, des vergers et de longues crêtes en direction d'Ajloun et de la région du Yarmouk. Un chauffeur privé permet de s'arrêter pour prendre des photos, goûter la cuisine locale et faire de courtes promenades sans dépendre d'un horaire de bus rigide.",
+      "Irbid s'intègre particulièrement bien à un circuit dans le nord de la Jordanie. Associez ses paysages verdoyants au château d'Ajloun, datant de l'époque des Croisades, et à sa réserve forestière, aux colonnades romaines de Jerash, ou aux ruines de basalte noir et aux panoramas de la vallée à Umm Qais. Pour un itinéraire plus tranquille, installez-vous à Irbid comme base dans le nord au lieu de retourner à Amman après chaque excursion.",
+    ],
+    facts: [
+      'Deuxième ville de Jordanie et important centre universitaire',
+      'Porte d’entrée des hauts plateaux verdoyants du nord de la Jordanie',
+      'Oliveraies, fermes et fleurs printanières entourent la ville',
+      'À proximité d’Ajloun, de Jerash, d’Umm Qais et de la vallée du Yarmouk',
+      'Les paysages ruraux offrent généralement leurs plus belles couleurs au printemps',
+      'Un chauffeur privé facilite l’accès aux belvédères ruraux et les arrêts à la carte',
+    ],
+    howToVisit:
+      'Irbid se trouve à environ 1 h 30 de route au nord d’Amman. Visitez-la lors d’un circuit privé dans le nord de la Jordanie avec Jerash, le château d’Ajloun et Umm Qais, ou passez-y la nuit pour explorer la campagne à un rythme plus lent. Un chauffeur local peut adapter l’itinéraire à la météo, à l’état des routes, aux points de vue et aux fleurs de saison.',
+  },
 };

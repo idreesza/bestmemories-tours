@@ -346,4 +346,27 @@ export const destinationDetailsPt: DestinationDetailTranslations = {
     howToVisit:
       'Umm Qais fica a cerca de 2 horas a norte de Amã e combina-se naturalmente com Jerash e Ajloun num dia inteiro pelo norte, ou figura nos nossos itinerários da Jordânia Bíblica. Programe a sua visita para almoçar no terraço — a vista sobre o Mar da Galileia é inesquecível.',
   },
+  irbid: {
+    tagline: 'O norte verde da Jordânia e a sua tranquila zona rural',
+    tags: ['Terras altas verdes', 'Oliveiras', 'Passeios pelo norte'],
+    seoTitle: 'Irbid, Jordânia — Terras verdes, vales e passeios | Best Memories',
+    metaDescription:
+      'Descubra Irbid e as terras altas verdes do norte da Jordânia: vales, olivais, flores da primavera e paisagens rurais, com passeios a Ajloun, Jerash e Umm Qais.',
+    h1: 'Irbid, Jordânia — Terras altas verdes e zona rural do norte',
+    longDescription: [
+      'Irbid é o coração agrícola do norte da Jordânia e uma das melhores bases para conhecer o lado mais verde do país. Colinas cultivadas, olivais, flores sazonais e vales amplos rodeiam a cidade e criam uma paisagem muito diferente dos desertos do sul. Na primavera, as colinas ficam verdes e as estradas rurais serpenteiam entre campos, aldeias e encostas arborizadas.',
+      'A cidade é um animado centro universitário e comercial, mas toda a região de Irbid é o verdadeiro atrativo para quem procura paisagens. Dos miradouros das terras altas do norte avistam-se vales fluviais, albufeiras, pomares e longas cristas em direção a Ajloun e à região do Yarmouk. Um motorista privado permite parar para fotografar, provar a gastronomia local e fazer pequenas caminhadas, sem depender de horários rígidos de autocarro.',
+      'Irbid integra-se especialmente bem num circuito pelo norte da Jordânia. Combine as suas paisagens verdes com o castelo de Ajloun, da época das Cruzadas, e a sua reserva florestal, com as colunatas romanas de Jerash ou com as ruínas de basalto negro e as vistas do vale em Umm Qais. Para um itinerário mais tranquilo, use Irbid como base no norte em vez de regressar a Amã depois de cada passeio.',
+    ],
+    facts: [
+      'Segunda maior cidade da Jordânia e importante centro universitário',
+      'Porta de entrada para as terras altas verdes do norte da Jordânia',
+      'Olivais, quintas e flores primaveris rodeiam a cidade',
+      'Perto de Ajloun, Jerash, Umm Qais e do vale do Yarmouk',
+      'As paisagens rurais costumam apresentar as melhores cores na primavera',
+      'Um motorista privado facilita o acesso a miradouros rurais e paragens flexíveis',
+    ],
+    howToVisit:
+      'Irbid fica a cerca de uma hora e meia de carro a norte de Amã. Visite-a num circuito privado pelo norte da Jordânia com Jerash, o castelo de Ajloun e Umm Qais, ou passe lá a noite para explorar a zona rural com mais calma. Um motorista local pode adaptar o percurso ao tempo, às condições das estradas, aos miradouros e às flores sazonais.',
+  },
 };

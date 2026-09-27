@@ -777,22 +777,6 @@ const adventureDetailRoutes: SeoRoute[] = adventures.flatMap((adv) => {
       ],
       hreflang,
       ...(lang !== 'en' ? { lang } : {}),
-      extraNodes: [
-        {
-          '@type': 'Event',
-          name: locAdv.title,
-          description: locAdv.shortDescription,
-          location: {
-            '@type': 'Place',
-            name: adv.location,
-            address: { '@type': 'PostalAddress', addressCountry: 'JO' },
-          },
-          organizer: { '@id': `${B}/#business` },
-          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          eventStatus: 'https://schema.org/EventScheduled',
-          inLanguage: lang,
-        },
-      ],
     } satisfies SeoRoute;
   });
 });
