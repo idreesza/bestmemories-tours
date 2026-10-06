@@ -444,11 +444,13 @@ export const adventures: Adventure[] = [
     description: [
       'Wadi Rum\'s sandstone cliffs are among the finest outdoor climbing terrain in the Middle East — hundreds of established routes ranging from gentle slabs for beginners to overhanging multi-pitch faces that have attracted world-class climbers for decades.',
       'The rock quality is generally excellent: coarse-grained Wadi Rum sandstone offers reliable friction and plenty of edges, though some routes have loose sections that require experienced route-reading. The backdrop — the same dramatic valley visible in every Wadi Rum photo — is genuinely extraordinary.',
+      'Jebel Rum and the surrounding sandstone massifs offer different climbing routes and grades. Climbs in Wadi Rum range from short beginner-friendly lines to longer technical routes, so choose a climb with a qualified local guide and match it to your experience.',
+      'Many routes begin away from Wadi Rum village inside the protected area. A jeep tour or transfer may be part of the approach. Ask your operator whether the drive is around 20 minutes or longer for your chosen climbing area; start points and travel times vary.',
       'Aqaba offers a completely different experience: sport climbing on coastal limestone above the Red Sea, with the bonus that you can cool down in the water between pitches. The Aqaba crags are smaller in scale but well-bolted and year-round accessible.',
     ],
     includes: [
       'Rope, harness, helmet and belay device',
-      'Shoes (rental available at most operators)',
+      'Climbing shoes (rental availability varies by operator)',
       'Certified local guide-climber',
       'Route selection appropriate to ability',
     ],

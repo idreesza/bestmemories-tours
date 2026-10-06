@@ -2725,6 +2725,7 @@ export const blogBodiesEs: BlogBodyTranslations = {
       {
         paragraphs: [
           'El mapa de Jordania más sencillo para un primer viaje dibuja una línea de norte a sur: Amán y Jerash al norte, Madaba y el mar Muerto en el centro, Petra más al sur y después Wadi Rum y Áqaba en el extremo meridional. Empieza por los aeropuertos de llegada y salida, coloca los traslados más largos en días razonables y evita recorrer varias veces el mismo tramo. Este planificador de rutas por Jordania explica la secuencia con palabras sencillas para convertir un mapa en un viaje que funcione en la práctica.',
+          'Jordania, oficialmente el Reino Hachemita de Jordania, forma parte de la región de Oriente Próximo. Jordania limita con Siria al norte y al noreste, Irak al este, Arabia Saudita al este y al sur, e Israel y Palestina al oeste. Las zonas montañosas se extienden por el norte y el centro, y Amán es la ciudad más poblada del país. Esta geografía influye en el clima y en la duración real de los trayectos.',
           'Las carreteras jordanas conectan los lugares principales, pero la distancia del mapa no equivale al tiempo de visita. Una parada para ver un mirador, comer, repostar o entrar en un lugar puede convertir un traslado nominal en casi todo un día. Usa los tiempos aproximados de conducción solo para orientarte y confirma las condiciones actuales de la carretera, el tiempo, los cierres y el acceso antes de salir.',
         ],
       },

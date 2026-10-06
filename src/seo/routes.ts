@@ -645,9 +645,9 @@ const faqRoute: SeoRoute = {
 
 const entryFeesRoute: SeoRoute = {
   path: '/entry-fees',
-  title: 'Petra Entrance Fee: Current Ticket Prices & Costs for 2026',
+  title: 'Petra Ticket Price & Admission Fee | Jordan Pass Price Guide',
   description:
-    'How much is the Petra entrance fee? See 2026 ticket prices, Jordan Pass options, guide costs, opening hours, and practical tips before your Petra visit.',
+    'Check the Petra ticket price and admission fee, compare the current Jordan Pass price, and review guide costs, opening hours and visitor tips.',
   image: '/images/hero/petra-hero.jpg',
   breadcrumbName: 'Petra Entrance Fee',
   extraNodes: [
@@ -766,7 +766,10 @@ const adventureDetailRoutes: SeoRoute[] = adventures.flatMap((adv) => {
     const path = `${prefix}/adventures/${adv.slug}`;
     return {
       path,
-      title: `${locAdv.title} in Jordan — ${adv.location} | Best Memories`,
+      title:
+        adv.slug === 'rock-climbing-jordan' && lang === 'en'
+          ? 'Rock Climbing in Wadi Rum, Jordan: Routes & Safety | Best Memories'
+          : `${locAdv.title} in Jordan — ${adv.location} | Best Memories`,
       description: `${locAdv.shortDescription} Best time: ${adv.bestTime}. ${adv.experienceLevel}.`,
       image: adv.image,
       breadcrumbName: locAdv.title,

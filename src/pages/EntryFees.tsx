@@ -190,7 +190,7 @@ export default function EntryFees() {
                   className="text-2xl sm:text-3xl font-bold text-[#1a1a0f] mb-5"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
-                  Petra entrance fee or Jordan Pass?
+                  Petra admission fee or Jordan Pass price?
                 </h2>
                 <p className="mb-4">
                   The Jordan Pass can include Petra admission along with entry to many other
@@ -206,7 +206,10 @@ export default function EntryFees() {
                     Jordan Pass website
                   </a>{' '}
                   is the place to verify current packages, terms, visa-related conditions, and
-                  included attractions.
+                  included attractions. Compare the current Jordan Pass price for your chosen
+                  package with the individual tickets on your itinerary to see whether it could save
+                  money. Many travelers buy online before arrival, but check the official terms and
+                  eligibility before purchase.
                 </p>
                 <p className="mb-4">
                   A pass is not the same as a guided tour, and it does not automatically cover your
@@ -268,7 +271,8 @@ export default function EntryFees() {
                   and special events. Because hours are time-sensitive, we do not present one fixed
                   schedule as valid for every 2026 date. Verify the opening and last-entry times
                   through official Petra channels or the visitor centre immediately before your
-                  visit. Also check whether any evening event requires a separate ticket.
+                  visit. If you plan to attend Petra by Night, confirm its dates and ticket terms
+                  separately; do not assume it is included with daytime admission or a pass.
                 </p>
                 <p className="mb-4">
                   Arriving near opening generally gives you more usable walking time and may mean

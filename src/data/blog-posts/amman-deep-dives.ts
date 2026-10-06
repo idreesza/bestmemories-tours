@@ -4,7 +4,7 @@ export const ammanDeepDivePosts: BlogPost[] = [
   {
     slug: 'where-is-amman-located',
     title: 'Where is Amman Located in Jordan? Geography & Essential Info',
-    seoTitle: 'Where is Amman Located? Jordan’s Capital City Geography & Map',
+    seoTitle: 'Where Is Amman Located in Jordan? Capital City Map & Guide',
     metaDescription:
       'Discover Amman’s location in Jordan, its geography, climate, time zone, nearby cities, airport connections and distances to Petra and the Dead Sea today.',
     excerpt:
@@ -34,7 +34,7 @@ export const ammanDeepDivePosts: BlogPost[] = [
         heading: 'Jordan’s capital city, population and regional importance',
         paragraphs: [
           'Amman is Jordan’s political, economic and cultural center. The royal court, parliament, ministries, major universities, hospitals and many national businesses are based here. Its metropolitan population is commonly estimated at about four million, making the urban area home to a substantial share of Jordan’s people.',
-          'The modern capital grew rapidly during the 20th and early 21st centuries as Jordanians moved from rural areas and successive communities arrived from across the region. Today it is a diverse Arab city whose neighborhoods range from historic downtown Al Balad to Jabal Amman’s older villas and the newer commercial districts of Abdali and Sweifieh.',
+          'The modern capital grew rapidly during the 20th and early 21st centuries as Jordanians moved from rural areas and successive communities arrived from across the region. Today it is a diverse Arab city whose neighborhoods range from historic downtown Al Balad to Jabal Amman’s older villas and the modern commercial centers of Abdali and Sweifieh.',
           'Arabic is the official and everyday language, while English is widely understood in hotels, restaurants and visitor services. The currency is the Jordanian dinar (JOD). Jordan uses Arabia Standard Time, UTC+3, throughout the year; travelers should still confirm the current time setting before a flight or fixed appointment.',
         ],
       },
@@ -74,7 +74,7 @@ export const ammanDeepDivePosts: BlogPost[] = [
         heading: 'A brief history behind the location',
         paragraphs: [
           'Reliable water sources and defensible hills attracted settlement here thousands of years ago. In the Iron Age, the city was Rabbath Ammon, capital of the Ammonites. Under the Hellenistic and Roman worlds it was known as Philadelphia and became one of the cities associated with the Decapolis.',
-          'Roman Philadelphia occupied the valley and surrounding hills. The Roman Theater still anchors downtown, while the Citadel preserves the Temple of Hercules and later structures. Byzantine churches and the Umayyad Palace show that the hill remained important after Roman rule.',
+          'Roman Philadelphia occupied the valley and surrounding hills. The 2nd-century Roman Theater still anchors downtown, while the Citadel preserves the Temple of Hercules and later structures. These are among Amman’s best-known historic sites. Byzantine churches and the Umayyad Palace show that the hill remained important after Roman rule.',
           'The settlement declined before reviving in the late 19th century, when Circassian families established communities here. Amman became capital of the Emirate of Transjordan in 1921 and later of the Hashemite Kingdom of Jordan. Its central position and road connections helped it grow into the country’s dominant city.',
         ],
       },
@@ -83,14 +83,14 @@ export const ammanDeepDivePosts: BlogPost[] = [
         paragraphs: [
           'Choose accommodation by neighborhood as well as distance. Al Balad puts the Roman Theater, souks and traditional food close by. Jabal Amman offers Rainbow Street and restaurants; Jabal Al-Weibdeh has galleries and cafés. Western Amman contains many larger hotels and modern business districts but sits farther from the old-city sights.',
           'Walking works best within a district or downhill between nearby attractions. Comfortable shoes are essential, and pedestrian crossings can require patience. For travel between hills, use a licensed taxi, ride-hailing service or private driver. Build extra time around the morning and late-afternoon traffic peaks.',
-          'A useful first-day route links the Amman Citadel, Roman Theater and downtown markets, then finishes around Rainbow Street or Weibdeh. Our Amman city tour handles the steep transfers, while the related guides below explain the capital’s neighborhoods and essential sights in more detail.',
+          'A useful first-day route links the Amman Citadel, Roman Theater and downtown markets, then finishes around Rainbow Street or Weibdeh. The Jordan Museum is near the center, while the Royal Automobile Museum is farther west; check opening days before adding either. Our Amman city tour handles the steep transfers, while the related guides below explain the capital’s neighborhoods and essential sights in more detail.',
         ],
       },
     ],
     faqs: [
       {
-        q: 'Which country is Amman the capital of?',
-        a: 'Amman is the capital of the Hashemite Kingdom of Jordan, a Middle Eastern country in Western Asia. It is also Jordan’s largest city and its main center for government, business, higher education and international transport.',
+        q: 'What country is Amman in?',
+        a: 'Amman is in Jordan, the Hashemite Kingdom of Jordan, a Middle Eastern country in Western Asia. It is also Jordan’s largest city and its main center for government, business, higher education and international transport.',
       },
       {
         q: 'Is Amman in the desert?',
@@ -131,7 +131,7 @@ export const ammanDeepDivePosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          'The Amman Citadel crowns Jabal al-Qal’a, the high hill above downtown where successive civilizations built temples, churches, palaces and defenses. A visit brings Jordan’s long history into one walkable archaeological site, then adds a 360-degree panorama across the capital’s limestone hills.',
+          'The Amman Citadel crowns Jabal al-Qal’a, the high hill above downtown. This historic site contains ancient ruins from several periods and offers a view across the capital’s limestone hills. Visiting the Amman Citadel is a direct way to see how the city’s rich history shaped the same hill over time.',
           'Amman Citadel tours usually focus on the Roman Temple of Hercules, the Umayyad Palace, the Byzantine Church and the Jordan Archaeological Museum. Between them are fortification walls, carved stones, cisterns and traces of much earlier settlement. Looking down, you can clearly see the Roman Theater and Al Balad.',
           'This guide explains what each landmark means, how long to allow and how to combine the hill with downtown. The site is compact, but its exposed terrain and layered history reward a little planning.',
         ],

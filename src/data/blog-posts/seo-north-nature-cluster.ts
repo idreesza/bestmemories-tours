@@ -3,12 +3,12 @@ import type { BlogPost } from '../blog';
 export const seoNorthNaturePosts: BlogPost[] = [
   {
     slug: 'wadi-mujib-jordan-guide',
-    title: 'Wadi Al Mujib Jordan: A Practical Guide to the Siq Trail',
-    seoTitle: 'Wadi Al Mujib Jordan Guide: Trails, Safety and Planning | Best Memories',
+    title: 'Wadi Mujib, Jordan: A Practical Guide to the Siq Trail',
+    seoTitle: 'Wadi Mujib Jordan Guide: Siq Trail, Safety & Planning | Best Memories',
     metaDescription:
-      'Planning Wadi Al Mujib Jordan? Learn which trail suits you, what to pack, how water levels affect access, and how to arrange a responsible visit.',
+      'Planning a Wadi Mujib, Jordan visit? Learn about the Siq Trail, water levels, safe footwear, access rules and practical ways to prepare.',
     excerpt:
-      'Wadi Al Mujib Jordan is a dramatic canyon beside the Dead Sea. This practical guide explains the trails, preparation, safety and transport decisions that make a visit enjoyable.',
+      'Wadi Mujib, Jordan is a dramatic canyon beside the Dead Sea. This practical guide explains the Siq Trail, preparation, safety and transport decisions that make a visit enjoyable.',
     date: '2026-09-12',
     updated: '2026-09-12',
     author: 'Written by our Amman-based guides',
@@ -17,21 +17,22 @@ export const seoNorthNaturePosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          'The short answer is that Wadi Al Mujib Jordan is best visited as a planned canyon walk, not as a casual roadside stop. Choose an officially available trail, check the weather and water conditions before leaving, and allow time to change into clothes and shoes that can get wet. The reserve sits beside the Dead Sea, so it is easy to combine with a coastal stop, but the canyon itself demands more attention than a viewpoint.',
-          'The famous Siq Trail follows a stream through narrow sandstone walls and can involve wading, ladders and fixed ropes. Conditions, seasonal access and operator procedures can change, so confirm the current route and requirements with the reserve before your date. Here is how to prepare without relying on an outdated timetable or an assumption that every trail is open.',
+          'Wadi Mujib, Jordan is best visited as a planned canyon walk, not as a casual roadside stop. Choose an officially available trail, check the weather and water conditions before leaving, and allow time to change into clothes and shoes that can get wet. The reserve sits beside the Dead Sea, so it is easy to combine with a coastal stop, but the canyon itself demands more attention than a viewpoint.',
+          'The Wadi Mujib Siq Trail follows a stream through narrow sandstone walls and can involve wading, ladders and fixed ropes. Conditions, seasonal access and operator procedures can change, so confirm the current route and requirements with the reserve before your date. Here is how to prepare without relying on an outdated timetable or an assumption that every trail is open.',
+          'The wider Mujib Biosphere Reserve follows the Mujib River toward the Dead Sea, and parts of this protected landscape lie below sea level. River flow and water depth change with season and rainfall, so do not assume year-round conditions or access. Check the reserve’s current status before setting out.',
         ],
       },
       {
-        heading: 'What makes Wadi Al Mujib Jordan special?',
+        heading: 'What makes Wadi Mujib, Jordan special?',
         paragraphs: [
-          'Wadi Al Mujib is a deep river canyon descending toward the Dead Sea, with warm-colored cliffs, flowing water and a striking sense of enclosure. The experience is active rather than purely scenic: you move upstream through the gorge, balancing on rock, using handholds and sometimes climbing installed ladders. The reward is the changing texture of the canyon, from broad entrance to shaded slot and, on the relevant route, a waterfall or pool at the turning point.',
-          'The reserve also protects a wider landscape of cliffs, wadis and wildlife. You may see birds of prey riding the thermals or smaller animals at a distance, but this is not a wildlife-sighting guarantee. Stay on the permitted route, keep food secure and leave no trace. The gorge is powerful precisely because it remains a natural environment rather than a polished attraction.',
+          'Wadi Mujib is a deep river canyon descending toward the Dead Sea, with warm-colored cliffs, flowing water and a striking sense of enclosure. The experience is active rather than purely scenic: you move upstream through the gorge, balancing on rock, using handholds and sometimes climbing installed ladders. The reward is the changing texture of the canyon, from broad entrance to shaded slot and, on the relevant route, a waterfall or pool at the turning point.',
+          'The reserve protects habitats for native plants, resident and migratory birds, and mammals. You may see birds of prey riding the thermals or smaller animals at a distance, but sightings are never guaranteed. Stay on the permitted route, keep food secure and leave no trace.',
         ],
       },
       {
         heading: 'Which Wadi Al Mujib trail should you choose?',
         paragraphs: [
-          'Trail names and availability matter. The Siq Trail is the best-known wet route, while other reserve walks may be dry, seasonal or guided, with different fitness and equipment expectations. A canyon walk can look short on a map and still take time because progress through water and over ladders is slower than ordinary hiking. Ask the reserve about the route length, water depth, age or swimming requirements, and whether a guide is required.',
+          'Trail names and availability matter. The Siq Trail is the best-known wet route, while other reserve walks may be dry, seasonal or guided, with different fitness and equipment expectations. A canyon walk can look short on a map and still take several hours because progress through water and over ladders is slower than ordinary hiking. Ask the reserve about the route length, water depth, age or swimming requirements, and whether a guide is required.',
           'Do not select a route only because a photograph looks dramatic. The right choice depends on your confidence in water, balance and enclosed spaces, as well as the forecast. Children and less experienced hikers need especially careful supervision. A licensed guide can explain the terrain and local environment, but neither a guide nor a driver can override a closure or make unsafe conditions safe.',
         ],
       },
@@ -45,7 +46,7 @@ export const seoNorthNaturePosts: BlogPost[] = [
       {
         heading: 'What should you pack for the canyon?',
         paragraphs: [
-          'Wear secure footwear with traction that you are willing to get wet; loose sandals and smooth soles are poor choices on slippery rock. Quick-drying clothing, a small towel, sun protection, drinking water for before and after the wet section, and a waterproof pouch for essentials are practical. Leave valuables and bulky bags in a secure place according to the reserve’s instructions, and bring a dry change of clothes for the ride home.',
+          'Wear water shoes with secure traction that you are willing to get wet; loose sandals and smooth soles are poor choices on slippery rock. Quick-drying clothing, a small towel, sun protection, drinking water for before and after the wet section, and a waterproof pouch for essentials are practical. Leave valuables and bulky bags in a secure place according to the reserve’s instructions, and bring a dry change of clothes for the ride home.',
           'Avoid cotton-heavy layers that stay cold and heavy when soaked. A phone in an ordinary pocket is not protected by optimism, and even a nominally water-resistant device can be damaged during a fall. Pack lightly so both hands remain available. If you have a medical condition, limited mobility or anxiety about water, discuss the route with the reserve before booking rather than discovering its demands at the entrance.',
         ],
       },

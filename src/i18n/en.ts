@@ -310,10 +310,10 @@ export const en = {
   faq_seo_desc: "Answers to the questions travelers ask most about Jordan: safety, best time to visit, entrance fees, how many days you need, and how to get to Petra, Jerash, Aqaba and the Dead Sea.",
 
   // Entry Ticket Prices page
-  ef_page_title: "How Much is the Petra Entrance Fee? Complete Pricing Guide",
+  ef_page_title: "Petra Ticket Price & Admission Fee: Jordan Pass Price Guide",
   ef_page_sub: "Plan your Petra budget with the current ticket price, Jordan Pass guidance, optional guide costs, opening-hour advice, and practical visitor tips.",
   ef_jp_note_1: "These are standalone entry fees paid at each site. If you hold a",
-  ef_jp_note_2: ", many of these sites — including Petra, Wadi Rum, Jerash and more — are already covered, and the pass also waives your tourist visa fee.",
+  ef_jp_note_2: ", many of these sites — including Petra, Wadi Rum, Jerash and more — may be covered. Eligible visitors may also qualify for a tourist visa fee waiver; check the current requirements on the official site.",
   ef_col_ticket_fee: "Ticket Fee (without Jordan Pass)",
   ef_guide_title: "Private Guide Prices",
   ef_guide_note: "These are optional local guide fees paid directly on-site if you'd like a licensed site guide at a specific attraction. They are separate from our private tour packages, which always include your own professional driver.",
@@ -322,7 +322,7 @@ export const en = {
   ef_cta_title: "Not sure if the Jordan Pass is worth it for your trip?",
   ef_cta_sub: "Tell us your itinerary on WhatsApp and we'll do the math for you — or browse our private tours with transparent pricing.",
   ef_whatsapp_msg: "Hello! I have a question about entry ticket prices and the Jordan Pass.",
-  ef_seo_title: "Petra Entrance Fee: Current Ticket Prices & Costs for 2026",
+  ef_seo_title: "Petra Ticket Price & Admission Fee | Jordan Pass Price Guide",
   ef_seo_desc: "How much is the Petra entrance fee? See 2026 ticket prices, Jordan Pass options, guide costs, opening hours, and practical tips before your Petra visit.",
 
   // Jordan Pass locations

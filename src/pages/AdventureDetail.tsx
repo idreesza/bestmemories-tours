@@ -77,7 +77,10 @@ export default function AdventureDetail() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            {adv.emoji} {adv.title}
+            {adv.emoji}{' '}
+            {lang === 'en' && adv.slug === 'rock-climbing-jordan'
+              ? 'Rock Climbing in Wadi Rum, Jordan'
+              : adv.title}
           </h1>
 
           {/* Info pills */}
