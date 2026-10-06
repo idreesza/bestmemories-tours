@@ -55,7 +55,7 @@ export default function Footer() {
                 <Mail size={16} className="text-white" />
               </a>
               <a
-                href="https://www.facebook.com/share/19WHgd9qNQ/"
+                href="https://www.facebook.com/profile.php?id=61593367088919"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on Facebook"
@@ -148,9 +148,17 @@ export default function Footer() {
                   info@bestmemories.tours
                 </a>
               </li>
-              <li className="flex items-start gap-2 text-[#c9b47a] text-sm">
-                <MapPin size={16} className="mt-0.5 shrink-0" />
-                Amman, Jordan
+              <li>
+                <a
+                  href="https://maps.app.goo.gl/VDPpFqqrAf89xNEe8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Find Best Memories in Amman on Google Maps"
+                  className="flex items-start gap-2 text-[#c9b47a] text-sm hover:text-[#e8d5a3] transition-colors"
+                >
+                  <MapPin size={16} className="mt-0.5 shrink-0" />
+                  Amman, Jordan
+                </a>
               </li>
               <li className="text-[#c9b47a]">
                 <ContactHours />

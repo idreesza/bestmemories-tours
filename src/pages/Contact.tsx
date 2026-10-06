@@ -123,16 +123,22 @@ export default function Contact() {
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm">
+                <a
+                  href="https://maps.app.goo.gl/VDPpFqqrAf89xNEe8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Find Best Memories in Amman on Google Maps"
+                  className="group flex items-start gap-4 p-5 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d5016] focus-visible:ring-offset-2"
+                >
                   <div className="w-12 h-12 rounded-full bg-[#2d5016] flex items-center justify-center shrink-0">
                     <MapPin size={22} className="text-[#e8d5a3]" />
                   </div>
                   <div>
                     <p className="font-bold text-[#1a1a0f]">{t('contact_location_label')}</p>
-                    <p className="text-[#4a4535]">Amman, Jordan</p>
+                    <p className="text-[#4a4535] group-hover:text-[#c0622a] transition-colors">Amman, Jordan</p>
                     <p className="text-[#7a7060] text-sm">{t('contact_location_note')}</p>
                   </div>
-                </div>
+                </a>
 
                 <div className="p-5 bg-white rounded-xl shadow-sm text-[#4a4535]">
                   <ContactHoursWithIcon />
