@@ -169,6 +169,46 @@ export interface ManagedBookingNotificationData {
   refundResult?: string;
 }
 
+export interface HeroInquiryNotificationData {
+  fullName: string;
+  email: string;
+  phone: string;
+  arrivalDate: string;
+  departureDate: string;
+  destinations: string;
+}
+
+/** Sends homepage trip inquiries to the existing booking notification list. */
+export async function sendHeroInquiryNotification(
+  data: HeroInquiryNotificationData,
+): Promise<{ sent: boolean; error?: string }> {
+  const apiKey = await getResendApiKey();
+  if (!apiKey) return { sent: false, error: "Resend connection not configured" };
+
+  const rows: [string, string][] = [
+    ["Name", data.fullName],
+    ["Email", data.email],
+    ["Phone", data.phone],
+    ["Arrival", data.arrivalDate],
+    ["Departure", data.departureDate],
+    ["Places to visit in Jordan", data.destinations],
+  ];
+  const table = `<table border="0" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
+${rows
+  .map(([label, value]) => `<tr><td style="font-weight:bold;vertical-align:top">${escHtml(label)}</td><td>${escHtml(value).replace(/\n/g, "<br>")}</td></tr>`)
+  .join("\n")}
+</table>`;
+
+  return sendResendEmail(apiKey, {
+    from: "Best Memories Tours <bookings@bestmemories.tours>",
+    to: [BOOKING_NOTIFY_EMAIL],
+    cc: CC_NOTIFY_EMAILS,
+    reply_to: data.email,
+    subject: `New Jordan trip inquiry from ${data.fullName}`,
+    html: `<div style="font-family:sans-serif"><h2>New Jordan Trip Inquiry — bestmemories.tours</h2>${table}<p>Reply directly to this email to contact the traveler.</p></div>`,
+  });
+}
+
 /**
  * Notifies both sides after a managed-booking request has already been saved.
  * Delivery failure never rolls back the persisted request.

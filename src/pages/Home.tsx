@@ -11,6 +11,7 @@ import { guides } from '@/data/guides';
 import { reviews } from '@/data/reviews';
 import { galleryImages } from '@/data/gallery';
 import { yearsInBusiness } from '@/data/business';
+import HeroInquiryBar from '@/components/HeroInquiryBar';
 import {
   Star, Users, Clock, Globe, MessageCircle,
   ChevronDown, ChevronRight, ChevronLeft, MapPin,
@@ -63,7 +64,7 @@ function HeroSection() {
   }, []);
 
   return (
-    <section className="relative h-[100dvh] min-h-[600px] flex items-center overflow-hidden pt-16 lg:pt-20">
+    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden pt-16 lg:pt-20">
       {/* Slides */}
       {heroSlides.map((slide, i) => loadedSlides.has(i) && (
         <div
@@ -92,8 +93,8 @@ function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/80 via-[#1a1a0f]/50 to-[#1a1a0f]/30" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-2xl mt-20 lg:mt-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="max-w-2xl">
           <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
             {t('hero_eyebrow')}
           </span>
@@ -148,8 +149,10 @@ function HeroSection() {
         </div>
       </div>
 
+      <HeroInquiryBar />
+
       {/* Slide indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+      <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 sm:right-8">
         {heroSlides.map((_, i) => (
           <button
             key={i}
