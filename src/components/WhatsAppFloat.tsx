@@ -9,7 +9,7 @@ export default function WhatsAppFloat() {
         href="https://t.me/BestMemoriesTour"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 bg-[#229ED9] text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+        className="floating-telegram-entry flex items-center gap-2 bg-[#229ED9] text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
         aria-label="Book on Telegram"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -21,8 +21,7 @@ export default function WhatsAppFloat() {
         href="https://wa.me/962796544443?text=Hi! I am interested in booking a tour in Jordan"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 bg-[#25d366] text-[#0b3d2a] px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
-        style={{ animation: 'pulse-green 2s infinite' }}
+        className="floating-whatsapp-entry flex items-center gap-2 bg-[#25d366] text-[#0b3d2a] px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
         aria-label="Chat on WhatsApp"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -31,9 +30,30 @@ export default function WhatsAppFloat() {
         <span className="font-semibold text-sm hidden sm:inline">{t('whatsapp_float')}</span>
       </a>
       <style>{`
+        @keyframes floating-slide-in-right {
+          from { opacity: 0; translate: 120% 0; }
+          to { opacity: 1; translate: 0 0; }
+        }
         @keyframes pulse-green {
           0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
           50% { box-shadow: 0 4px 35px rgba(37,211,102,0.7); }
+        }
+        .floating-telegram-entry {
+          opacity: 0;
+          animation: floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1s both;
+        }
+        .floating-whatsapp-entry {
+          opacity: 0;
+          animation:
+            floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1.2s both,
+            pulse-green 2s ease-in-out 1.75s infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .floating-telegram-entry, .floating-whatsapp-entry {
+            opacity: 1;
+            translate: 0 0;
+            animation: none;
+          }
         }
         [dir="rtl"] .floating-booking-widgets { right: auto; left: 1.5rem; align-items: flex-start; }
         @media (max-width: 1279px) {

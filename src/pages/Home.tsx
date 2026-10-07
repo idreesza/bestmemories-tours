@@ -95,23 +95,27 @@ function HeroSection() {
       {/* Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6">
+          <span className="hidden px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6 sm:inline-block">
             {t('hero_eyebrow')}
           </span>
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            {t('hero_title_1')}
-            <br />
-            {t('hero_title_2')}
+            <span className="sm:hidden">{t('hero_mobile_title')}</span>
+            <span className="hidden sm:block">
+              {t('hero_title_1')}
+              <br />
+              {t('hero_title_2')}
+            </span>
           </h1>
           <p className="text-lg sm:text-xl text-white/85 mb-8 max-w-lg leading-relaxed">
-            {t('hero_sub')}
+            <span className="sm:hidden">{t('hero_mobile_sub')}</span>
+            <span className="hidden sm:inline">{t('hero_sub')}</span>
           </p>
 
           {/* Stats */}
-          <div className="flex flex-wrap gap-6 sm:gap-8 mb-8">
+          <div className="hidden flex-wrap gap-6 sm:flex sm:gap-8 sm:mb-8">
             {[
               { num: t('hero_stat_guests'), label: t('hero_stat_guests_label') },
               { num: t('hero_stat_destinations'), label: t('hero_stat_destinations_label') },
@@ -128,7 +132,7 @@ function HeroSection() {
           </div>
 
           {/* CTAs */}
-          <div className="flex flex-wrap gap-3">
+          <div className="hidden flex-wrap gap-3 sm:flex">
             <Link
               to="/tours"
               className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-all hover:scale-105"
