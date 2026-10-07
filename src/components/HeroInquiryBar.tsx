@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -35,23 +35,6 @@ export default function HeroInquiryBar() {
   const [emailFailed, setEmailFailed] = useState(false);
   const [placesFocused, setPlacesFocused] = useState(false);
   const placesExpanded = placesFocused || Boolean(form.places.trim());
-
-  useEffect(() => {
-    const inquiryBar = document.querySelector('[data-hero-inquiry-bar]');
-    if (!inquiryBar || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry) {
-        document.body.classList.toggle('hero-inquiry-visible', entry.isIntersecting);
-      }
-    }, { threshold: 0.01 });
-    observer.observe(inquiryBar);
-
-    return () => {
-      observer.disconnect();
-      document.body.classList.remove('hero-inquiry-visible');
-    };
-  }, []);
 
   const createInquiry = trpc.inquiry.createHero.useMutation({
     onSuccess: (result) => {
@@ -93,7 +76,6 @@ export default function HeroInquiryBar() {
 
   return (
     <div
-      data-hero-inquiry-bar="true"
       className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2 sm:pb-6 lg:pb-8"
     >
       <div className="rounded-2xl border border-transparent bg-transparent p-0">

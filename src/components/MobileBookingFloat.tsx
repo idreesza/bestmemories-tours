@@ -32,30 +32,32 @@ export default function MobileBookingFloat() {
         </Link>
       </div>
       <style>{`
-        @keyframes mobile-float-in-right {
-          from { opacity: 0; translate: 120% 0; }
-          to { opacity: 1; translate: 0 0; }
-        }
         @keyframes mobile-book-glow-pulse {
           0%, 100% { box-shadow: 0 0 12px rgba(56,182,255,.55), 0 0 24px rgba(163,74,240,.35); }
           50% { box-shadow: 0 0 22px rgba(56,182,255,.9), 0 0 42px rgba(163,74,240,.7); }
         }
-        .mobile-book-entry {
-          opacity: 0;
-          animation:
-            mobile-float-in-right .55s cubic-bezier(.22,1,.36,1) 1.4s both,
-            mobile-book-glow-pulse 1.7s ease-in-out 1.95s infinite;
-        }
-        .mobile-tours-entry {
-          opacity: 0;
-          animation: mobile-float-in-right .55s cubic-bezier(.22,1,.36,1) 1.6s both;
-        }
-        @media (prefers-reduced-motion: reduce) {
+        @media (max-width: 1279px) {
           .mobile-book-entry, .mobile-tours-entry {
+            opacity: 0;
+            translate: 120% 0;
+            animation: none;
+            transition: opacity .35s ease, translate .5s cubic-bezier(.22,1,.36,1);
+          }
+          body.has-scrolled .mobile-book-entry,
+          body.has-scrolled .mobile-tours-entry {
             opacity: 1;
             translate: 0 0;
-            animation: none;
           }
+          body.has-scrolled .mobile-book-entry {
+            animation: mobile-book-glow-pulse 1.7s ease-in-out .6s infinite;
+          }
+          body.has-scrolled .mobile-tours-entry {
+            transition-delay: .2s;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .mobile-book-entry, .mobile-tours-entry { transition: none; }
+          .mobile-book-entry, body.has-scrolled .mobile-book-entry { animation: none; }
         }
       `}</style>
     </>

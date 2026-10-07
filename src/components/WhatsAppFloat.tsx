@@ -30,10 +30,6 @@ export default function WhatsAppFloat() {
         <span className="font-semibold text-sm hidden sm:inline">{t('whatsapp_float')}</span>
       </a>
       <style>{`
-        @keyframes floating-slide-in-right {
-          from { opacity: 0; translate: 120% 0; }
-          to { opacity: 1; translate: 0 0; }
-        }
         @keyframes pulse-green {
           0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
           50% { box-shadow: 0 4px 35px rgba(37,211,102,0.7); }
@@ -42,23 +38,25 @@ export default function WhatsAppFloat() {
           animation: pulse-green 2s infinite;
         }
         @media (max-width: 1279px) {
-          .floating-telegram-entry {
+          .floating-telegram-entry, .floating-whatsapp-entry {
             opacity: 0;
-            animation: floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1s both;
+            translate: 120% 0;
+            animation: none;
+            transition: opacity .35s ease, translate .5s cubic-bezier(.22,1,.36,1);
           }
-          .floating-whatsapp-entry {
-            opacity: 0;
-            animation:
-              floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1.2s both,
-              pulse-green 2s ease-in-out 1.75s infinite;
+          body.has-scrolled .floating-telegram-entry,
+          body.has-scrolled .floating-whatsapp-entry {
+            opacity: 1;
+            translate: 0 0;
+          }
+          body.has-scrolled .floating-whatsapp-entry {
+            transition-delay: .2s;
+            animation: pulse-green 2s ease-in-out .8s infinite;
           }
         }
         @media (prefers-reduced-motion: reduce) {
-          .floating-telegram-entry, .floating-whatsapp-entry {
-            opacity: 1;
-            translate: 0 0;
-            animation: none;
-          }
+          .floating-telegram-entry, .floating-whatsapp-entry { transition: none; }
+          .floating-whatsapp-entry, body.has-scrolled .floating-whatsapp-entry { animation: none; }
         }
         [dir="rtl"] .floating-booking-widgets { right: auto; left: 1.5rem; align-items: flex-start; }
         @media (max-width: 1279px) {

@@ -19,6 +19,19 @@ export default function Layout() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const updateFloatingActionVisibility = () => {
+      document.body.classList.toggle('has-scrolled', window.scrollY >= 72);
+    };
+
+    updateFloatingActionVisibility();
+    window.addEventListener('scroll', updateFloatingActionVisibility, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateFloatingActionVisibility);
+      document.body.classList.remove('has-scrolled');
+    };
+  }, []);
+
   return (
     <div className="min-h-[100dvh] flex flex-col">
       <Header />

@@ -20,11 +20,21 @@ import {
 } from 'lucide-react';
 
 /* ─── HERO SLIDESHOW ─── */
-const heroSlides = [
+type HeroSlide = {
+  image: string;
+  webp: string;
+  mobileWebp?: string;
+  mobileObjectPosition: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
+
+const desktopHeroSlides: HeroSlide[] = [
   {
     image: '/images/hero/petra-hero.jpg',
     webp: '/images/home/hero/petra-hero.webp',
-    mobileWebp: '/images/home/hero/petra-hero-mobile.webp',
+    mobileWebp: '/images/home/hero/petra-treasury-mobile.webp',
     mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Petra',
   },
@@ -45,45 +55,95 @@ const heroSlides = [
   {
     image: '/images/jerash-branded/jerash-colonnaded-street.jpg',
     webp: '/images/home/hero/jerash-hero.webp',
-    mobileWebp: '/images/home/hero/jerash-hero-mobile.webp',
+    mobileWebp: '/images/home/hero/jerash-amphitheatre-mobile.webp',
     mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Jerash',
   },
 ];
 
+const mobileHeroSlides: HeroSlide[] = [
+  {
+    image: '/images/home/hero/petra-treasury-mobile.webp',
+    webp: '/images/home/hero/petra-treasury-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
+    alt: 'The Treasury at Petra',
+    width: 720,
+    height: 1280,
+  },
+  {
+    image: '/images/home/hero/jerash-amphitheatre-mobile.webp',
+    webp: '/images/home/hero/jerash-amphitheatre-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
+    alt: 'The Roman theatre at Jerash',
+    width: 784,
+    height: 1168,
+  },
+  {
+    image: '/images/home/hero/ajloun-castle-mobile.webp',
+    webp: '/images/home/hero/ajloun-castle-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
+    alt: 'Ajloun Castle and the surrounding hills',
+    width: 768,
+    height: 1376,
+  },
+];
+
 function HeroSection() {
   const { t } = useTranslation();
-  const [current, setCurrent] = useState(0);
-  const [loadedSlides, setLoadedSlides] = useState<Set<number>>(() => new Set([0]));
+  const [isMobile, setIsMobile] = useState(false);
+  const [slideState, setSlideState] = useState(() => ({
+    desktop: { current: 0, loaded: new Set([0]) },
+    mobile: { current: 0, loaded: new Set([0]) },
+  }));
+  const slides = isMobile ? mobileHeroSlides : desktopHeroSlides;
+  const activeSlideState = isMobile ? slideState.mobile : slideState.desktop;
+  const { current, loaded: loadedSlides } = activeSlideState;
+
+  useEffect(() => {
+    const breakpoint = window.matchMedia('(max-width: 767px)');
+    const updateMobileState = () => setIsMobile(breakpoint.matches);
+    updateMobileState();
+    breakpoint.addEventListener('change', updateMobileState);
+    return () => breakpoint.removeEventListener('change', updateMobileState);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrent((prev) => {
-        const next = (prev + 1) % heroSlides.length;
-        setLoadedSlides((loaded) => loaded.has(next) ? loaded : new Set([...loaded, next]));
-        return next;
+      setSlideState((previous) => {
+        const active = isMobile ? previous.mobile : previous.desktop;
+        const slideCount = isMobile ? mobileHeroSlides.length : desktopHeroSlides.length;
+        const next = (active.current + 1) % slideCount;
+        const nextState = {
+          current: next,
+          loaded: active.loaded.has(next) ? active.loaded : new Set([...active.loaded, next]),
+        };
+        return isMobile
+          ? { ...previous, mobile: nextState }
+          : { ...previous, desktop: nextState };
       });
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isMobile]);
 
   return (
     <section className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#1a1a0f] pt-16 max-[767px]:h-[100dvh] lg:pt-20">
       {/* Slides */}
-      {heroSlides.map((slide, i) => loadedSlides.has(i) && (
+      {slides.map((slide, i) => loadedSlides.has(i) && (
         <div
           key={i}
           className="absolute inset-0 transition-opacity duration-1000 max-[767px]:bottom-auto max-[767px]:h-[100dvh]"
           style={{ opacity: i === current ? 1 : 0 }}
         >
           <picture className="block w-full h-full">
-            <source media="(max-width: 767px)" srcSet={slide.mobileWebp} type="image/webp" />
+            {slide.mobileWebp && (
+              <source media="(max-width: 767px)" srcSet={slide.mobileWebp} type="image/webp" />
+            )}
             <source srcSet={slide.webp} type="image/webp" />
             <img
               src={slide.image}
               alt={slide.alt}
-              width={1344}
-              height={768}
+              width={slide.width ?? 1344}
+              height={slide.height ?? 768}
               fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding={i === 0 ? 'sync' : 'async'}
@@ -162,7 +222,7 @@ function HeroSection() {
 
       {/* Slide indicators */}
       <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 max-[767px]:top-[50dvh] sm:right-8">
-        {heroSlides.map((_, i) => (
+        {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}

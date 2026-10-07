@@ -121,8 +121,16 @@
   --tw-space-x-reverse: 1;
 }
 
-body.hero-inquiry-visible .floating-booking-widgets,
-body.hero-inquiry-visible .mobile-book-actions {
-  visibility: hidden;
-  pointer-events: none;
+@media (max-width: 1279px) {
+  .floating-booking-widgets,
+  .mobile-book-actions {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  body.has-scrolled .floating-booking-widgets,
+  body.has-scrolled .mobile-book-actions {
+    visibility: visible;
+    pointer-events: auto;
+  }
 }
