@@ -23,7 +23,7 @@ const emptyForm: InquiryForm = {
 };
 
 const inputClass =
-  'w-full min-h-12 rounded-full border border-white/70 bg-white/95 px-5 py-3 text-sm text-[#24251c] shadow-sm outline-none transition placeholder:text-[#827b6e] focus:border-[#e8d5a3] focus:ring-2 focus:ring-[#e8d5a3]/70';
+  'w-full min-h-12 rounded-full border border-[#e8d5a3] bg-[#f5edd8] px-5 py-3 text-sm text-[#24251c] shadow-sm outline-none transition placeholder:text-[#827b6e] focus:border-[#2d5016] focus:ring-2 focus:ring-[#2d5016]/25';
 
 const labelClass = 'mb-1.5 block text-xs font-semibold text-white drop-shadow-sm';
 
@@ -149,6 +149,7 @@ export default function HeroInquiryBar() {
                   autoComplete="name"
                   required
                   maxLength={255}
+                  placeholder="Popeye McSpinach"
                   value={form.fullName}
                   onChange={updateField('fullName')}
                   className={inputClass}
@@ -165,6 +166,7 @@ export default function HeroInquiryBar() {
                   autoComplete="email"
                   required
                   maxLength={320}
+                  placeholder="tom_jarry@hollywood.com"
                   value={form.email}
                   onChange={updateField('email')}
                   className={inputClass}
@@ -181,6 +183,7 @@ export default function HeroInquiryBar() {
                   autoComplete="tel"
                   required
                   maxLength={64}
+                  placeholder="+1 (202) 555-0107"
                   value={form.phone}
                   onChange={updateField('phone')}
                   className={inputClass}
@@ -190,7 +193,7 @@ export default function HeroInquiryBar() {
               <div className="sm:col-span-2 lg:col-span-2 lg:mt-[1.375rem]">
                 <div
                   className={`border border-[#e8d5a3] bg-[#f5edd8] shadow-sm transition-all duration-200 focus-within:border-[#2d5016] focus-within:ring-2 focus-within:ring-[#2d5016]/25 ${
-                    placesExpanded ? 'rounded-3xl px-5 py-3' : 'rounded-full px-5 py-0'
+                    placesExpanded ? 'rounded-3xl px-5 py-3' : 'h-12 rounded-full px-5 py-0'
                   }`}
                 >
                   {placesExpanded && (
@@ -219,10 +222,10 @@ export default function HeroInquiryBar() {
                     onChange={updateField('places')}
                     onFocus={() => setPlacesFocused(true)}
                     onBlur={() => setPlacesFocused(false)}
-                    className={`w-full bg-transparent text-sm leading-relaxed text-[#24251c] outline-none placeholder:text-[#827b6e] focus-visible:ring-0 ${
+                    className={`w-full bg-transparent text-sm text-[#24251c] outline-none placeholder:text-[#827b6e] focus-visible:ring-0 ${
                       placesExpanded
-                        ? 'h-24 min-h-24 resize-y py-2 transition-[height] duration-200'
-                        : 'h-12 resize-none py-3'
+                        ? 'h-24 min-h-24 resize-y py-2 leading-relaxed transition-[height] duration-200'
+                        : 'h-[46px] min-h-0 resize-none py-3 leading-5'
                     }`}
                   />
                 </div>
