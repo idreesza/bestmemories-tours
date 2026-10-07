@@ -244,7 +244,7 @@ export default function HeroInquiryBar() {
               <button
                 type="submit"
                 disabled={createInquiry.isPending}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2d5016] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3d6b1f] focus:outline-none focus:ring-2 focus:ring-[#2d5016] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:col-start-2 lg:col-start-3"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38b6ff] to-[#a34af0] px-7 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:col-start-2 lg:col-start-3"
               >
                 {createInquiry.isPending ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
                 <ArrowRight size={17} aria-hidden="true" />
