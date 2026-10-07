@@ -120,3 +120,9 @@
 [dir="rtl"] .space-x-2 > * + * {
   --tw-space-x-reverse: 1;
 }
+
+body.hero-inquiry-visible .floating-booking-widgets,
+body.hero-inquiry-visible .mobile-book-glow {
+  visibility: hidden;
+  pointer-events: none;
+}
