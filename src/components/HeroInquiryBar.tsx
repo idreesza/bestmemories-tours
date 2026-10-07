@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
+import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
 import { trpc } from '@/providers/trpc';
 
@@ -22,7 +23,9 @@ const emptyForm: InquiryForm = {
 };
 
 const inputClass =
-  'w-full rounded-lg border border-[#e0d5c5] bg-white px-3 py-2.5 text-sm text-[#24251c] outline-none transition focus:border-[#2d5016] focus:ring-2 focus:ring-[#2d5016]/15';
+  'w-full min-h-12 rounded-full border border-white/70 bg-white/95 px-5 py-3 text-sm text-[#24251c] shadow-sm outline-none transition placeholder:text-[#827b6e] focus:border-[#e8d5a3] focus:ring-2 focus:ring-[#e8d5a3]/70';
+
+const labelClass = 'mb-1.5 block text-xs font-semibold text-white drop-shadow-sm';
 
 export default function HeroInquiryBar() {
   const { t } = useTranslation();
@@ -45,6 +48,10 @@ export default function HeroInquiryBar() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
+    if (!form.arrivalDate || !form.departureDate) {
+      setError(t('hero_inquiry_dates_required'));
+      return;
+    }
     if (form.departureDate <= form.arrivalDate) {
       setError(t('hero_inquiry_dates_error'));
       return;
@@ -67,10 +74,10 @@ export default function HeroInquiryBar() {
 
   return (
     <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 lg:pb-8">
-      <div className="rounded-2xl border border-[#e8d5a3] bg-[#faf7f0]/[0.97] p-5 shadow-2xl shadow-black/25 sm:p-6 lg:p-7">
+      <div className="rounded-2xl border border-transparent bg-transparent p-0">
         {submitted ? (
           <div
-            className="rounded-xl border border-[#2d5016]/20 bg-white/70 px-5 py-6 text-[#24251c]"
+            className="rounded-2xl border border-white/50 bg-white/95 px-5 py-6 text-[#24251c] shadow-xl"
             role="status"
             aria-live="polite"
           >
@@ -85,17 +92,14 @@ export default function HeroInquiryBar() {
           <>
             <div className="mb-5 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a04d1c]">
-                  {t('hero_inquiry_eyebrow')}
-                </p>
                 <h2
-                  className="mt-1 text-2xl font-semibold leading-tight text-[#24251c] sm:text-3xl"
+                  className="text-2xl font-semibold leading-tight text-white drop-shadow sm:text-3xl"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
                   {t('hero_inquiry_title')}
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[#625d50] sm:text-right">
+              <p className="max-w-md text-sm leading-relaxed text-white/90 drop-shadow-sm sm:text-right">
                 {t('hero_inquiry_subtitle')}
               </p>
             </div>
@@ -110,9 +114,9 @@ export default function HeroInquiryBar() {
                 </p>
               )}
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <div>
-                  <label htmlFor="hero-inquiry-name" className="mb-1.5 block text-xs font-semibold text-[#4a4535]">
+                  <label htmlFor="hero-inquiry-name" className={labelClass}>
                     {t('hero_inquiry_name')}
                   </label>
                   <input
@@ -127,7 +131,7 @@ export default function HeroInquiryBar() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="hero-inquiry-email" className="mb-1.5 block text-xs font-semibold text-[#4a4535]">
+                  <label htmlFor="hero-inquiry-email" className={labelClass}>
                     {t('hero_inquiry_email')}
                   </label>
                   <input
@@ -143,7 +147,7 @@ export default function HeroInquiryBar() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="hero-inquiry-phone" className="mb-1.5 block text-xs font-semibold text-[#4a4535]">
+                  <label htmlFor="hero-inquiry-phone" className={labelClass}>
                     {t('hero_inquiry_phone')}
                   </label>
                   <input
@@ -158,42 +162,25 @@ export default function HeroInquiryBar() {
                     className={inputClass}
                   />
                 </div>
-                <div>
-                  <label htmlFor="hero-inquiry-arrival" className="mb-1.5 block text-xs font-semibold text-[#4a4535]">
-                    {t('hero_inquiry_arrival')}
-                  </label>
-                  <input
-                    id="hero-inquiry-arrival"
-                    name="arrivalDate"
-                    type="date"
-                    required
-                    value={form.arrivalDate}
-                    onChange={updateField('arrivalDate')}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="hero-inquiry-departure" className="mb-1.5 block text-xs font-semibold text-[#4a4535]">
-                    {t('hero_inquiry_departure')}
-                  </label>
-                  <input
-                    id="hero-inquiry-departure"
-                    name="departureDate"
-                    type="date"
-                    min={form.arrivalDate || undefined}
-                    required
-                    value={form.departureDate}
-                    onChange={updateField('departureDate')}
-                    className={inputClass}
-                  />
-                </div>
+                <DateRangePicker
+                  variant="hero"
+                  label={t('hero_inquiry_date_range')}
+                  placeholder={t('hero_inquiry_date_placeholder')}
+                  dateRange={{ arrivalDate: form.arrivalDate, departureDate: form.departureDate }}
+                  onDateRangeChange={({ arrivalDate, departureDate }) => {
+                    setForm((current) => ({ ...current, arrivalDate, departureDate }));
+                  }}
+                />
               </div>
 
               <div className="grid grid-cols-1 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
-                <div>
-                  <label htmlFor="hero-inquiry-places" className="mb-1.5 block text-xs font-semibold text-[#4a4535]">
+                <div className="rounded-3xl border border-white/75 bg-white/95 px-5 py-4 shadow-sm">
+                  <label htmlFor="hero-inquiry-places" className="block text-sm font-semibold text-[#24251c]">
                     {t('hero_inquiry_places')}
                   </label>
+                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-[#a04d1c]">
+                    {t('hero_inquiry_eyebrow')}
+                  </p>
                   <textarea
                     id="hero-inquiry-places"
                     name="destinations"
@@ -203,7 +190,7 @@ export default function HeroInquiryBar() {
                     placeholder={t('hero_inquiry_places_placeholder')}
                     value={form.places}
                     onChange={updateField('places')}
-                    className={`${inputClass} min-h-11 resize-y`}
+                    className="mt-1 min-h-[3.5rem] w-full resize-y bg-transparent py-1 text-sm leading-relaxed text-[#24251c] outline-none placeholder:text-[#827b6e] focus-visible:ring-2 focus-visible:ring-[#2d5016]/30"
                   />
                 </div>
                 <button

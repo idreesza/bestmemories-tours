@@ -101,12 +101,6 @@ export default function DateRangePicker({
     };
   }, [open]);
 
-  useEffect(() => {
-    if (!dateRange) return;
-    setStart(fromDateKey(dateRange.arrivalDate));
-    setEnd(fromDateKey(dateRange.departureDate));
-  }, [dateRange?.arrivalDate, dateRange?.departureDate]);
-
   const fmt = useMemo(
     () => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }),
     [locale]
@@ -203,7 +197,9 @@ export default function DateRangePicker({
               onClick={() => pick(day)}
               onMouseEnter={() => setHovered(day)}
               aria-label={fmt.format(day)}
-              aria-pressed={Boolean(sameDay(day, start ?? new Date(0)) || sameDay(day, end ?? new Date(0)))}
+              aria-pressed={Boolean(
+                (start && sameDay(day, start)) || (end && sameDay(day, end)),
+              )}
               className={`h-9 w-9 mx-auto rounded-full text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#2d5016] ${dayClass(day)}`}
             >
               {day.getDate()}
@@ -223,9 +219,9 @@ export default function DateRangePicker({
     <div ref={rootRef} className="relative">
       {name && <input type="hidden" name={name} value={value} />}
       {label && (
-        <label className={`mb-1.5 block text-xs font-semibold ${isHeroVariant ? 'text-white' : 'text-[#4a4535]'}`}>
+        <span className={`mb-1.5 block text-xs font-semibold ${isHeroVariant ? 'text-white' : 'text-[#4a4535]'}`}>
           {label}
-        </label>
+        </span>
       )}
       <div
         className={`w-full flex items-center transition focus-within:ring-2 ${
@@ -247,7 +243,6 @@ export default function DateRangePicker({
             }
             setOpen(!open);
           }}
-          aria-expanded={open}
           className={`min-w-0 flex-1 flex items-center gap-2 px-4 py-3 focus:outline-none text-left ${
             isHeroVariant ? 'rounded-full px-5' : ''
           }`}
