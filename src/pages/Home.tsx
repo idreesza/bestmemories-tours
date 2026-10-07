@@ -225,7 +225,18 @@ function HeroSection() {
         {slides.map((_, i) => (
           <button
             key={i}
-            onClick={() => setCurrent(i)}
+            onClick={() => {
+              setSlideState((previous) => {
+                const active = isMobile ? previous.mobile : previous.desktop;
+                const selected = {
+                  current: i,
+                  loaded: active.loaded.has(i) ? active.loaded : new Set([...active.loaded, i]),
+                };
+                return isMobile
+                  ? { ...previous, mobile: selected }
+                  : { ...previous, desktop: selected };
+              });
+            }}
             aria-label={`Go to slide ${i + 1}`}
             className="p-2 flex items-center justify-center"
           >
