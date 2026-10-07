@@ -33,6 +33,8 @@ export default function HeroInquiryBar() {
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [emailFailed, setEmailFailed] = useState(false);
+  const [placesFocused, setPlacesFocused] = useState(false);
+  const placesExpanded = placesFocused || Boolean(form.places.trim());
 
   const createInquiry = trpc.inquiry.createHero.useMutation({
     onSuccess: (result) => {
@@ -104,104 +106,126 @@ export default function HeroInquiryBar() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            >
               {error && (
                 <p
-                  className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+                  className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2 lg:col-span-3"
                   role="alert"
                 >
                   {error}
                 </p>
               )}
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <div>
-                  <label htmlFor="hero-inquiry-name" className={labelClass}>
-                    {t('hero_inquiry_name')}
-                  </label>
-                  <input
-                    id="hero-inquiry-name"
-                    name="fullName"
-                    autoComplete="name"
-                    required
-                    maxLength={255}
-                    value={form.fullName}
-                    onChange={updateField('fullName')}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="hero-inquiry-email" className={labelClass}>
-                    {t('hero_inquiry_email')}
-                  </label>
-                  <input
-                    id="hero-inquiry-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    maxLength={320}
-                    value={form.email}
-                    onChange={updateField('email')}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="hero-inquiry-phone" className={labelClass}>
-                    {t('hero_inquiry_phone')}
-                  </label>
-                  <input
-                    id="hero-inquiry-phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    required
-                    maxLength={64}
-                    value={form.phone}
-                    onChange={updateField('phone')}
-                    className={inputClass}
-                  />
-                </div>
-                <DateRangePicker
-                  variant="hero"
-                  label={t('hero_inquiry_date_range')}
-                  placeholder={t('hero_inquiry_date_placeholder')}
-                  dateRange={{ arrivalDate: form.arrivalDate, departureDate: form.departureDate }}
-                  onDateRangeChange={({ arrivalDate, departureDate }) => {
-                    setForm((current) => ({ ...current, arrivalDate, departureDate }));
-                  }}
+              <div>
+                <label htmlFor="hero-inquiry-name" className={labelClass}>
+                  {t('hero_inquiry_name')}
+                </label>
+                <input
+                  id="hero-inquiry-name"
+                  name="fullName"
+                  autoComplete="name"
+                  required
+                  maxLength={255}
+                  value={form.fullName}
+                  onChange={updateField('fullName')}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-inquiry-email" className={labelClass}>
+                  {t('hero_inquiry_email')}
+                </label>
+                <input
+                  id="hero-inquiry-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={320}
+                  value={form.email}
+                  onChange={updateField('email')}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-inquiry-phone" className={labelClass}>
+                  {t('hero_inquiry_phone')}
+                </label>
+                <input
+                  id="hero-inquiry-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  required
+                  maxLength={64}
+                  value={form.phone}
+                  onChange={updateField('phone')}
+                  className={inputClass}
                 />
               </div>
 
-              <div className="grid grid-cols-1 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
-                <div className="rounded-3xl border border-white/75 bg-white/95 px-5 py-4 shadow-sm">
-                  <label htmlFor="hero-inquiry-places" className="block text-sm font-semibold text-[#24251c]">
-                    {t('hero_inquiry_places')}
-                  </label>
-                  <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-[#a04d1c]">
-                    {t('hero_inquiry_eyebrow')}
-                  </p>
+              <div className="sm:col-span-2 lg:col-span-2 lg:mt-[1.375rem]">
+                <div
+                  className={`border border-[#e8d5a3] bg-[#f5edd8] shadow-sm transition-all duration-200 focus-within:border-[#2d5016] focus-within:ring-2 focus-within:ring-[#2d5016]/25 ${
+                    placesExpanded ? 'rounded-3xl px-5 py-3' : 'rounded-full px-5 py-0'
+                  }`}
+                >
+                  {placesExpanded && (
+                    <>
+                      <label htmlFor="hero-inquiry-places" className="block text-sm font-semibold text-[#24251c]">
+                        {t('hero_inquiry_places')}
+                      </label>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#a04d1c]">
+                        {t('hero_inquiry_eyebrow')}
+                      </p>
+                    </>
+                  )}
                   <textarea
                     id="hero-inquiry-places"
                     name="destinations"
+                    aria-label={t('hero_inquiry_places')}
                     required
-                    rows={2}
+                    rows={placesExpanded ? 3 : 1}
                     maxLength={3000}
-                    placeholder={t('hero_inquiry_places_placeholder')}
+                    placeholder={
+                      placesExpanded
+                        ? t('hero_inquiry_places_placeholder')
+                        : t('hero_inquiry_places')
+                    }
                     value={form.places}
                     onChange={updateField('places')}
-                    className="mt-1 min-h-[3.5rem] w-full resize-y bg-transparent py-1 text-sm leading-relaxed text-[#24251c] outline-none placeholder:text-[#827b6e] focus-visible:ring-2 focus-visible:ring-[#2d5016]/30"
+                    onFocus={() => setPlacesFocused(true)}
+                    onBlur={() => setPlacesFocused(false)}
+                    className={`w-full bg-transparent text-sm leading-relaxed text-[#24251c] outline-none placeholder:text-[#827b6e] focus-visible:ring-0 ${
+                      placesExpanded
+                        ? 'h-24 min-h-24 resize-y py-2 transition-[height] duration-200'
+                        : 'h-12 resize-none py-3'
+                    }`}
                   />
                 </div>
-                <button
-                  type="submit"
-                  disabled={createInquiry.isPending}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#2d5016] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3d6b1f] focus:outline-none focus:ring-2 focus:ring-[#2d5016] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 lg:mr-32"
-                >
-                  {createInquiry.isPending ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
-                  <ArrowRight size={17} aria-hidden="true" />
-                </button>
               </div>
+
+              <DateRangePicker
+                variant="hero"
+                label={t('hero_inquiry_date_range')}
+                placeholder={t('hero_inquiry_date_placeholder')}
+                dateRange={{ arrivalDate: form.arrivalDate, departureDate: form.departureDate }}
+                onDateRangeChange={({ arrivalDate, departureDate }) => {
+                  setForm((current) => ({ ...current, arrivalDate, departureDate }));
+                }}
+              />
+
+              <button
+                type="submit"
+                disabled={createInquiry.isPending}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2d5016] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3d6b1f] focus:outline-none focus:ring-2 focus:ring-[#2d5016] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:col-start-2 lg:col-start-3"
+              >
+                {createInquiry.isPending ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
+                <ArrowRight size={17} aria-hidden="true" />
+              </button>
             </form>
           </>
         )}

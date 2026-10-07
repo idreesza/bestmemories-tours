@@ -226,7 +226,7 @@ export default function DateRangePicker({
       <div
         className={`w-full flex items-center transition focus-within:ring-2 ${
           isHeroVariant
-            ? 'min-h-12 rounded-full border border-white/70 bg-white/95 shadow-sm focus-within:border-[#e8d5a3] focus-within:ring-[#e8d5a3]/70'
+            ? 'min-h-12 rounded-full border border-[#e8d5a3] bg-[#f5edd8] shadow-sm focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/25'
             : 'rounded-lg border border-[#e0d5c5] bg-[#faf7f0] focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/20'
         }`}
       >
