@@ -38,15 +38,20 @@ export default function WhatsAppFloat() {
           0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
           50% { box-shadow: 0 4px 35px rgba(37,211,102,0.7); }
         }
-        .floating-telegram-entry {
-          opacity: 0;
-          animation: floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1s both;
-        }
         .floating-whatsapp-entry {
-          opacity: 0;
-          animation:
-            floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1.2s both,
-            pulse-green 2s ease-in-out 1.75s infinite;
+          animation: pulse-green 2s infinite;
+        }
+        @media (max-width: 1279px) {
+          .floating-telegram-entry {
+            opacity: 0;
+            animation: floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1s both;
+          }
+          .floating-whatsapp-entry {
+            opacity: 0;
+            animation:
+              floating-slide-in-right .55s cubic-bezier(.22,1,.36,1) 1.2s both,
+              pulse-green 2s ease-in-out 1.75s infinite;
+          }
         }
         @media (prefers-reduced-motion: reduce) {
           .floating-telegram-entry, .floating-whatsapp-entry {

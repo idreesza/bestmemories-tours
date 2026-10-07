@@ -64,7 +64,7 @@ function HeroSection() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden pt-16 lg:pt-20">
+    <section className="relative flex min-h-[calc(100dvh+42rem)] flex-col overflow-hidden pt-16 sm:min-h-[100dvh] lg:pt-20">
       {/* Slides */}
       {heroSlides.map((slide, i) => loadedSlides.has(i) && (
         <div
@@ -94,7 +94,7 @@ function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="w-full max-w-2xl">
           <span className="hidden px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6 sm:inline-block">
             {t('hero_eyebrow')}
           </span>

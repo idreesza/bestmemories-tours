@@ -128,11 +128,11 @@ export default function HeroInquiryBar() {
 
             <form
               onSubmit={handleSubmit}
-              className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-2 items-start gap-3 lg:grid-cols-3"
             >
               {error && (
                 <p
-                  className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2 lg:col-span-3"
+                  className="col-span-2 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2 lg:col-span-3"
                   role="alert"
                 >
                   {error}
@@ -190,7 +190,19 @@ export default function HeroInquiryBar() {
                 />
               </div>
 
-              <div className="sm:col-span-2 lg:col-span-2 lg:mt-[1.375rem]">
+              <div className="lg:order-2">
+                <DateRangePicker
+                  variant="hero"
+                  label={t('hero_inquiry_date_range')}
+                  placeholder={t('hero_inquiry_date_placeholder')}
+                  dateRange={{ arrivalDate: form.arrivalDate, departureDate: form.departureDate }}
+                  onDateRangeChange={({ arrivalDate, departureDate }) => {
+                    setForm((current) => ({ ...current, arrivalDate, departureDate }));
+                  }}
+                />
+              </div>
+
+              <div className="col-span-2 sm:col-span-2 lg:order-1 lg:col-span-2 lg:mt-[1.375rem]">
                 <div
                   className={`border border-[#e8d5a3] bg-[#f5edd8] shadow-sm transition-all duration-200 focus-within:border-[#2d5016] focus-within:ring-2 focus-within:ring-[#2d5016]/25 ${
                     placesExpanded ? 'rounded-3xl px-5 py-3' : 'h-12 rounded-full px-5 py-0'
@@ -231,20 +243,10 @@ export default function HeroInquiryBar() {
                 </div>
               </div>
 
-              <DateRangePicker
-                variant="hero"
-                label={t('hero_inquiry_date_range')}
-                placeholder={t('hero_inquiry_date_placeholder')}
-                dateRange={{ arrivalDate: form.arrivalDate, departureDate: form.departureDate }}
-                onDateRangeChange={({ arrivalDate, departureDate }) => {
-                  setForm((current) => ({ ...current, arrivalDate, departureDate }));
-                }}
-              />
-
               <button
                 type="submit"
                 disabled={createInquiry.isPending}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38b6ff] to-[#a34af0] px-7 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:col-start-2 lg:col-start-3"
+                className="order-6 col-span-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38b6ff] to-[#a34af0] px-7 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:order-none sm:col-span-1 sm:col-start-2 lg:order-3 lg:col-start-3"
               >
                 {createInquiry.isPending ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
                 <ArrowRight size={17} aria-hidden="true" />
