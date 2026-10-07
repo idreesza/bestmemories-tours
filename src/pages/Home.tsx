@@ -68,12 +68,12 @@ function HeroSection() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[calc(100dvh+42rem)] flex-col overflow-hidden pt-16 sm:min-h-[100dvh] lg:pt-20">
+    <section className="relative flex min-h-[calc(100dvh+42rem)] flex-col overflow-hidden bg-[#1a1a0f] pt-16 sm:min-h-[100dvh] lg:pt-20">
       {/* Slides */}
       {heroSlides.map((slide, i) => loadedSlides.has(i) && (
         <div
           key={i}
-          className="absolute inset-0 transition-opacity duration-1000"
+          className="absolute inset-0 transition-opacity duration-1000 max-[767px]:bottom-auto max-[767px]:h-[100dvh]"
           style={{ opacity: i === current ? 1 : 0 }}
         >
           <picture className="block w-full h-full">
@@ -95,6 +95,7 @@ function HeroSection() {
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/80 via-[#1a1a0f]/50 to-[#1a1a0f]/30" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[100dvh] bg-gradient-to-b from-transparent via-transparent to-[#1a1a0f] max-[767px]:block" />
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-4 pb-8 pt-4 sm:items-center sm:px-6 sm:py-10 lg:px-8">
@@ -160,7 +161,7 @@ function HeroSection() {
       <HeroInquiryBar />
 
       {/* Slide indicators */}
-      <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 sm:right-8">
+      <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 max-[767px]:top-[50dvh] sm:right-8">
         {heroSlides.map((_, i) => (
           <button
             key={i}
