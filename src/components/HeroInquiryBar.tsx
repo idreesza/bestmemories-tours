@@ -94,7 +94,7 @@ export default function HeroInquiryBar() {
   return (
     <div
       data-hero-inquiry-bar="true"
-      className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 lg:pb-8"
+      className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2 sm:pb-6 lg:pb-8"
     >
       <div className="rounded-2xl border border-transparent bg-transparent p-0">
         {submitted ? (
@@ -112,23 +112,23 @@ export default function HeroInquiryBar() {
           </div>
         ) : (
           <>
-            <div className="mb-5 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-2 flex flex-col gap-0.5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2
-                  className="text-2xl font-semibold leading-tight text-white drop-shadow sm:text-3xl"
+                  className="text-lg font-semibold leading-tight text-white drop-shadow sm:text-3xl"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
                   {t('hero_inquiry_title')}
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-white/90 drop-shadow-sm sm:text-right">
+              <p className="max-w-md text-xs leading-snug text-white/90 drop-shadow-sm sm:text-sm sm:leading-relaxed sm:text-right">
                 {t('hero_inquiry_subtitle')}
               </p>
             </div>
 
             <form
               onSubmit={handleSubmit}
-              className="grid grid-cols-2 items-start gap-3 lg:grid-cols-3"
+              className="grid grid-cols-2 items-start gap-2 sm:gap-3 lg:grid-cols-3"
             >
               {error && (
                 <p

@@ -270,7 +270,7 @@ export default function DateRangePicker({
           aria-label={t('hero_inquiry_date_range')}
           className={`absolute mt-3 bg-white border border-[#e0d5a3] rounded-2xl shadow-2xl p-4 sm:p-5 ${
             isHeroVariant
-              ? 'z-[60] left-0 right-0 sm:left-auto sm:right-0 sm:w-[620px]'
+              ? 'z-[60] left-0 right-0 max-[767px]:bottom-full max-[767px]:mb-3 max-[767px]:mt-0 min-[768px]:bottom-auto min-[768px]:mb-0 min-[768px]:mt-3 sm:left-auto sm:right-0 sm:w-[620px]'
               : 'z-30 left-0 right-0 sm:right-auto sm:w-[620px]'
           }`}
         >

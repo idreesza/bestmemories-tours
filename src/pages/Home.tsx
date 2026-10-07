@@ -68,7 +68,7 @@ function HeroSection() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[calc(100dvh+42rem)] flex-col overflow-hidden bg-[#1a1a0f] pt-16 sm:min-h-[100dvh] lg:pt-20">
+    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#1a1a0f] pt-16 max-[767px]:h-[100dvh] lg:pt-20">
       {/* Slides */}
       {heroSlides.map((slide, i) => loadedSlides.has(i) && (
         <div
@@ -98,13 +98,13 @@ function HeroSection() {
       <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[100dvh] bg-gradient-to-b from-transparent via-transparent to-[#1a1a0f] max-[767px]:block" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-4 pb-8 pt-4 sm:items-center sm:px-6 sm:py-10 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-4 pb-8 pt-4 max-[767px]:pb-3 max-[767px]:pt-2 sm:items-center sm:px-6 sm:py-10 lg:px-8">
         <div className="w-full max-w-2xl">
           <span className="hidden px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6 sm:inline-block">
             {t('hero_eyebrow')}
           </span>
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4"
+            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4 max-[767px]:mb-2"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             <span className="sm:hidden">{t('hero_mobile_title')}</span>
@@ -114,7 +114,7 @@ function HeroSection() {
               {t('hero_title_2')}
             </span>
           </h1>
-          <p className="text-lg sm:text-xl text-white/85 mb-8 max-w-lg leading-relaxed">
+          <p className="text-lg sm:text-xl text-white/85 mb-8 max-w-lg leading-relaxed max-[767px]:mb-3">
             <span className="sm:hidden">{t('hero_mobile_sub')}</span>
             <span className="hidden sm:inline">{t('hero_sub')}</span>
           </p>
