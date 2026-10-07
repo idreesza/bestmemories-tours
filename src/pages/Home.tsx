@@ -25,24 +25,28 @@ const heroSlides = [
     image: '/images/hero/petra-hero.jpg',
     webp: '/images/home/hero/petra-hero.webp',
     mobileWebp: '/images/home/hero/petra-hero-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Petra',
   },
   {
     image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     webp: '/images/home/hero/wadi-rum-hero.webp',
     mobileWebp: '/images/home/hero/wadi-rum-hero-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[42%_50%]',
     alt: 'Wadi Rum',
   },
   {
     image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg',
     webp: '/images/home/hero/dead-sea-hero.webp',
     mobileWebp: '/images/home/hero/dead-sea-hero-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[56%_50%]',
     alt: 'Dead Sea, Jordan',
   },
   {
     image: '/images/jerash-branded/jerash-colonnaded-street.jpg',
     webp: '/images/home/hero/jerash-hero.webp',
     mobileWebp: '/images/home/hero/jerash-hero-mobile.webp',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Jerash',
   },
 ];
@@ -83,7 +87,7 @@ function HeroSection() {
               fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding={i === 0 ? 'sync' : 'async'}
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover ${slide.mobileObjectPosition}`}
             />
           </picture>
         </div>
@@ -93,7 +97,7 @@ function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/80 via-[#1a1a0f]/50 to-[#1a1a0f]/30" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-4 pb-8 pt-4 sm:items-center sm:px-6 sm:py-10 lg:px-8">
         <div className="w-full max-w-2xl">
           <span className="hidden px-4 py-1.5 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full text-white text-sm font-medium mb-6 sm:inline-block">
             {t('hero_eyebrow')}
