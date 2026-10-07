@@ -38,22 +38,50 @@ function monthMatrix(year: number, month: number): (Date | null)[] {
 }
 
 interface Props {
-  name: string;
+  name?: string;
   placeholder: string;
   value?: string;
   onChange?: (value: string) => void;
   onRangeDays?: (days: number) => void;
+  variant?: 'default' | 'hero';
+  dateRange?: { arrivalDate: string; departureDate: string };
+  onDateRangeChange?: (range: { arrivalDate: string; departureDate: string }) => void;
+  label?: string;
 }
 
-export default function DateRangePicker({ name, placeholder, value: controlledValue, onChange, onRangeDays }: Props) {
+function toDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function fromDateKey(value?: string): Date | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  return toDateKey(date) === value ? date : null;
+}
+
+export default function DateRangePicker({
+  name,
+  placeholder,
+  value: controlledValue,
+  onChange,
+  onRangeDays,
+  variant = 'default',
+  dateRange,
+  onDateRangeChange,
+  label,
+}: Props) {
   const { t } = useTranslation();
   const locale = langToLocale[getLang()] || 'en-US';
   const today = startOfDay(new Date());
   const [open, setOpen] = useState(false);
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
-  const [start, setStart] = useState<Date | null>(null);
-  const [end, setEnd] = useState<Date | null>(null);
+  const [start, setStart] = useState<Date | null>(() => fromDateKey(dateRange?.arrivalDate));
+  const [end, setEnd] = useState<Date | null>(() => fromDateKey(dateRange?.departureDate));
   const [hovered, setHovered] = useState<Date | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -63,8 +91,21 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [open]);
+
+  useEffect(() => {
+    if (!dateRange) return;
+    setStart(fromDateKey(dateRange.arrivalDate));
+    setEnd(fromDateKey(dateRange.departureDate));
+  }, [dateRange?.arrivalDate, dateRange?.departureDate]);
 
   const fmt = useMemo(
     () => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -84,24 +125,37 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
     : start
       ? fmt.format(start)
       : '';
-  const value = controlledValue ?? internalValue;
+  const isHeroVariant = variant === 'hero';
+  const rangeDisplay = start && end
+    ? `${fmt.format(start)} – ${fmt.format(end)}`
+    : start
+      ? `${fmt.format(start)} – ${t('booking_cal_pick_end')}`
+      : '';
+  const value = isHeroVariant ? rangeDisplay : controlledValue ?? internalValue;
 
   const pick = (day: Date) => {
     if (!start || (start && end)) {
       setStart(day);
       setEnd(null);
-      onChange?.(fmt.format(day));
+      if (onDateRangeChange) onDateRangeChange({ arrivalDate: toDateKey(day), departureDate: '' });
+      else onChange?.(fmt.format(day));
     } else if (day.getTime() < start.getTime()) {
       setStart(day);
-      onChange?.(fmt.format(day));
+      if (onDateRangeChange) onDateRangeChange({ arrivalDate: toDateKey(day), departureDate: '' });
+      else onChange?.(fmt.format(day));
     } else if (sameDay(day, start)) {
+      if (onDateRangeChange) return;
       setEnd(day);
       onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
       onRangeDays?.(1);
       setOpen(false);
     } else {
       setEnd(day);
-      onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
+      if (onDateRangeChange) {
+        onDateRangeChange({ arrivalDate: toDateKey(start), departureDate: toDateKey(day) });
+      } else {
+        onChange?.(`${fmt.format(start)} → ${fmt.format(day)}`);
+      }
       onRangeDays?.(Math.max(1, Math.round((day.getTime() - start.getTime()) / 86_400_000)));
       setOpen(false);
     }
@@ -110,7 +164,8 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
   const clear = () => {
     setStart(null);
     setEnd(null);
-    onChange?.('');
+    if (onDateRangeChange) onDateRangeChange({ arrivalDate: '', departureDate: '' });
+    else onChange?.('');
   };
 
   const rangeEnd = end ?? (start && hovered && hovered.getTime() > start.getTime() ? hovered : null);
@@ -147,7 +202,9 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
               disabled={day.getTime() < today.getTime()}
               onClick={() => pick(day)}
               onMouseEnter={() => setHovered(day)}
-              className={`h-9 w-9 mx-auto rounded-full text-sm transition-colors ${dayClass(day)}`}
+              aria-label={fmt.format(day)}
+              aria-pressed={Boolean(sameDay(day, start ?? new Date(0)) || sameDay(day, end ?? new Date(0)))}
+              className={`h-9 w-9 mx-auto rounded-full text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#2d5016] ${dayClass(day)}`}
             >
               {day.getDate()}
             </button>
@@ -164,16 +221,39 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
 
   return (
     <div ref={rootRef} className="relative">
-      <input type="hidden" name={name} value={value} />
-      <div className="w-full flex items-center border border-[#e0d5c5] rounded-lg focus-within:border-[#2d5016] bg-[#faf7f0]">
+      {name && <input type="hidden" name={name} value={value} />}
+      {label && (
+        <label className={`mb-1.5 block text-xs font-semibold ${isHeroVariant ? 'text-white' : 'text-[#4a4535]'}`}>
+          {label}
+        </label>
+      )}
+      <div
+        className={`w-full flex items-center transition focus-within:ring-2 ${
+          isHeroVariant
+            ? 'min-h-12 rounded-full border border-white/70 bg-white/95 shadow-sm focus-within:border-[#e8d5a3] focus-within:ring-[#e8d5a3]/70'
+            : 'rounded-lg border border-[#e0d5c5] bg-[#faf7f0] focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/20'
+        }`}
+      >
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          aria-label={label || t('booking_dates_label')}
+          aria-haspopup="dialog"
           aria-expanded={open}
-          className="min-w-0 flex-1 flex items-center gap-2 px-4 py-2.5 focus:outline-none text-left"
+          aria-required={isHeroVariant || undefined}
+          onClick={() => {
+            if (!open && start) {
+              setViewYear(start.getFullYear());
+              setViewMonth(start.getMonth());
+            }
+            setOpen(!open);
+          }}
+          aria-expanded={open}
+          className={`min-w-0 flex-1 flex items-center gap-2 px-4 py-3 focus:outline-none text-left ${
+            isHeroVariant ? 'rounded-full px-5' : ''
+          }`}
         >
-          <CalendarIcon size={16} className="text-[#2d5016] shrink-0" />
-          <span className={`flex-1 truncate ${value ? 'text-[#1a1a0f]' : 'text-[#9c937f]'}`}>
+          <CalendarIcon size={17} className="text-[#2d5016] shrink-0" />
+          <span className={`flex-1 truncate text-sm ${value ? 'text-[#1a1a0f]' : 'text-[#9c937f]'}`}>
             {value || placeholder}
           </span>
         </button>
@@ -190,16 +270,24 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
       </div>
 
       {open && (
-        <div className="absolute z-30 mt-2 left-0 right-0 sm:right-auto sm:w-[620px] bg-white border border-[#e0d5c5] rounded-2xl shadow-xl p-4">
+        <div
+          role="dialog"
+          aria-label={t('hero_inquiry_date_range')}
+          className={`absolute mt-3 bg-white border border-[#e0d5a3] rounded-2xl shadow-2xl p-4 sm:p-5 ${
+            isHeroVariant
+              ? 'z-[60] left-0 right-0 sm:left-auto sm:right-0 sm:w-[620px]'
+              : 'z-30 left-0 right-0 sm:right-auto sm:w-[620px]'
+          }`}
+        >
           <div className="flex items-center justify-between mb-2">
             <button
               type="button"
-              aria-label="Previous month"
+              aria-label={t('hero_inquiry_calendar_previous')}
               onClick={() => {
                 if (viewMonth === 0) { setViewMonth(11); setViewYear(viewYear - 1); }
                 else setViewMonth(viewMonth - 1);
               }}
-              className="p-2 rounded-full hover:bg-[#f5edd8] text-[#2d5016]"
+              className="p-2 rounded-full hover:bg-[#f5edd8] text-[#2d5016] focus:outline-none focus:ring-2 focus:ring-[#2d5016]"
             >
               <ChevronLeft size={18} />
             </button>
@@ -208,12 +296,12 @@ export default function DateRangePicker({ name, placeholder, value: controlledVa
             </div>
             <button
               type="button"
-              aria-label="Next month"
+              aria-label={t('hero_inquiry_calendar_next')}
               onClick={() => {
                 if (viewMonth === 11) { setViewMonth(0); setViewYear(viewYear + 1); }
                 else setViewMonth(viewMonth + 1);
               }}
-              className="p-2 rounded-full hover:bg-[#f5edd8] text-[#2d5016]"
+              className="p-2 rounded-full hover:bg-[#f5edd8] text-[#2d5016] focus:outline-none focus:ring-2 focus:ring-[#2d5016]"
             >
               <ChevronRight size={18} />
             </button>
