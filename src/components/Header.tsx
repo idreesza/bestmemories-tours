@@ -105,7 +105,7 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${bg} ${borderColor} border-b`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link
@@ -117,7 +117,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden 2xl:flex items-center gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.path}
@@ -130,7 +130,7 @@ export default function Header() {
           </nav>
 
           {/* Right side: Lang + Book */}
-          <div className="hidden xl:flex items-center gap-2">
+          <div className="hidden 2xl:flex items-center gap-2">
             {langs.map((l) => (
               <LangButton
                 key={l.code}
@@ -139,6 +139,16 @@ export default function Header() {
                 className={`px-2 py-1 text-xs font-semibold rounded-full transition-all ${textColor} hover:bg-[#e8d5a3]/30`}
               />
             ))}
+            <Link
+              to={localizePath('/pay')}
+              className={`px-3 py-2 text-xs font-semibold ${textColor} rounded-full border transition-colors ${
+                scrolled || !isHome
+                  ? 'border-[#e8d5a3] hover:bg-[#f5edd8]'
+                  : 'border-white/40 hover:bg-white/10'
+              }`}
+            >
+              {t('nav_pay_deposit')}
+            </Link>
             <Link
               to={localizePath('/booking')}
               className="ml-3 px-4 py-2 bg-gradient-to-r from-[#38b6ff] to-[#a34af0] text-white text-sm font-semibold rounded-full hover:opacity-90 transition-opacity"
@@ -151,7 +161,7 @@ export default function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className={`xl:hidden p-2 ${textColor}`}
+            className={`2xl:hidden p-2 ${textColor}`}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -160,7 +170,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="xl:hidden bg-white border-t border-[#e8d5a3] shadow-lg">
+        <div className="2xl:hidden bg-white border-t border-[#e8d5a3] shadow-lg">
           <div className="px-4 py-4 space-y-1">
             {navItems.map((item) => (
               <Link
@@ -181,6 +191,13 @@ export default function Header() {
                 />
               ))}
             </div>
+            <Link
+              to={localizePath('/pay')}
+              onClick={() => setMobileOpen(false)}
+              className="block mt-3 rounded-full border border-[#2d5016] px-4 py-2.5 text-center font-semibold text-[#2d5016] hover:bg-[#f5edd8]"
+            >
+              {t('nav_pay_deposit')}
+            </Link>
             <Link
               to={localizePath('/booking')}
               onClick={() => setMobileOpen(false)}

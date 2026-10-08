@@ -17,6 +17,9 @@ const Gallery = lazy(() => import('@/pages/Gallery'));
 const Contact = lazy(() => import('@/pages/Contact'));
 const CustomTour = lazy(() => import('@/pages/CustomTour'));
 const Booking = lazy(() => import('@/pages/Booking'));
+const Pay = lazy(() => import('@/pages/Pay'));
+const PayResult = lazy(() => import('@/pages/PayResult'));
+const AdminPayments = lazy(() => import('@/pages/AdminPayments'));
 const ManageBooking = lazy(() => import('@/pages/ManageBooking'));
 const Blog = lazy(() => import('@/pages/Blog'));
 const BlogPost = lazy(() => import('@/pages/BlogPost'));
@@ -82,6 +85,9 @@ export default function ClientApp() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/custom-tour" element={<CustomTour />} />
           <Route path="/booking" element={<Booking />} />
+          <Route path="/pay" element={<Pay />} />
+          <Route path="/pay/result" element={<PayResult />} />
+          <Route path="/admin/payments" element={<AdminPayments />} />
           <Route path="/manage-booking" element={<ManageBooking />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
@@ -106,6 +112,8 @@ export default function ClientApp() {
                 <Route path={`${prefix}/contact`} element={<Contact />} />
                 <Route path={`${prefix}/custom-tour`} element={<CustomTour />} />
                 <Route path={`${prefix}/booking`} element={<Booking />} />
+                <Route path={`${prefix}/pay`} element={<Pay />} />
+                <Route path={`${prefix}/pay/result`} element={<PayResult />} />
                 <Route path={`${prefix}/manage-booking`} element={<ManageBooking />} />
                 <Route path={`${prefix}/blog`} element={<Blog />} />
                 <Route path={`${prefix}/blog/:slug`} element={<BlogPost />} />

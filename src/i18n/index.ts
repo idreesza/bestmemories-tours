@@ -55,6 +55,8 @@ export const localizedBasePaths = [
   '/contact',
   '/custom-tour',
   '/booking',
+  '/pay',
+  '/pay/result',
   '/blog',
   '/faq',
   '/entry-fees',

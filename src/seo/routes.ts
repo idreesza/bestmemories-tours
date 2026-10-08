@@ -808,6 +808,29 @@ const adventuresHubRoutes: SeoRoute[] = (Object.keys(localePrefixes) as Language
   } satisfies SeoRoute;
 });
 
+const hostedPaymentSeoRoutes: SeoRoute[] = (Object.keys(localePrefixes) as Language[])
+  .flatMap((lang) => {
+    const prefix = localePrefixes[lang];
+    return [
+      {
+        path: `${prefix}/pay`,
+        title: 'Pay Deposit | Best Memories Jordan Tours',
+        description: 'Securely pay a deposit or trip balance through Best Memories hosted checkout.',
+        image: '/images/hero/petra-hero.jpg',
+        noindex: true,
+        lang,
+      },
+      {
+        path: `${prefix}/pay/result`,
+        title: 'Payment Result | Best Memories Jordan Tours',
+        description: 'Payment confirmation for Best Memories Jordan Tours.',
+        image: '/images/hero/petra-hero.jpg',
+        noindex: true,
+        lang,
+      },
+    ];
+  });
+
 export const seoRoutes: SeoRoute[] = [
   ...staticRoutes,
   ...adventuresHubRoutes,
@@ -821,6 +844,14 @@ export const seoRoutes: SeoRoute[] = [
   ...blogPostRoutes,
   ...englishAndArabicRoutes,
   ...otherLocaleRoutes,
+  ...hostedPaymentSeoRoutes,
+  {
+    path: '/admin/payments',
+    title: 'Hosted Payments | Best Memories',
+    description: 'Admin payment records for Best Memories.',
+    image: '/images/hero/petra-hero.jpg',
+    noindex: true,
+  },
 ];
 
 export const notFoundRoute: SeoRoute = {

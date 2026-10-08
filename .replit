@@ -67,3 +67,10 @@ timeoutMs = 180000
 
 [userenv.production]
 PUBLIC_APP_URL = "https://bestmemories.tours"
+
+[userenv.development]
+MPGS_API_USERNAME = "merchant.test12122024"
+MPGS_API_VERSION = "100"
+MPGS_GATEWAY_URL = "https://test-network.mtf.gateway.mastercard.com"
+MPGS_MERCHANT_ID = "test12122024"
+PAYMENT_CURRENCY = "USD"

@@ -1,7 +1,14 @@
 import { useTranslation } from '@/hooks/useTranslation';
+import { Link, useLocation } from 'react-router';
+import { CreditCard } from 'lucide-react';
+import { getLocalizedPath } from '@/i18n';
 
 export default function WhatsAppFloat() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const { pathname } = useLocation();
+  const isPaymentPage = /(?:^|\/)(?:pay(?:\/result)?|admin\/payments)\/?$/.test(pathname);
+
+  if (isPaymentPage) return null;
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 floating-booking-widgets">
@@ -29,6 +36,14 @@ export default function WhatsAppFloat() {
         </svg>
         <span className="font-semibold text-sm hidden sm:inline">{t('whatsapp_float')}</span>
       </a>
+      <Link
+        to={getLocalizedPath('/pay', lang)}
+        className="floating-pay-entry flex items-center gap-2 rounded-full bg-[#2d5016] px-3 py-2.5 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#3d6b1f] hover:shadow-xl sm:px-4 sm:py-3"
+        aria-label={t('nav_pay_deposit')}
+      >
+        <CreditCard size={21} aria-hidden="true" />
+        <span className="text-xs font-semibold sm:text-sm">{t('nav_pay_deposit')}</span>
+      </Link>
       <style>{`
         @keyframes pulse-green {
           0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
@@ -38,14 +53,15 @@ export default function WhatsAppFloat() {
           animation: pulse-green 2s infinite;
         }
         @media (max-width: 1279px) {
-          .floating-telegram-entry, .floating-whatsapp-entry {
+          .floating-telegram-entry, .floating-whatsapp-entry, .floating-pay-entry {
             opacity: 0;
             translate: 120% 0;
             animation: none;
             transition: opacity .35s ease, translate .5s cubic-bezier(.22,1,.36,1);
           }
           body.has-scrolled .floating-telegram-entry,
-          body.has-scrolled .floating-whatsapp-entry {
+          body.has-scrolled .floating-whatsapp-entry,
+          body.has-scrolled .floating-pay-entry {
             opacity: 1;
             translate: 0 0;
           }
@@ -53,9 +69,12 @@ export default function WhatsAppFloat() {
             transition-delay: .2s;
             animation: pulse-green 2s ease-in-out .8s infinite;
           }
+          body.has-scrolled .floating-pay-entry {
+            transition-delay: .4s;
+          }
         }
         @media (prefers-reduced-motion: reduce) {
-          .floating-telegram-entry, .floating-whatsapp-entry { transition: none; }
+          .floating-telegram-entry, .floating-whatsapp-entry, .floating-pay-entry { transition: none; }
           .floating-whatsapp-entry, body.has-scrolled .floating-whatsapp-entry { animation: none; }
         }
         [dir="rtl"] .floating-booking-widgets { right: auto; left: 1.5rem; align-items: flex-start; }

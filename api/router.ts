@@ -4,6 +4,7 @@ import { inquiryRouter } from "./inquiry-router";
 import { contactRouter } from "./contact-router";
 import { bookingRouter } from "./booking-router";
 import { culinaryRouter } from "./culinary-router";
+import { paymentsRouter } from "./payments/router";
 import { createRouter, publicQuery } from "./middleware";
 
 export const appRouter = createRouter({
@@ -14,6 +15,7 @@ export const appRouter = createRouter({
   contact: contactRouter,
   booking: bookingRouter,
   culinary: culinaryRouter,
+  payments: paymentsRouter,
 });
 
 export type AppRouter = typeof appRouter;

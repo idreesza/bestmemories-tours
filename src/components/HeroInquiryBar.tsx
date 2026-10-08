@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CreditCard } from 'lucide-react';
+import { Link } from 'react-router';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
+import { getLocalizedPath } from '@/i18n';
 import { trpc } from '@/providers/trpc';
 
 type InquiryForm = {
@@ -28,7 +30,7 @@ const inputClass =
 const labelClass = 'mb-1.5 block text-xs font-semibold text-white drop-shadow-sm';
 
 export default function HeroInquiryBar() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [form, setForm] = useState<InquiryForm>(emptyForm);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -95,13 +97,20 @@ export default function HeroInquiryBar() {
         ) : (
           <>
             <div className="mb-2 flex flex-col gap-0.5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
+              <div className="flex min-w-0 items-center justify-between gap-1.5">
                 <h2
-                  className="text-lg font-semibold leading-tight text-white drop-shadow sm:text-3xl"
+                  className="min-w-0 text-base font-semibold leading-tight text-white drop-shadow sm:text-3xl"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
                   {t('hero_inquiry_title')}
                 </h2>
+                <Link
+                  to={getLocalizedPath('/pay', lang)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/60 bg-white/10 px-2 py-1 text-[10px] font-semibold text-white shadow-sm transition-colors hover:bg-white/20 sm:px-3 sm:text-xs"
+                >
+                  <CreditCard size={13} aria-hidden="true" />
+                  {t('nav_pay_deposit')}
+                </Link>
               </div>
               <p className="max-w-md text-xs leading-snug text-white/90 drop-shadow-sm sm:text-sm sm:leading-relaxed sm:text-right">
                 {t('hero_inquiry_subtitle')}

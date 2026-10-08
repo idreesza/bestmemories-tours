@@ -23,6 +23,9 @@ import EntryFees from '@/pages/EntryFees';
 import { legalPages } from '@/data/legal';
 import NotFound from '@/pages/NotFound';
 import ManageBooking from '@/pages/ManageBooking';
+import Pay from '@/pages/Pay';
+import PayResult from '@/pages/PayResult';
+import AdminPayments from '@/pages/AdminPayments';
 import LocaleRoute from '@/components/LocaleRoute';
 import { localePrefixes, type Language } from '@/i18n';
 
@@ -73,6 +76,9 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/custom-tour" element={<CustomTour />} />
         <Route path="/booking" element={<Booking />} />
+        <Route path="/pay" element={<Pay />} />
+        <Route path="/pay/result" element={<PayResult />} />
+        <Route path="/admin/payments" element={<AdminPayments />} />
         <Route path="/manage-booking" element={<ManageBooking />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
@@ -97,6 +103,8 @@ function App() {
               <Route path={`${prefix}/contact`} element={<Contact />} />
               <Route path={`${prefix}/custom-tour`} element={<CustomTour />} />
               <Route path={`${prefix}/booking`} element={<Booking />} />
+              <Route path={`${prefix}/pay`} element={<Pay />} />
+              <Route path={`${prefix}/pay/result`} element={<PayResult />} />
               <Route path={`${prefix}/manage-booking`} element={<ManageBooking />} />
               <Route path={`${prefix}/blog`} element={<Blog />} />
               <Route path={`${prefix}/blog/:slug`} element={<BlogPost />} />

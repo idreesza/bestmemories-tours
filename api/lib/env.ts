@@ -65,4 +65,10 @@ export const env = {
   publicAppOrigin: getPublicAppOrigin(),
   trustProxyHeaders: process.env.TRUST_PROXY_HEADERS === "true",
   ownerUnionId: process.env.OWNER_UNION_ID ?? "",
+  mpgsGatewayUrl: process.env.MPGS_GATEWAY_URL ?? "",
+  mpgsMerchantId: process.env.MPGS_MERCHANT_ID ?? "",
+  mpgsApiUsername: process.env.MPGS_API_USERNAME ?? "",
+  mpgsApiPassword: process.env.MPGS_API_PASSWORD ?? "",
+  mpgsApiVersion: process.env.MPGS_API_VERSION ?? "",
+  paymentCurrency: process.env.PAYMENT_CURRENCY ?? "",
 };

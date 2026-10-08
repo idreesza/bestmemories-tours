@@ -5,3 +5,4 @@
 - [Clerk on Hono](clerk-hono-auth.md) — adapt Clerk request verification with @clerk/backend; Express middleware is not a Hono drop-in.
 - [Immutable proxy response headers](immutable-proxy-response-headers.md) — clone response headers before adding middleware headers to fetch-proxied responses.
 - [Localized blog URL eligibility](localized-blog-url-eligibility.md) — only expose locale article URLs when a full translated body and prerendered SEO route exist.
+- [Data-safe Drizzle sync](data-safe-drizzle-sync.md) — a push can ask to truncate existing booking_requests data while reconciling a unique index; do not approve without a data-safe plan.

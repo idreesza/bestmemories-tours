@@ -7,6 +7,7 @@ import { createContext } from "./context";
 import { env } from "./lib/env";
 import { clerkProxyMiddleware } from "./clerk-proxy";
 import { getCanonicalHostRedirect } from "./lib/canonical-host";
+import { paymentHttpRoutes } from "./payments/http";
 
 const app = new Hono<{ Bindings: HttpBindings }>();
 
@@ -52,6 +53,7 @@ app.use("/api/trpc/*", async (c) => {
     createContext,
   });
 });
+app.route("/api/payments", paymentHttpRoutes);
 app.all("/api/*", (c) => c.json({ error: "Not Found" }, 404));
 
 export default app;

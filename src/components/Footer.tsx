@@ -1,12 +1,13 @@
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
+import { getLocalizedPath } from '@/i18n';
 import { MapPin, Phone, Mail, MessageCircle, Facebook, Instagram } from 'lucide-react';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { getDestinationDetailById } from '@/data/destination-details';
 import ContactHours from '@/components/ContactHours';
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
 
   const tourLinks = [
     { label: 'Petra & Wadi Rum 2-Day', path: `/tours/${getTourDetailByTourId('petra-wadi-rum-2day')?.slug ?? ''}` },
@@ -187,6 +188,9 @@ export default function Footer() {
             </Link>
             <Link to="/entry-fees" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('nav_entry_fees')}
+            </Link>
+            <Link to={getLocalizedPath('/pay', lang)} className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+              {t('nav_pay_deposit')}
             </Link>
           </nav>
           <p className="text-[#a89f8d] text-xs">{t('footer_licensed')}</p>

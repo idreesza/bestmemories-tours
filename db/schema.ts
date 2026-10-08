@@ -9,6 +9,7 @@ import {
   integer,
   real,
   boolean,
+  numeric,
 } from "drizzle-orm/pg-core";
 
 export const roleEnum = pgEnum("role", ["user", "admin"]);
@@ -53,6 +54,11 @@ export const cancellationStatusEnum = pgEnum("cancellation_status", [
   "none",
   "cancellation_requested",
   "cancelled",
+]);
+export const hostedPaymentStatusEnum = pgEnum("hosted_payment_status", [
+  "PENDING",
+  "PAID",
+  "FAILED",
 ]);
 
 export const users = pgTable("users", {
@@ -188,8 +194,29 @@ export const culinaryExperiences = pgTable("culinary_experiences", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
+export const hostedPayments = pgTable("hosted_payments", {
+  id: serial("id").primaryKey(),
+  orderId: varchar("orderId", { length: 64 }).notNull().unique(),
+  fullName: varchar("fullName", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  whatsapp: varchar("whatsapp", { length: 64 }).notNull(),
+  bookingReference: varchar("bookingReference", { length: 128 }).notNull(),
+  total: numeric("total", { precision: 12, scale: 2 }).notNull(),
+  amountPaid: numeric("amountPaid", { precision: 12, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull(),
+  status: hostedPaymentStatusEnum("status").default("PENDING").notNull(),
+  successIndicator: text("successIndicator"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
+});
+
 export type CulinaryExperience = typeof culinaryExperiences.$inferSelect;
 export type InsertCulinaryExperience = typeof culinaryExperiences.$inferInsert;
+export type HostedPayment = typeof hostedPayments.$inferSelect;
+export type InsertHostedPayment = typeof hostedPayments.$inferInsert;
 
 export type ReservationRequest = typeof reservationRequests.$inferSelect;
 export type InsertReservationRequest = typeof reservationRequests.$inferInsert;
