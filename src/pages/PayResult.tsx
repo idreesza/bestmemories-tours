@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { CheckCircle2, CircleAlert, LoaderCircle, MessageCircle } from 'lucide-react';
 import { getLocalizedPath } from '@/i18n';
 import { useTranslation } from '@/hooks/useTranslation';
+import { trackGoogleAdsConversion } from '@/lib/google-ads';
 
 type PaymentResult = {
   orderId: string;
@@ -66,6 +67,15 @@ export default function PayResult() {
       active = false;
     };
   }, [orderId, resultIndicator, retryCount]);
+
+  useEffect(() => {
+    if (result?.status !== 'PAID') return;
+    trackGoogleAdsConversion('purchase', result.orderId, {
+      transactionId: result.orderId,
+      value: result.amountPaidCents / 100,
+      currency: result.currency,
+    });
+  }, [result]);
 
   const isPaid = result?.status === 'PAID';
   const isPending =

@@ -4,6 +4,7 @@ import { destinations } from '@/data/destinations';
 import { getWhatsAppLink } from '@/data/tours';
 import { pageIntroductions } from '@/data/page-introductions';
 import { Check, Send, MessageCircle, MapPin, Users, Calendar, DollarSign, Compass } from 'lucide-react';
+import { trackGoogleAdsConversion } from '@/lib/google-ads';
 
 const tourStyles = [
   { id: 'adventure', label: 'Adventure & Outdoor' },
@@ -42,7 +43,10 @@ export default function CustomTour() {
 
     const msg = `Hi! I would like to create a custom tour.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\nWhatsApp: ${data.get('whatsapp')}\nTravelers: ${data.get('travelers')}\nDates: ${data.get('startDate')} to ${data.get('endDate')}\nDuration: ${data.get('duration')}\nDestinations: ${destNames}\nStyle: ${data.get('style')}\nBudget: ${data.get('budget')}\nAccommodation: ${data.get('accommodation')}\nNotes: ${data.get('notes')}`;
 
-    window.open(getWhatsAppLink(msg), '_blank');
+    const whatsappWindow = window.open(getWhatsAppLink(msg), '_blank');
+    if (whatsappWindow) {
+      trackGoogleAdsConversion('quoteRequest', `custom-tour-${crypto.randomUUID()}`);
+    }
     setSubmitted(true);
   };
 

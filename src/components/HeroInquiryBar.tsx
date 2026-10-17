@@ -5,6 +5,7 @@ import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getLocalizedPath } from '@/i18n';
 import { trpc } from '@/providers/trpc';
+import { trackGoogleAdsConversion } from '@/lib/google-ads';
 
 type InquiryForm = {
   fullName: string;
@@ -40,6 +41,7 @@ export default function HeroInquiryBar() {
 
   const createInquiry = trpc.inquiry.createHero.useMutation({
     onSuccess: (result) => {
+      trackGoogleAdsConversion('quoteRequest', String(result.id));
       setEmailFailed(!result.emailSent);
       setSubmitted(true);
       setError('');

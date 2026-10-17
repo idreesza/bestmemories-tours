@@ -5,6 +5,7 @@ import { trpc } from '@/providers/trpc';
 import { MessageCircle, Phone, Mail, MapPin, Send } from 'lucide-react';
 import ContactHoursWithIcon from '@/components/ContactHours';
 import DriverStatement from '@/components/DriverStatement';
+import { trackGoogleAdsConversion } from '@/lib/google-ads';
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -26,7 +27,8 @@ export default function Contact() {
         message: String(data.get('message') || '') || undefined,
       },
       {
-        onSuccess: () => {
+        onSuccess: (result) => {
+          trackGoogleAdsConversion('contact', String(result.id));
           setSubmitted(true);
           form.reset();
         },
