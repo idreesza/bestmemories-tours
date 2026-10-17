@@ -796,10 +796,39 @@ const adventuresHubRoutes: SeoRoute[] = (Object.keys(localePrefixes) as Language
   const prefix = localePrefixes[lang];
   const path = `${prefix}/adventures`;
   const tr = translations[lang] as unknown as Record<string, string>;
+  const localizedCopy: Record<Language, { title: string; description: string }> = {
+    en: {
+      title: 'Adventures in Jordan — Diving, Hiking, Canyoning & More | Best Memories',
+      description: 'Discover Jordan adventures, from Red Sea scuba diving and Wadi Rum hot-air balloons to canyoning in Wadi Mujib, hiking, climbing and camel trekking. Check seasonal conditions before booking.',
+    },
+    ar: {
+      title: 'مغامرات الأردن — الغوص والمشي والتسلق والمزيد | بيست ميموريز',
+      description: 'اكتشف مغامرات الأردن، من الغوص في البحر الأحمر والمناطيد فوق وادي رم إلى التجديف في وادي الموجب والمشي والتسلق وركوب الجمال. تحقق من الظروف الموسمية قبل الحجز.',
+    },
+    fr: {
+      title: 'Aventures en Jordanie — Plongée, randonnée et canyoning | Best Memories',
+      description: 'Découvrez les aventures en Jordanie : plongée en mer Rouge, montgolfière à Wadi Rum, canyoning à Wadi Mujib, randonnée, escalade et balades à dos de chameau. Vérifiez les conditions saisonnières avant de réserver.',
+    },
+    es: {
+      title: 'Aventuras en Jordania — Buceo, senderismo y más | Best Memories',
+      description: 'Descubre aventuras en Jordania: buceo en el mar Rojo, globos en Wadi Rum, barranquismo en Wadi Mujib, senderismo, escalada y paseos en camello. Consulta las condiciones de temporada antes de reservar.',
+    },
+    zh: {
+      title: '约旦探险体验 — 潜水、徒步、峡谷探险等 | Best Memories',
+      description: '探索约旦精彩活动：红海潜水、瓦迪拉姆热气球、瓦迪穆吉布峡谷探险、徒步、攀岩和骑骆驼。预订前请确认季节和天气条件。',
+    },
+    it: {
+      title: 'Avventure in Giordania — Immersioni, trekking e altro | Best Memories',
+      description: 'Scopri le avventure in Giordania: immersioni nel Mar Rosso, mongolfiere a Wadi Rum, canyoning a Wadi Mujib, trekking, arrampicata e gite in cammello. Verifica le condizioni stagionali prima di prenotare.',
+    },
+    pt: {
+      title: 'Aventuras na Jordânia — Mergulho, caminhadas e mais | Best Memories',
+      description: 'Descubra aventuras na Jordânia: mergulho no Mar Vermelho, balões em Wadi Rum, canyoning em Wadi Mujib, caminhadas, escalada e passeios de camelo. Verifique as condições sazonais antes de reservar.',
+    },
+  };
   return {
     path,
-    title: 'Adventures in Jordan — Diving, Hiking, Canyoning, Balloons & More | Best Memories',
-    description: 'Explore adventures across Jordan: scuba diving in Aqaba, hot air balloons over Wadi Rum, canyoning in Wadi Mujib, rock climbing, camel trekking and more. Seasonal tips included.',
+    ...localizedCopy[lang],
     image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     breadcrumbName: tr.nav_adventures ?? 'Adventures',
     breadcrumbs: [{ name: tr.nav_adventures ?? 'Adventures', path }],

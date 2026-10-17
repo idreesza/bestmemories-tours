@@ -115,7 +115,6 @@ export default function Adventures() {
               </h2>
               <p className="text-[#7a7060] mt-1">{t((`adv_cat_${cat.id.replace(/-/g, '_')}_desc`) as TranslationKey)}</p>
             </div>
-            <p className="mt-4 text-sm font-semibold text-white">Activities booked upon arrival to ensure optimal weather and seasonal conditions</p>
           </div>
         );
       })()}
