@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getLocalizedPath } from '@/i18n';
-import { MapPin, Phone, Mail, MessageCircle, Facebook, Instagram } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, Facebook, Instagram, Star } from 'lucide-react';
+import { TRIPADVISOR_URL } from '@/data/business';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { getDestinationDetailById } from '@/data/destination-details';
 import ContactHours from '@/components/ContactHours';
@@ -74,6 +75,16 @@ export default function Footer() {
                 <Instagram size={16} className="text-white" />
               </a>
             </div>
+            <a
+              href={TRIPADVISOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Read our reviews on Tripadvisor"
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#2d5016] px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#3d6b1f]"
+            >
+              <Star size={15} aria-hidden="true" />
+              Tripadvisor
+            </a>
           </div>
 
           {/* Tours */}

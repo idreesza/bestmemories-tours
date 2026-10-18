@@ -1,3 +1,6 @@
+export const TRIPADVISOR_URL =
+  'https://www.tripadvisor.com/Attraction_Review-g293986-d26456508-Reviews-Best_Memories_Tour_Guides_and_Drivers-Amman_Amman_Governorate.html';
+
 export const BUSINESS = {
   name: 'Best Memories Tour Guides & Drivers',
   shortName: 'Best Memories',
@@ -12,7 +15,7 @@ export const BUSINESS = {
   countryCode: 'JO',
   openingHours: 'Mo-Su 01:00-14:00,17:30-22:00',
   sameAs: [
-    'https://www.tripadvisor.com/Attraction_Review-g293986-d26456508-Reviews-Best_Memories_Tour_Guides_and_Drivers-Amman_Amman_Governorate.html',
+    TRIPADVISOR_URL,
     'https://maps.google.com/?cid=18175275683528544661',
   ],
   languagesSpoken: ['English', 'Arabic', 'French', 'Spanish', 'Chinese', 'Italian', 'Portuguese'],
