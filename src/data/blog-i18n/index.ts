@@ -40,6 +40,12 @@ export function getLocalizedBlogCard(
   };
 }
 
+/** Whether a translated title and excerpt exist for this slug + language. */
+export function hasLocalizedBlogCard(slug: string, lang: Language): boolean {
+  const card = blogCardsByLang[lang]?.[slug];
+  return Boolean(card?.title.trim() && card.excerpt.trim());
+}
+
 /** Localized full body content for a blog post, keyed by slug. */
 export interface BlogBodyTranslation {
   seoTitle: string;
@@ -72,6 +78,14 @@ const blogBodiesByLang: Partial<Record<Language, BlogBodyTranslations>> = {
 /** Whether a full body translation exists for this slug + language. */
 export function hasLocalizedBlogBody(slug: string, lang: Language): boolean {
   return Boolean(blogBodiesByLang[lang]?.[slug]);
+}
+
+/** Returns all English posts, or only posts with a full translated body and card copy. */
+export function getLocalizedBlogHubPosts(posts: BlogPost[], lang: Language): BlogPost[] {
+  if (lang === 'en') return posts;
+  return posts.filter(
+    (post) => hasLocalizedBlogBody(post.slug, lang) && hasLocalizedBlogCard(post.slug, lang),
+  );
 }
 
 /** Returns a real prerendered blog URL, falling back to the English canonical. */

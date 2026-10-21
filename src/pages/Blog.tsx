@@ -1,7 +1,11 @@
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { blogPosts } from '@/data/blog';
-import { getBlogPostPath, getLocalizedBlogCard } from '@/data/blog-i18n';
+import {
+  getBlogPostPath,
+  getLocalizedBlogCard,
+  getLocalizedBlogHubPosts,
+} from '@/data/blog-i18n';
 import { Calendar } from 'lucide-react';
 import type { Language } from '@/i18n';
 
@@ -25,7 +29,7 @@ function formatDate(iso: string, lang: Language): string {
 
 export default function Blog() {
   const { t, lang } = useTranslation();
-  const posts = [...blogPosts].sort((a, b) =>
+  const posts = [...getLocalizedBlogHubPosts(blogPosts, lang)].sort((a, b) =>
     (b.updated ?? b.date).localeCompare(a.updated ?? a.date),
   );
 
