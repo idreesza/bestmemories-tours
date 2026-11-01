@@ -1,13 +1,27 @@
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10966794559"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
       window.gtag('config', 'G-QK5PN0NXYG');
       window.gtag('config', 'AW-10966794559');
+      (function () {
+        var loadAnalytics = function () {
+          if (document.querySelector('script[data-deferred-analytics]')) return;
+          var script = document.createElement('script');
+          script.async = true;
+          script.dataset.deferredAnalytics = 'true';
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-10966794559';
+          document.head.appendChild(script);
+        };
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadAnalytics, { timeout: 3000 });
+        } else {
+          window.addEventListener('load', function () { setTimeout(loadAnalytics, 0); }, { once: true });
+        }
+      })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

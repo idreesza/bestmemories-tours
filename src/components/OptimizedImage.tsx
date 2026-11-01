@@ -67,7 +67,7 @@ export default function OptimizedImage({
         sizes={srcSet ? sizes : undefined}
       />
       <img
-        src={modernSrc}
+        src={originalSrc}
         alt={alt}
         loading={loading}
         decoding={decoding}
