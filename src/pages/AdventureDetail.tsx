@@ -68,7 +68,7 @@ export default function AdventureDetail() {
               <li aria-hidden="true"><ChevronRight size={13} /></li>
               <li><Link to={adventuresPath} className="hover:text-white">{t('nav_adventures')}</Link></li>
               <li aria-hidden="true"><ChevronRight size={13} /></li>
-              <li><Link to={`${adventuresPath}?category=${adv.category}`} className="hover:text-white">{localizedCatName}</Link></li>
+              <li><Link to={adventuresPath} className="hover:text-white">{localizedCatName}</Link></li>
               <li aria-hidden="true"><ChevronRight size={13} /></li>
               <li className="text-white font-medium" aria-current="page">{adv.title}</li>
             </ol>

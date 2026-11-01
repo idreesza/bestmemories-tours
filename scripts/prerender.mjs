@@ -40,7 +40,7 @@ function buildHead(route) {
   const B = BUSINESS.domain;
   const canonical = route.path === '/' ? `${B}/` : `${B}${route.path}`;
   const image = `${B}${route.image}`;
-  const robots = route.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />';
+  const robots = route.noindex ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow" />';
   const schema = JSON.stringify(buildSchema(route));
   const locale = OG_LOCALES[route.lang] ?? OG_LOCALES.en;
   let hreflangTags = '';

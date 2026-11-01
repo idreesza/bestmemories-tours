@@ -36,6 +36,12 @@ app.use("*", async (c, next) => {
   headers.set("X-Frame-Options", "SAMEORIGIN");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (c.res.headers.get("content-type")?.includes("text/html")) {
+    headers.set(
+      "Content-Security-Policy-Report-Only",
+      "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://*.gateway.mastercard.com https://test-network.mtf.gateway.mastercard.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://test-network.mtf.gateway.mastercard.com https://*.gateway.mastercard.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com https://*.gateway.mastercard.com https://test-network.mtf.gateway.mastercard.com https://api.clerk.com https://*.clerk.accounts.dev; frame-src 'self' https://*.gateway.mastercard.com https://test-network.mtf.gateway.mastercard.com https://*.clerk.accounts.dev",
+    );
+  }
   if (env.isProduction) {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   }

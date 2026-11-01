@@ -6,6 +6,9 @@ export default function JordanMap() {
   return (
     <div className="bg-[#faf7f0] pt-20">
       <main id="jordan-map-explorer" className="px-0 py-0">
+        <h1 className="mx-auto max-w-7xl px-4 pt-6 text-3xl font-bold text-[#1a1a0f] sm:px-6 lg:px-8" style={{ fontFamily: "'Playfair Display', serif" }}>
+          Interactive Jordan Map &amp; Travel Planner
+        </h1>
         <JordanMapExplorer />
 
         <section className="mx-auto mt-12 grid max-w-7xl gap-6 rounded-[2rem] bg-[#f5edd8] p-6 sm:mx-6 sm:p-8 lg:mx-auto lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
