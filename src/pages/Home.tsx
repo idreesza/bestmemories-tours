@@ -47,18 +47,18 @@ const desktopHeroSlides: HeroSlide[] = [
     image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     webp: '/images/home/hero/wadi-rum-hero.webp',
     webpSrcSet: '/images/home/hero/wadi-rum-hero-480w.webp 480w, /images/home/hero/wadi-rum-hero-768w.webp 768w, /images/home/hero/wadi-rum-hero-1280w.webp 1280w',
-    mobileWebp: '/images/home/hero/wadi-rum-hero-mobile.webp',
-    mobileWebpSrcSet: '/images/home/hero/wadi-rum-hero-mobile-480w.webp 480w, /images/home/hero/wadi-rum-hero-mobile-768w.webp 768w',
-    mobileObjectPosition: 'max-[767px]:object-[42%_50%]',
+    mobileWebp: '/images/home/hero/jerash-amphitheatre-mobile.webp',
+    mobileWebpSrcSet: '/images/home/hero/jerash-amphitheatre-mobile-480w.webp 480w, /images/home/hero/jerash-amphitheatre-mobile-768w.webp 768w',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Wadi Rum',
   },
   {
     image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg',
     webp: '/images/home/hero/dead-sea-hero.webp',
     webpSrcSet: '/images/home/hero/dead-sea-hero-480w.webp 480w, /images/home/hero/dead-sea-hero-768w.webp 768w, /images/home/hero/dead-sea-hero-1280w.webp 1280w',
-    mobileWebp: '/images/home/hero/dead-sea-hero-mobile.webp',
-    mobileWebpSrcSet: '/images/home/hero/dead-sea-hero-mobile-480w.webp 480w, /images/home/hero/dead-sea-hero-mobile-768w.webp 768w',
-    mobileObjectPosition: 'max-[767px]:object-[56%_50%]',
+    mobileWebp: '/images/home/hero/ajloun-castle-mobile.webp',
+    mobileWebpSrcSet: '/images/home/hero/ajloun-castle-mobile-480w.webp 480w, /images/home/hero/ajloun-castle-mobile-768w.webp 768w',
+    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Dead Sea, Jordan',
   },
   {
@@ -72,33 +72,6 @@ const desktopHeroSlides: HeroSlide[] = [
   },
 ];
 
-const mobileHeroSlides: HeroSlide[] = [
-  {
-    image: '/images/home/hero/petra-treasury-mobile.webp',
-    webp: '/images/home/hero/petra-treasury-mobile.webp',
-    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
-    alt: 'The Treasury at Petra',
-    width: 720,
-    height: 1280,
-  },
-  {
-    image: '/images/home/hero/jerash-amphitheatre-mobile.webp',
-    webp: '/images/home/hero/jerash-amphitheatre-mobile.webp',
-    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
-    alt: 'The Roman theatre at Jerash',
-    width: 784,
-    height: 1168,
-  },
-  {
-    image: '/images/home/hero/ajloun-castle-mobile.webp',
-    webp: '/images/home/hero/ajloun-castle-mobile.webp',
-    mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
-    alt: 'Ajloun Castle and the surrounding hills',
-    width: 768,
-    height: 1376,
-  },
-];
-
 function HeroSection() {
   const { t } = useTranslation();
   const [isMobile, setIsMobile] = useState(false);
@@ -106,7 +79,7 @@ function HeroSection() {
     desktop: { current: 0, loaded: new Set([0]) },
     mobile: { current: 0, loaded: new Set([0]) },
   }));
-  const slides = isMobile ? mobileHeroSlides : desktopHeroSlides;
+  const slideCount = isMobile ? 3 : desktopHeroSlides.length;
   const activeSlideState = isMobile ? slideState.mobile : slideState.desktop;
   const { current, loaded: loadedSlides } = activeSlideState;
 
@@ -122,7 +95,6 @@ function HeroSection() {
     const timer = setInterval(() => {
       setSlideState((previous) => {
         const active = isMobile ? previous.mobile : previous.desktop;
-        const slideCount = isMobile ? mobileHeroSlides.length : desktopHeroSlides.length;
         const next = (active.current + 1) % slideCount;
         const nextState = {
           current: next,
@@ -139,7 +111,7 @@ function HeroSection() {
   return (
     <section className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#1a1a0f] pt-16 max-[767px]:h-[100dvh] lg:pt-20">
       {/* Slides */}
-      {slides.map((slide, i) => loadedSlides.has(i) && (
+      {desktopHeroSlides.map((slide, i) => loadedSlides.has(i) && (
         <div
           key={i}
           className="absolute inset-0 transition-opacity duration-1000 max-[767px]:bottom-auto max-[767px]:h-[100dvh]"
@@ -238,7 +210,7 @@ function HeroSection() {
 
       {/* Slide indicators */}
       <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 max-[767px]:top-[50dvh] sm:right-8">
-        {slides.map((_, i) => (
+        {Array.from({ length: slideCount }, (_, i) => (
           <button
             key={i}
             onClick={() => {

@@ -16,11 +16,15 @@
           script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-10966794559';
           document.head.appendChild(script);
         };
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(loadAnalytics, { timeout: 3000 });
-        } else {
-          window.addEventListener('load', function () { setTimeout(loadAnalytics, 0); }, { once: true });
-        }
+        var scheduleAnalytics = function () {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadAnalytics, { timeout: 4500 });
+          } else {
+            setTimeout(loadAnalytics, 0);
+          }
+        };
+        window.addEventListener('load', scheduleAnalytics, { once: true });
+        setTimeout(loadAnalytics, 5000);
       })();
     </script>
     <meta charset="UTF-8" />

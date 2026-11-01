@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Routes, Route } from 'react-router';
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
@@ -32,8 +33,9 @@ const localizedLangs = (Object.keys(localePrefixes) as Language[]).filter(
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
+    <Suspense fallback={<main className="min-h-screen bg-[#faf7f0] pt-24" aria-label="Loading page" />}>
+      <Routes>
+        <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/tours" element={<Tours />} />
         <Route path="/tours/:slug" element={<TourDetail />} />
@@ -82,8 +84,9 @@ function App() {
           );
         })}
         <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }
 

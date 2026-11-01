@@ -44,44 +44,6 @@ export default function WhatsAppFloat() {
         <CreditCard size={21} aria-hidden="true" />
         <span className="text-xs font-semibold sm:text-sm">{t('nav_pay_deposit')}</span>
       </Link>
-      <style>{`
-        @keyframes pulse-green {
-          0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
-          50% { box-shadow: 0 4px 35px rgba(37,211,102,0.7); }
-        }
-        .floating-whatsapp-entry {
-          animation: pulse-green 2s infinite;
-        }
-        @media (max-width: 1279px) {
-          .floating-telegram-entry, .floating-whatsapp-entry, .floating-pay-entry {
-            opacity: 0;
-            translate: 120% 0;
-            animation: none;
-            transition: opacity .35s ease, translate .5s cubic-bezier(.22,1,.36,1);
-          }
-          body.has-scrolled .floating-telegram-entry,
-          body.has-scrolled .floating-whatsapp-entry,
-          body.has-scrolled .floating-pay-entry {
-            opacity: 1;
-            translate: 0 0;
-          }
-          body.has-scrolled .floating-whatsapp-entry {
-            transition-delay: .2s;
-            animation: pulse-green 2s ease-in-out .8s infinite;
-          }
-          body.has-scrolled .floating-pay-entry {
-            transition-delay: .4s;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .floating-telegram-entry, .floating-whatsapp-entry, .floating-pay-entry { transition: none; }
-          .floating-whatsapp-entry, body.has-scrolled .floating-whatsapp-entry { animation: none; }
-        }
-        [dir="rtl"] .floating-booking-widgets { right: auto; left: 1.5rem; align-items: flex-start; }
-        @media (max-width: 1279px) {
-          .floating-booking-widgets { bottom: 5.5rem; }
-        }
-      `}</style>
     </div>
   );
 }
