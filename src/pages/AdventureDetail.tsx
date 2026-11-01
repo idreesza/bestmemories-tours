@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router';
+import OptimizedImage from '@/components/OptimizedImage';
 import { getAdventureBySlug, adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
 import { getLocalizedAdventure } from '@/data/adventure-i18n';
 import NotFound from '@/pages/NotFound';
@@ -53,7 +54,7 @@ export default function AdventureDetail() {
     <div className="pt-20">
       {/* ── Hero ── */}
       <section className="relative h-[50vh] min-h-[340px] overflow-hidden">
-        <img
+        <OptimizedImage
           src={adv.image}
           alt={adv.title}
           className="absolute inset-0 w-full h-full object-cover"
@@ -124,7 +125,7 @@ export default function AdventureDetail() {
 
             {adv.secondaryImage && (
               <figure className="my-8">
-                <img
+                <OptimizedImage
                   src={adv.secondaryImage.src}
                   alt={adv.secondaryImage.alt}
                   loading="lazy"
@@ -290,7 +291,7 @@ export default function AdventureDetail() {
                     className="group bg-[#faf7f0] rounded-2xl overflow-hidden border border-[#e8d5a3] hover:border-[#c0622a]/30 hover:shadow-md transition-all"
                   >
                     <div className="h-36 overflow-hidden">
-                      <img
+                      <OptimizedImage
                         src={rel.image}
                         alt={locRel.title}
                         loading="lazy"

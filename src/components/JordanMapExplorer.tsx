@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import {
   ArrowRight,
   ChevronDown,
@@ -522,7 +523,7 @@ export default function JordanMapExplorer() {
       <section className="relative overflow-hidden border-y border-[#d4bd87] bg-[#f2d196] shadow-2xl">
         <div className="relative h-[78svh] min-h-[28rem] max-h-[40rem] w-full overflow-x-auto overflow-y-hidden lg:aspect-square lg:h-auto lg:max-h-none lg:min-h-0 lg:overflow-hidden">
           <div className="relative h-full aspect-square shrink-0 lg:h-full lg:w-full lg:aspect-auto">
-            <img
+            <OptimizedImage
               src="/images/maps/jordan-tourist-map.jpg"
               alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
               className="absolute inset-0 h-full w-full object-cover"
@@ -651,7 +652,7 @@ export default function JordanMapExplorer() {
                     className="group relative h-36 w-48 shrink-0 snap-start overflow-hidden rounded-xl text-left ring-1 ring-[#e8d5a3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c0622a] sm:h-44 sm:w-60"
                     aria-label={`Expand photo ${index + 1} of ${activePhotos.length}: ${photo.alt}`}
                   >
-                    <img
+                    <OptimizedImage
                       src={photo.thumb}
                       alt={photo.alt}
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
@@ -749,7 +750,7 @@ export default function JordanMapExplorer() {
             <ChevronRight size={28} />
           </button>
           <figure className="flex max-h-full max-w-6xl flex-col items-center gap-4">
-            <img
+            <OptimizedImage
               src={activePhotos[lightboxIndex].src}
               alt={activePhotos[lightboxIndex].alt}
               className="max-h-[calc(100vh-8rem)] max-w-[88vw] object-contain"

@@ -1,4 +1,4 @@
-import type { CulinaryExperience } from "@db/schema";
+import type { CulinaryExperience } from "./culinary-data";
 
 /**
  * Customer-facing culinary data intentionally excludes venue-identifying

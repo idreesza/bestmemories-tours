@@ -184,23 +184,23 @@ export default function Footer() {
           <p className="text-[#a89f8d] text-xs">
             &copy; {new Date().getFullYear()} {t('footer_copyright')}
           </p>
-          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-            <Link to="/privacy-policy" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+          <nav className="flex flex-wrap justify-center gap-x-3 gap-y-2">
+            <Link to="/privacy-policy" className="inline-flex min-h-6 items-center px-1 text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_privacy')}
             </Link>
-            <Link to="/terms" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+            <Link to="/terms" className="inline-flex min-h-6 items-center px-1 text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_terms')}
             </Link>
-            <Link to="/cancellation-policy" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+            <Link to="/cancellation-policy" className="inline-flex min-h-6 items-center px-1 text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('footer_cancellation')}
             </Link>
-            <Link to="/faq" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+            <Link to="/faq" className="inline-flex min-h-6 items-center px-1 text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('nav_faq')}
             </Link>
-            <Link to="/entry-fees" className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+            <Link to="/entry-fees" className="inline-flex min-h-6 items-center px-1 text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('nav_entry_fees')}
             </Link>
-            <Link to={getLocalizedPath('/pay', lang)} className="text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
+            <Link to={getLocalizedPath('/pay', lang)} className="inline-flex min-h-6 items-center px-1 text-[#a89f8d] text-xs hover:text-[#e8d5a3] transition-colors">
               {t('nav_pay_deposit')}
             </Link>
           </nav>

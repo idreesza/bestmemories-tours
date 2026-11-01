@@ -1,21 +1,20 @@
 import { randomBytes } from "node:crypto";
 import { Hono } from "hono";
 import { z } from "zod";
-import { and, eq } from "drizzle-orm";
-import { getDb } from "../queries/connection";
-import { hostedPayments } from "@db/schema";
 import {
   centsToMoney,
   isValidDepositAmount,
   moneyToCents,
-} from "@db/payment-money";
+} from "../../src/lib/payment-money";
 import { clientIp } from "../lib/client-ip";
 import { env } from "../lib/env";
+import { sendPaymentEmails } from "../lib/email";
 import {
   buildMpgsAmount,
   equalIndicators,
   initiateCheckoutSession,
-  verifyHostedPayment,
+  retrieveMpgsOrder,
+  confirmsCapturedPayment,
   type MpgsConfig,
 } from "./mpgs";
 
@@ -126,14 +125,81 @@ function splitName(fullName: string): { firstName: string; lastName: string } {
   };
 }
 
-function responseSummary(payment: {
+// No database: pending checkouts are kept in memory for 48 hours. The payment
+// gateway is always the source of truth, so if the server restarts the order
+// is still verified (and emailed) using the details stored on the gateway.
+type PaymentRecord = {
   orderId: string;
+  fullName: string;
+  email: string;
+  whatsapp: string;
   bookingReference: string;
   total: string;
   amountPaid: string;
   currency: string;
+  successIndicator: string | null;
   status: "PENDING" | "PAID" | "FAILED";
-}) {
+  createdAt: number;
+};
+
+const PENDING_TTL_MS = 48 * 60 * 60 * 1000;
+const payments = new Map<string, PaymentRecord>();
+const emailedOrders = new Set<string>();
+
+function prunePayments() {
+  const now = Date.now();
+  for (const [orderId, record] of payments) {
+    if (now - record.createdAt > PENDING_TTL_MS) payments.delete(orderId);
+  }
+  while (emailedOrders.size > 5000) {
+    const oldest = emailedOrders.values().next().value;
+    if (oldest === undefined) break;
+    emailedOrders.delete(oldest);
+  }
+}
+
+function orderDescription(bookingReference: string, total: string, currency: string) {
+  return `Deposit for ${bookingReference} (quote total ${currency} ${total})`;
+}
+
+type Loose = Record<string, unknown>;
+const text = (value: unknown) =>
+  typeof value === "string" ? value : typeof value === "number" ? String(value) : "";
+
+function recordFromGateway(
+  response: unknown,
+  orderId: string,
+  currency: string,
+): PaymentRecord | null {
+  const root = (response ?? {}) as Loose;
+  const order = (root.order as Loose | undefined) ?? root;
+  const customer =
+    (root.customer as Loose | undefined) ?? (order.customer as Loose | undefined) ?? {};
+  const amountCents = moneyToCents(text(order.amount));
+  if (amountCents === null) return null;
+  const match = /^Deposit for (.+) \(quote total [A-Z]{3} (\d+(?:\.\d{1,2})?)\)$/.exec(
+    text(order.description ?? root.description),
+  );
+  const totalCents = match ? moneyToCents(match[2]!) : null;
+  const fullName = [text(customer.firstName), text(customer.lastName)]
+    .filter(Boolean)
+    .join(" ");
+  return {
+    orderId,
+    fullName: fullName || "Unknown",
+    email: text(customer.email),
+    whatsapp: "",
+    bookingReference: match?.[1] ?? "",
+    total: centsToMoney(totalCents ?? amountCents),
+    amountPaid: centsToMoney(amountCents),
+    currency,
+    successIndicator: null,
+    status: "PENDING",
+    createdAt: Date.now(),
+  };
+}
+
+function responseSummary(payment: PaymentRecord) {
   const totalCents = moneyToCents(payment.total) ?? 0;
   const amountPaidCents = moneyToCents(payment.amountPaid) ?? 0;
   return {
@@ -145,6 +211,30 @@ function responseSummary(payment: {
     currency: payment.currency,
     status: payment.status,
   };
+}
+
+async function emailPaidOrder(payment: PaymentRecord) {
+  if (emailedOrders.has(payment.orderId)) return;
+  emailedOrders.add(payment.orderId);
+  const totalCents = moneyToCents(payment.total) ?? 0;
+  const paidCents = moneyToCents(payment.amountPaid) ?? 0;
+  const result = await sendPaymentEmails({
+    orderId: payment.orderId,
+    bookingReference: payment.bookingReference,
+    fullName: payment.fullName,
+    email: payment.email,
+    whatsapp: payment.whatsapp,
+    amountPaid: payment.amountPaid,
+    total: payment.total,
+    remaining: centsToMoney(Math.max(0, totalCents - paidCents)),
+    currency: payment.currency,
+  });
+  if (!result.businessSent || !result.customerSent) {
+    console.error("Payment verified but email delivery failed:", {
+      orderId: payment.orderId,
+      ...result,
+    });
+  }
 }
 
 export const paymentHttpRoutes = new Hono();
@@ -160,10 +250,7 @@ paymentHttpRoutes.get("/config", (c) => {
 paymentHttpRoutes.post("/session", async (c) => {
   const config = getMpgsConfig();
   if (!config) {
-    return c.json(
-      { error: "PAYMENTS_NOT_CONFIGURED" },
-      503,
-    );
+    return c.json({ error: "PAYMENTS_NOT_CONFIGURED" }, 503);
   }
 
   let body: unknown;
@@ -199,6 +286,7 @@ paymentHttpRoutes.post("/session", async (c) => {
     return c.json({ error: "TOO_MANY_REQUESTS" }, 429);
   }
 
+  prunePayments();
   const total = centsToMoney(totalCents);
   const amountPaid = centsToMoney(amountPaidCents);
   const orderId = createOrderId();
@@ -208,23 +296,20 @@ paymentHttpRoutes.post("/session", async (c) => {
   const cancelUrl = `${origin}${prefix}/pay?cancelled=1`;
   const { firstName, lastName } = splitName(input.fullName);
   const bookingReference = input.bookingReference.replace(/\s+/g, " ").trim();
-  const db = getDb();
-
-  try {
-    await db.insert(hostedPayments).values({
-      orderId,
-      fullName: input.fullName,
-      email: input.email,
-      whatsapp: input.whatsapp,
-      bookingReference,
-      total,
-      amountPaid,
-      currency: config.currency,
-      status: "PENDING",
-    });
-  } catch {
-    return c.json({ error: "PAYMENT_UNAVAILABLE" }, 503);
-  }
+  const record: PaymentRecord = {
+    orderId,
+    fullName: input.fullName,
+    email: input.email,
+    whatsapp: input.whatsapp,
+    bookingReference,
+    total,
+    amountPaid,
+    currency: config.currency,
+    successIndicator: null,
+    status: "PENDING",
+    createdAt: Date.now(),
+  };
+  payments.set(orderId, record);
 
   try {
     const { sessionId, successIndicator } = await initiateCheckoutSession(config, {
@@ -247,7 +332,7 @@ paymentHttpRoutes.post("/session", async (c) => {
         id: orderId,
         amount: buildMpgsAmount(amountPaidCents),
         currency: config.currency,
-        description: `Deposit for ${bookingReference}`.slice(0, 255),
+        description: orderDescription(bookingReference, total, config.currency).slice(0, 127),
       },
       customer: {
         email: input.email,
@@ -255,19 +340,10 @@ paymentHttpRoutes.post("/session", async (c) => {
         lastName,
       },
     });
-
-    await db
-      .update(hostedPayments)
-      .set({ successIndicator })
-      .where(eq(hostedPayments.orderId, orderId));
-
+    record.successIndicator = successIndicator;
     return c.json({ sessionId });
   } catch {
-    await db
-      .update(hostedPayments)
-      .set({ status: "FAILED" })
-      .where(eq(hostedPayments.orderId, orderId))
-      .catch(() => undefined);
+    record.status = "FAILED";
     return c.json({ error: "PAYMENT_SESSION_FAILED" }, 502);
   }
 });
@@ -280,34 +356,20 @@ paymentHttpRoutes.get("/verify", async (c) => {
     return c.json({ error: "PAYMENT_NOT_FOUND" }, 404);
   }
 
-  const db = getDb();
-  const [payment] = await db
-    .select()
-    .from(hostedPayments)
-    .where(eq(hostedPayments.orderId, orderId))
-    .limit(1);
-  if (!payment) return c.json({ error: "PAYMENT_NOT_FOUND" }, 404);
-
-  if (payment.status !== "PENDING") {
-    return c.json(responseSummary(payment));
+  prunePayments();
+  const known = payments.get(orderId);
+  if (known && known.status !== "PENDING") {
+    return c.json(responseSummary(known));
   }
-
-  if (!resultIndicator || !payment.successIndicator) {
-    return c.json(responseSummary(payment));
+  if (known && !resultIndicator) {
+    return c.json(responseSummary(known));
   }
-
-  if (!equalIndicators(resultIndicator, payment.successIndicator)) {
-    const [updated] = await db
-      .update(hostedPayments)
-      .set({ status: "FAILED" })
-      .where(
-        and(
-          eq(hostedPayments.orderId, orderId),
-          eq(hostedPayments.status, "PENDING"),
-        ),
-      )
-      .returning();
-    return c.json(responseSummary(updated ?? payment));
+  if (
+    known?.successIndicator &&
+    !equalIndicators(resultIndicator, known.successIndicator)
+  ) {
+    known.status = "FAILED";
+    return c.json(responseSummary(known));
   }
 
   const config = getMpgsConfig();
@@ -315,42 +377,28 @@ paymentHttpRoutes.get("/verify", async (c) => {
     return c.json({ error: "PAYMENTS_NOT_CONFIGURED" }, 503);
   }
 
-  const amountPaidCents = moneyToCents(payment.amountPaid);
-  if (amountPaidCents === null) {
-    return c.json({ error: "PAYMENT_VERIFICATION_FAILED" }, 500);
-  }
-
-  let newStatus: "PAID" | "FAILED";
+  let gatewayResponse: Awaited<ReturnType<typeof retrieveMpgsOrder>>;
   try {
-    newStatus = await verifyHostedPayment(
-      {
-        config,
-        orderId,
-        resultIndicator,
-        successIndicator: payment.successIndicator,
-        expectedAmountCents: amountPaidCents,
-      },
-    );
+    gatewayResponse = await retrieveMpgsOrder(config, orderId);
   } catch {
     return c.json({ error: "PAYMENT_VERIFICATION_PENDING" }, 503);
   }
 
-  const [updated] = await db
-    .update(hostedPayments)
-    .set({ status: newStatus })
-    .where(
-      and(
-        eq(hostedPayments.orderId, orderId),
-        eq(hostedPayments.status, "PENDING"),
-      ),
-    )
-    .returning();
+  const payment = known ?? recordFromGateway(gatewayResponse, orderId, config.currency);
+  if (!payment) return c.json({ error: "PAYMENT_NOT_FOUND" }, 404);
+  const expectedCents = moneyToCents(payment.amountPaid);
+  if (expectedCents === null) {
+    return c.json({ error: "PAYMENT_VERIFICATION_FAILED" }, 500);
+  }
 
-  const current = updated ?? (await db
-    .select()
-    .from(hostedPayments)
-    .where(eq(hostedPayments.orderId, orderId))
-    .limit(1))[0];
-  if (!current) return c.json({ error: "PAYMENT_NOT_FOUND" }, 404);
-  return c.json(responseSummary(current));
+  const paid = confirmsCapturedPayment(
+    gatewayResponse,
+    orderId,
+    expectedCents,
+    config.currency,
+  );
+  payment.status = paid ? "PAID" : resultIndicator ? "FAILED" : "PENDING";
+  payments.set(orderId, payment);
+  if (paid) await emailPaidOrder(payment);
+  return c.json(responseSummary(payment));
 });

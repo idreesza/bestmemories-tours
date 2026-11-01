@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { Link, useParams } from 'react-router';
 import { destinations } from '@/data/destinations';
 import { getDestinationDetailBySlug } from '@/data/destination-details';
@@ -50,7 +51,7 @@ export default function DestinationDetail() {
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[45vh] min-h-[320px] overflow-hidden">
-        <img src={destination.image} alt={detail.h1} className="absolute inset-0 w-full h-full object-cover" />
+        <OptimizedImage src={destination.image} alt={detail.h1} width={1600} height={900} sizes="100vw" loading="eager" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/20" />
         <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
@@ -114,7 +115,7 @@ export default function DestinationDetail() {
                       className="relative aspect-square rounded-lg overflow-hidden group"
                       aria-label={`Open photo: ${photo.alt}`}
                     >
-                      <img
+                      <OptimizedImage
                         src={photo.thumb}
                         alt={photo.alt}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
@@ -172,7 +173,7 @@ export default function DestinationDetail() {
                 const card = (
                   <>
                     <div className="h-44 overflow-hidden">
-                      <img
+                      <OptimizedImage
                         src={tour.image}
                         alt={tour.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -237,7 +238,7 @@ export default function DestinationDetail() {
             <ChevronLeft size={24} />
           </button>
           <div className="max-w-4xl max-h-[85vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
-            <img
+            <OptimizedImage
               src={photos[lightboxIndex].src}
               alt={photos[lightboxIndex].alt}
               className="max-h-[75vh] max-w-full object-contain rounded-lg"

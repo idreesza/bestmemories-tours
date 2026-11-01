@@ -4,39 +4,11 @@ const CC_NOTIFY_EMAILS = ["idrees.csst@gmail.com", "j.zaatreh@gmail.com"];
 import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT, PAYMENT_POLICY } from "../../src/data/policies";
 
 async function getResendApiKey(): Promise<string | null> {
-  // Prefer an explicit secret; fall back to the Resend connector settings.
-  if (process.env.RESEND_API_KEY) return process.env.RESEND_API_KEY;
-  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
-  const xReplitToken = process.env.REPL_IDENTITY
-    ? "repl " + process.env.REPL_IDENTITY
-    : process.env.WEB_REPL_RENEWAL
-      ? "depl " + process.env.WEB_REPL_RENEWAL
-      : null;
-
-  if (!hostname || !xReplitToken) return null;
-
-  try {
-    const res = await fetch(
-      `https://${hostname}/api/v2/connection?include_secrets=true&connector_names=resend`,
-      {
-        headers: {
-          Accept: "application/json",
-          X_REPLIT_TOKEN: xReplitToken,
-        },
-      },
-    );
-    if (!res.ok) return null;
-    const data = (await res.json()) as { items?: Array<{ settings?: { api_key?: string; apiKey?: string } }> };
-    const settings = data.items?.[0]?.settings;
-    return settings?.api_key || settings?.apiKey || null;
-  } catch {
-    return null;
-  }
+  return process.env.RESEND_API_KEY || null;
 }
 
 export interface BookingEmailData {
   bookingNumber: string;
-  managementToken: string;
   fullName: string;
   email: string;
   whatsapp?: string | null;
@@ -157,18 +129,6 @@ async function sendResendEmail(
   }
 }
 
-export interface ManagedBookingNotificationData {
-  kind: "amendment" | "cancellation";
-  bookingNumber: string;
-  customerName: string;
-  customerEmail: string | null;
-  bookingStatus: string;
-  paymentStatus: string;
-  requestedChanges?: string;
-  cancellationReason?: string;
-  refundResult?: string;
-}
-
 export interface HeroInquiryNotificationData {
   fullName: string;
   email: string;
@@ -207,67 +167,6 @@ ${rows
     subject: `New Jordan trip inquiry from ${data.fullName}`,
     html: `<div style="font-family:sans-serif"><h2>New Jordan Trip Inquiry — bestmemories.tours</h2>${table}<p>Reply directly to this email to contact the traveler.</p></div>`,
   });
-}
-
-/**
- * Notifies both sides after a managed-booking request has already been saved.
- * Delivery failure never rolls back the persisted request.
- */
-export async function sendManagedBookingRequestNotifications(
-  data: ManagedBookingNotificationData,
-): Promise<{ businessSent: boolean; customerSent: boolean; warning: string | null }> {
-  const apiKey = await getResendApiKey();
-  if (!apiKey) {
-    return {
-      businessSent: false,
-      customerSent: false,
-      warning: "Request saved, but email notifications could not be sent because email is not configured.",
-    };
-  }
-  const title = data.kind === "amendment" ? "Booking amendment request" : "Booking cancellation request";
-  const detailRows: [string, string][] = [
-    ["Booking Number", data.bookingNumber],
-    ["Customer", data.customerName],
-    ["Customer Email", data.customerEmail || "Unavailable"],
-    ["Current Booking Status", data.bookingStatus],
-    ["Current Payment Status", data.paymentStatus],
-    [
-      data.kind === "amendment" ? "Requested Changes" : "Cancellation Reason",
-      data.kind === "amendment"
-        ? data.requestedChanges || "—"
-        : data.cancellationReason || "—",
-    ],
-  ];
-  if (data.kind === "cancellation") {
-    detailRows.push(["Refund Policy Result", data.refundResult || "Pending staff/payment processing"]);
-  }
-  const table = `<table border="0" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">${detailRows
-    .map(([key, value]) => `<tr><td style="font-weight:bold;vertical-align:top">${escHtml(key)}</td><td>${escHtml(value)}</td></tr>`)
-    .join("")}</table>`;
-  const business = await sendResendEmail(apiKey, {
-    from: "Best Memories Tours <bookings@bestmemories.tours>",
-    to: [BOOKING_NOTIFY_EMAIL],
-    cc: CC_NOTIFY_EMAILS,
-    reply_to: data.customerEmail || undefined,
-    subject: `${data.bookingNumber} — ${title}`,
-    html: `<div style="font-family:sans-serif"><h2>${escHtml(title)}</h2>${table}<p><strong>Staff review required.</strong> The saved booking terms and any refund remain unchanged until approved and processed.</p></div>`,
-  });
-  const customer = data.customerEmail
-    ? await sendResendEmail(apiKey, {
-        from: "Best Memories Tours <bookings@bestmemories.tours>",
-        to: [data.customerEmail],
-        reply_to: BOOKING_NOTIFY_EMAIL,
-        subject: `${data.bookingNumber} — ${title} received`,
-        html: `<div style="font-family:sans-serif"><h2>We received your ${escHtml(data.kind)} request</h2>${table}<p><strong>Your request is pending staff review.</strong> Existing commercial terms, booking confirmation, payments, and any refund are not changed until our team approves and processes the request.</p><p>— Best Memories Tours, Amman, Jordan</p></div>`,
-      })
-    : { sent: false, error: "Customer email is unavailable" };
-  const warning = business.sent && customer.sent
-    ? null
-    : `Request saved, but ${[
-        !business.sent ? "business notification" : null,
-        !customer.sent ? "customer acknowledgement" : null,
-      ].filter(Boolean).join(" and ")} could not be delivered.`;
-  return { businessSent: business.sent, customerSent: customer.sent, warning };
 }
 
 /** Sends the booking request to the business and a confirmation copy to the customer. */
@@ -310,8 +209,7 @@ ${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is n
 ${data.adventurePending ? "<p><strong>Adventure activities are pending manual availability and safety confirmation.</strong> Activities booked upon arrival to ensure optimal weather and seasonal conditions. They are not confirmed until our team contacts you.</p>" : ""}
 <p>Here is a copy of what you sent us:</p>
 ${customerTable}
-<p>Keep your booking number private. Secure booking management access also requires the first name on the request and your unguessable access token: <code>${escHtml(data.managementToken)}</code></p>
-<p><a href="https://bestmemories.tours/manage-booking?booking=${encodeURIComponent(data.bookingNumber)}&amp;firstName=${encodeURIComponent(data.fullName.trim().split(/\s+/)[0] || "")}&amp;token=${encodeURIComponent(data.managementToken)}" style="display:inline-block;background:#2d5016;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Manage Booking Securely</a></p>
+<p>To change or cancel your booking, reply to this email or message us on WhatsApp and quote your booking number <strong>${escHtml(data.bookingNumber)}</strong>.</p>
 <p>${DRIVER_STATEMENT}</p>
 <p>Your tour includes a private car with a professional driver. The driver is not a licensed tour guide. A separate guide is included only when shown in the guide line above.</p>
 <p><strong>Cancellation policy:</strong><br>${CANCELLATION_POLICY.minimumBooking} (minimum booking condition, not payment or deposit logic)<br>${CANCELLATION_POLICY.moreThanSeventyTwoHours}<br>${CANCELLATION_POLICY.atOrWithinSeventyTwoHours}<br>Cancellation remains a request pending staff and payment processing; no refund is automatic.</p>
@@ -398,4 +296,73 @@ ${rows
     console.error("Resend send error:", err);
     return { sent: false, error: String(err) };
   }
+}
+
+export interface PaymentEmailData {
+  orderId: string;
+  bookingReference: string;
+  fullName: string;
+  email: string;
+  whatsapp: string;
+  amountPaid: string;
+  total: string;
+  remaining: string;
+  currency: string;
+}
+
+/** Sends a payment receipt to the customer and a payment notice to the company. */
+export async function sendPaymentEmails(
+  data: PaymentEmailData,
+): Promise<{ businessSent: boolean; customerSent: boolean; error?: string }> {
+  const apiKey = await getResendApiKey();
+  if (!apiKey) {
+    return { businessSent: false, customerSent: false, error: "Resend connection not configured" };
+  }
+  const money = (value: string) => `${data.currency} ${value}`;
+  const paidOn = new Date().toUTCString();
+  const customerRows: [string, string][] = [
+    ["Booking Reference", data.bookingReference || "-"],
+    ["Payment Order ID", data.orderId],
+    ["Name", data.fullName],
+    ["Amount Paid", money(data.amountPaid)],
+    ["Total Quote", money(data.total)],
+    ["Remaining Balance", money(data.remaining)],
+    ["Payment Date", paidOn],
+    ["Status", "Paid - verified with the payment gateway"],
+  ];
+  const businessRows: [string, string][] = [
+    ...customerRows.slice(0, 3),
+    ["Email", data.email || "-"],
+    ["WhatsApp / Phone", data.whatsapp || "-"],
+    ...customerRows.slice(3),
+  ];
+  const table = (rows: [string, string][]) =>
+    `<table border="0" cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">${rows
+      .map(([k, v]) => `<tr><td style="font-weight:bold;vertical-align:top">${escHtml(k)}</td><td>${escHtml(v)}</td></tr>`)
+      .join("")}</table>`;
+
+  const business = await sendResendEmail(apiKey, {
+    from: "Best Memories Tours <bookings@bestmemories.tours>",
+    to: [BOOKING_NOTIFY_EMAIL],
+    cc: CC_NOTIFY_EMAILS,
+    reply_to: data.email || undefined,
+    subject: `Payment received - ${money(data.amountPaid)} from ${data.fullName}${data.bookingReference ? ` (${data.bookingReference})` : ""}`,
+    html: `<div style="font-family:sans-serif"><h2>New Online Payment - bestmemories.tours</h2>${table(businessRows)}<p>The payment was verified with the payment gateway. You can also see it in the Network International merchant portal.</p></div>`,
+  });
+
+  const customer = data.email
+    ? await sendResendEmail(apiKey, {
+        from: "Best Memories Tours <bookings@bestmemories.tours>",
+        to: [data.email],
+        reply_to: BOOKING_NOTIFY_EMAIL,
+        subject: `Payment received - thank you, ${data.fullName}`,
+        html: `<div style="font-family:sans-serif"><h2>Thank you, ${escHtml(data.fullName)}!</h2><p>We received your payment of <strong>${escHtml(money(data.amountPaid))}</strong>. Here is your receipt:</p>${table(customerRows)}<p>Please keep this email for your records. Our team will contact you about the remaining balance and your trip details.</p><p>Questions? Reply to this email or message us on <a href="https://wa.me/962796544443">WhatsApp (+962 79 654 4443)</a>.</p><p>- Best Memories Tours, Amman, Jordan</p></div>`,
+      })
+    : { sent: false, error: "Customer email is unavailable" };
+
+  return {
+    businessSent: business.sent,
+    customerSent: customer.sent,
+    error: business.error || customer.error,
+  };
 }

@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router';
+import OptimizedImage from '@/components/OptimizedImage';
 import { getBlogPostBySlug, blogPosts } from '@/data/blog';
 import {
   getBlogPostPath,
@@ -48,7 +49,7 @@ export default function BlogPost() {
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[300px] overflow-hidden">
-        <img src={post.image} alt={post.imageAlt ?? post.title} className="absolute inset-0 w-full h-full object-cover" />
+        <OptimizedImage src={post.image} alt={post.imageAlt ?? post.title} width={1600} height={900} sizes="100vw" loading="eager" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20" />
         <div className="relative z-10 h-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
@@ -177,7 +178,7 @@ export default function BlogPost() {
                   className="group bg-[#faf7f0] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
                   <div className="h-40 overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={p.image}
                       alt={card.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

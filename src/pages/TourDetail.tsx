@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { Link, useParams } from 'react-router';
 import { tours, getWhatsAppLink } from '@/data/tours';
 import { getTourDetailBySlug, tourDetails } from '@/data/tour-details';
@@ -26,7 +27,7 @@ export default function TourDetail() {
     <div className="pt-20">
       {/* Hero */}
       <section className="relative h-[45vh] min-h-[320px] overflow-hidden">
-        <img src={tour.image} alt={detail.h1} className="absolute inset-0 w-full h-full object-cover" />
+        <OptimizedImage src={tour.image} alt={detail.h1} width={1600} height={900} sizes="100vw" loading="eager" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/20" />
         <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8">
           <nav aria-label="Breadcrumb" className="text-white/80 text-sm mb-3">
@@ -186,7 +187,7 @@ export default function TourDetail() {
                   className="group bg-[#faf7f0] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
                 >
                   <div className="h-44 overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={rt.image}
                       alt={rt.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

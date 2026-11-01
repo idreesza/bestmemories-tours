@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { Link, useSearchParams } from 'react-router';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
 import { getLocalizedAdventure } from '@/data/adventure-i18n';
@@ -43,7 +44,7 @@ export default function Adventures() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `url('/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg')`,
+            backgroundImage: `url('/images/wadi-rum-branded/wadi-rum-desert-panorama.webp')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -137,7 +138,7 @@ export default function Adventures() {
                 >
                   {/* Image */}
                   <div className="relative h-48 overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={adv.image}
                       alt={locAdv.title}
                       loading="lazy"

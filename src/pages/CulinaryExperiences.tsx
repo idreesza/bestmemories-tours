@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
 import { trpc } from '@/providers/trpc';
@@ -90,7 +91,7 @@ export default function CulinaryExperiences() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/culinary/mezze.png)',
+            backgroundImage: 'url(/images/culinary/mezze.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -178,7 +179,7 @@ export default function CulinaryExperiences() {
                 }}
               >
                 <div className="relative h-56 overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={exp.image}
                     alt={`${exp.dishName} culinary experience in ${exp.city}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -243,7 +244,7 @@ export default function CulinaryExperiences() {
             aria-label={selected.name}
           >
             <div className="relative h-64 sm:h-72">
-              <img src={selected.image} alt={`${selected.dishName} culinary experience in ${selected.city}`} className="w-full h-full object-cover" />
+              <OptimizedImage src={selected.image} alt={`${selected.dishName} culinary experience in ${selected.city}`} width={960} height={720} className="w-full h-full object-cover" />
               <button
                 onClick={() => setSelected(null)}
                 className="absolute top-3 right-3 p-2 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors"

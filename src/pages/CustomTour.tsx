@@ -85,7 +85,7 @@ export default function CustomTour() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/hero/petra-hero.jpg)',
+            backgroundImage: 'url(/images/hero/petra-hero.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}

@@ -8,7 +8,7 @@ import {
   isValidDepositAmount,
   minimumDepositCents,
   moneyToCents,
-} from '@db/payment-money';
+} from '@/lib/payment-money';
 
 type PaymentConfig = {
   configured: boolean;

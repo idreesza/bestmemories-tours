@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router';
+import OptimizedImage from '@/components/OptimizedImage';
 import { useTranslation } from '@/hooks/useTranslation';
 import {
   tours,
@@ -131,11 +132,12 @@ export default function Tours() {
                   className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
                   <div className="relative h-52 overflow-hidden shrink-0">
-                    <img
+                    <OptimizedImage
                       src={tour.image}
                       alt={`${localizedTitle} — Best Memories Jordan`}
+                      width={960}
+                      height={640}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
                     />
                     <span className="absolute top-3 left-3 px-3 py-1 bg-[#2d5016] text-white text-xs font-semibold rounded-full">
                       {tour.duration}

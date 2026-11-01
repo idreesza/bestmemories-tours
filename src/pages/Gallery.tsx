@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { useTranslation } from '@/hooks/useTranslation';
 import { galleryImages } from '@/data/gallery';
 import { pageIntroductions } from '@/data/page-introductions';
@@ -49,7 +50,7 @@ export default function Gallery() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/dead-sea-branded/dead-sea-salt-crystal-shore-jordan.jpg)',
+            backgroundImage: 'url(/images/dead-sea-branded/dead-sea-salt-crystal-shore-jordan.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -104,7 +105,7 @@ export default function Gallery() {
                 onClick={() => openLightbox(i)}
                 className="group relative block w-full break-inside-avoid rounded-xl overflow-hidden"
               >
-                <img
+                <OptimizedImage
                   src={img.src}
                   alt={img.alt}
                   className="w-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -155,7 +156,7 @@ export default function Gallery() {
             className="max-w-5xl max-h-[85vh] mx-16"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <OptimizedImage
               src={galleryImages[lightboxIndex].src}
               alt={galleryImages[lightboxIndex].alt}
               className="max-w-full max-h-[80vh] object-contain rounded-lg"

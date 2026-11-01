@@ -1,8 +1,10 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { TRPCProvider } from '@/providers/trpc';
-import { setLang, getLangFromPath } from '@/i18n';
+import { preloadAllTranslations, setLang, getLangFromPath } from '@/i18n';
 import App from './App';
+
+await preloadAllTranslations();
 
 export { seoRoutes, notFoundRoute, buildSchema } from './seo/routes';
 export { BUSINESS } from './data/business';

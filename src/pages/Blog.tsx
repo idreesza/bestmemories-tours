@@ -9,6 +9,8 @@ import {
 import { Calendar } from 'lucide-react';
 import type { Language } from '@/i18n';
 
+import OptimizedImage from '@/components/OptimizedImage';
+
 const localeDateLocale: Record<Language, string> = {
   en: 'en-US',
   ar: 'ar',
@@ -40,7 +42,7 @@ export default function Blog() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/hero/petra-hero.jpg)',
+            backgroundImage: 'url(/images/hero/petra-hero.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -70,7 +72,7 @@ export default function Blog() {
                 className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 <div className="h-52 overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={post.image}
                     alt={card.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

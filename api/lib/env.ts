@@ -59,12 +59,8 @@ function getPublicAppOrigin(): string {
 
 export const env = {
   isProduction: process.env.NODE_ENV === "production",
-  databaseUrl: required("DATABASE_URL"),
-  clerkSecretKey: required("CLERK_SECRET_KEY"),
-  clerkPublishableKey: required("CLERK_PUBLISHABLE_KEY"),
   publicAppOrigin: getPublicAppOrigin(),
   trustProxyHeaders: process.env.TRUST_PROXY_HEADERS === "true",
-  ownerUnionId: process.env.OWNER_UNION_ID ?? "",
   mpgsGatewayUrl: process.env.MPGS_GATEWAY_URL ?? "",
   mpgsMerchantId: process.env.MPGS_MERCHANT_ID ?? "",
   mpgsApiUsername: process.env.MPGS_API_USERNAME ?? "",

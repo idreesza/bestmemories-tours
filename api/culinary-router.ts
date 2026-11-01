@@ -1,36 +1,20 @@
-import { desc } from "drizzle-orm";
 import { createRouter, publicQuery } from "./middleware";
-import { getDb } from "./queries/connection";
-import { culinaryExperiences } from "@db/schema";
-import { culinarySeedData } from "@db/culinary-seed";
+import { culinarySeedData } from "./culinary-seed";
 import { toPublicCulinaryExperience } from "./culinary-public";
+import type { CulinaryExperience } from "./culinary-data";
 
-let seeded = false;
-
-async function ensureSeeded() {
-  if (seeded) return;
-  const db = getDb();
-  const existing = await db
-    .select({ id: culinaryExperiences.id })
-    .from(culinaryExperiences)
-    .limit(1);
-  if (existing.length === 0) {
-    await db
-      .insert(culinaryExperiences)
-      .values(culinarySeedData)
-      .onConflictDoNothing({ target: culinaryExperiences.slug });
-  }
-  seeded = true;
-}
+const experiences: CulinaryExperience[] = culinarySeedData
+  .map((experience, index) => ({
+    reviewCount: 0,
+    latitude: null,
+    longitude: null,
+    relatedTourId: null,
+    createdAt: new Date(0),
+    ...experience,
+    id: index + 1,
+  }))
+  .sort((a, b) => b.restaurantRating - a.restaurantRating);
 
 export const culinaryRouter = createRouter({
-  list: publicQuery.query(async () => {
-    await ensureSeeded();
-    const db = getDb();
-    const experiences = await db
-      .select()
-      .from(culinaryExperiences)
-      .orderBy(desc(culinaryExperiences.restaurantRating));
-    return experiences.map(toPublicCulinaryExperience);
-  }),
+  list: publicQuery.query(() => experiences.map(toPublicCulinaryExperience)),
 });

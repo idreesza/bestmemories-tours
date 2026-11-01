@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X } from 'lucide-react';
 
 type Destination = {
@@ -217,7 +218,7 @@ function DestinationPreview({
           className="group block h-full w-full text-left"
           aria-label={`Open full-size ${destination.name} photo`}
         >
-          <img
+          <OptimizedImage
             src={destination.images[imageIndex]}
             alt={`${destination.name} in Jordan`}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -364,7 +365,7 @@ function DestinationLightbox({
       </button>
 
       <figure className="flex max-h-full max-w-6xl flex-col items-center gap-4">
-        <img
+        <OptimizedImage
           src={destination.images[imageIndex]}
           alt={`${destination.name} in Jordan`}
           className="max-h-[calc(100vh-8rem)] max-w-[88vw] object-contain"
@@ -403,7 +404,7 @@ export default function JordanDestinationMap({ className = '' }: { className?: s
     <div className={`relative aspect-[9/16] w-full overflow-hidden rounded-[2rem] border border-[#e8d5a3]/45 bg-[#f3d39a] shadow-2xl ${className}`}>
       <div className="absolute inset-0">
         <div className="relative h-full w-full lg:ml-auto lg:aspect-[9/16] lg:h-full lg:w-auto">
-          <img
+          <OptimizedImage
             src="/images/maps/jordan-illustrated-map-mobile.jpg"
             alt="Illustrated map of Jordan with tour destinations"
             className="absolute inset-0 h-full w-full object-cover"

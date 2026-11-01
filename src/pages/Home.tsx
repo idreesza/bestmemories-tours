@@ -12,6 +12,7 @@ import { reviews } from '@/data/reviews';
 import { galleryImages } from '@/data/gallery';
 import { yearsInBusiness } from '@/data/business';
 import HeroInquiryBar from '@/components/HeroInquiryBar';
+import OptimizedImage from '@/components/OptimizedImage';
 import {
   Star, Users, Clock, Globe, MessageCircle,
   ChevronDown, ChevronRight, ChevronLeft, MapPin,
@@ -23,7 +24,9 @@ import {
 type HeroSlide = {
   image: string;
   webp: string;
+  webpSrcSet?: string;
   mobileWebp?: string;
+  mobileWebpSrcSet?: string;
   mobileObjectPosition: string;
   alt: string;
   width?: number;
@@ -34,28 +37,36 @@ const desktopHeroSlides: HeroSlide[] = [
   {
     image: '/images/hero/petra-hero.jpg',
     webp: '/images/home/hero/petra-hero.webp',
+    webpSrcSet: '/images/home/hero/petra-hero-480w.webp 480w, /images/home/hero/petra-hero-768w.webp 768w, /images/home/hero/petra-hero-1280w.webp 1280w',
     mobileWebp: '/images/home/hero/petra-treasury-mobile.webp',
+    mobileWebpSrcSet: '/images/home/hero/petra-treasury-mobile-480w.webp 480w, /images/home/hero/petra-treasury-mobile-720w.webp 720w',
     mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Petra',
   },
   {
     image: '/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg',
     webp: '/images/home/hero/wadi-rum-hero.webp',
+    webpSrcSet: '/images/home/hero/wadi-rum-hero-480w.webp 480w, /images/home/hero/wadi-rum-hero-768w.webp 768w, /images/home/hero/wadi-rum-hero-1280w.webp 1280w',
     mobileWebp: '/images/home/hero/wadi-rum-hero-mobile.webp',
+    mobileWebpSrcSet: '/images/home/hero/wadi-rum-hero-mobile-480w.webp 480w, /images/home/hero/wadi-rum-hero-mobile-768w.webp 768w',
     mobileObjectPosition: 'max-[767px]:object-[42%_50%]',
     alt: 'Wadi Rum',
   },
   {
     image: '/images/dead-sea-branded/dead-sea-resort-view-jordan.jpg',
     webp: '/images/home/hero/dead-sea-hero.webp',
+    webpSrcSet: '/images/home/hero/dead-sea-hero-480w.webp 480w, /images/home/hero/dead-sea-hero-768w.webp 768w, /images/home/hero/dead-sea-hero-1280w.webp 1280w',
     mobileWebp: '/images/home/hero/dead-sea-hero-mobile.webp',
+    mobileWebpSrcSet: '/images/home/hero/dead-sea-hero-mobile-480w.webp 480w, /images/home/hero/dead-sea-hero-mobile-768w.webp 768w',
     mobileObjectPosition: 'max-[767px]:object-[56%_50%]',
     alt: 'Dead Sea, Jordan',
   },
   {
     image: '/images/jerash-branded/jerash-colonnaded-street.jpg',
     webp: '/images/home/hero/jerash-hero.webp',
+    webpSrcSet: '/images/home/hero/jerash-hero-480w.webp 480w, /images/home/hero/jerash-hero-768w.webp 768w, /images/home/hero/jerash-hero-1280w.webp 1280w',
     mobileWebp: '/images/home/hero/jerash-amphitheatre-mobile.webp',
+    mobileWebpSrcSet: '/images/home/hero/jerash-amphitheatre-mobile-480w.webp 480w, /images/home/hero/jerash-amphitheatre-mobile-768w.webp 768w',
     mobileObjectPosition: 'max-[767px]:object-[50%_50%]',
     alt: 'Jerash',
   },
@@ -136,9 +147,14 @@ function HeroSection() {
         >
           <picture className="block w-full h-full">
             {slide.mobileWebp && (
-              <source media="(max-width: 767px)" srcSet={slide.mobileWebp} type="image/webp" />
+              <source
+                media="(max-width: 767px)"
+                srcSet={slide.mobileWebpSrcSet ?? slide.mobileWebp}
+                sizes="100vw"
+                type="image/webp"
+              />
             )}
-            <source srcSet={slide.webp} type="image/webp" />
+            <source srcSet={slide.webpSrcSet ?? slide.webp} sizes="100vw" type="image/webp" />
             <img
               src={slide.image}
               alt={slide.alt}
@@ -313,18 +329,14 @@ function FeaturedTours() {
                 className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
                 <Link to={tourHref} className="relative h-52 overflow-hidden block">
-                  <picture className="block w-full h-full">
-                    <img
-                      src={tour.image}
-                      alt={tour.title}
-                      width={1248}
-                      height={832}
-                      sizes="(max-width: 767px) calc(100vw - 32px), 33vw"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
+                  <OptimizedImage
+                    src={tour.image}
+                    alt={tour.title}
+                    width={1248}
+                    height={832}
+                    sizes="(max-width: 767px) calc(100vw - 32px), 33vw"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                   <span className="absolute top-3 left-3 px-3 py-1 bg-[#2d5016] text-white text-xs font-semibold rounded-full">
                     {t('tour_private')}
                   </span>
@@ -464,9 +476,12 @@ function DestinationsPreview() {
               to={destHref}
               className="group relative aspect-[4/3] rounded-2xl overflow-hidden"
             >
-              <img
+              <OptimizedImage
                 src={dest.image}
                 alt={localized.name}
+                width={960}
+                height={720}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -514,7 +529,7 @@ function CustomTourCTA() {
     <section
       className="relative py-24 overflow-hidden"
       style={{
-        backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)',
+        backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
@@ -596,11 +611,12 @@ function GuidesPreview() {
               className="bg-[#faf7f0] rounded-2xl overflow-hidden"
             >
               <div className="h-72 overflow-hidden">
-                <img
+                <OptimizedImage
                   src={guide.image}
                   alt={guide.name}
+                  width={960}
+                  height={720}
                   className="w-full h-full object-cover object-top"
-                  loading="lazy"
                 />
               </div>
               <div className="p-5">
@@ -770,12 +786,14 @@ function GalleryPreview() {
                 i === 0 || i === 5 ? 'row-span-2' : ''
               }`}
             >
-              <img
+              <OptimizedImage
                 src={img.src}
                 alt={img.alt}
+                width={640}
+                height={480}
+                sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 style={{ minHeight: i === 0 || i === 5 ? '320px' : '150px' }}
-                loading="lazy"
               />
               <div className="absolute inset-0 bg-[#1a1a0f]/0 group-hover:bg-[#1a1a0f]/40 transition-colors flex items-end">
                 <span className="text-white text-sm font-medium p-3 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1033,29 +1051,33 @@ function CulinaryPreview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="grid grid-cols-2 gap-4">
-            <img
+            <OptimizedImage
               src="/images/culinary/mansaf.png"
               alt="Traditional Jordanian mansaf"
+              width={640}
+              height={448}
               className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover"
-              loading="lazy"
             />
-            <img
+            <OptimizedImage
               src="/images/culinary/knafeh.png"
               alt="Knafeh dessert"
+              width={640}
+              height={448}
               className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover mt-6"
-              loading="lazy"
             />
-            <img
+            <OptimizedImage
               src="/images/culinary/zarb.png"
               alt="Bedouin zarb feast"
+              width={640}
+              height={448}
               className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover"
-              loading="lazy"
             />
-            <img
+            <OptimizedImage
               src="/images/culinary/mezze.png"
               alt="Levantine mezze spread"
+              width={640}
+              height={448}
               className="rounded-2xl shadow-md w-full h-44 sm:h-56 object-cover mt-6"
-              loading="lazy"
             />
           </div>
           <div>

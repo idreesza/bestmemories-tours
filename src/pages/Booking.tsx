@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import OptimizedImage from '@/components/OptimizedImage';
 import { Check, ChevronLeft, ChevronRight, Mail, MapPin, MessageCircle, Send, Sparkles, Users } from 'lucide-react';
 import { tours, tourCategories, getWhatsAppLink, groupTotal } from '@/data/tours';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
@@ -82,15 +83,6 @@ function priceForGroup(basePrice: number, count: number): number {
   return Math.ceil(groupTotal(basePrice, 4) + (count - 4) * basePrice * 0.6);
 }
 
-function getDraftToken(): string {
-  if (typeof window === 'undefined') return '00000000-0000-4000-8000-000000000000';
-  const existing = sessionStorage.getItem('booking_draft_token');
-  if (existing) return existing;
-  const token = crypto.randomUUID();
-  sessionStorage.setItem('booking_draft_token', token);
-  return token;
-}
-
 export default function Booking() {
   const { t, lang } = useTranslation();
   const [step, setStep] = useState<Step>(1);
@@ -109,13 +101,11 @@ export default function Booking() {
   const [submitted, setSubmitted] = useState(false);
   const [emailedCopy, setEmailedCopy] = useState(false);
   const [stepError, setStepError] = useState('');
-  const [draftToken] = useState(getDraftToken);
   const [exactTravelerCount, setExactTravelerCount] = useState<number | ''>('');
   const [guideSelected, setGuideSelected] = useState(false);
   const [purpleTentSelected, setPurpleTentSelected] = useState(false);
   const [stayDays, setStayDays] = useState(0);
   const [bookingNumber, setBookingNumber] = useState('');
-  const [managementToken, setManagementToken] = useState('');
   const [submittedPricing, setSubmittedPricing] = useState<{
     total: number | null;
     deposit: number | null;
@@ -124,8 +114,6 @@ export default function Booking() {
   } | null>(null);
   const [refundTourCost, setRefundTourCost] = useState('');
   const [refundHoursBeforeStart, setRefundHoursBeforeStart] = useState('');
-
-  const saveDraft = trpc.booking.saveDraft.useMutation();
   const createBooking = trpc.booking.create.useMutation();
 
   const travelerCount = customer.numTravelers === '11+'
@@ -195,26 +183,6 @@ export default function Booking() {
     setStepError('');
   };
 
-  const persistDraft = (override?: Partial<CustomerInfo>) => {
-    const next = { ...customer, ...override };
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email);
-    saveDraft.mutate({
-      draftToken,
-      fullName: next.fullName.trim() || undefined,
-      email: validEmail ? next.email.trim() : undefined,
-      travelDates: next.travelDates || undefined,
-      numTravelers: next.numTravelers || undefined,
-      exactTravelerCount: next.numTravelers === '11+' && exactTravelerCount
-        ? exactTravelerCount
-        : undefined,
-      guideSelected: effectiveGuideSelected,
-      purpleTentSelected,
-      tours: selectedTrips,
-      adventures: selectedAdventures,
-      notes: notes.trim() || undefined,
-      website: website || undefined,
-    });
-  };
 
   const goToTrips = () => {
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email);
@@ -228,7 +196,6 @@ export default function Booking() {
       setStepError(t('booking_required_error'));
       return;
     }
-    persistDraft();
     setStep(2);
     window.scrollTo({ top: 250, behavior: 'smooth' });
   };
@@ -271,7 +238,6 @@ export default function Booking() {
     }
     createBooking.mutate(
       {
-        draftToken,
         fullName: customer.fullName.trim(),
         email: customer.email.trim(),
         numTravelers: customer.numTravelers as TravelerCount,
@@ -288,7 +254,6 @@ export default function Booking() {
         onSuccess: (result) => {
           setEmailedCopy(result.customerEmailSent);
           setBookingNumber(result.bookingNumber ?? '');
-          setManagementToken(result.managementToken ?? '');
           setSubmittedPricing({
             total: result.estimatedTotal ?? null,
             deposit: result.depositAmountUsd ?? null,
@@ -296,7 +261,6 @@ export default function Booking() {
             guideCostJd: result.guideCostJd ?? 0,
           });
           setSubmitted(true);
-          sessionStorage.removeItem('booking_draft_token');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
       },
@@ -336,11 +300,6 @@ export default function Booking() {
               )}
             </div>
           )}
-           {bookingNumber && managementToken && (
-             <a href={`/manage-booking?booking=${encodeURIComponent(bookingNumber)}&firstName=${encodeURIComponent(customer.fullName.trim().split(/\s+/)[0] || '')}&token=${encodeURIComponent(managementToken)}`} className="inline-flex mb-5 px-5 py-2 border border-[#2d5016] text-[#2d5016] rounded-full font-semibold">
-               Manage this booking securely
-             </a>
-           )}
           <a
             href={getWhatsAppLink(t('booking_whatsapp_msg_sent'))}
             target="_blank"
@@ -366,7 +325,7 @@ export default function Booking() {
       <section className="relative py-12 sm:py-16 bg-[#2d5016] overflow-hidden">
         <div
           className="absolute inset-0 opacity-20 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)' }}
+          style={{ backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.webp)' }}
         />
         <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
           <p className="text-[#e8d5a3] font-semibold tracking-[.18em] text-xs uppercase mb-3">
@@ -444,7 +403,6 @@ export default function Booking() {
                     <input
                       value={customer.fullName}
                       onChange={(event) => updateCustomer('fullName', event.target.value)}
-                      onBlur={() => persistDraft()}
                       type="text"
                       autoComplete="name"
                       className="w-full px-4 py-3 border border-[#e0d5c5] rounded-lg bg-[#faf7f0] focus:outline-none focus:border-[#2d5016]"
@@ -458,7 +416,6 @@ export default function Booking() {
                     <input
                       value={customer.email}
                       onChange={(event) => updateCustomer('email', event.target.value)}
-                      onBlur={() => persistDraft()}
                       type="email"
                       autoComplete="email"
                       className="w-full px-4 py-3 border border-[#e0d5c5] rounded-lg bg-[#faf7f0] focus:outline-none focus:border-[#2d5016]"
@@ -476,7 +433,6 @@ export default function Booking() {
                       onRangeDays={setStayDays}
                       onChange={(value) => {
                         updateCustomer('travelDates', value);
-                        if (value.includes('→')) persistDraft({ travelDates: value });
                       }}
                     />
                   </div>
@@ -487,7 +443,6 @@ export default function Booking() {
                     <select
                       value={customer.numTravelers}
                       onChange={(event) => updateCustomer('numTravelers', event.target.value as TravelerCount)}
-                      onBlur={() => persistDraft()}
                       className="w-full px-4 py-3 border border-[#e0d5c5] rounded-lg bg-[#faf7f0] focus:outline-none focus:border-[#2d5016]"
                     >
                       <option value="">{t('booking_travelers_select')}</option>
@@ -509,11 +464,6 @@ export default function Booking() {
                     )}
                   </label>
                 </div>
-                {saveDraft.isSuccess && (
-                  <p className="text-xs text-[#2d5016] mt-4 flex items-center gap-1">
-                    <Check size={13} /> {t('booking_draft_saved')}
-                  </p>
-                )}
                 {stepError && <p className="text-sm text-red-700 mt-4">{stepError}</p>}
                 <div className="mt-7 flex justify-end">
                   <button
@@ -553,7 +503,7 @@ export default function Booking() {
                             active ? 'border-[#2d5016] bg-[#f5edd8]' : 'border-[#e8d5a3] hover:border-[#c0622a]'
                           }`}
                         >
-                          <img src={combo.image} alt="" className="w-full h-24 object-cover" />
+                          <OptimizedImage src={combo.image} alt="" width={320} height={96} sizes="320px" className="w-full h-24 object-cover" />
                           <span className="block p-3">
                             <span className="flex justify-between gap-2">
                               <strong className="text-sm text-[#1a1a0f]">{t(combo.titleKey)}</strong>
@@ -640,7 +590,7 @@ export default function Booking() {
                   </div>
                   {stepError && <p className="text-sm text-red-700 mt-4">{stepError}</p>}
                   <div className="mt-6 flex justify-between gap-3">
-                    <button type="button" onClick={() => { persistDraft(); setStep(1); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
+                    <button type="button" onClick={() => { setStep(1); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                       <ChevronLeft size={18} /> {t('booking_back')}
                     </button>
                     <button
@@ -651,7 +601,6 @@ export default function Booking() {
                           return;
                         }
                         setStepError('');
-                         persistDraft();
                         setStep(3);
                       }}
                       className="inline-flex items-center gap-2 px-5 py-3 bg-[#c0622a] text-white font-semibold rounded-full"
@@ -768,10 +717,10 @@ export default function Booking() {
                   </label>
                 </div>
                 <div className="mt-7 flex justify-between gap-3">
-                  <button type="button" onClick={() => { persistDraft(); setStep(2); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
+                  <button type="button" onClick={() => { setStep(2); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                     <ChevronLeft size={18} /> {t('booking_back')}
                   </button>
-                  <button type="button" onClick={() => { persistDraft(); setStep(4); }} className="inline-flex items-center gap-2 px-5 py-3 bg-[#c0622a] text-white font-semibold rounded-full">
+                  <button type="button" onClick={() => { setStep(4); }} className="inline-flex items-center gap-2 px-5 py-3 bg-[#c0622a] text-white font-semibold rounded-full">
                     {t('booking_review_booking')} <ChevronRight size={18} />
                   </button>
                 </div>
@@ -896,7 +845,7 @@ export default function Booking() {
 
                 <div className="bg-white rounded-2xl shadow-sm p-5 sm:p-7">
                   <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <button type="button" onClick={() => { persistDraft(); setStep(3); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
+                    <button type="button" onClick={() => { setStep(3); }} className="inline-flex items-center gap-1 px-4 py-3 text-[#4a4535] font-semibold">
                       <ChevronLeft size={18} /> {t('booking_back')}
                     </button>
                     <button

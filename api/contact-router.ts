@@ -1,7 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { createRouter, publicQuery } from "./middleware";
-import { getDb } from "./queries/connection";
-import { contactMessages } from "@db/schema";
 import { sendContactNotification } from "./lib/email";
 import { clientIp } from "./lib/client-ip";
 
@@ -16,30 +16,18 @@ export const contactRouter = createRouter({
         travelDate: z.string().optional(),
         groupSize: z.string().optional(),
         message: z.string().optional(),
-      })
+      }),
     )
     .mutation(async ({ input, ctx }) => {
       const ipAddress = clientIp(ctx.req);
-      const db = getDb();
-      const result = await db
-        .insert(contactMessages)
-        .values({
-          ipAddress,
-          fullName: input.fullName,
-          contact: input.contact,
-          phone: input.phone ?? null,
-          tourInterest: input.tourInterest ?? null,
-          travelDate: input.travelDate ?? null,
-          groupSize: input.groupSize ?? null,
-          message: input.message ?? null,
-        })
-        .returning({ id: contactMessages.id });
-
       const emailResult = await sendContactNotification({ ...input, ipAddress });
       if (!emailResult.sent) {
-        console.warn("Contact saved but email not sent:", emailResult.error);
+        console.error("Contact email failed:", emailResult.error);
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "We could not send your message. Please try again or contact us on WhatsApp.",
+        });
       }
-
-      return { id: result[0].id, success: true, emailSent: emailResult.sent };
+      return { id: randomUUID(), success: true, emailSent: true };
     }),
 });

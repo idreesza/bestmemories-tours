@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import Beasties from 'beasties';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -10,6 +11,13 @@ const ssrEntry = path.join(root, 'dist', 'ssr', 'entry-server.js');
 const { render, seoRoutes, notFoundRoute, buildSchema, BUSINESS } = await import(ssrEntry);
 
 const template = fs.readFileSync(path.join(distPublic, 'index.html'), 'utf-8');
+const criticalCss = new Beasties({
+  path: distPublic,
+  publicPath: '/',
+  preload: 'swap',
+  pruneSource: false,
+  logLevel: 'warn',
+});
 
 const HEAD_START = '<!-- seo:head:start -->';
 const HEAD_END = '<!-- seo:head:end -->';
@@ -91,18 +99,41 @@ function renderPage(route, urlOverride) {
   return html;
 }
 
+function addHomeHeroPreloads(html, route) {
+  if (route.path !== '/') return html;
+  const preloads = `
+    <link rel="preload" as="image" href="/images/home/hero/petra-hero.webp" imagesrcset="/images/home/hero/petra-hero-480w.webp 480w, /images/home/hero/petra-hero-768w.webp 768w, /images/home/hero/petra-hero-1280w.webp 1280w" imagesizes="100vw" fetchpriority="high" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="/images/home/hero/petra-treasury-mobile.webp" imagesrcset="/images/home/hero/petra-treasury-mobile-480w.webp 480w, /images/home/hero/petra-treasury-mobile-720w.webp 720w" imagesizes="100vw" fetchpriority="high" media="(max-width: 767px)" />`;
+  return html.replace(HEAD_END, `${preloads}\n    ${HEAD_END}`);
+}
+
+function deferNonCriticalStylesheets(html) {
+  return html.replace(/<link\b[^>]*>/g, (tag) => {
+    const href = tag.match(/\bhref="([^"]+)"/)?.[1];
+    const isLocalStylesheet =
+      /\brel="stylesheet"/.test(tag) &&
+      href?.startsWith('/assets/') &&
+      href.endsWith('.css');
+    return isLocalStylesheet ? `<noscript>${tag}</noscript>` : tag;
+  });
+}
+
 let count = 0;
 for (const route of seoRoutes) {
-  const html = renderPage(route);
+  const html = addHomeHeroPreloads(renderPage(route), route);
+  const htmlWithCriticalCss = deferNonCriticalStylesheets(await criticalCss.process(html));
   const outDir = route.path === '/' ? distPublic : path.join(distPublic, route.path.slice(1));
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  fs.writeFileSync(path.join(outDir, 'index.html'), htmlWithCriticalCss);
   count++;
   console.log(`prerendered ${route.path}`);
 }
 
 // Real 404 page (served with HTTP 404 by the production server)
-fs.writeFileSync(path.join(distPublic, '404.html'), renderPage(notFoundRoute, '/__not_found__'));
+const notFoundHtml = deferNonCriticalStylesheets(
+  await criticalCss.process(renderPage(notFoundRoute, '/__not_found__')),
+);
+fs.writeFileSync(path.join(distPublic, '404.html'), notFoundHtml);
 console.log('prerendered /404.html');
 
 // Auto-generated sitemap (indexable routes only)

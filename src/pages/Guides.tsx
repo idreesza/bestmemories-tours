@@ -1,4 +1,5 @@
 import { useTranslation } from '@/hooks/useTranslation';
+import OptimizedImage from '@/components/OptimizedImage';
 import { guides } from '@/data/guides';
 import { getWhatsAppLink } from '@/data/tours';
 import { Star, MessageCircle, Globe, Award } from 'lucide-react';
@@ -13,7 +14,7 @@ export default function Guides() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)',
+            backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -60,7 +61,7 @@ export default function Guides() {
               >
                 <div className="sm:flex">
                   <div className="sm:w-48 h-64 sm:h-auto shrink-0">
-                    <img
+                    <OptimizedImage
                       src={guide.image}
                       alt={guide.name}
                       className="w-full h-full object-cover object-top"

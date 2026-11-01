@@ -53,7 +53,7 @@ export function serveStaticFiles(app: App) {
     if (c.res.status !== 200) return;
     if (p.startsWith("/assets/")) {
       c.res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
-    } else if (/\.(png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i.test(p)) {
+    } else if (/\.(png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf)$/i.test(p)) {
       c.res.headers.set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
     } else if (/\.(js|css)$/i.test(p)) {
       c.res.headers.set("Cache-Control", "public, max-age=86400");

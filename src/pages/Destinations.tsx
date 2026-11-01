@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import OptimizedImage from '@/components/OptimizedImage';
 import { useTranslation } from '@/hooks/useTranslation';
 import { destinations } from '@/data/destinations';
 import { getDestinationDetailById } from '@/data/destination-details';
@@ -15,7 +16,7 @@ export default function Destinations() {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.jpg)',
+            backgroundImage: 'url(/images/wadi-rum-branded/wadi-rum-desert-panorama.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -46,7 +47,7 @@ export default function Destinations() {
               });
               const card = (
                 <>
-                  <img
+                  <OptimizedImage
                     src={dest.image}
                     alt={localized.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

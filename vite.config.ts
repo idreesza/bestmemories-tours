@@ -6,10 +6,11 @@ import { defineConfig } from "vite"
 import { inspectAttr } from 'plugin-inspect-react-code'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     devServer({ entry: "api/boot.ts", exclude: [/^\/(?!api\/).*$/] }),
-    inspectAttr(), react()],
+    ...(command === 'serve' ? [inspectAttr()] : []),
+    react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -22,6 +23,7 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist/public"),
     emptyOutDir: true,
+    sourcemap: 'hidden',
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -40,4 +42,4 @@ export default defineConfig({
     port: 5000,
     allowedHosts: true,
   },
-});
+}));

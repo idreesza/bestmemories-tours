@@ -3,7 +3,7 @@ import {
   isValidDepositAmount,
   minimumDepositCents,
   moneyToCents,
-} from "../../db/payment-money";
+} from "../../src/lib/payment-money";
 
 describe("deposit amount rules", () => {
   it("requires at least 20% of the quoted total and allows paying in full", () => {

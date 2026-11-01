@@ -13,7 +13,8 @@ import {
 import { legalPages } from '@/data/legal';
 import { adventures, adventureCategories } from '@/data/adventures';
 import { getLocalizedAdventure } from '@/data/adventure-i18n';
-import { translations, localePrefixes, type Language } from '@/i18n';
+import { localePrefixes, type Language } from '@/i18n';
+import { translations } from '@/i18n/catalog';
 import { galleryImages } from '@/data/gallery';
 import { allFaqs, getAllFaqs } from '@/data/faqs';
 import { en } from '@/i18n/en';
@@ -874,13 +875,6 @@ export const seoRoutes: SeoRoute[] = [
   ...englishAndArabicRoutes,
   ...otherLocaleRoutes,
   ...hostedPaymentSeoRoutes,
-  {
-    path: '/admin/payments',
-    title: 'Hosted Payments | Best Memories',
-    description: 'Admin payment records for Best Memories.',
-    image: '/images/hero/petra-hero.jpg',
-    noindex: true,
-  },
 ];
 
 export const notFoundRoute: SeoRoute = {

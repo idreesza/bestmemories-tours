@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useEffect } from 'react';
+import { useId, useMemo, useRef, useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, X } from 'lucide-react';
 import { getLang } from '@/i18n';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -77,6 +77,7 @@ export default function DateRangePicker({
   const { t } = useTranslation();
   const locale = langToLocale[getLang()] || 'en-US';
   const today = startOfDay(new Date());
+  const dateRangeId = useId();
   const [open, setOpen] = useState(false);
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
@@ -120,6 +121,7 @@ export default function DateRangePicker({
       ? fmt.format(start)
       : '';
   const isHeroVariant = variant === 'hero';
+  const containerBorder = isHeroVariant ? 'border-[#716754]' : 'border-[#716754]';
   const rangeDisplay = start && end
     ? `${fmt.format(start)} – ${fmt.format(end)}`
     : start
@@ -226,16 +228,16 @@ export default function DateRangePicker({
       <div
         className={`w-full flex items-center transition focus-within:ring-2 ${
           isHeroVariant
-            ? 'min-h-12 rounded-full border border-[#e8d5a3] bg-[#f5edd8] shadow-sm focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/25'
-            : 'rounded-lg border border-[#e0d5c5] bg-[#faf7f0] focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/20'
+            ? `min-h-12 rounded-full border ${containerBorder} bg-[#f5edd8] shadow-sm focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/25`
+            : `rounded-lg border ${containerBorder} bg-[#faf7f0] focus-within:border-[#2d5016] focus-within:ring-[#2d5016]/20`
         }`}
       >
         <button
           type="button"
           aria-label={label || t('booking_dates_label')}
           aria-haspopup="dialog"
+          aria-controls={open ? dateRangeId : undefined}
           aria-expanded={open}
-          aria-required={isHeroVariant || undefined}
           onClick={() => {
             if (!open && start) {
               setViewYear(start.getFullYear());
@@ -248,7 +250,7 @@ export default function DateRangePicker({
           }`}
         >
           <CalendarIcon size={17} className="text-[#2d5016] shrink-0" />
-          <span className={`flex-1 truncate text-sm ${value ? 'text-[#1a1a0f]' : 'text-[#9c937f]'}`}>
+          <span className={`flex-1 truncate text-sm ${value ? 'text-[#1a1a0f]' : 'text-[#716754]'}`}>
             {value || placeholder}
           </span>
         </button>
@@ -266,6 +268,7 @@ export default function DateRangePicker({
 
       {open && (
         <div
+          id={dateRangeId}
           role="dialog"
           aria-label={t('hero_inquiry_date_range')}
           className={`absolute mt-3 bg-white border border-[#e0d5a3] rounded-2xl shadow-2xl p-4 sm:p-5 ${

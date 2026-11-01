@@ -5,9 +5,9 @@ import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { appRouter } from "./router";
 import { createContext } from "./context";
 import { env } from "./lib/env";
-import { clerkProxyMiddleware } from "./clerk-proxy";
 import { getCanonicalHostRedirect } from "./lib/canonical-host";
 import { paymentHttpRoutes } from "./payments/http";
+import { responseCompression } from "./lib/response-compression";
 
 const app = new Hono<{ Bindings: HttpBindings }>();
 
@@ -27,6 +27,8 @@ app.use("*", async (c, next) => {
   await next();
 });
 
+app.use("*", responseCompression);
+
 app.use("*", async (c, next) => {
   await next();
   const headers = new Headers(c.res.headers);
@@ -43,7 +45,6 @@ app.use("*", async (c, next) => {
     headers,
   });
 });
-app.use("*", clerkProxyMiddleware);
 app.use(bodyLimit({ maxSize: 50 * 1024 * 1024 }));
 app.use("/api/trpc/*", async (c) => {
   return fetchRequestHandler({

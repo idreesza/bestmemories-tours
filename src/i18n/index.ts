@@ -1,17 +1,20 @@
-import { en } from './en';
-import { ar } from './ar';
-import { fr } from './fr';
-import { es } from './es';
-import { zh } from './zh';
-import { it } from './it';
-import { pt } from './pt';
-
 export type Language = 'en' | 'ar' | 'fr' | 'es' | 'zh' | 'it' | 'pt';
+import { en } from './en';
 
-export const translations = { en, ar, fr, es, zh, it, pt };
-
-export type Translations = typeof translations;
 export type TranslationKey = keyof typeof en;
+type Dictionary = Record<string, string>;
+
+const dictionaries: Partial<Record<Language, Dictionary>> = { en };
+const dictionaryLoaders: Record<Exclude<Language, 'en'>, () => Promise<Dictionary>> = {
+  ar: () => import('./ar').then((module) => module.ar),
+  fr: () => import('./fr').then((module) => module.fr),
+  es: () => import('./es').then((module) => module.es),
+  zh: () => import('./zh').then((module) => module.zh),
+  it: () => import('./it').then((module) => module.it),
+  pt: () => import('./pt').then((module) => module.pt),
+};
+const pendingLoads: Partial<Record<Language, Promise<Dictionary>>> = {};
+let activeDictionary: Dictionary = en as Dictionary;
 
 export const languageNames: Record<Language, string> = {
   en: 'EN',
@@ -76,12 +79,37 @@ export function getLang(): Language {
 
 export function setLang(lang: Language) {
   currentLang = lang;
+  activeDictionary = dictionaries[lang] ?? (en as Dictionary);
   if (isBrowser) {
     document.documentElement.dir = rtlLanguages.includes(lang) ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
     localStorage.setItem('preferred_lang', lang);
   }
   listeners.forEach(fn => fn());
+  return loadDictionary(lang).then((dictionary) => {
+    if (currentLang === lang) {
+      activeDictionary = dictionary;
+      listeners.forEach(fn => fn());
+    }
+  });
+}
+
+function loadDictionary(lang: Language): Promise<Dictionary> {
+  const existing = dictionaries[lang];
+  if (existing) return Promise.resolve(existing);
+  const loader = dictionaryLoaders[lang as Exclude<Language, 'en'>];
+  if (!pendingLoads[lang]) {
+    pendingLoads[lang] = loader().then((dictionary) => {
+      dictionaries[lang] = dictionary;
+      return dictionary;
+    });
+  }
+  return pendingLoads[lang]!;
+}
+
+export async function preloadAllTranslations(): Promise<void> {
+  const languages = Object.keys(dictionaryLoaders) as Exclude<Language, 'en'>[];
+  await Promise.all(languages.map((lang) => loadDictionary(lang)));
 }
 
 export function subscribe(fn: () => void) {
@@ -90,8 +118,7 @@ export function subscribe(fn: () => void) {
 }
 
 export function t(key: TranslationKey): string {
-  const tr = translations[currentLang] as Record<string, string>;
-  return tr[key] || (translations.en as Record<string, string>)[key] || key;
+  return activeDictionary[key] || (en as Dictionary)[key] || key;
 }
 
 /**
@@ -162,26 +189,26 @@ export function isLocalizedBasePath(basePath: string): boolean {
  *   only exist in English): language is a soft, client-only preference, so
  *   we honor the saved preference here.
  */
-export function syncLangForPath(pathname: string) {
+export async function syncLangForPath(pathname: string) {
   if (!isBrowser) return;
   const fromUrl = getLangFromPath(pathname);
   if (fromUrl !== 'en') {
-    setLang(fromUrl);
+    await setLang(fromUrl);
     return;
   }
   if (isLocalizedBasePath(getBasePath(pathname))) {
-    setLang('en');
+    await setLang('en');
     return;
   }
   const saved = localStorage.getItem('preferred_lang') as Language | null;
-  if (saved && translations[saved] && getLang() !== saved) {
-    setLang(saved);
+  if (saved && languageNames[saved] && getLang() !== saved) {
+    await setLang(saved);
   } else if (!saved && getLang() !== 'en') {
-    setLang('en');
+    await setLang('en');
   }
 }
 
-export function initLang() {
+export async function initLang() {
   if (!isBrowser) return;
-  syncLangForPath(window.location.pathname);
+  await syncLangForPath(window.location.pathname);
 }
