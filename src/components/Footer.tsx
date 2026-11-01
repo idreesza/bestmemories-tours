@@ -210,7 +210,7 @@ export default function Footer() {
             <a
               href="https://koalas.social"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="text-[#e8d5a3] hover:text-white transition-colors underline underline-offset-2"
             >
               koalas.social

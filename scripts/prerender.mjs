@@ -10,6 +10,23 @@ const ssrEntry = path.join(root, 'dist', 'ssr', 'entry-server.js');
 
 const { render, seoRoutes, notFoundRoute, buildSchema, BUSINESS } = await import(ssrEntry);
 
+// Remove stale route HTML left behind when a page is removed from seoRoutes.
+const expectedHtml = new Set(seoRoutes.map((route) =>
+  route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`,
+));
+function removeStaleRouteHtml(directory, relative = '') {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const absolute = path.join(directory, entry.name);
+    const childRelative = relative ? `${relative}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      removeStaleRouteHtml(absolute, childRelative);
+    } else if (entry.name === 'index.html' && !expectedHtml.has(childRelative)) {
+      fs.unlinkSync(absolute);
+    }
+  }
+}
+removeStaleRouteHtml(distPublic);
+
 const template = fs.readFileSync(path.join(distPublic, 'index.html'), 'utf-8');
 const criticalCss = new Beasties({
   path: distPublic,
@@ -96,7 +113,66 @@ function renderPage(route, urlOverride) {
     throw new Error('Root placeholder <div id="root"></div> not found in built index.html');
   }
   html = html.replace(ROOT_PLACEHOLDER, `<div id="root">${appHtml}</div>`);
-  return html;
+  return addMissingImageDimensions(html);
+}
+
+const imageDimensionCache = new Map();
+function readImageDimensions(file) {
+  if (imageDimensionCache.has(file)) return imageDimensionCache.get(file);
+  let result = null;
+  try {
+    const data = fs.readFileSync(file);
+    if (data.toString('ascii', 0, 8) === '\x89PNG\r\n\x1a\n') {
+      result = { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+    } else if (data.toString('ascii', 0, 3) === 'GIF') {
+      result = { width: data.readUInt16LE(6), height: data.readUInt16LE(8) };
+    } else if (data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = data.toString('ascii', 12, 16);
+      if (chunk === 'VP8X' && data.length >= 30) {
+        result = {
+          width: 1 + data.readUIntLE(24, 3),
+          height: 1 + data.readUIntLE(27, 3),
+        };
+      } else if (chunk === 'VP8L' && data.length >= 25 && data[20] === 0x2f) {
+        const bits = data.readUInt32LE(21);
+        result = { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+      } else if (chunk === 'VP8 ' && data.length >= 30) {
+        result = {
+          width: data.readUInt16LE(26) & 0x3fff,
+          height: data.readUInt16LE(28) & 0x3fff,
+        };
+      }
+    } else if (data[0] === 0xff && data[1] === 0xd8) {
+      let offset = 2;
+      while (offset + 9 < data.length) {
+        if (data[offset] !== 0xff) break;
+        const marker = data[offset + 1];
+        const length = data.readUInt16BE(offset + 2);
+        if ([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].includes(marker)) {
+          result = { height: data.readUInt16BE(offset + 5), width: data.readUInt16BE(offset + 7) };
+          break;
+        }
+        offset += length + 2;
+      }
+    }
+  } catch {
+    result = null;
+  }
+  if (result && result.width > 0 && result.height > 0) imageDimensionCache.set(file, result);
+  return result;
+}
+
+function addMissingImageDimensions(html) {
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    if (/\bwidth=["']?\d+/i.test(tag) && /\bheight=["']?\d+/i.test(tag)) return tag;
+    const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    if (!src?.startsWith('/images/')) return tag;
+    const localPath = path.resolve(distPublic, `.${decodeURIComponent(src.split('?')[0])}`);
+    if (!localPath.startsWith(`${path.resolve(distPublic)}${path.sep}`)) return tag;
+    const size = readImageDimensions(localPath);
+    if (!size) return tag;
+    return tag.replace(/\s*\/?>$/, (end) => ` width="${size.width}" height="${size.height}"${end}`);
+  });
 }
 
 function addHomeHeroPreloads(html, route) {

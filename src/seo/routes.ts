@@ -322,14 +322,6 @@ const staticRoutes: SeoRoute[] = [
       },
     ],
   },
-  {
-    path: '/login',
-    title: 'Sign In | Best Memories',
-    description: 'Sign in to Best Memories Tour Guides & Drivers.',
-    image: '/images/hero/petra-hero.jpg',
-    noindex: true,
-    breadcrumbName: 'Sign In',
-  },
 ];
 
 /* ── Tour detail routes: TouristTrip + FAQPage + 3-level breadcrumb ── */

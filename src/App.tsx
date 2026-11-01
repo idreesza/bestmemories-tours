@@ -4,6 +4,7 @@ import Home from '@/pages/Home';
 import Tours from '@/pages/Tours';
 import TourDetail from '@/pages/TourDetail';
 import Destinations from '@/pages/Destinations';
+import JordanMap from '@/pages/JordanMap';
 import DestinationDetail from '@/pages/DestinationDetail';
 import Guides from '@/pages/Guides';
 import Gallery from '@/pages/Gallery';
@@ -37,6 +38,7 @@ function App() {
         <Route path="/tours" element={<Tours />} />
         <Route path="/tours/:slug" element={<TourDetail />} />
         <Route path="/destinations" element={<Destinations />} />
+        <Route path="/jordan-map" element={<JordanMap />} />
         <Route path="/destinations/:slug" element={<DestinationDetail />} />
         <Route path="/guides" element={<Guides />} />
         <Route path="/gallery" element={<Gallery />} />

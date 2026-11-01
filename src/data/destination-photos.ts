@@ -76,7 +76,7 @@ export const destinationPhotos: Record<string, DestinationPhoto[]> = {
     { src: '/images/amman-branded/amman-rainbow-street.jpg', thumb: '/images/amman-branded/thumbs/amman-rainbow-street.jpg', alt: 'Colorful Rainbow Street in Amman, Jordan' },
   ],
   'aqaba': [
-    { src: '/images/aqaba-branded/aqaba-south-beach-red-sea-water-sports.jpg', thumb: '/images/aqaba-branded/thumbs/aqaba-south-beach-red-sea-water-sports.jpg', alt: 'South Beach in Aqaba, Jordan with Red Sea water sports, beach umbrellas and desert mountains — private Aqaba beach tour' },
+    { src: '/images/aqaba-branded/aqaba-south-beach-red-sea-water-sports.jpg', thumb: '/images/aqaba-branded/thumbs/aqaba-south-beach-red-sea-water-sports.jpg', alt: 'South Beach in Aqaba with Red Sea water sports, umbrellas and desert mountains' },
     { src: '/images/aqaba-branded/aqaba-cityscape-jordan-flag-eclipse-night.jpg', thumb: '/images/aqaba-branded/thumbs/aqaba-cityscape-jordan-flag-eclipse-night.jpg', alt: 'Aqaba, Jordan city lights and Jordanian flag beside the Red Sea at night' },
     { src: '/images/aqaba-branded/aqaba-souk-alley-restaurants-lights.jpg', thumb: '/images/aqaba-branded/thumbs/aqaba-souk-alley-restaurants-lights.jpg', alt: 'Aqaba Old Town souk with restaurants, cafés and evening lights — Jordan travel experience' },
     { src: '/images/aqaba-branded/aqaba-palm-garden-red-sea-mountains.jpg', thumb: '/images/aqaba-branded/thumbs/aqaba-palm-garden-red-sea-mountains.jpg', alt: 'Palm garden in Aqaba, Jordan with Red Sea desert mountains and landscaped resort grounds' },

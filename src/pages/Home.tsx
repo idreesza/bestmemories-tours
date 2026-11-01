@@ -156,7 +156,7 @@ function HeroSection() {
             )}
             <source srcSet={slide.webpSrcSet ?? slide.webp} sizes="100vw" type="image/webp" />
             <img
-              src={slide.image}
+              src={slide.webp}
               alt={slide.alt}
               width={slide.width ?? 1344}
               height={slide.height ?? 768}

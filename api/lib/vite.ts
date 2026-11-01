@@ -10,11 +10,11 @@ const PRERENDERED_ROUTES = new Set([
   "/",
   "/tours",
   "/destinations",
+  "/jordan-map",
   "/guides",
   "/gallery",
   "/contact",
   "/custom-tour",
-  "/login",
 ]);
 
 // Old tour detail pages that Google may still have indexed. 301 them to the

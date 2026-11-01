@@ -134,7 +134,7 @@ export default function Tours() {
                   <div className="relative h-52 overflow-hidden shrink-0">
                     <OptimizedImage
                       src={tour.image}
-                      alt={`${localizedTitle} — Best Memories Jordan`}
+                      alt={localizedTitle}
                       width={960}
                       height={640}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -525,7 +525,7 @@ export default function JordanMapExplorer() {
           <div className="relative h-full aspect-square shrink-0 lg:h-full lg:w-full lg:aspect-auto">
             <OptimizedImage
               src="/images/maps/jordan-tourist-map.jpg"
-              alt="Illustrated tourist map of Jordan showing Amman, Petra, Wadi Rum, Aqaba, the Dead Sea and other destinations"
+              alt="Illustrated map of Jordan with Amman, Petra, Wadi Rum, Aqaba and the Dead Sea"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a0f]/25 via-transparent to-transparent" />
@@ -541,9 +541,9 @@ export default function JordanMapExplorer() {
             <div className="flex items-start justify-between gap-2 border-b border-[#e8d5a3] pb-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
-                <h1 className="mt-1 text-lg font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <p className="mt-1 text-lg font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Places on the map
-                </h1>
+                </p>
               </div>
               <MapPin size={18} className="mt-1 shrink-0 text-[#2d5016]" />
             </div>
@@ -577,9 +577,9 @@ export default function JordanMapExplorer() {
           <div className="flex items-start justify-between gap-3 border-b border-[#d4bd87] pb-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c0622a]">Explore Jordan</p>
-              <h1 className="mt-1 text-xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <p className="mt-1 text-xl font-bold text-[#1a1a0f]" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Places on the map
-              </h1>
+                </p>
             </div>
             <MapPin size={18} className="mt-1 shrink-0 text-[#2d5016]" />
           </div>
