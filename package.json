@@ -9,10 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vitest run && vite build && vite build --ssr src/entry-server.tsx --outDir dist/ssr && node scripts/prerender.mjs && esbuild api/boot.ts --platform=node --bundle --format=esm --outdir=dist --banner:js=\"import { createRequire } from 'module';const require = createRequire(import.meta.url);\"",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist/ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node scripts/start-production.mjs",
     "check": "tsc -b",
     "format": "prettier --write .",
     "test": "vitest run"

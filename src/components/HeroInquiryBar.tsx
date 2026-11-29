@@ -4,7 +4,6 @@ import { Link } from 'react-router';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getLocalizedPath } from '@/i18n';
-import { trpc } from '@/providers/trpc';
 import { trackGoogleAdsConversion } from '@/lib/google-ads';
 
 type InquiryForm = {
@@ -37,21 +36,10 @@ export default function HeroInquiryBar() {
   const [submitted, setSubmitted] = useState(false);
   const [emailFailed, setEmailFailed] = useState(false);
   const [placesFocused, setPlacesFocused] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const placesExpanded = placesFocused || Boolean(form.places.trim());
 
-  const createInquiry = trpc.inquiry.createHero.useMutation({
-    onSuccess: (result) => {
-      trackGoogleAdsConversion('quoteRequest', String(result.id));
-      setEmailFailed(!result.emailSent);
-      setSubmitted(true);
-      setError('');
-    },
-    onError: (mutationError) => {
-      setError(mutationError.message || t('hero_inquiry_error'));
-    },
-  });
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     if (!form.arrivalDate || !form.departureDate) {
@@ -63,14 +51,28 @@ export default function HeroInquiryBar() {
       return;
     }
 
-    createInquiry.mutate({
-      fullName: form.fullName.trim(),
-      email: form.email.trim(),
-      whatsapp: form.phone.trim(),
-      startDate: form.arrivalDate,
-      endDate: form.departureDate,
-      destinations: form.places.trim(),
-    });
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'quote', fields: {
+          fullName: form.fullName.trim(), email: form.email.trim(), whatsapp: form.phone.trim(),
+          arrivalDate: form.arrivalDate, departureDate: form.departureDate, destinations: form.places.trim(),
+          website: '',
+        } }),
+      });
+      if (!response.ok) throw new Error(t('hero_inquiry_error'));
+      const result = await response.json();
+      trackGoogleAdsConversion('quoteRequest', String(result.id));
+      setEmailFailed(false);
+      setSubmitted(true);
+      setError('');
+    } catch (submissionError) {
+      setError(submissionError instanceof Error ? submissionError.message : t('hero_inquiry_error'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const updateField = (field: keyof InquiryForm) =>
@@ -123,6 +125,7 @@ export default function HeroInquiryBar() {
               onSubmit={handleSubmit}
               className="grid grid-cols-2 items-start gap-2 sm:gap-3 lg:grid-cols-3"
             >
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0" />
               {error && (
                 <p
                   className="col-span-2 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2 lg:col-span-3"
@@ -241,7 +244,7 @@ export default function HeroInquiryBar() {
                 disabled={createInquiry.isPending}
                 className="order-6 col-span-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38b6ff] to-[#a34af0] px-7 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:order-none sm:col-span-1 sm:col-start-2 lg:order-3 lg:col-start-3"
               >
-                {createInquiry.isPending ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
+                {isSubmitting ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
             </form>

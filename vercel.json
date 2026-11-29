@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/public",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.bestmemories.tours" }], "destination": "https://bestmemories.tours/:path*", "permanent": true },
+    { "source": "/tours/petra-full-day-tour", "destination": "/tours/petra-wadi-rum-2-day-tour/", "permanent": true },
+    { "source": "/tours/wadi-rum-desert-experience", "destination": "/tours/petra-wadi-rum-2-day-tour/", "permanent": true },
+    { "source": "/tours/aqaba-red-sea-adventure", "destination": "/tours/", "permanent": true },
+    { "source": "/tours/dana-biosphere-reserve-tour", "destination": "/tours/", "permanent": true },
+    { "source": "/tours/ajloun-castle-forest-tour", "destination": "/tours/jerash-amman-city-tour/", "permanent": true },
+    { "source": "/tours/religious-biblical-jordan-tour", "destination": "/tours/dead-sea-baptism-site-tour/", "permanent": true },
+    { "source": "/tours/wadi-mujib-siq-trail-tour", "destination": "/tours/dead-sea-baptism-site-tour/", "permanent": true }
+  ],
+  "functions": {
+    "api/**/*.ts": { "maxDuration": 30 }
+  },
+  "headers": [
+    { "source": "/assets/:path*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/:path*", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "X-Frame-Options", "value": "SAMEORIGIN" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }, { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }] }
+  ]
+}

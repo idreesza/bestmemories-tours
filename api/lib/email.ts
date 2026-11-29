@@ -1,6 +1,7 @@
-const NOTIFY_EMAIL = "info@bestmemories.tours";
-const BOOKING_NOTIFY_EMAIL = "yahya_zaatreh@hotmail.com";
-const CC_NOTIFY_EMAILS = ["idrees.csst@gmail.com", "j.zaatreh@gmail.com"];
+const NOTIFY_EMAIL = process.env.NOTIFY_TO || "info@bestmemories.tours";
+const BOOKING_NOTIFY_EMAIL = NOTIFY_EMAIL;
+const CC_NOTIFY_EMAILS = (process.env.NOTIFY_CC || "").split(",").map((value) => value.trim()).filter(Boolean);
+const NOTIFY_FROM = process.env.NOTIFY_FROM || "Best Memories Tours <bookings@bestmemories.tours>";
 import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT, PAYMENT_POLICY } from "../../src/data/policies";
 
 async function getResendApiKey(): Promise<string | null> {
@@ -160,7 +161,7 @@ ${rows
 </table>`;
 
   return sendResendEmail(apiKey, {
-    from: "Best Memories Tours <bookings@bestmemories.tours>",
+    from: NOTIFY_FROM,
     to: [BOOKING_NOTIFY_EMAIL],
     cc: CC_NOTIFY_EMAILS,
     reply_to: data.email,
@@ -182,7 +183,7 @@ export async function sendBookingEmails(
   const customerTable = bookingRows(data);
 
   const business = await sendResendEmail(apiKey, {
-    from: "Best Memories Tours <bookings@bestmemories.tours>",
+    from: NOTIFY_FROM,
     to: [BOOKING_NOTIFY_EMAIL],
     cc: CC_NOTIFY_EMAILS,
     reply_to: data.email,
@@ -197,7 +198,7 @@ ${data.guideSelected ? `<p>The separate ${data.guideCostJd} JD guide charge is n
   });
 
   const customer = await sendResendEmail(apiKey, {
-    from: "Best Memories Tours <bookings@bestmemories.tours>",
+    from: NOTIFY_FROM,
     to: [data.email],
     reply_to: BOOKING_NOTIFY_EMAIL,
     subject: `${data.bookingNumber} — We received your booking request`,
@@ -278,7 +279,7 @@ ${rows
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Best Memories Tours <hello@bestmemories.tours>",
+        from: NOTIFY_FROM,
         to: [NOTIFY_EMAIL],
         cc: CC_NOTIFY_EMAILS,
         reply_to: data.contact.includes("@") ? data.contact : undefined,
@@ -342,7 +343,7 @@ export async function sendPaymentEmails(
       .join("")}</table>`;
 
   const business = await sendResendEmail(apiKey, {
-    from: "Best Memories Tours <bookings@bestmemories.tours>",
+    from: NOTIFY_FROM,
     to: [BOOKING_NOTIFY_EMAIL],
     cc: CC_NOTIFY_EMAILS,
     reply_to: data.email || undefined,
@@ -352,7 +353,7 @@ export async function sendPaymentEmails(
 
   const customer = data.email
     ? await sendResendEmail(apiKey, {
-        from: "Best Memories Tours <bookings@bestmemories.tours>",
+        from: NOTIFY_FROM,
         to: [data.email],
         reply_to: BOOKING_NOTIFY_EMAIL,
         subject: `Payment received - thank you, ${data.fullName}`,

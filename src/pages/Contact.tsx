@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { tours, getWhatsAppLink } from '@/data/tours';
-import { trpc } from '@/providers/trpc';
 import { MessageCircle, Phone, Mail, MapPin, Send } from 'lucide-react';
 import ContactHoursWithIcon from '@/components/ContactHours';
 import DriverStatement from '@/components/DriverStatement';
@@ -10,30 +9,29 @@ import { trackGoogleAdsConversion } from '@/lib/google-ads';
 export default function Contact() {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
-  const createContact = trpc.contact.create.useMutation();
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    createContact.mutate(
-      {
-        fullName: String(data.get('name') || ''),
-        contact: String(data.get('contact') || ''),
-        phone: String(data.get('phone') || '') || undefined,
-        tourInterest: String(data.get('tour') || '') || undefined,
-        travelDate: String(data.get('date') || '') || undefined,
-        groupSize: String(data.get('group') || '') || undefined,
-        message: String(data.get('message') || '') || undefined,
-      },
-      {
-        onSuccess: (result) => {
-          trackGoogleAdsConversion('contact', String(result.id));
-          setSubmitted(true);
-          form.reset();
-        },
-      }
-    );
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', fields: Object.fromEntries(data.entries()) }),
+      });
+      if (!response.ok) throw new Error('We could not send your message. Please try again or contact us on WhatsApp.');
+      const result = await response.json();
+      trackGoogleAdsConversion('contact', String(result.id));
+      setSubmitted(true);
+      form.reset();
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : 'Message could not be sent.');
+    } finally {
+      setSubmitting(false);
+    }
     const msg = `Hi! I would like to inquire about a tour.\n\nName: ${data.get('name')}\nContact: ${data.get('contact')}\nPhone: ${data.get('phone')}\nTour: ${data.get('tour')}\nDate: ${data.get('date')}\nGroup: ${data.get('group')}\nMessage: ${data.get('message')}`;
     window.open(getWhatsAppLink(msg), '_blank');
   };
@@ -154,6 +152,7 @@ export default function Contact() {
               <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
                 <h3 className="text-xl font-bold text-[#1a1a0f] mb-6">{t('form_title')}</h3>
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0" />
                   <div>
                     <label className="block text-sm font-medium text-[#4a4535] mb-1">{t('form_name')}</label>
                     <input
@@ -231,7 +230,7 @@ export default function Contact() {
                     className="w-full py-3 bg-[#a04d1c] text-white font-semibold rounded-full hover:bg-[#8a4118] transition-colors flex items-center justify-center gap-2"
                   >
                     <Send size={18} />
-                    {t('form_submit')}
+                    {submitting ? 'Sending…' : t('form_submit')}
                   </button>
                   {submitted && (
                     <p className="text-center text-[#2d5016] text-sm font-medium">

@@ -4,7 +4,6 @@ import { Check, ChevronLeft, ChevronRight, Mail, MapPin, MessageCircle, Send, Sp
 import { tours, tourCategories, getWhatsAppLink, groupTotal } from '@/data/tours';
 import { adventures, adventureCategories, type AdventureCategory } from '@/data/adventures';
 import { getLocalizedAdventure } from '@/data/adventure-i18n';
-import { trpc } from '@/providers/trpc';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTranslation } from '@/hooks/useTranslation';
 import { pageIntroductions } from '@/data/page-introductions';
@@ -114,7 +113,8 @@ export default function Booking() {
   } | null>(null);
   const [refundTourCost, setRefundTourCost] = useState('');
   const [refundHoursBeforeStart, setRefundHoursBeforeStart] = useState('');
-  const createBooking = trpc.booking.create.useMutation();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState(false);
 
   const travelerCount = customer.numTravelers === '11+'
     ? Math.max(11, Number(exactTravelerCount) || 11)
@@ -229,15 +229,16 @@ export default function Booking() {
     );
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!selectedTrips.length) {
       setStep(2);
       setStepError(t('booking_trip_required'));
       return;
     }
-    createBooking.mutate(
-      {
+    setIsSubmitting(true);
+    setSubmissionError(false);
+    const fields = {
         fullName: customer.fullName.trim(),
         email: customer.email.trim(),
         numTravelers: customer.numTravelers as TravelerCount,
@@ -249,22 +250,32 @@ export default function Booking() {
         adventures: selectedAdventures,
         notes: notes.trim() || undefined,
         website: website || undefined,
-      },
-      {
-        onSuccess: (result) => {
-          setEmailedCopy(result.customerEmailSent);
-          setBookingNumber(result.bookingNumber ?? '');
-          setSubmittedPricing({
-            total: result.estimatedTotal ?? null,
-            deposit: result.depositAmountUsd ?? null,
-            remaining: result.remainingAmountUsd ?? null,
-            guideCostJd: result.guideCostJd ?? 0,
-          });
-          setSubmitted(true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        },
-      },
-    );
+      estimatedTotal,
+      guideCostJd: effectiveGuideSelected ? 120 : 0,
+    };
+    try {
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'booking', fields }),
+      });
+      if (!response.ok) throw new Error('Booking request could not be sent.');
+      const result = await response.json();
+      setEmailedCopy(true);
+      setBookingNumber(result.bookingNumber ?? '');
+      setSubmittedPricing({
+        total: estimatedTotal,
+        deposit: depositPlan.depositAmountUsd,
+        remaining: depositPlan.remainingAmountUsd,
+        guideCostJd: effectiveGuideSelected ? 120 : 0,
+      });
+      setSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setSubmissionError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -850,14 +861,14 @@ export default function Booking() {
                     </button>
                     <button
                       type="submit"
-                      disabled={createBooking.isPending}
+                      disabled={isSubmitting}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#c0622a] text-white font-bold rounded-full hover:bg-[#a04d1c] disabled:opacity-60"
                     >
-                      {createBooking.isPending ? <Mail size={18} /> : <Send size={18} />}
-                      {createBooking.isPending ? t('booking_submit_pending') : t('booking_confirm_send')}
+                      {isSubmitting ? <Mail size={18} /> : <Send size={18} />}
+                      {isSubmitting ? t('booking_submit_pending') : t('booking_confirm_send')}
                     </button>
                   </div>
-                  {createBooking.isError && (
+                  {submissionError && (
                     <p className="text-sm text-red-700 text-center mt-4">
                       {t('booking_error')}{' '}
                       <a className="underline" href={getWhatsAppLink(t('booking_whatsapp_msg_error'))}>

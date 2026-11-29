@@ -2,12 +2,12 @@ import { useState, useMemo, useEffect } from 'react';
 import OptimizedImage from '@/components/OptimizedImage';
 import { Link } from 'react-router';
 import { useTranslation } from '@/hooks/useTranslation';
-import { trpc } from '@/providers/trpc';
 import { getWhatsAppLink } from '@/data/tours';
 import { tours } from '@/data/tours';
 import { getTourDetailByTourId } from '@/data/tour-details';
 import { pageIntroductions } from '@/data/page-introductions';
 import { Filter, MapPin, X, UtensilsCrossed } from 'lucide-react';
+import { publicCulinaryExperiences } from '@/data/culinary';
 interface PublicCulinaryExperience {
   id: number;
   slug: string;
@@ -24,7 +24,6 @@ interface PublicCulinaryExperience {
 
 export default function CulinaryExperiences() {
   const { t, lang } = useTranslation();
-  const { data: experiences } = trpc.culinary.list.useQuery();
 
   const [city, setCity] = useState('all');
   const [dish, setDish] = useState('all');
@@ -48,8 +47,8 @@ export default function CulinaryExperiences() {
   }, [selected]);
 
   const all = useMemo(
-    () => (experiences as PublicCulinaryExperience[] | undefined) ?? [],
-    [experiences],
+    () => publicCulinaryExperiences,
+    [],
   );
 
   const cities = useMemo(() => [...new Set(all.map((e) => e.city))].sort(), [all]);
