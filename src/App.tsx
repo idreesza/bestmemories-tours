@@ -65,6 +65,9 @@ function App() {
             <Route key={lang} element={<LocaleRoute />}>
               <Route path={prefix} element={<Home />} />
               <Route path={`${prefix}/tours`} element={<Tours />} />
+              <Route path={`${prefix}/tours/:slug`} element={<TourDetail />} />
+              <Route path={`${prefix}/jordan-map`} element={<JordanMap />} />
+              <Route path={`${prefix}/culinary-experiences`} element={<CulinaryExperiences />} />
               <Route path={`${prefix}/destinations`} element={<Destinations />} />
               <Route path={`${prefix}/destinations/:slug`} element={<DestinationDetail />} />
               <Route path={`${prefix}/guides`} element={<Guides />} />
@@ -80,6 +83,9 @@ function App() {
               <Route path={`${prefix}/entry-fees`} element={<EntryFees />} />
               <Route path={`${prefix}/adventures`} element={<Adventures />} />
               <Route path={`${prefix}/adventures/:slug`} element={<AdventureDetail />} />
+              {legalPages.map((page) => (
+                <Route key={`${lang}-${page.slug}`} path={`${prefix}/${page.slug}`} element={<LegalPage page={page} />} />
+              ))}
             </Route>
           );
         })}
