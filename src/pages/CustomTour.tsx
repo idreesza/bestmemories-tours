@@ -47,7 +47,10 @@ export default function CustomTour() {
     const response = await fetch('/api/send', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'custom-tour', fields: Object.fromEntries(data.entries()) }),
+      body: JSON.stringify({
+        type: 'custom-tour',
+        fields: { ...Object.fromEntries(data.entries()), destinations: destNames },
+      }),
     });
     if (!response.ok) {
       window.alert('We could not send your request. Please contact us on WhatsApp.');
