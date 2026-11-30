@@ -33,28 +33,10 @@ function parsePublicOrigin(name: string, value: string): string {
 }
 
 function getPublicAppOrigin(): string {
-  const publicAppUrl = process.env.PUBLIC_APP_URL;
-  const canonicalOrigin = process.env.CANONICAL_ORIGIN;
-
-  if (!publicAppUrl && !canonicalOrigin) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error(
-        "Missing required environment variable: PUBLIC_APP_URL (or CANONICAL_ORIGIN)",
-      );
-    }
-    return "";
-  }
-
-  const publicOrigin = publicAppUrl
-    ? parsePublicOrigin("PUBLIC_APP_URL", publicAppUrl)
-    : "";
-  const canonical = canonicalOrigin
-    ? parsePublicOrigin("CANONICAL_ORIGIN", canonicalOrigin)
-    : "";
-  if (publicOrigin && canonical && publicOrigin !== canonical) {
-    throw new Error("PUBLIC_APP_URL and CANONICAL_ORIGIN must match when both are set");
-  }
-  return publicOrigin || canonical;
+  const publicUrl = process.env.SITE_URL;
+  if (publicUrl) return parsePublicOrigin("SITE_URL", publicUrl);
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercelHost ? parsePublicOrigin("VERCEL_PROJECT_PRODUCTION_URL", `https://${vercelHost}`) : "";
 }
 
 export const env = {

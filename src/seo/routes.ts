@@ -869,6 +869,39 @@ export const seoRoutes: SeoRoute[] = [
   ...hostedPaymentSeoRoutes,
 ];
 
+// Every existing English SEO route must have a build-time URL in all locales.
+// Prefer a fully localized route already defined above; for any missing locale
+// preserve the same page slug and render its language-aware site shell.
+const routeByPath = new Map(seoRoutes.map((route) => [route.path, route]));
+const englishRoutes = seoRoutes.filter((route) => !route.lang || route.lang === 'en');
+for (const baseRoute of englishRoutes) {
+  const localizedPaths: Partial<Record<Language, string>> = {
+    ...baseRoute.hreflang,
+    en: baseRoute.path,
+  };
+  for (const lang of Object.keys(localePrefixes) as Language[]) {
+    localizedPaths[lang] ??= `${localePrefixes[lang]}${baseRoute.path === '/' ? '' : baseRoute.path}`;
+  }
+  const hreflang = localizedPaths as Record<Language, string>;
+  for (const lang of Object.keys(localePrefixes) as Language[]) {
+    const path = hreflang[lang];
+    const existing = routeByPath.get(path);
+    if (existing) {
+      existing.hreflang = hreflang;
+      continue;
+    }
+    const localizedRoute: SeoRoute = {
+      ...baseRoute,
+      path,
+      lang,
+      hreflang,
+    };
+    seoRoutes.push(localizedRoute);
+    routeByPath.set(path, localizedRoute);
+  }
+  baseRoute.hreflang = hreflang;
+}
+
 export const notFoundRoute: SeoRoute = {
   path: '/404',
   title: 'Page Not Found | Best Memories',

@@ -1,6 +1,5 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
-import { TRPCProvider } from '@/providers/trpc';
 import { preloadAllTranslations, setLang, getLangFromPath } from '@/i18n';
 import App from './App';
 
@@ -13,9 +12,7 @@ export function render(url: string): string {
   setLang(getLangFromPath(url));
   return renderToString(
     <StaticRouter location={url}>
-      <TRPCProvider>
-        <App />
-      </TRPCProvider>
+      <App />
     </StaticRouter>
   );
 }

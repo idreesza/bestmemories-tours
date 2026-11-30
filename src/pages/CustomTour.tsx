@@ -24,6 +24,7 @@ export default function CustomTour() {
   const { t, lang } = useTranslation();
   const [selectedDests, setSelectedDests] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const [website, setWebsite] = useState('');
 
   const toggleDest = (id: string) => {
     setSelectedDests((prev) =>
@@ -31,7 +32,7 @@ export default function CustomTour() {
     );
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -43,6 +44,18 @@ export default function CustomTour() {
 
     const msg = `Hi! I would like to create a custom tour.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\nWhatsApp: ${data.get('whatsapp')}\nTravelers: ${data.get('travelers')}\nDates: ${data.get('startDate')} to ${data.get('endDate')}\nDuration: ${data.get('duration')}\nDestinations: ${destNames}\nStyle: ${data.get('style')}\nBudget: ${data.get('budget')}\nAccommodation: ${data.get('accommodation')}\nNotes: ${data.get('notes')}`;
 
+    const response = await fetch('/api/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'custom-tour',
+        fields: { ...Object.fromEntries(data.entries()), destinations: destNames },
+      }),
+    });
+    if (!response.ok) {
+      window.alert('We could not send your request. Please contact us on WhatsApp.');
+      return;
+    }
     const whatsappWindow = window.open(getWhatsAppLink(msg), '_blank');
     if (whatsappWindow) {
       trackGoogleAdsConversion('quoteRequest', `custom-tour-${crypto.randomUUID()}`);
@@ -110,6 +123,7 @@ export default function CustomTour() {
             {pageIntroductions[lang].custom}
           </p>
           <form onSubmit={handleSubmit} className="space-y-10">
+            <input type="text" name="website" value={website} onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0" />
             {/* Personal Info */}
             <div className="bg-white rounded-2xl p-6 sm:p-8">
               <h3 className="text-lg font-bold text-[#1a1a0f] mb-5 flex items-center gap-2">

@@ -1,4 +1,21 @@
-import type { InsertCulinaryExperience } from "./culinary-data";
+type InsertCulinaryExperience = {
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  city: string;
+  dishName: string;
+  dishCategory: string;
+  originCountry: string;
+  restaurantName: string;
+  restaurantRating: number;
+  reviewCount: number;
+  priceRange: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  relatedTourId: string;
+};
 
 export const culinarySeedData: InsertCulinaryExperience[] = [
   {

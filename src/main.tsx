@@ -1,6 +1,5 @@
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import { TRPCProvider } from '@/providers/trpc'
 import { initLang } from '@/i18n'
 import './index.css'
 import ClientApp from './ClientApp.tsx'
@@ -19,9 +18,7 @@ async function startApp() {
   const container = document.getElementById('root')!;
   const app = (
     <BrowserRouter>
-      <TRPCProvider>
-        <ClientApp />
-      </TRPCProvider>
+      <ClientApp />
     </BrowserRouter>
   );
 
