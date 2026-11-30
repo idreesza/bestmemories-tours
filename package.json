@@ -17,7 +17,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.5",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -45,10 +44,6 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
     "@radix-ui/react-tooltip": "^1.2.8",
-    "@tanstack/react-query": "^5.90.16",
-    "@trpc/client": "^11.8.1",
-    "@trpc/react-query": "^11.8.1",
-    "@trpc/server": "^11.8.1",
     "@types/three": "^0.183.1",
     "beasties": "^0.5.5",
     "class-variance-authority": "^0.7.1",
@@ -79,7 +74,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
-    "@hono/vite-dev-server": "^0.25.0",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
@@ -90,7 +84,6 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
-    "plugin-inspect-react-code": "^1.0.3",
     "postcss": "^8.5.32",
     "prettier": "^3.7.4",
     "tailwindcss": "^3.4.19",
@@ -102,9 +95,6 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
-    "minimatch": "11.0.1",
-    "@hono/vite-dev-server": {
-      "@hono/node-server": "2.1.5"
-    }
+    "minimatch": "11.0.1"
   }
 }

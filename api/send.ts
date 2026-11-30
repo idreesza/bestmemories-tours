@@ -56,7 +56,16 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
   ]));
   const name = safeText(cleaned.fullName ?? cleaned.name, 255);
   const email = safeText(cleaned.email ?? cleaned.contact, 320);
-  if (name.length < 2 || !email || (email.includes("@") && !emailPattern.test(email))) {
+  const emailIsValid = emailPattern.test(email);
+  const dateIsValid = (value: unknown) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+  const quoteDatesAreValid =
+    dateIsValid(cleaned.arrivalDate) && dateIsValid(cleaned.departureDate) && String(cleaned.departureDate) > String(cleaned.arrivalDate);
+  const invalidTypeFields =
+    (type === "quote" && (!emailIsValid || !safeText(cleaned.whatsapp, 64) || !quoteDatesAreValid || !safeText(cleaned.destinations, 3000))) ||
+    (type === "booking" && (!emailIsValid || !safeText(cleaned.numTravelers, 10) || !Array.isArray(cleaned.tours) || cleaned.tours.length === 0)) ||
+    (type === "contact" && (!safeText(cleaned.contact, 320) || (String(cleaned.contact).includes("@") && !emailPattern.test(String(cleaned.contact))))) ||
+    (type === "custom-tour" && (!emailIsValid || !safeText(cleaned.travelers, 64)));
+  if (name.length < 2 || (type !== "contact" && !emailIsValid) || invalidTypeFields) {
     return res.status(400).json({ error: "INVALID_FORM_FIELDS" });
   }
   const apiKey = process.env.RESEND_API_KEY;
@@ -90,7 +99,7 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
         html: `<p>Hello ${escapeHtml(name)},</p><p>Thank you for contacting Best Memories Tours. We received your ${title.toLowerCase()} and will get back to you shortly.</p>`,
       });
     }
-    return res.status(200).json({ success: true, id: randomUUID(), bookingNumber: type === "booking" ? `BM-${Date.now().toString().slice(-8)}` : undefined });
+    return res.status(200).json({ success: true, id: randomUUID(), bookingNumber: type === "booking" ? `BM-${Date.now().toString().slice(-8)}-${randomUUID().slice(0, 4).toUpperCase()}` : undefined });
   } catch (error) {
     console.error("Form email delivery failed", error);
     return res.status(502).json({ error: "EMAIL_DELIVERY_FAILED" });

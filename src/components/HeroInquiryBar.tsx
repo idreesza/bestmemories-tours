@@ -37,6 +37,7 @@ export default function HeroInquiryBar() {
   const [emailFailed, setEmailFailed] = useState(false);
   const [placesFocused, setPlacesFocused] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [website, setWebsite] = useState('');
   const placesExpanded = placesFocused || Boolean(form.places.trim());
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -59,7 +60,7 @@ export default function HeroInquiryBar() {
         body: JSON.stringify({ type: 'quote', fields: {
           fullName: form.fullName.trim(), email: form.email.trim(), whatsapp: form.phone.trim(),
           arrivalDate: form.arrivalDate, departureDate: form.departureDate, destinations: form.places.trim(),
-          website: '',
+          website,
         } }),
       });
       if (!response.ok) throw new Error(t('hero_inquiry_error'));
@@ -125,7 +126,7 @@ export default function HeroInquiryBar() {
               onSubmit={handleSubmit}
               className="grid grid-cols-2 items-start gap-2 sm:gap-3 lg:grid-cols-3"
             >
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0" />
+              <input type="text" name="website" value={website} onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0" />
               {error && (
                 <p
                   className="col-span-2 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2 lg:col-span-3"
@@ -241,7 +242,7 @@ export default function HeroInquiryBar() {
 
               <button
                 type="submit"
-                disabled={createInquiry.isPending}
+                disabled={isSubmitting}
                 className="order-6 col-span-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#38b6ff] to-[#a34af0] px-7 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:order-none sm:col-span-1 sm:col-start-2 lg:order-3 lg:col-start-3"
               >
                 {isSubmitting ? t('hero_inquiry_submitting') : t('hero_inquiry_submit')}
