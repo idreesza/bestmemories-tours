@@ -5,10 +5,10 @@ import {
   centsToMoney,
   isValidDepositAmount,
   moneyToCents,
-} from "../../src/lib/payment-money";
-import { clientIp } from "../lib/client-ip";
-import { env } from "../lib/env";
-import { sendPaymentEmails } from "../lib/email";
+} from "../../src/lib/payment-money.js";
+import { clientIp } from "../lib/client-ip.js";
+import { env } from "../lib/env.js";
+import { sendPaymentEmails } from "../lib/email.js";
 import {
   buildMpgsAmount,
   equalIndicators,
@@ -16,7 +16,7 @@ import {
   retrieveMpgsOrder,
   confirmsCapturedPayment,
   type MpgsConfig,
-} from "./mpgs";
+} from "./mpgs.js";
 
 const supportedLocales = ["en", "ar", "fr", "es", "zh", "it", "pt"] as const;
 const localePrefix: Record<(typeof supportedLocales)[number], string> = {
