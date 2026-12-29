@@ -2,7 +2,7 @@ const NOTIFY_EMAIL = process.env.NOTIFY_TO || "info@bestmemories.tours";
 const BOOKING_NOTIFY_EMAIL = NOTIFY_EMAIL;
 const CC_NOTIFY_EMAILS = (process.env.NOTIFY_CC || "").split(",").map((value) => value.trim()).filter(Boolean);
 const NOTIFY_FROM = process.env.NOTIFY_FROM || "Best Memories Tours <bookings@bestmemories.tours>";
-import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT, PAYMENT_POLICY } from "../../src/data/policies";
+import { CANCELLATION_POLICY, CONTACT_HOURS, DRIVER_STATEMENT, PAYMENT_POLICY } from "../../src/data/policies.js";
 
 async function getResendApiKey(): Promise<string | null> {
   return process.env.RESEND_API_KEY || null;

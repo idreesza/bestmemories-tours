@@ -1,4 +1,4 @@
-import { paymentHttpRoutes } from "../payments/http";
+import { paymentHttpRoutes } from "../payments/http.js";
 
 interface VercelRequestLike {
   url?: string;

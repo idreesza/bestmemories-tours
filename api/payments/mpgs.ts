@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import {
   centsToMoney,
   moneyToCents,
-} from "../../src/lib/payment-money";
+} from "../../src/lib/payment-money.js";
 
 export type MpgsConfig = {
   gatewayUrl: string;
